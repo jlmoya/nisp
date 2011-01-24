@@ -1,0 +1,293 @@
+\chapter{The \scifunction{setrandvar} class}
+
+In this chapter, we presen the \scifunction{setrandvar} class.
+The first section gives a brief outline of the features of this 
+class and the second section present several examples.
+
+\section{Introduction}
+
+The \scifunction{setrandvar} class allows to manage a collection 
+of random variables and to build a Design Of Experiments (DOE).
+Several types of DOE are provided:
+\begin{itemize}
+\item Monte-Carlo,
+\item Latin Hypercube Sampling,
+\item Smolyak.
+\end{itemize}
+Once a DOE is created, we can retrieve the information experiment by experiment
+or the whole matrix of experiments. This last feature allows to benefit from 
+the fact that Scilab can natively manage matrices, so that we do not 
+have to perform loops to manage the complete DOE. Hence, good performances
+can be observed, even if the language still is interpreted.
+
+The figure \ref{fig-setrandvar-methodsoutline} presents the methods available 
+in the \scifunction{setrandvar} class.
+A complete description of the input and output arguments of each function is available 
+in the inline help and will not be repeated here.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+\textbf{Constructors}\\
+\scifunction{srv = setrandvar\_new ( )} \\
+\scifunction{srv = setrandvar\_new ( n )} \\
+\scifunction{srv = setrandvar\_new ( file )} \\
+\hline
+\textbf{Methods}\\
+\scifunction{setrandvar\_setsample ( srv , name , np )} \\
+\scifunction{setrandvar\_setsample ( srv , k , i , value )} \\
+\scifunction{setrandvar\_setsample ( srv , k , value )} \\
+\scifunction{setrandvar\_setsample ( srv , value )} \\
+\scifunction{setrandvar\_save ( srv , file )} \\
+\scifunction{np = setrandvar\_getsize ( srv )} \\
+\scifunction{sample = setrandvar\_getsample ( srv , k , i )} \\
+\scifunction{sample = setrandvar\_getsample ( srv , k )} \\
+\scifunction{sample = setrandvar\_getsample ( srv )} \\
+\scifunction{setrandvar\_getlog ( srv )} \\
+\scifunction{nx = setrandvar\_getdimension ( srv )} \\
+\scifunction{setrandvar\_freememory ( srv )} \\
+\scifunction{setrandvar\_buildsample ( srv , srv2 )} \\
+\scifunction{setrandvar\_buildsample ( srv , name , np )} \\
+\scifunction{setrandvar\_buildsample ( srv , name , np , ne )} \\
+\scifunction{setrandvar\_addrandvar ( srv , rv )} \\
+\hline
+\textbf{Destructor}\\
+\scifunction{setrandvar\_destroy ( srv )} \\
+\hline
+\textbf{Static methods}\\
+\scifunction{tokenmatrix = setrandvar\_tokens ()} \\
+\scifunction{nb = setrandvar\_size ()} \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Outline of the methods of the \scifunction{setrandvar} class}
+\label{fig-setrandvar-methodsoutline}
+\end{figure}
+
+More informations about the Oriented Object system used in this toolbox
+can be found in the section \ref{section-nisp-oo-system}.
+
+\section{Examples}
+
+In this section, we present examples of use of the \scifunction{setrandvar}
+class. In the first example, we present a Scilab session where we create 
+a Latin Hypercube Sampling. In the second part, we present various 
+types of DOE which can be generated with this class.
+
+\subsection{A LHS design}
+
+In this section, we present the creation of a Latin Hypercube Sampling.
+In our example, the DOE is based on two random variables, the first 
+being Normal with mean 1.0 and standard deviation 0.5 and the second being Uniform
+in the interval $[2,3]$.
+
+We begin by defining two random variables with the \scifunction{randvar\_new} function.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+vu1 = randvar_new("Normale",1.0,0.5);
+vu2 = randvar_new("Uniforme",2.0,3.0);
+\end{lstlisting}
+
+Then, we create a collection of random variables with the 
+\scifunction{setrandvar\_new} function which creates here an empty 
+collection of random variables. Then we add the two random 
+variables to the collection.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+srv = setrandvar_new ( );
+setrandvar_addrandvar ( srv , vu1 );
+setrandvar_addrandvar ( srv , vu2 );
+\end{lstlisting}
+
+We can now build the DOE so that it is a LHS sampling 
+with 1000 experiments.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+setrandvar_buildsample ( srv , "Lhs" , 1000 );
+\end{lstlisting}
+
+At this point, the DOE is stored in the memory space of the NISP 
+library, but we do not have a direct access to it.
+We now call the \scifunction{setrandvar\_getsample} function and 
+store that DOE into the \scivar{sampling} matrix.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+sampling = setrandvar_getsample ( srv );
+\end{lstlisting}
+
+The \scivar{sampling} matrix has 1000 rows, corresponding 
+to each experiment, and 2 columns, corresponding to each 
+input random variable.
+
+The following script allows to plot the sampling, which is is presented 
+in figure \ref{fig-setrandvar-lhs_2D}.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+wnum = 100001
+my_handle             = scf(wnum);
+clf(my_handle,"reset");
+plot(sampling(:,1),sampling(:,2));
+my_handle.children.children.children.line_mode = "off";
+my_handle.children.children.children.mark_mode = "on";
+my_handle.children.children.children.mark_size = 2;
+my_handle.children.title.text = "Latin Hypercube Sampling";
+my_handle.children.x_label.text = "Variable #1 : Normale,1.0,0.5";
+my_handle.children.y_label.text = "Variable #2 : Uniforme,2.0,3.0";
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{setrandvar/sampling_lhs_2D.png}
+\end{center}
+\caption{Latin Hypercube Sampling - The first variable is Normal, the second variable is Uniform.}
+\label{fig-setrandvar-lhs_2D}
+\end{figure}
+
+The following script allows to plot the histogram of the two variables, which 
+are presented in figures \ref{fig-setrandvar-lhs_2D_var1} and \ref{fig-setrandvar-lhs_2D_var2}. 
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+// Plot Var #1
+wnum = 100002
+my_handle             = scf(wnum);
+clf(my_handle,"reset");
+histplot ( 50 , sampling(:,1))
+my_handle.children.title.text = "Variable #1 : Normale,1.0,0.5";
+// Plot Var #2
+wnum = 100003
+my_handle             = scf(wnum);
+clf(my_handle,"reset");
+histplot ( 50 , sampling(:,2))
+my_handle.children.title.text = "Variable #2 : Uniforme,2.0,3.0";
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/sampling_lhs_var1.pdf}
+\end{center}
+\caption{Latin Hypercube Sampling - Normal random variable.}
+\label{fig-setrandvar-lhs_2D_var1}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/sampling_lhs_var2.pdf}
+\end{center}
+\caption{Latin Hypercube Sampling - Uniform random variable (the LHS sampling is not a Monte-Carlo sampling).}
+\label{fig-setrandvar-lhs_2D_var2}
+\end{figure}
+
+We can use the \scifunction{mean} and \scifunction{variance} on each 
+random variable and check that the expected result is computed.
+We insist on the fact that the \scifunction{mean} and \scifunction{variance}
+functions are not provided by the NISP library: these are pre-defined 
+functions which are available in the Scilab library. That means
+that any Scilab function can be now used to process the data 
+generated by the toolbox.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+for ivar = 1:2
+  m = mean(sampling(:,ivar))
+  mprintf("Variable #%d, Mean : %f\n",ivar,m)
+  v = variance(sampling(:,ivar))
+  mprintf("Variable #%d, Variance : %f\n",ivar,v)
+end
+\end{lstlisting}
+
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Variable #1, Mean : 1.000000
+Variable #1, Variance : 0.249925
+Variable #2, Mean : 2.500000
+Variable #2, Variance : 0.083417
+\end{lstlisting}
+
+Our numerical simulation is now finished, but we must destroy the 
+objects so that the memory managed by the toolbox is deleted.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+randvar_destroy(vu1)
+randvar_destroy(vu2)
+setrandvar_destroy(srv)
+\end{lstlisting}
+
+\subsection{Other types of DOE}
+
+The following Scilab session allows to generate a Monte-Carlo
+sampling with two uniform variables in the interval $[-1,1]$.
+The figure \ref{fig-setrandvar-mc_2D} presents this 
+sampling and the figures \ref{fig-setrandvar-mc_2D_var1} and 
+\ref{fig-setrandvar-mc_2D_var2} present the histograms 
+of the two uniform random variables.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+vu1 = randvar_new("Uniforme",-1.0,1.0);
+vu2 = randvar_new("Uniforme",-1.0,1.0);
+srv = setrandvar_new ( );
+setrandvar_addrandvar ( srv , vu1 );
+setrandvar_addrandvar ( srv , vu2 );
+setrandvar_buildsample ( srv , "MonteCarlo" , 1000 );
+sampling = setrandvar_getsample ( srv );
+randvar_destroy(vu1);
+randvar_destroy(vu2);
+setrandvar_destroy(srv);
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{setrandvar/sampling_MonteCarlo_2D.png}
+\end{center}
+\caption{Monte-Carlo Sampling - Two uniform variables in the interval $[-1,1]$.}
+\label{fig-setrandvar-mc_2D}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/sampling_MonteCarlo_2D_var1.pdf}
+\end{center}
+\caption{Latin Hypercube Sampling - First uniform variable in $[-1,1]$.}
+\label{fig-setrandvar-mc_2D_var1}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/sampling_MonteCarlo_2D_var2.pdf}
+\end{center}
+\caption{Latin Hypercube Sampling - Second uniform variable in $[-1,1]$.}
+\label{fig-setrandvar-mc_2D_var2}
+\end{figure}
+
+It is easy to change the type of sampling by modifying the 
+second argument of the \scifunction{setrandvar\_buildsample} function.
+This way, we can create the Petras, Quadrature and Sobol sampling presented
+in figures \ref{fig-setrandvar-petras_2D}, \ref{fig-setrandvar-quadrature_2D} and 
+\ref{fig-setrandvar-sobol_2D}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/sampling_Petras_2D.png}
+\end{center}
+\caption{Petras sampling - Two uniform variables in the interval $[-1,1]$.}
+\label{fig-setrandvar-petras_2D}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/sampling_Quadrature_2D.png}
+\end{center}
+\caption{Quadrature sampling - Two uniform variables in the interval $[-1,1]$.}
+\label{fig-setrandvar-quadrature_2D}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/sampling_Sobol_2D.png}
+\end{center}
+\caption{Sobol sampling - Two uniform variables in the interval $[-1,1]$.}
+\label{fig-setrandvar-sobol_2D}
+\end{figure}
+

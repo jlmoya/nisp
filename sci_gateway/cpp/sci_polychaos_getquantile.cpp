@@ -1,0 +1,68 @@
+
+// Copyright (C) 2008 - INRIA - Michael Baudin
+// Copyright (C) 2009 - Digiteo - Michael Baudin
+//
+// This file must be used under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+
+extern "C" {
+#include "stack-c.h" 
+#include "Scierror.h"
+#include "localization.h"
+#include "gw_nisp.h"
+}
+
+
+/* ==================================================================== */
+
+#include "nisp_gwsupport.hxx" 
+#include "nisp_PolynomialChaos_map.hxx" 
+
+
+/* ==================================================================== */
+// 
+// polychaos_getquantile ( token , alpha , ovar )
+//   returns the quantile of order alpha for output variable #ovar, where 1<= ovar<= ny
+// polychaos_getquantile ( token , alpha )
+//   returns the quantiles of order alpha for all output variables, 
+//     as a (1) x ny matrix
+//
+int sci_polychaos_getquantile (char *fname)
+{
+	int nRows, nCols;
+	int token;
+	double *pdblFinalVar = NULL; //SCILAB return Var
+	PolynomialChaos * pc = NULL;
+	int ovar;
+	double alpha;
+	int ny;
+
+	CheckRhs(2,3) ;
+	CheckLhs(0,1) ;
+	nisp_gettoken ( fname , 1 , &token );
+	nisp_GetOneDouble ( fname , 2 , &alpha );
+	if (Rhs==3) {
+		nisp_GetOneInteger ( fname , 3 , &ovar );
+	}
+	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	if (Rhs==2) {
+		// polychaos_getquantile ( token , alpha )
+		ny = pc-> GetDimensionOutput();
+		// Returns the output as result
+		nRows=1;
+		nCols=ny;
+		iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+		pc-> GetQuantile ( alpha , pdblFinalVar );
+	} else if (Rhs==3) {
+		// polychaos_getquantile ( token , alpha , ovar )
+		// Returns the output as result
+		nRows=1;
+		nCols=1;
+		iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+		pdblFinalVar[0] = pc-> GetQuantile ( alpha , ovar );
+	}
+	LhsVar(1) = Rhs+1;
+	return 0;
+}
+/* ==================================================================== */
+

@@ -1,0 +1,78 @@
+\documentclass[12pt]{report}
+
+\include{macros}
+
+\begin{document}
+%% User defined page headers
+\pagestyle{fancyplain}
+\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter. #1}{}}
+\renewcommand{\sectionmark}[1]{\markright{\thesection. #1}}
+\lhead[]{\fancyplain{}{\bfseries\leftmark}}
+\rhead[]{\fancyplain{}{\bfseries\thepage}}
+\cfoot{}
+%% User defined figure legends
+\makeatletter
+\def\figurename{{\protect\sc \protect\small\bfseries Fig.}}
+\def\f@ffrench{\protect\figurename\space{\protect\small\bf \thefigure}\space}
+\let\fnum@figure\f@ffrench%
+\let\captionORI\caption
+\def\caption#1{\captionORI{\rm\small #1}}
+\makeatother
+%% First page
+\thispagestyle{empty}
+{
+\begin{center}
+%% Comment for DVI
+\includegraphics[height=40mm]{scilab_logo}
+\vskip5cm
+%% Empty space between the box and the text
+\fboxsep6mm
+%% Box thickness
+\fboxrule1.3pt
+\Huge
+$$\fbox{$
+  \begin{array}{c}
+  \textbf{NISP Toolbox Manual}
+  \end{array}
+  $}
+$$
+\end{center}
+\vskip8cm
+\normalsize
+\begin{flushright}
+Version 0.1 \\
+July 2009
+\end{flushright}
+\begin{flushright}
+Micha\"el Baudin\\
+Jean-Marc Martinez\\
+\end{flushright}
+\clearpage
+%% Table of contents
+\renewcommand{\baselinestretch}{1.30}\small \normalsize
+\tableofcontents
+\renewcommand{\baselinestretch}{1.18}\small \normalsize
+
+\include{introduction/introduction}
+\include{installation}
+\include{conffunctions}
+\include{randvar}
+\include{setrandvar/setrandvar}
+\include{polychaos/polychaos}
+
+\chapter{Thanks}
+Many thanks to Allan Cornet, who helped us many times in the 
+creation of this toolbox.
+\clearpage
+%% Bibliography
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliographystyle{plain}
+\bibliography{nisp.randomnumber}
+%% Appendix
+%\appendix
+%\include{theory/theory}
+
+\printindex
+
+\end{document}
+

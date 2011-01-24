@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="510.15869"
+   height="264.45477"
+   id="svg2403"
+   sodipodi:version="0.32"
+   inkscape:version="0.46"
+   version="1.0"
+   sodipodi:docname="localglobal.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape">
+  <defs
+     id="defs2405">
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow1Lend"
+       style="overflow:visible">
+      <path
+         id="path3364"
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         transform="matrix(-0.8,0,0,-0.8,-10,0)" />
+    </marker>
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       id="perspective2411" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.49497475"
+     inkscape:cx="390.6063"
+     inkscape:cy="468.78229"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="640"
+     inkscape:window-height="669"
+     inkscape:window-x="184"
+     inkscape:window-y="184" />
+  <metadata
+     id="metadata2408">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-155.276,-418.36627)">
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.3222084px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 169.49487,591.06196 C 135.41132,571.76764 173.07908,508.32916 200.42193,485.17625 C 227.76465,462.02334 254.86736,438.98575 294.77541,478.36188 C 334.4171,517.47503 357.82932,552.52513 327.27493,579.00569 C 296.97857,605.26265 203.57828,610.35626 169.49487,591.06196 z"
+       id="path3352"
+       sodipodi:nodetypes="czzzz" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.3222084px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 483.00417,596.13931 C 448.92062,576.84484 470.86266,483.00366 498.20553,459.85075 C 525.54838,436.69784 694.56456,483.09872 660.17923,525.8982 C 625.38634,569.20484 581.17846,521.95773 550.62424,548.43829 C 520.32788,574.69525 517.08758,615.43361 483.00417,596.13931 z"
+       id="path3354"
+       sodipodi:nodetypes="czzzz" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.3222084px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Lend);stroke-opacity:1"
+       d="M 290.05772,517.15173 C 290.05772,517.15173 329.95324,478.7423 407.47548,476.26505 C 485.52145,473.77126 526.99007,507.71632 526.99007,507.71632"
+       id="path3356"
+       sodipodi:nodetypes="czc" />
+    <text
+       xml:space="preserve"
+       style="font-size:52.88833618px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       x="382.8385"
+       y="456.87042"
+       id="text4136"><tspan
+         sodipodi:role="line"
+         id="tspan4138"
+         x="382.8385"
+         y="456.87042">f</tspan></text>
+    <path
+       sodipodi:type="arc"
+       style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path4140"
+       sodipodi:cx="93.958115"
+       sodipodi:cy="99.629005"
+       sodipodi:rx="4.3609252"
+       sodipodi:ry="4.3609252"
+       d="M 98.31904,99.629005 A 4.3609252,4.3609252 0 1 1 89.597189,99.629005 A 4.3609252,4.3609252 0 1 1 98.31904,99.629005 z"
+       transform="matrix(1.3222083,0,0,1.3222083,124.41487,424.21114)" />
+    <path
+       sodipodi:type="arc"
+       style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+       id="path4142"
+       sodipodi:cx="93.958115"
+       sodipodi:cy="99.629005"
+       sodipodi:rx="4.3609252"
+       sodipodi:ry="4.3609252"
+       d="M 98.31904,99.629005 A 4.3609252,4.3609252 0 1 1 89.597189,99.629005 A 4.3609252,4.3609252 0 1 1 98.31904,99.629005 z"
+       transform="matrix(1.3222083,0,0,1.3222083,425.82207,388.04234)" />
+    <text
+       xml:space="preserve"
+       style="font-size:52.88833618px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       x="207.11421"
+       y="543.21765"
+       id="text4144"><tspan
+         sodipodi:role="line"
+         id="tspan4146"
+         x="207.11421"
+         y="543.21765">X</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-size:52.88833618px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       x="555.703"
+       y="524.05017"
+       id="text4148"><tspan
+         sodipodi:role="line"
+         id="tspan4150"
+         x="555.703"
+         y="524.05017">Y</tspan></text>
+    <g
+       id="g4160"
+       transform="matrix(1.3222083,0,0,1.3222083,170.54328,414.98082)">
+      <text
+         id="text4152"
+         y="188.82974"
+         x="30.130028"
+         style="font-size:40px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="188.82974"
+           x="30.130028"
+           id="tspan4154"
+           sodipodi:role="line">D</tspan></text>
+      <text
+         id="text4156"
+         y="202.57036"
+         x="58.102283"
+         style="font-size:30.33422661px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="202.57036"
+           x="58.102283"
+           id="tspan4158"
+           sodipodi:role="line">X</tspan></text>
+    </g>
+    <g
+       id="g4166"
+       transform="matrix(1.3222083,0,0,1.3222083,504.74081,414.98082)">
+      <text
+         id="text4168"
+         y="188.82974"
+         x="30.130028"
+         style="font-size:40px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="188.82974"
+           x="30.130028"
+           id="tspan4170"
+           sodipodi:role="line">D</tspan></text>
+      <text
+         id="text4172"
+         y="202.57036"
+         x="58.102283"
+         style="font-size:30.33422661px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="202.57036"
+           x="58.102283"
+           id="tspan4174"
+           sodipodi:role="line">Y</tspan></text>
+    </g>
+  </g>
+</svg>

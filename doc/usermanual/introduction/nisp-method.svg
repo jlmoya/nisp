@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="677.41089"
+   height="715.1853"
+   id="svg2567"
+   sodipodi:version="0.32"
+   inkscape:version="0.46"
+   sodipodi:docname="nisp-method.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape"
+   inkscape:export-filename="/media/SCILAB/SVN-Books/OptimizationInScilab/introstats/galton-board.png"
+   inkscape:export-xdpi="90.019997"
+   inkscape:export-ydpi="90.019997"
+   version="1.0">
+  <defs
+     id="defs2569">
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow1Lend"
+       style="overflow:visible">
+      <path
+         id="path3952"
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         transform="matrix(-0.8,0,0,-0.8,-10,0)" />
+    </marker>
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       id="perspective2575" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     gridtolerance="10000"
+     guidetolerance="10"
+     objecttolerance="10"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.49497475"
+     inkscape:cx="523.56739"
+     inkscape:cy="593.08162"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1400"
+     inkscape:window-height="995"
+     inkscape:window-x="1737"
+     inkscape:window-y="14"
+     showguides="false">
+    <inkscape:grid
+       type="xygrid"
+       id="grid4732"
+       visible="true"
+       enabled="true" />
+  </sodipodi:namedview>
+  <metadata
+     id="metadata2572">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-35.40572,-98.51255)">
+    <g
+       id="g3248"
+       transform="translate(0,2.0203031)">
+      <rect
+         transform="translate(35.40572,98.51255)"
+         y="153.5405"
+         x="28.284271"
+         height="193.94928"
+         width="220.21324"
+         id="rect2460"
+         style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1" />
+      <text
+         transform="translate(35.40572,98.51255)"
+         id="text3238"
+         y="216.16995"
+         x="62.629456"
+         style="font-size:40px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="216.16995"
+           x="62.629456"
+           id="tspan3240"
+           sodipodi:role="line">Random</tspan><tspan
+           id="tspan3242"
+           y="266.16995"
+           x="62.629456"
+           sodipodi:role="line">Variable</tspan><tspan
+           id="tspan3246"
+           y="316.16995"
+           x="62.629456"
+           sodipodi:role="line">     ξ</tspan><tspan
+           id="tspan3244"
+           y="366.16995"
+           x="62.629456"
+           sodipodi:role="line" /></text>
+    </g>
+    <g
+       id="g3276"
+       transform="translate(32.998291,2.0203049)">
+      <g
+         transform="translate(273.75135,-1.8009429e-6)"
+         id="g3256">
+        <rect
+           style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           id="rect3258"
+           width="256.57874"
+           height="193.94928"
+           x="28.284271"
+           y="153.5405"
+           transform="translate(35.40572,98.51255)" />
+        <text
+           xml:space="preserve"
+           style="font-size:40px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+           x="62.629456"
+           y="216.16995"
+           id="text3260"
+           transform="translate(35.40572,98.51255)"><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="216.16995"
+             id="tspan3264">Uncertain</tspan><tspan
+             id="tspan3272"
+             sodipodi:role="line"
+             x="62.629456"
+             y="266.16995">Parameter</tspan><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="316.16995"
+             id="tspan3266">      X</tspan><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="366.16995"
+             id="tspan3268" /></text>
+      </g>
+    </g>
+    <g
+       id="g3285"
+       transform="translate(376.11345,2.0203049)">
+      <g
+         transform="translate(273.75135,-1.8009429e-6)"
+         id="g3287">
+        <rect
+           style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           id="rect3289"
+           width="256.57874"
+           height="193.94928"
+           x="28.284271"
+           y="153.5405"
+           transform="translate(35.40572,98.51255)" />
+        <text
+           xml:space="preserve"
+           style="font-size:40px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+           x="62.629456"
+           y="216.16995"
+           id="text3291"
+           transform="translate(35.40572,98.51255)"><tspan
+             id="tspan3295"
+             sodipodi:role="line"
+             x="62.629456"
+             y="216.16995">Numerical</tspan><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="266.16995"
+             id="tspan3303">Solver</tspan><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="316.16995"
+             id="tspan3297">   Y=f(X)</tspan><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="366.16995"
+             id="tspan3299" /></text>
+      </g>
+    </g>
+    <g
+       id="g3305"
+       transform="translate(719.22856,2.0203049)">
+      <g
+         transform="translate(273.75135,-1.8009429e-6)"
+         id="g3307">
+        <rect
+           style="opacity:1;fill:none;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
+           id="rect3309"
+           width="278.80209"
+           height="193.94928"
+           x="28.284271"
+           y="153.5405"
+           transform="translate(35.40572,98.51255)" />
+        <text
+           xml:space="preserve"
+           style="font-size:40px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+           x="62.629456"
+           y="216.16995"
+           id="text3311"
+           transform="translate(35.40572,98.51255)"><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="216.16995"
+             id="tspan3315">Spectral</tspan><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="266.16995"
+             id="tspan3323">Projection</tspan><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="316.16995"
+             id="tspan3317">Y = Σ y ψ(ξ)</tspan><tspan
+             sodipodi:role="line"
+             x="62.629456"
+             y="366.16995"
+             id="tspan3319" /></text>
+      </g>
+    </g>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Lend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 294.00477,351.04799 L 362.69515,351.04799"
+       id="path3325" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Lend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 639.47693,351.04799 L 708.16731,351.04799"
+       id="path3842" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Lend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 976.86789,351.04799 L 1045.5582,351.04799"
+       id="path3844" />
+  </g>
+</svg>

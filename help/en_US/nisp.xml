@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+ * Ajouter ici d'éventuels commentaires sur le fichier XML
+-->
+<refentry version="5.0-subset Scilab"
+  xml:id="nisp"
+	xml:lang="fr"
+  xmlns="http://docbook.org/ns/docbook"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns:ns4="http://www.w3.org/1999/xhtml"
+  xmlns:mml="http://www.w3.org/1998/Math/MathML"
+  xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>$LastChangedDate: 16-12-2008 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>nisp</refname>
+
+    <refpurpose>Functions to configure the NISP library.</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>SYNOPSIS</title>
+
+    <synopsis>
+      nisp_startup ()
+      nisp_shutdown ()
+      level = nisp_verboselevelget ( )
+      nisp_verboselevelset ( level )
+      nisp_initseed ( seed )
+      nisp_print ( )
+      nisp_destroyall ( )
+    </synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>This set of functions allows to configure the NISP toolbox.</para>
+
+  </refsection>
+
+  <refsection>
+    <title>Functions</title>
+
+    <para>The following functions are available.</para>
+
+    <variablelist>
+
+      <varlistentry>
+        <term>nisp_startup ()</term>
+
+        <listitem>
+          <para>
+            Starts up the NISP toolbox. This function allows to connect Scilab to the NISP library.
+          </para>
+          <itemizedlist>
+            <listitem>
+              <para>
+                The function connects the standard output to the Scilab message system, so that the messages
+                are printed in Scilab's console, instead of the terminal.
+              </para>
+            </listitem>
+            <listitem>
+              <para>
+                The function connects the Nisp error function to Scilab's error function, so that error messages are
+                generated when required.
+              </para>
+            </listitem>
+            <listitem>
+              <para>
+                The function initializes to the seed of the random number
+                generator, so that the behaviour of the toolbox can be reproduced.
+              </para>
+            </listitem>
+          </itemizedlist>
+
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>nisp_shutdown ()</term>
+
+        <listitem>
+          <para>
+            Shuts down the NISP toolbox. This function is currently a no-op,
+            but might be modified in future releases of the toolbox.
+          </para>
+
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>level = nisp_verboselevelget ( )</term>
+
+        <listitem>
+          <para>
+            Returns the current verbose level. The default value of the verbose
+            level is 0. If the verbose level is set to 1, the NISP library may display
+            additionnal message. In the current implementation, there are no such
+            verbose message, but this may change in future releases of the library.
+          </para>
+
+          <variablelist>
+            <varlistentry>
+              <term>level</term>
+
+              <listitem>
+                <para>The current verbose level.</para>
+              </listitem>
+            </varlistentry>
+          </variablelist>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>nisp_verboselevelset ( level )</term>
+
+        <listitem>
+          <para>Sets the value of the verbose level.</para>
+
+          <variablelist>
+            <varlistentry>
+              <term>level</term>
+
+              <listitem>
+                <para>The verbose level.</para>
+              </listitem>
+            </varlistentry>
+          </variablelist>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>nisp_print ()</term>
+
+        <listitem>
+          <para>
+            Prints all objects currently in use in the NISP library.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>nisp_destroyall ()</term>
+
+        <listitem>
+          <para>
+            Destroys all objects currently in use in the NISP library.
+          </para>
+        </listitem>
+      </varlistentry>
+
+
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Bibliography</title>
+
+    <para>TODO</para>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <para>Jean-Marc Martinez, 2009, CEA</para>
+    <para>Michael Baudin, 2009, Digiteo</para>
+  </refsection>
+</refentry>

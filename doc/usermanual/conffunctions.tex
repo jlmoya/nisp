@@ -1,0 +1,37 @@
+\chapter{Configuration functions}
+
+In this section, we present functions which allow to configure the NISP
+toolbox. 
+
+The \scifunction{nisp\_*} functions allows to configure the global behaviour
+of the toolbox. These functions allows to startup and shutdown the toolbox
+and initialize the seed of the random number generator.
+They are presented in the figure \ref{fig-nisp-methodsoutline}.
+
+\begin{figure}[h]
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+\scifunction{nisp\_startup ()} \\
+\scifunction{nisp\_shutdown ()} \\
+\scifunction{level = nisp\_verboselevelget ()} \\
+\scifunction{nisp\_verboselevelset ( level )} \\
+\scifunction{nisp\_initseed ( seed )} \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Outline of the configuration methods.}
+\label{fig-nisp-methodsoutline}
+\end{figure}
+
+The user has no need to explicitely call the \scifunction{nisp\_startup ()}
+and \scifunction{nisp\_shutdown ()} functions. Indeed, these functions are 
+called automatically by the \emph{etc/nisp.startup} and \emph{etc/nisp.shutdown}
+scripts, located in the toolbox directory structure.
+
+The \scifunction{nisp\_initseed ( seed )} is especially useful when we want to 
+have reproductible results. It allows to set the seed of the generator at 
+a particular value, so that the sequence of uniform pseudo-random numbers is 
+deterministic. When the toolbox is started up, the seed is automatically 
+set to 0, which allows to get the same results from session to session.
+

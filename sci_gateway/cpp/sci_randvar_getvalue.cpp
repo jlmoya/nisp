@@ -1,0 +1,73 @@
+
+// Copyright (C) 2008 - INRIA - Michael Baudin
+// Copyright (C) 2009 - Digiteo - Michael Baudin
+//
+// This file must be used under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+
+extern "C" {
+#include "stack-c.h" 
+#include "Scierror.h"
+#include "localization.h"
+#include "gw_nisp.h"
+}
+
+/* ==================================================================== */
+
+#include "nisp_gwsupport.hxx" 
+#include "nisp_RandomVariable_map.hxx" 
+
+
+/* ==================================================================== */
+// 
+// value = randvar_getvalue ( token ) 
+//   returns one value sampled from the current random variable
+// value = randvar_getvalue ( token , token2 , invalue ) 
+//   returns one value sampled from the current random variable and the random variable token2 with given value.
+//
+int sci_randvar_getvalue (char *fname)
+{
+	int nRows, nCols;
+	int token;
+	int token2;
+	double value;
+	double *pdblFinalVar = NULL; //SCILAB return Var
+	double *invalue = NULL;
+	RandomVariable * rv = NULL;
+	RandomVariable * rv2 = NULL;
+	double * mydata = NULL;
+
+	/* check that we have from 1 to 3 parameter input */
+	/* check that we have from 0 to 1 parameters output */
+	CheckRhs(1,3) ;
+	CheckLhs(0,1) ;
+	nisp_AssertVarType(fname , 1 , sci_matrix );
+	// Get token
+	nisp_gettoken ( fname , 1 , & token );
+	if ( (Rhs == 1) ) 
+	{
+		// Perform the sampling
+		nisp_token2Randvar ( fname , 1 , token , &rv );
+		value = rv->GetValue();
+	} 
+	else if ( (Rhs == 3) ) 
+	{
+		nisp_AssertVarType(fname , 2 , sci_matrix );
+		// Get random variable #2
+		GetRhsVarMatrixDouble(2, &nRows, &nCols, &mydata);
+		token2 = (int)mydata[0];
+		nisp_AssertVarType(fname , 3 , sci_matrix );
+		// Get input value
+		GetRhsVarMatrixDouble(3, &nRows, &nCols, &invalue);
+		nisp_AssertNColumns ( fname , 3 , nCols , 1 );
+		nisp_AssertNRows ( fname , 3 , nRows , 1 );
+		// Perform the sampling
+		nisp_token2RandomVariable ( fname , 1 , token , &rv );
+		nisp_token2RandomVariable ( fname , 2 , token2 , &rv2 );
+		value = rv->GetValue( rv2 , invalue[0] );
+	}
+	nisp_CreateLhsDouble ( 1 , value );
+	return 0;
+}
+/* ==================================================================== */
+

@@ -1,0 +1,24 @@
+// This help file was automatically generated using helpupdate
+// PLEASE DO NOT EDIT
+demopath = get_absolute_file_path("NISP.dem.gateway.sce");
+subdemolist = [
+"polychaos_product", "polychaos_product.sce"; ..
+"polychaos_ishigamimetamodel", "polychaos_ishigamimetamodel.sce"; ..
+"polychaos_ishigami", "polychaos_ishigami.sce"; ..
+"nisp_printall", "nisp_printall.sce"; ..
+"nisp_getpath", "nisp_getpath.sce"; ..
+"nisp_destroyall", "nisp_destroyall.sce"; ..
+"lognormale", "lognormale.sce"; ..
+"demo_setrandvar_Sobol", "demo_setrandvar_Sobol.sce"; ..
+"demo_setrandvar_quadrature", "demo_setrandvar_quadrature.sce"; ..
+"demo_setrandvar_petras", "demo_setrandvar_petras.sce"; ..
+"demo_setrandvar_mc", "demo_setrandvar_mc.sce"; ..
+"demo_setrandvar_lhs", "demo_setrandvar_lhs.sce"; ..
+"demo_setrandvar1", "demo_setrandvar1.sce"; ..
+"demo_randvar3", "demo_randvar3.sce"; ..
+"demo_randvar2", "demo_randvar2.sce"; ..
+"demo_randvar1", "demo_randvar1.sce"; ..
+"demo_build_LHS", "demo_build_LHS.sce"; ..
+"AxialStressedBeam", "AxialStressedBeam.sce"; ..
+];
+subdemolist(:,2) = demopath + subdemolist(:,2)

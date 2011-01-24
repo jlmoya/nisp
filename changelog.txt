@@ -1,0 +1,18 @@
+changelog of the NISP Scilab Toolbox
+
+------------------------------------------------------------------------
+NISP (not released yet)
+    * Fixed getgroupinter: wrong call to GetGroupIndice in the gateway. 12 Nov 2009
+    * Un-commented the delete operators.
+      Fixed unit tests accordingly (destroy in reverse order of the new)
+    * Created nisp_destroyall and nisp_print. 8 Dec 2009
+    * Fixed bug in setinput, computeoutput, getoutput
+    * Removed propagate input (backward compatibility lost).
+    * Updated getsample, set sample to use straightforward index management.
+
+------------------------------------------------------------------------
+NISP (2.1)
+    * Initial version
+ -- Michael Baudin <michael.baudin@scilab.org>  29 Sept 2009
+
+

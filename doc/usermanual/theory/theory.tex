@@ -1,0 +1,81 @@
+\chapter{Theory}
+
+In this chapter, we present the theory which is used in the library.
+
+\section{Sensitivity analysis}
+Consider the model
+\begin{eqnarray}
+\bY = f(\bX),
+\end{eqnarray}
+where $\bX\in D_X\subset \RR^p$ is the input and $\bY\in D_Y\subset\RR^m$ is the output of the model.
+The mapping $f$ is presented in figure \ref{fig-sa-globallocal}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=5cm]{theory/localglobal.pdf}
+\end{center}
+\caption{Global analysis.}
+\label{fig-sa-globallocal}
+\end{figure}
+
+The assume that the input $\bX$ is a random variable, so that the 
+output variable $\bY$ is also a random variable.
+We are interested in measuring the sensitivity of the output 
+depending on the uncertainty of the input. More precisely, 
+we are interested in knowing 
+\begin{itemize}
+\item the input variables $X_i$ which generate the most 
+variability in the output $\bY$,
+\item the input variables $X_i$ which are not significant,
+\item a sub-space of the input variables where the variability
+is maximum,
+\item if input variables interacts.
+\end{itemize}
+
+Consider the mapping presented in figure \ref{fig-sa-globallocal}.
+The $f$ mapping transforms the domain $D_X$ into the domain $D_Y$.
+If $f$ is sufficiently smooth, small perturbations of $X$ 
+generate small perturbations of $Y$. The local sensitivity 
+analysis focuses on the behaviour of the mapping in the 
+neighbourhood of on particular point $X\in\D_X$ toward a particular 
+point $Y\in D_Y$. 
+The global sensisitivity analysis models the propagation 
+of uncertainties transforming the whole set $D_X$ into the 
+set $D_Y$.
+
+In the following, we assume that there is only one 
+output variable so that $Y\in\RR$.
+
+There are two types of analysis that we are going to 
+perform, that is uncertainty analysis and sensitivity
+analysis.
+
+In uncertainty analysis, we assume that $f_X$ is the 
+probability density function of the variable $\bX$
+and we are searching for the probability density function 
+$f_Y$ of the variable $Y$ and by its cumulated 
+density function $F_Y(y)=P(Y\leq y)$. This problem is difficult in the 
+general case, and this is why we often are looking for 
+an estimate of the expectation of $Y$, as 
+defined by 
+\begin{eqnarray}
+E(Y) = \int_{D_X} y f_Y(y)dy,
+\end{eqnarray}
+and an estimate of its variance
+\begin{eqnarray}
+Var(Y) = \int_{D_X} (y-E(Y)) f_Y(y)dy.
+\end{eqnarray}
+We might also be interested in the computation of the 
+probability over a threshold. 
+
+In sensitivity analysis, we focus on the relative importance 
+of the input variable $X_i$ on the uncertainty of $\bY$.
+This way, we can order the input variables so that we can 
+reduce the variability of the most important input variables,
+in order to, finally, reduce the variability of $\bY$.
+
+\section{Examples}
+\subsection{Product function}
+\subsection{Ishigami function}
+
+

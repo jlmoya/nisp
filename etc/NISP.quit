@@ -1,0 +1,8 @@
+// Copyright (C) 2009 - DIGITEO - Allan CORNET
+
+//
+// NISP.quit --
+//   Shutdown macros for the NISP Scilab Toolbox
+//
+nisp_shutdown ();
+

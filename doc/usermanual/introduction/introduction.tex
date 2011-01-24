@@ -1,0 +1,169 @@
+%% Introduction
+\chapter*{Introduction}
+\addcontentsline{toc}{chapter}{Introduction}
+
+The goal of this toolbox is to provide a tool to manage uncertainties
+in simulated models. This toolbox is based on the NISP library, where 
+NISP stands for "Non-Intrusive Spectral Projection".
+This work has been realized in the context of the OPUS project, 
+\begin{center}
+\url{http://opus-project.fr}
+\end{center}
+"Open-Source Platform for Uncertainty treatments in Simulation", 
+funded by ANR, the french "Agence Nationale pour la Recherche":
+\begin{center}
+\url{http://www.agence-nationale-recherche.fr}
+\end{center}
+The toolbox is released under the Lesser General Public Licence 
+(LGPL), as all components of the OPUS project.
+
+The NISP library is based on a set of 3 C++ classes so that 
+it provides an object-oriented framework for uncertainty analysis.
+The Scilab toolbox provides a pseudo-object oriented interface to 
+this library, so that the two approaches are consistent.
+The NISP library is release under the LGPL licence.
+
+The NISP library provides three tools, which are detailed below.
+\begin{itemize}
+\item The "randvar" class allows to manage random variables, specified 
+by their distribution law and their parameters. Once a random variable 
+is created, one can generate random numbers from the associated 
+law.
+\item The "setrandvar" class allows to manage a collection of random 
+variables. This collection is associated with a sampling method, such as MonteCarlo,
+Sobol, Quadrature, etc... It is possible to build the sample and to get 
+it back so that the experiments can be performed.
+\item The "polychaos" class allows to manage a polynomial representation of the 
+simulated model. One such object must be associated with a set of experiments
+which have been performed. This set may be read from a data file. The 
+object is linked with a collection of random variables. Then the 
+coefficients of the polynomial can be computed by integration (quadrature). 
+Once done, the mean, the variance and the Sobol indices can be directly 
+computed from the coefficients.
+\end{itemize}
+
+The figure \ref{NISP-methodology} presents the NISP methodology.
+The process requires that the user has a numerical solver, which 
+has the form $Y=f(X)$, where $X$ are input uncertain parameters
+and $Y$ are output random variables.
+The method is based on the following steps.
+\begin{itemize}
+\item We begin by defining normalized random variables $\bxi$. For example, 
+we may use a random variables in the interval $[0,1]$ or 
+a Normal random variable with mean 0 and variance 1.
+This choice allows to define the basis for the polynomial chaos, denoted by 
+$\{\Psi_k\}_{k\geq 0}$. Depending on the type of random variable, the 
+polynomials $\{\Psi_k\}_{k\geq 0}$ are based on Hermite, Legendre or Laguerre 
+polynomials.
+\item We can now define a Design Of Experiments (DOE) and, with random variable transformations rules, 
+we get the physical uncertain parameters $X$. Several types of DOE are available:
+Monte-Carlo, Latin Hypercube Sampling, etc... If $N$ experiments are required,
+the DOE define the collection of normalized random variables $\{\bxi_i\}_{i=1,N}$.
+Transformation rules allows to compute the uncertain parameters 
+$\{X_i\}_{i=1,N}$, which are the input of the numerical solver $f$.
+\item We can now perform the simulations, that is compute the collection of 
+outputs $\{Y_i\}_{i=1,N}$ where $Y_i = f(X_i)$.
+\item The variables $Y$ are then projected on the polynomial basis and the coefficients
+$y_k$ are computed by integration or regression.
+\end{itemize}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{introduction/nisp-method.pdf}
+\end{center}
+\caption{The NISP methodology}
+\label{NISP-methodology}
+\end{figure}
+
+The NISP toolbox is available under the following operating systems:
+\begin{itemize}
+\item Linux 32 bits,
+\item Linux 64 bits,
+\item Windows 32 bits,
+\item Mac OS X.
+\end{itemize}
+
+The following list presents the features provided by the NISP toolbox.
+\begin{itemize}
+\item Manage various types of random variables:
+  \begin{itemize}
+  \item uniform,
+  \item normal,
+  \item exponential,
+  \item log-normal.
+  \end{itemize}
+\item Generate random numbers from a given random variable,
+\item Transform an outcome from a given random variable into another,
+\item Manage various Design of Experiments for sets of random variables,
+  \begin{itemize}
+  \item Monte-Carlo,
+  \item Sobol,
+  \item Latin Hypercube Sampling,
+  \item various samplings based on Smolyak designs.
+  \end{itemize}
+\item Manage polynomial chaos expansion and get specific outputs, including
+  \begin{itemize}
+  \item mean,
+  \item variance,
+  \item quantile,
+  \item correlation, 
+  \item etc...
+  \end{itemize}
+\item Generate the C source code which computes the output of the polynomial chaos expansion.
+\end{itemize}
+
+This User's Manual completes the online help provided with the toolbox, 
+but does not replace it. The goal of this document is to provide both a 
+global overview of the toolbox and to give some details about 
+its implementation. The detailed calling sequence of each function is 
+provided by the online help and will not be reproduced in this 
+document.
+The inline help is presented in the figure \ref{NISP-inline-help}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{introduction/inline-help.png}
+\end{center}
+\caption{The NISP inline help.}
+\label{NISP-inline-help}
+\end{figure}
+
+For example, in order to access to the help associated with the 
+\scifunction{randvar} class, we type the following statements in the 
+Scilab console.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+help randvar
+\end{lstlisting}
+The previous statements opens the Help Browser and displays the 
+helps page presented in figure 
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{introduction/help-randvar.png}
+\end{center}
+\caption{The online help of the randvar function.}
+\label{NISP-helprandvar}
+\end{figure}
+
+Several demonstration scripts are provided with the toolbox and are 
+presented in the figure \ref{NISP-demos}. These demonstrations 
+are available under the "?" question mark in the menu of the 
+Scilab console.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{introduction/nisp_demos.png}
+\end{center}
+\caption{Demonstrations provided with the NISP toolbox.}
+\label{NISP-demos}
+\end{figure}
+
+Finally, the unit tests provided with the toolbox cover all the features of the 
+toolbox. When we want to know how to use a particular feature and do not 
+find the information, we can search in the unit tests which often provide the 
+answer.
+
+
+
+

@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+ * Ajouter ici d'Ã©ventuels commentaires sur le fichier XML
+-->
+<refentry version="5.0-subset Scilab" 
+	xml:id="nisp_overview" 
+	xml:lang="fr"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns4="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>$LastChangedDate: 16-12-2008 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>overview</refname>
+
+    <refpurpose>An overview of the NISP toolbox.</refpurpose>
+  </refnamediv>
+
+  <refsection>
+    <title>Purpose</title>
+
+    <para>
+    The goal of this toolbox is to provide Non Intrusive Spectral
+    Projection method. It is related to the polynomial chaos tool in the OPUS
+    platform, which received funding from the French National Research Agency 
+    (Agence Nationale de la Recherche).
+    This toolbox is released under the LGPL licence.
+    </para>
+  </refsection>
+
+  <refsection>
+    <title>Design</title>
+
+    <para>The internal design of the system is based on the following
+    components :</para>
+
+    <itemizedlist>
+      <listitem>
+        <para>&#8220;nisp&#8221; provides function to configure the global
+        behaviour of the toolbox. This allows to startup and shutdown the
+        library, configure and quiery the verbose level or initialize the seed
+        of the random number generator.</para>
+      </listitem>
+
+      <listitem>
+        <para>&#8220;randvar&#8221; is the class which allows to manage a
+        random variable. Various types of random variables are available,
+        including uniform, normal, exponential, etc...</para>
+      </listitem>
+
+      <listitem>
+        <para>&#8220;setrandvar&#8221;, is the class which allows to manage a
+        set of random variables. Several methods are available to build a
+        sampling from a set of random variables. We can use, for example, a
+        Monte-Carlo sampling or a Sobol low discrepancy sequence. This feature
+        allows to use the class as Design of Experiment tool (DOE).</para>
+      </listitem>
+
+      <listitem>
+        <para>&#8220;polychaos&#8221; is the class which allows to manage a
+        polynomial chaos expansion. The coefficients of the expansion are
+        computed based on given numerical experiments which creates the
+        association between the inputs and the outputs. Once computed, the
+        expansion can be used as a regular function. The mean, standard
+        deviation or quantile can also be directly retrieved.</para>
+      </listitem>
+    </itemizedlist>
+
+    <para>The current toolbox provides an object-oriented approach of the C++
+    NISP library. This object oriented approach allows to manage objects, even
+    if the Scilab language itself is not currently object-oriented (August
+    2009). This way, the Scilab toolbox accurately reflects the C++ library,
+    without the need to manage memory (this is performed by the toolbox). To
+    achieve this goal, the interface uses a hash map, which stores the map
+    between integer tokens and the address of the associated C++
+    objects.</para>
+
+    <para>The current toolbox is a stand-alone component which uses only
+    standard Scilab features.</para>
+  </refsection>
+
+  <refsection>
+    <title>Features</title>
+
+    <para>The following list presents the features provided by the NISP
+    toolbox :</para>
+
+    <itemizedlist>
+      <listitem>
+        <para>Manage various types of random variables :</para>
+
+        <itemizedlist>
+          <listitem>
+            <para>uniform,</para>
+          </listitem>
+
+          <listitem>
+            <para>normal,</para>
+          </listitem>
+
+          <listitem>
+            <para>exponential,</para>
+          </listitem>
+
+          <listitem>
+            <para>log-normal,</para>
+          </listitem>
+        </itemizedlist>
+      </listitem>
+
+      <listitem>
+        <para>Generate random numbers from a given random variable,</para>
+      </listitem>
+
+      <listitem>
+        <para>Transform an outcome from a given random variable into
+        another,</para>
+      </listitem>
+
+      <listitem>
+        <para>Manage various sampling methods for sets of random variables,
+        <itemizedlist>
+            <listitem>
+              <para>Monte-Carlo,</para>
+            </listitem>
+
+            <listitem>
+              <para>Sobol,</para>
+            </listitem>
+
+            <listitem>
+              <para>Latin Hypercube Sampling,</para>
+            </listitem>
+
+            <listitem>
+              <para>various samplings based on Smolyak.</para>
+            </listitem>
+          </itemizedlist></para>
+      </listitem>
+
+      <listitem>
+        <para>Manage polynomial chaos expansion and get specific outputs,
+        including <itemizedlist>
+            <listitem>
+              <para>mean,</para>
+            </listitem>
+
+            <listitem>
+              <para>variance,</para>
+            </listitem>
+
+            <listitem>
+              <para>quantile,</para>
+            </listitem>
+
+            <listitem>
+              <para>correlation, etc...</para>
+            </listitem>
+          </itemizedlist></para>
+      </listitem>
+
+      <listitem>
+        <para>Generate the C source code which computes the output of the
+        polynomial chaos expansion.</para>
+      </listitem>
+    </itemizedlist>
+  </refsection>
+
+  <refsection>
+    <title>TODO</title>
+
+    <para><itemizedlist>
+        <listitem>
+          <para>manage other low-discrepancy sequences, such as Halton, Faure,
+          etc...</para>
+        </listitem>
+      </itemizedlist></para>
+  </refsection>
+
+  <refsection>
+    <title>Example : (TODO)</title>
+
+    <para>In the following example, we compute the polynomial chaos expansion
+    of a very simple function, taking two input variables and returning one
+    output variable. The output result is computed by the Exemple function as
+    the product of the two inputs. The first variable is associated with a
+    Normal law, while the second is associated with a Uniform law.</para>
+
+    <programlisting role="example">
+      //
+      // "Spécifications scientifiques et informatiques : Chaos Polynomial"
+      // D-WP1/08/01/A
+      // MARTINEZ JM. - CEA
+      //
+      function y = Exemple (x)
+        y(1) = x(1) * x(2);
+      endfunction
+      // 4.1 Représentation des paramètres incertains
+      vu1 = randvar_new("Normale",1.0,0.5);
+      vu2 = randvar_new("Uniforme",1.0,2.5);
+      srvu = setrandvar_new();
+      setrandvar_addrandvar ( srvu,vu1);
+      setrandvar_addrandvar ( srvu,vu2);
+      // Représentation des variables stochastiques
+      vx1 = randvar_new("Normale");
+      vx2 = randvar_new("Uniforme");
+      srvx = setrandvar_new();
+      setrandvar_addrandvar ( srvx,vx1);
+      setrandvar_addrandvar ( srvx,vx2);
+      ny = 1;
+      pc = polychaos_new ( srvx , ny );
+      // 4.3 Plan d'expériences numériques
+      degre = 2;
+      setrandvar_buildsample(srvx,"Quadrature",degre);
+      setrandvar_buildsample( srvu , srvx );
+      // 4.4 Réalisation du plan d'expériences numériques
+      np = setrandvar_getsize(srvx);
+      polychaos_setsizetarget(pc,np);
+      nx = polychaos_getdiminput(pc);
+      ny = polychaos_getdimoutput(pc);
+      for k=1:np
+      inputdata = setrandvar_getsample(srvu,k);
+      outputdata = Exemple(inputdata);
+      polychaos_settarget(pc,k,outputdata);
+      end
+      // 4.5 Calcul des coefficients
+      polychaos_setdegree(pc,degre);
+      polychaos_computeexp(pc,srvx,"Integration");
+      // 4.6 Edition de l'analyse de sensibilité
+      average = polychaos_getmean(pc);
+      var = polychaos_getvariance(pc);
+      mprintf("Mean    = %f\n",average);
+      mprintf("Variance    = %f\n",var);
+      mprintf("Indice de sensibilité du 1er ordre\n");
+      mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
+      mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
+      mprintf("Indice de sensibilite Totale\n");
+      mprintf("    Variable X1 = %f\n",polychaos_getindextotal(pc,1));
+      mprintf("    Variable X2 = %f\n",polychaos_getindextotal(pc,2));
+      // Clean-up
+      polychaos_destroy(pc);
+      randvar_destroy(vu1)
+      randvar_destroy(vu2)
+      randvar_destroy(vx1)
+      randvar_destroy(vx2)
+      setrandvar_destroy(srvu);
+      setrandvar_destroy(srvx);
+    </programlisting>
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+
+    <para>Jean-Marc Martinez, 2008-2009 (NISP library)</para>
+
+    <para>Michael Baudin, 2008-2009 (interface to the NISP library)</para>
+  </refsection>
+
+  <refsection>
+    <title>Acknowledgments</title>
+    <para>Allan Cornet</para>
+  </refsection>
+
+  <refsection>
+    <title>Bibliography</title>
+
+    <para>
+    GNU Lesser General Public License,  http://www.gnu.org/copyleft/lesser.html
+    </para>
+
+    <para>
+    "Librairie NISP - Modélisation probabiliste d?incertitudes par développement en chaos polynomial",
+    JM. Martinez, CEA, RAPPORT DM2S, SFME/LGLS/RT/09-007/A
+    </para>
+  </refsection>
+  <refsection>
+    <title>See Also</title>
+
+    <simplelist type="inline">
+      <member><link linkend="nisp">nisp</link></member>
+      <member><link linkend="nisp_randvar">randvar</link></member>
+      <member><link linkend="nisp_setrandvar">setrandvar</link></member>
+      <member><link linkend="nisp_polychaos">polychaos</link></member>
+    </simplelist>
+  </refsection>
+</refentry>

@@ -1,0 +1,481 @@
+\chapter{The \scifunction{randvar} class}
+
+In this section, we present the "randvar" class, which allows 
+to define a random variable, and to generate random numbers from a 
+given distribution function.
+
+\section{The distribution functions}
+
+The table \ref{fig-randvar-distributionsfunctions} gives the list of 
+distribution functions which are available with the "randvar" class \cite{pelat2006}.
+
+\begin{figure}
+\begin{center}
+\begin{footnotesize}
+\begin{tabular}{|l|l|l|l|}
+\hline
+Name & $f(x)$ & $E(X)$ & $V(X)$ \\
+\hline
+"Normale" & $\frac{1}{2\sigma \sqrt{2 \pi}} \exp \left(-\frac{1}{2} \frac{(x-\mu)^2}{\sigma^2}\right)$ & $\mu$ & $\sigma^2$\\
+\hline
+"Uniforme" & $
+\left\{\begin{array}{ll}\frac{1}{b-a}, &\textrm{ if } x\in[a,b[ \\
+0 &\textrm{ if } x\notin [a,b[\end{array}\right.
+$ & $\frac{b+a}{2}$ & $\frac{(b-a)^2}{12}$\\
+\hline
+"Exponentielle" & $
+\left\{\begin{array}{ll}\lambda \exp\left(-\lambda x\right), &\textrm{ if } x>0 \\
+0 &\textrm{ if } x\leq 0\end{array}\right.
+$ & $\frac{1}{\lambda}$ & $\frac{1}{\lambda^2}$\\
+\hline
+"LogNormale" & $
+\left\{\begin{array}{ll}\frac{1}{\sigma x \sqrt{2 \pi}} \exp\left(-\frac{1}{2} \frac{(\ln(x) - \mu)^2}{\sigma^2}\right), &\textrm{ if } x>0 \\
+0 &\textrm{ if } x\leq 0\end{array}\right.
+$ & $\exp\left(\mu + \frac{1}{2} \sigma^2\right)$ & $\left(\exp(\sigma^2) - 1\right)\exp\left(2\mu + \sigma^2\right)$\\
+\hline
+"LogUniforme" & $
+\left\{\begin{array}{ll}\frac{1}{x} \frac{1}{\ln(b)-\ln(a)}, &\textrm{ if } x\in[a,b[ \\
+0 &\textrm{ if } x\notin [a,b[\end{array}\right.
+$ & $\frac{b-a}{\ln(b)-\ln(a)}$ & $\frac{1}{2} \frac{b^2-a^2}{\ln(b)-\ln(a)} - E(x)$ \\
+\hline
+\end{tabular}
+\end{footnotesize}
+\end{center}
+\caption{Distributions functions of the "randvar" class. -- The expected value is denoted by $E(X)$ and the 
+variance is denoted by $V(X)$.}
+\label{fig-randvar-distributionsfunctions}
+\end{figure}
+
+For the "LogNormale" law, the distribution function is usually defined by the 
+expected value $\mu$ and the standard deviation $\sigma$ of the underlying Normal random variable.
+But, when we create a LogNormale \scifunction{randvar}, the parameters to pass to the 
+constructor are the expected value of the LogNormal random variable $E(X)$ and 
+the standard deviation of the underlying Normale random variable $\sigma$. 
+The expected value and the variance of the Log Normal law are given by 
+\begin{eqnarray}
+E(X) &=& \exp\left(\mu + \frac{1}{2} \sigma^2\right)\\
+V(X) &=& \left(\exp(\sigma^2) - 1\right)\exp\left(2\mu + \sigma^2\right).
+\end{eqnarray}
+It is possible to invert these formulas, in the situation where the 
+given parameters are the expected value and the variance of the Log Normal random variable.
+We can invert completely the previous equations and get
+\begin{eqnarray}
+\mu &=& \ln(E(X)) - \frac{1}{2} \ln \left( 1 + \frac{V(X)}{E(X)^2} \right)\\
+\sigma^2 &=& \ln \left( 1 + \frac{V(X)}{E(X)^2}\right).
+\end{eqnarray}
+In particular, the expected value $\mu$ of with the Normal random variable satisfies the equation 
+\begin{eqnarray}
+\mu = \ln(E(X)) - \sigma^2.
+\end{eqnarray}
+
+One random variable can be specified by giving explicitely 
+its parameters or by using default parameters. The parameters for 
+all distribution function are presented in figure \ref{fig-randvar-distributionsdefault}, 
+which also presents the conditions which must be satisfied by 
+the parameters.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{|l|l|l|l|l|}
+\hline
+Name & Parameter \#1 : $a$ & Parameter \#2 : $b$ & Conditions\\
+\hline
+"Normale" & $\mu = 0.$ & $\sigma = 1.$ & $\sigma>0$\\
+\hline
+"Uniforme" & $a=0.$ & $b=1.$ & $a< b$\\
+\hline
+"Exponentielle" & $\lambda = 1.$ & - & - \\
+\hline
+"LogNormale" & $\mu'=0.1$ & $\sigma=1.0$ & $\mu',\sigma>0$\\
+\hline
+"LogUniforme" & $a=0.1$ & $b=1.0$ & $a,b>0$, $a<b$\\
+\hline
+\end{tabular}
+\end{center}
+\caption{Default parameters for distributions functions.}
+\label{fig-randvar-distributionsdefault}
+\end{figure}
+
+\section{Methods}
+
+In this section, we give an overview of the methods which are available in
+the "randvar" class. 
+
+\subsection{Overview}
+
+The figure \ref{fig-randvar-methodsoutline} presents the methods available in the \scifunction{randvar} class.
+The inline help contains the detailed calling sequence for each function and will 
+not be repeated here.
+
+\begin{figure}[htbp]
+\begin{center}
+\begin{tabular}{|l|}
+\hline
+\textbf{Constructors}\\
+\scifunction{rv = randvar\_new ( type [, options])} \\
+\hline
+\textbf{Methods}\\
+\scifunction{value = randvar\_getvalue ( rv [, options] )} \\
+\scifunction{randvar\_getlog ( rv )} \\
+\hline
+\textbf{Destructor}\\
+\scifunction{randvar\_destroy ( rv )} \\
+\hline
+\textbf{Static methods}\\
+\scifunction{rvlist = randvar\_tokens ()} \\
+\scifunction{nbrv = randvar\_size ()} \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Outline of the methods of the \scifunction{randvar} class.}
+\label{fig-randvar-methodsoutline}
+\end{figure}
+
+\subsection{The Oriented-Object system}
+\label{section-nisp-oo-system}
+
+In this section, we present the token system which allows to 
+emulate an oriented-object programming with Scilab. We also 
+present the naming convention we used to create the names 
+of the functions.
+
+The \scifunction{randvar} class provides the following functions.
+\begin{itemize}
+\item The constructor function \scifunction{randvar\_new} allows to create 
+a new random variable and returns a \emph{token} \scivar{rv}.
+\item The method \scifunction{randvar\_getvalue} takes the token \scivar{rv}
+as its first argument. In fact, all methods takes as their first argument the 
+object on which they apply.
+\item The destructor \scifunction{randvar\_destroy} allows to delete 
+the current object from the memory of the library.
+\item The static methods \scifunction{randvar\_tokens} and 
+\scifunction{randvar\_size} allows to quiery the current object
+which are in use. More specifically, the \scifunction{randvar\_size}
+function returns the number of current randvar objects and the 
+\scifunction{randvar\_tokens} returns the list of current randvar
+objects.
+\end{itemize}
+
+In the following Scilab sessions, we present these ideas 
+with practical uses of the toolbox.
+
+Assume that we start Scilab and that the toolbox is automatically
+loaded. At startup, there are no objects, so that the 
+\scifunction{randvar\_size} function returns 0 and the 
+\scifunction{randvar\_tokens} function returns an empty matrix.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->nb = randvar_size()
+ nb  =
+    0.  
+-->tokenmatrix = randvar_tokens()
+ tokenmatrix  =
+     []
+\end{lstlisting}
+
+We now create 3 new random variables, based on the Uniform distribution 
+function. We store the tokens in the variables \scivar{vu1}, \scivar{vu2}
+and \scivar{vu3}. These variables are regular Scilab double precision floating
+point numbers. Each value is a token which represents a random variable 
+stored in the toolbox memory space.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->vu1 = randvar_new("Uniforme")
+ vu1  =
+    0.  
+-->vu2 = randvar_new("Uniforme")
+ vu2  =
+    1.  
+-->vu3 = randvar_new("Uniforme")
+ vu3  =
+    2.  
+\end{lstlisting}
+
+There are now 3 objects in current use, as indicated by the 
+following statements. The \scivar{tokenmatrix} is a row matrix
+containing regular double precision floating point numbers.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->nb = randvar_size()
+ nb  =
+    3.  
+-->tokenmatrix = randvar_tokens()
+ tokenmatrix  =
+    0.    1.    2.  
+\end{lstlisting}
+
+We assume that we have now made our job with the random variables, so that it 
+is time to destroy the random variables. We call the 
+\scifunction{randvar\_destroy} functions, which destroys the variables.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->randvar_destroy(vu1);
+-->randvar_destroy(vu2);
+-->randvar_destroy(vu3);
+\end{lstlisting}
+We can finally check that there are no random variables left in the 
+memory space.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->nb = randvar_size()
+ nb  =
+    0.  
+-->tokenmatrix = randvar_tokens()
+ tokenmatrix  =
+     []
+\end{lstlisting}
+
+Scilab is a wonderful tool to experiment algorithms
+and make simulations. It happens sometimes that we are 
+managing many variables at the same time and it may happen
+that, at some point, we are lost. The static methods provides 
+tools to be able to recover from such a situation 
+without closing our Scilab session.
+
+In the following session, we create two random variables.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->vu1 = randvar_new("Uniforme")
+ vu1  =
+    3.  
+-->vu2 = randvar_new("Uniforme")
+ vu2  =
+    4.  
+\end{lstlisting}
+For some reason, assume that we have lost the token 
+associated with the variable \scivar{vu2}.
+We can easily simulate this situation by using the 
+\scifunction{clear}, which destroys a variable from
+Scilab's memory space.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->clear vu2
+-->randvar_getvalue(vu2)
+                   !--error 4 
+Undefined variable: vu2
+\end{lstlisting}
+It is now impossible to generate values from the variable \scivar{vu2}.
+Moreover, it may be difficult to know exactly what went wrong 
+and what exact variable is lost.
+At any time, we can use the \scifunction{randvar\_tokens} function
+in order to get the list of current variables. Deleting these variables 
+allows to clean the memory space properly, without memory loss.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->randvar_tokens()
+ ans  =
+    3.    4.  
+-->randvar_destroy(3)
+ ans  =
+    3.  
+-->randvar_destroy(4)
+ ans  =
+    4.  
+-->randvar_tokens()
+ ans  =
+     []
+\end{lstlisting}
+
+\section{Examples}
+
+In this section, we present to examples of use of the 
+\scifunction{randvar} class. The first example presents the simulation
+of a Normal random variable and the generation of 1000 random variables.
+The second example presents the transformation of a Uniform outcome 
+into a LogUniform outcome.
+
+\subsection{A sample session}
+
+We present a sample Scilab session, where the 
+"randvar" class is used to generate samples from the Normale law.
+
+In the following Scilab session, we create a Normale random variable
+and compute samples from this law. The \scifunction{nisp\_initseed}
+function is used to initialize the seed for the uniform random variable 
+generator. Then we use the \scifunction{randvar\_new} function to create 
+a new random variable from the Normale law with mean 1. and standard 
+deviation 0.5. The main loop allows to compute 1000 samples 
+from this law, based on calls to the \scifunction{randvar\_getvalue} 
+function. Once the samples are computed, we use the Scilab function \scifunction{mean}
+to check that the mean is close to 1 (which is the expected value of the 
+Normale law, when the number of samples is infinite). 
+Finally, we use the \scifunction{randvar\_destroy} function
+to destroy our random variable.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+nisp_initseed ( 0 );
+rv = randvar_new("Normale" , 1.0 , 0.5 );
+nbshots = 1000;
+values = zeros(nbshots);
+for i=1:nbshots
+  values(i) = randvar_getvalue(rv);
+end
+computed = mean (values); // Expectation of the mean : 1.0
+computed = variance (values); // Expectation of the variance : 0.5^2
+randvar_destroy(rv);
+\end{lstlisting}
+
+\subsection{Variable transformations}
+
+In this section, we present the transformation of uniform random variables 
+into other types of variables. 
+The transformations which are available in the "randvar" class are 
+presented in figure \ref{fig-randvar-transformationsavail}.
+We begin the analysis by a presentation of the theory required to perform
+transformations. Then we present some of the many the transformations which are provided by the 
+library.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{|ll|}
+\hline
+\bf{Source} & \bf{Target} \\
+\hline
+	Normale & \\
+&Normale \\
+&Uniforme \\
+&Exponentielle \\
+&LogNormale \\
+&LogUniforme \\
+\hline
+\end{tabular}
+\begin{tabular}{|ll|}
+\hline
+\bf{Source} & \bf{Target} \\
+\hline
+	LogNormale & \\
+&Normale \\
+&Uniforme \\
+&Exponentielle \\
+&LogNormale \\
+&LogUniforme \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|ll|}
+\hline
+\bf{Source} & \bf{Target} \\
+\hline
+	Uniforme & \\
+&Uniforme \\
+&Normale \\
+&Exponentielle \\
+&LogNormale \\
+&LogUniforme \\
+\hline
+\end{tabular}
+\begin{tabular}{|ll|}
+\hline
+\bf{Source} & \bf{Target} \\
+\hline
+	LogUniforme & \\
+&Uniforme \\
+&Normale \\
+&Exponentielle \\
+&LogNormale \\
+&LogUniforme \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{|ll|}
+\hline
+\bf{Source} & \bf{Target} \\
+\hline
+	Exponentielle & \\
+&Exponentielle \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Variable transformations available in the \scifunction{randvar} class.}
+\label{fig-randvar-transformationsavail}
+\end{figure}
+
+We now present some additionnal details for the function
+\scifunction{randvar\_getvalue ( rv , rv2 , value2 )}. 
+This method allows to transform a random variable sample 
+from one law to another.
+The statement 
+\lstset{language=scilabscript}
+\begin{lstlisting}
+value = randvar_getvalue ( rv , rv2 , value2 )
+\end{lstlisting}
+returns a random value from the distribution function
+of the random variable \scivar{rv} by transformation of \scivar{value2} from the distribution function 
+of random variable \scivar{rv2}.
+
+In the following session, we transform a uniform random variable sample 
+into a LogUniform variable sample. We begin to create a random variable 
+\scivar{rv} from a LogUniform law and parameters $a=10$, $b=20$. 
+Then we create a second random variable \scivar{rv2} from 
+a Uniforme law and parameters $a=2$, $b=3$.
+The main loop is based on the transformation of a sample computed 
+from \scivar{rv2} into a sample from \scivar{rv}.
+The \scifunction{mean} allows to check that the transformed 
+samples have an mean value which corresponds to the random 
+variable \scivar{rv}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+nisp_initseed ( 0 );
+a = 10.0;
+b = 20.0;
+rv = randvar_new ( "LogUniforme" , a , b );
+rv2 = randvar_new ( "Uniforme" , 2 , 3 );
+nbshots = 1000;
+values = zeros(nbshots);
+for i=1:nbshots
+  value2 = randvar_getvalue( rv2 );
+  values(i) = randvar_getvalue( rv , rv2 , value2 );
+end
+computed = mean (values);
+mu = (b-a)/(log(b)-log(a))
+expected = mu; // "computed" should be close to "expected"
+randvar_destroy(rv);
+randvar_destroy(rv2);
+\end{lstlisting}
+
+The transformation depends on the \emph{mother} random variable 
+\scivar{rv1} and on the \emph{daughter} random variable \scivar{rv}.
+Specific transformations are provided for all many combinations
+of the two distribution functions.
+These transformations will be analysed in the next sections.
+
+\section{Uniform random number generation}
+
+In this section, we present the generation of uniform random numbers.
+
+The goal of this section is to warn users about a current 
+limitation of the library. Indeed, the random number generator 
+is based on the compiler, so that its quality cannot be 
+guaranted.
+
+The Uniforme law is associated with the parameters $a,b\in\RR$ with 
+$a<b$. It produces real values uniform in the interval $[a,b]$.
+
+To compute the uniform random number $X$ in the interval $[a,b]$, a uniform 
+random number in the interval $[0,1]$ is generated and then scaled with
+\begin{eqnarray}
+X = a + (b-a) \overline{X}.
+\end{eqnarray}
+
+Let us now analyse how the uniform random number $\overline{X} \in [0,1]$ is computed.
+The uniform random generator is based on the C function \emph{rand}, which 
+returns an integer $n$ in the interval $[0,RAND\_MAX[$.
+The value of the $RAND\_MAX$ variable is defined in the file stdlib.h and 
+is compiler-dependent.
+For example, with the Visual Studio C++ 2008 compiler, the value is 
+\begin{eqnarray}
+RAND\_MAX = 2^{15} - 1 = 32767.
+\end{eqnarray}
+A uniform value $\overline{X}$ in the range $[0,1[$ is computed from 
+\begin{eqnarray}
+\overline{X} = \frac{n}{N},
+\end{eqnarray}
+where $N=RAND\_MAX$ and $n\in [0,RAND\_MAX[$.
+
+

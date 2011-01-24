@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+ * Ajouter ici d'éventuels commentaires sur le fichier XML
+-->
+<refentry version="5.0-subset Scilab" xml:id="randvar" xml:lang="fr"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns4="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+  <info>
+    <pubdate>$LastChangedDate: 16-12-2008 $</pubdate>
+  </info>
+
+  <refnamediv>
+    <refname>randvar</refname>
+
+    <refpurpose>A class to manage a random variable.</refpurpose>
+  </refnamediv>
+
+  <refsynopsisdiv>
+    <title>SYNOPSIS</title>
+
+    <synopsis>
+tokenmatrix = randvar_tokens () 
+nb = randvar_size () 
+rv = randvar_new ( name , a , b ) 
+rv = randvar_new ( name , a ) 
+rv = randvar_new ( name ) 
+randvar_destroy ( rv ) 
+value = randvar_getvalue ( rv ) 
+value = randvar_getvalue ( rv , rv2 , value2 ) 
+randvar_getlog ( rv ) 
+</synopsis>
+  </refsynopsisdiv>
+
+  <refsection>
+    <title>Description</title>
+
+    <para>This class manages a random variable.</para>
+    
+    <para>
+    The randvar_new function allows to create a new random variable.
+    The randvar_destroy function allows to destroy an existing random variable.
+    The type of random variable is chosen at the creation of the random variable to the
+    randvar_new function. Several random variable types are available, including Normal and Uniform variables (see below
+    for a complete list). Once a random variable is created, the randvar_getvalue function allows to
+    generate random numbers from the associated distribution function.
+    </para>
+
+    <para>
+    The randvar_new function returns a token which is a unique identifier for the new random variable.
+    Indeed, when a new random variable is created, a counter is updated which corresponds 
+    to the returned token. This way, each token is unique and can correspond only to 
+    one single random variable.
+    </para>
+
+    <para>
+    The functions randvar_tokens and randvar_size allow to manage the random variables 
+    which have already been created. The function randvar_size returns the number of 
+    random variables, while the randvar_tokens function returns the list of 
+    current random variables.
+    </para>
+
+  </refsection>
+
+
+  <refsection>
+    <title>Functions</title>
+
+    <para>The following functions are available.</para>
+
+    <variablelist>
+      <varlistentry>
+      <term>
+      tokenmatrix = setrandvar_tokens () 
+      </term>
+        <listitem>
+          <para>
+          Returns a 1x(n) matrix containing the tokens of current sets,
+          where n is the number of sets.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+        n = randvar_size ()
+        </term>
+        <listitem>
+          <para>
+          Returns the number of random variables
+          </para>
+        </listitem>
+      </varlistentry>
+
+
+      <varlistentry>
+      <term>
+      rv = randvar_new ( name )
+      </term>
+        <listitem>
+          <para>
+          Returns a new random variable rv which corresponds to the distribution
+          function given by name, with default parameters.
+          </para>
+          <para>
+          The following is the list of possible values for the name input argument.
+          <itemizedlist>
+            <listitem>
+              <para>
+                "Normale" with mean=0 and standard deviation=1
+              </para>
+            </listitem>
+            <listitem>
+              <para>
+                "Uniforme" with min=0 and max=1
+              </para>
+            </listitem>
+            <listitem>
+              <para>
+                "Exponentielle" with lambda=1
+              </para>
+            </listitem>
+          </itemizedlist>
+        </para>
+
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+      <term>
+      rv = randvar_new ( name , a )
+      </term>
+        <listitem>
+          <para>
+          Returns a new random variable rv with first parameter a. 
+          </para>
+          <para>
+          The following is the list of possible values for the name input argument.
+          <itemizedlist>
+            <listitem>
+              <para>
+                "Exponentielle" with lambda=a
+              </para>
+            </listitem>
+          </itemizedlist>
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+      <term>
+      rv = randvar_new ( name , a , b )
+      </term>
+        <listitem>
+          <para>
+          Returns a new random variable rv with first parameter a and second parameter b. 
+          </para>
+          <para>
+          The following is the list of possible values for the name input argument.
+          <itemizedlist>
+            <listitem>
+              <para>
+                "Normale" with mean=a and standard deviation=b
+              </para>
+              <para>
+                "Uniforme" with min=a and max=b
+              </para>
+              <para>
+                "LogNormale" with mean=a but with b for the standard deviation of the natural logarithm of the variable.
+                The natural logarithm of the variable is a normal variable with mean=ln(a)-b*b/2 and with standard
+                deviation=b
+              </para>
+              <para>
+                "LogUniforme" with min=a and max=b. Natural logarithm of the random variable
+                is an uniform variable between ln(a) and ln(b).
+              </para>
+            </listitem>
+          </itemizedlist>
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+      <term>
+      randvar_destroy ( rv ) 
+      </term>
+        <listitem>
+          <para>
+          Destroys the current random variable.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+      <term>
+      randvar getlog ( rv )
+      </term>
+        <listitem>
+          <para>
+          Prints a log for the current random variable.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+      <term>
+      value = randvar getvalue ( rv )
+      </term>
+        <listitem>
+          <para>
+          Returns a random value from the distribution function of the current random variable.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+      <term>
+      value = randvar getvalue ( rv , rv2 , value2 )
+      </term>
+        <listitem>
+          <para>
+          Returns a random value from the distribution function of the random variable rv
+          by transformation of value2 from the distribution function of random variable rv2.
+          </para>
+        </listitem>
+      </varlistentry>
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Example</title>
+
+    <para>
+    In the following example, we call the randvar_new function in order 
+    to create a Normal random variable with
+    mean 1.0 and standard deviation 0.5. Then, we perform a loop 
+    so that we get 1000 values from this random variable. In order to check
+    that these values are associated with a Normal distribution function, we 
+    compute the mean and variance and check that this corresponds to the
+    expected results.
+    Finally, the random variable is destroyed with the randvar_destroy function.
+    </para>
+
+    <programlisting role="example">
+nisp_initseed ( 0 );
+mu = 1.0;
+sigma = 0.5;
+rv = randvar_new("Normale" , mu , sigma);
+
+nbshots = 1000;
+values = zeros(nbshots);
+for i=1:nbshots
+  values(i) = randvar_getvalue(rv);
+end
+
+mymean = mean (values);
+mysigma = st_deviation(values);
+myvariance = variance (values);
+
+mprintf("Mean is : %f (expected = %f)\n", mymean, mu);
+mprintf("Standard deviation is : %f (expected = %f)\n", mysigma, sigma);
+mprintf("Variance is : %f (expected = %f)\n", myvariance, sigma*sigma);
+
+randvar_destroy(rv);
+</programlisting>
+
+  </refsection>
+
+  <refsection>
+    <title>Authors</title>
+    <para>Jean-Marc Martinez, 2009, CEA</para>
+    <para>Michael Baudin, 2009, Digiteo</para>
+  </refsection>
+</refentry>
