@@ -14,6 +14,7 @@ NISP (not released yet)
     * Renamed NISP_library to src.
     * Updated building system.
     * Added non-regression test for ticket #210 : The computeoutput / getoutput functions do not work.
+    * Updated formatting of the LaTeX sources of the manual (added licence headers).
 
 ------------------------------------------------------------------------
 NISP (2.1)

@@ -1,0 +1,9 @@
+Documentation : The Non Intrusive Spectral Projection (NISP) module manual.
+Copyright (C) 2008-2011 - INRIA - Michael Baudin
+Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
+
+This document is released under the terms of the Creative Commons Attribution-ShareAlike 
+3.0 Unported License :
+
+http://creativecommons.org/licenses/by-sa/3.0/
+

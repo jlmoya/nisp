@@ -1,3 +1,10 @@
+% Copyright (C) 2008-2010 - INRIA - Michael Baudin
+% Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
 \chapter{The \scifunction{polychaos} class}
 
 \section{Introduction}
@@ -269,7 +276,7 @@ average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
 mprintf("Mean    = %f\n",average);
 mprintf("Variance    = %f\n",var);
-mprintf("Indice de sensibilité du 1er ordre\n");
+mprintf("Indice de sensibilitÃ© du 1er ordre\n");
 mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
 mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
 mprintf("Indice de sensibilite Totale\n");
@@ -282,7 +289,7 @@ The previous script produces the following output.
 \begin{lstlisting}
 Mean    = 1.750000
 Variance    = 1.000000
-Indice de sensibilité du 1er ordre
+Indice de sensibilitÃ© du 1er ordre
     Variable X1 = 0.765625
     Variable X2 = 0.187500
 Indice de sensibilite Totale
@@ -388,7 +395,7 @@ average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
 mprintf("Mean        = %f\n",average);
 mprintf("Variance    = %f\n",var);
-mprintf("Indice de sensibilité du 1er ordre\n");
+mprintf("Indice de sensibilitÃ© du 1er ordre\n");
 mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
 mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
 mprintf("    Variable X3 = %f\n",polychaos_getindexfirst(pc,3));
@@ -403,7 +410,7 @@ The previous script produces the following output.
 \begin{lstlisting}
 Mean        = 3.500000
 Variance    = 13.842473
-Indice de sensibilité du 1er ordre
+Indice de sensibilitÃ© du 1er ordre
     Variable X1 = 0.313953
     Variable X2 = 0.442325
     Variable X3 = 0.000000
@@ -464,7 +471,7 @@ which produces the figure \ref{fig-polychaos-ishigami-output}.
 polychaos_buildsample(pc,"Lhs",10000,0);
 sample_output = polychaos_getsample(pc);
 histplot(50,sample_output)
-xtitle("Fonction Ishigami - Histogramme normalisé");
+xtitle("Fonction Ishigami - Histogramme normalisÃ©");
 \end{lstlisting}
 
 \begin{figure}[htbp]
@@ -487,7 +494,7 @@ my_handle = scf(10002);
 bar(indextotal,0.2,'blue');
 bar(indexfirst,0.15,'yellow');
 legend(["totale" "premier ordre"],pos=1);
-xtitle("Fonction Ishigami - Indice de sensibilité");
+xtitle("Fonction Ishigami - Indice de sensibilitÃ©");
 \end{lstlisting}
 
 \begin{figure}[htbp]

@@ -5,6 +5,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 // A Scilab port of the AxialStressedBeam.py demo of Open Turns
+// TODO : finish this !
 
 function p = lognormalpdf ( x , mu , sigma )
   ii = find ( x<=0 )

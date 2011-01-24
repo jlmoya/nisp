@@ -1,57 +1,33 @@
+% Copyright (C) 2008-2010 - INRIA - Michael Baudin
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
 \documentclass[12pt]{report}
 
 \include{macros}
 
 \begin{document}
-%% User defined page headers
-\pagestyle{fancyplain}
-\renewcommand{\chaptermark}[1]{\markboth{\chaptername\ \thechapter. #1}{}}
-\renewcommand{\sectionmark}[1]{\markright{\thesection. #1}}
-\lhead[]{\fancyplain{}{\bfseries\leftmark}}
-\rhead[]{\fancyplain{}{\bfseries\thepage}}
-\cfoot{}
-%% User defined figure legends
-\makeatletter
-\def\figurename{{\protect\sc \protect\small\bfseries Fig.}}
-\def\f@ffrench{\protect\figurename\space{\protect\small\bf \thefigure}\space}
-\let\fnum@figure\f@ffrench%
-\let\captionORI\caption
-\def\caption#1{\captionORI{\rm\small #1}}
-\makeatother
-%% First page
-\thispagestyle{empty}
-{
-\begin{center}
-%% Comment for DVI
-\includegraphics[height=40mm]{scilab_logo}
-\vskip5cm
-%% Empty space between the box and the text
-\fboxsep6mm
-%% Box thickness
-\fboxrule1.3pt
-\Huge
-$$\fbox{$
-  \begin{array}{c}
-  \textbf{NISP Toolbox Manual}
-  \end{array}
-  $}
-$$
-\end{center}
-\vskip8cm
-\normalsize
-\begin{flushright}
-Version 0.1 \\
-July 2009
-\end{flushright}
-\begin{flushright}
-Micha\"el Baudin\\
-Jean-Marc Martinez\\
-\end{flushright}
-\clearpage
-%% Table of contents
-\renewcommand{\baselinestretch}{1.30}\small \normalsize
+
+\title{NISP Toolbox Manual}
+\date{Version 0.2 \\January 2011}
+\author{Michael Baudin (INRIA)\\Jean-Marc Martinez (CEA)}
+
+\maketitle
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{abstract}
+This document is a brief introduction to the NISP module. 
+We present the installation process of the module in binary from ATOMS or 
+from the sources.
+We present the configuration functions and the randvar, setrandvar and polychaos classes.
+\end{abstract}
+
 \tableofcontents
-\renewcommand{\baselinestretch}{1.18}\small \normalsize
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \include{introduction/introduction}
 \include{installation}
