@@ -8,6 +8,6 @@ mode(-1)
 // are also available at    
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 // ====================================================================
-src_path=get_absolute_file_path('cleaner_NISP_library.sce');
-exec(src_path+'cpp/cleaner.sce',-1)
+src_path=get_absolute_file_path('cleaner_src.sce');
+exec(fullfile(src_path,"src/cleaner_src.sce"),-1)
 clear src_path

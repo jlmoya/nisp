@@ -22,10 +22,10 @@ if ~with_module("development_tools") then
 end
 // ====================================================================
 TOOLBOX_NAME = "NISP";
-TOOLBOX_TITLE = "NISP Toolbox";
+TOOLBOX_TITLE = "NISP";
 // ====================================================================
 toolbox_dir = get_absolute_file_path("builder.sce");
-exec(pathconvert(toolbox_dir+"/NISP_library/builder_NISP_library.sce",%F));
+tbx_builder_src(toolbox_dir);
 tbx_builder_gateway(toolbox_dir);
 tbx_builder_macros(toolbox_dir);
 tbx_builder_help(toolbox_dir);

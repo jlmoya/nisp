@@ -156,12 +156,12 @@ files = [
 ldflags = ""
 
 if MSDOS then
-  include2 = "../../NISP_library/includes";
+  include2 = "../../src/includes";
   include3 = SCI+"/modules/output_stream/includes";
   cflags = "-DWIN32 -I"""+include2+""" -I"""+include3+"""";
 else
   include1 = gateway_path;
-  include2 = gateway_path+"../../NISP_library/includes";
+  include2 = gateway_path+"../../src/includes";
   include3 = SCI+"/../../include/scilab/localization";
   include4 = SCI+"/../../include/scilab/output_stream";
   include5 = SCI+"/../../include/scilab/core";
@@ -170,8 +170,8 @@ else
 end
 // Caution : the order matters !
 libs = [
-  "../../NISP_library/src/thirdparty/libthirdparty"
-  "../../NISP_library/src/cpp/libnisp"
+  "../../src/src/thirdparty/libthirdparty"
+  "../../src/src/cpp/libnisp"
 ];
 
 tbx_build_gateway(libname, namelist, files, gateway_path, libs, ldflags, cflags);

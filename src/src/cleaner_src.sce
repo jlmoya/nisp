@@ -10,4 +10,5 @@ mode(-1)
 // ====================================================================
 src_path=get_absolute_file_path('cleaner_src.sce');
 exec(src_path+'cpp/cleaner.sce',-1)
+exec(src_path+'thirdparty/cleaner.sce',-1)
 clear src_path

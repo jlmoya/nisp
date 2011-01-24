@@ -12,6 +12,7 @@ NISP (not released yet)
     * Moved non regression test for getgroupinter into ticket 209.
     * Fixed bug in the .xml formatting of polychaos.xml.
     * Renamed NISP_library to src.
+    * Updated building system.
 
 ------------------------------------------------------------------------
 NISP (2.1)
