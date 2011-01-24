@@ -4,6 +4,14 @@
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
+// <-- Non-regression test for bug 209 -->
+//
+// <-- URL -->
+// http://forge.scilab.org/index.php/p/nisp/issues/209/
+//
+// <-- Short Description -->
+// The getgroupinter function can fail.
+
 //
 // assert_close --
 //   Returns 1 if the two real matrices computed and expected are close,

@@ -9,6 +9,8 @@ NISP (not released yet)
     * Fixed bug in setinput, computeoutput, getoutput
     * Removed propagate input (backward compatibility lost).
     * Updated getsample, set sample to use straightforward index management.
+    * Moved non regression test for getgroupinter into ticket 209.
+    * Fixed bug in the .xml formatting of polychaos.xml.
 
 ------------------------------------------------------------------------
 NISP (2.1)

@@ -2,8 +2,8 @@
 <!--
  * Ajouter ici d'éventuels commentaires sur le fichier XML
 -->
-<refentry version="5.0-subset Scilab" 
-          xml:id="polychaos" 
+<refentry version="5.0-subset Scilab"
+          xml:id="polychaos"
           xml:lang="fr"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -969,10 +969,10 @@
         </term>
         <listitem>
           <para>
-            Compute the coefficient of pc based on another polynomial chaos pc2, by 
+            Compute the coefficient of pc based on another polynomial chaos pc2, by
             setting some input variables which indices are given in varopt to a constant value given
             in invalue.
-            The polynomial pc2 has n variables while pc has n-nopt variables where nopt < n. 
+            The polynomial pc2 has n variables while pc has n-nopt variables where nopt &#60; n. 
             The variables invalue and varopt should both be column vectors, with the same
             number of rows nopt. 
             The invalue variable contains input values of the stochastic variable x, 
@@ -999,13 +999,13 @@
                 </para>
               </listitem>
               <listitem>
-                <para>            
-                  "Lhs"            
+                <para>
+                  "Lhs"
                 </para>
               </listitem>
               <listitem>
-                <para>            
-                  "QmcSobol"            
+                <para>
+                  "QmcSobol"
                 </para>
               </listitem>
             </itemizedlist>
@@ -1019,14 +1019,14 @@
 
   <refsection>
     <title>Example</title>
-<programlisting role="example">
-order=1;
-polychaos_buildsample(pc, "MonteCarlo", 10000, order);
-quantile=polychaos_getquantile(pc, 0.95);
-proba=polychaos_getinvquantile(pc, quantile);
-mprintf("Quantile is : %f \n", quantile);
-mprintf("Proba is : %f (expected = %f)\n", proba, 0.95);
-</programlisting>
+    <programlisting role="example">
+      order=1;
+      polychaos_buildsample(pc, "MonteCarlo", 10000, order);
+      quantile=polychaos_getquantile(pc, 0.95);
+      proba=polychaos_getinvquantile(pc, quantile);
+      mprintf("Quantile is : %f \n", quantile);
+      mprintf("Proba is : %f (expected = %f)\n", proba, 0.95);
+    </programlisting>
   </refsection>
 
   <refsection>
