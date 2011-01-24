@@ -13,6 +13,7 @@ NISP (not released yet)
     * Fixed bug in the .xml formatting of polychaos.xml.
     * Renamed NISP_library to src.
     * Updated building system.
+    * Added non-regression test for ticket #210 : The computeoutput / getoutput functions do not work.
 
 ------------------------------------------------------------------------
 NISP (2.1)
