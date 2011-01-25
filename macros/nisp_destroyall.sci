@@ -33,8 +33,7 @@ function nisp_destroyall ( )
   //   setrandvar_tokens() // Must be []
   //
   // Authors
-  // Copyright (C) 2008-2009 - INRIA - Michael Baudin
-  // Copyright (C) 2010 - INRIA - Michael Baudin
+  // Copyright (C) 2008-2011 - INRIA - Michael Baudin
 
   for obj = randvar_tokens ()
     randvar_destroy ( obj )

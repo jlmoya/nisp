@@ -6,7 +6,7 @@
 //
 
 
-function root_tlbx = loadnisplib ()
+function root_tlbx = loadlibnisp ()
 
     etc_tlbx  = get_absolute_file_path("NISP.start");
     etc_tlbx = getshortpathname(etc_tlbx);
@@ -19,7 +19,7 @@ function root_tlbx = loadnisplib ()
 
     mprintf("\tLoad macros\n");
     pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
-    nisplib = lib(pathmacros);
+    libnisp = lib(pathmacros);
 
     // =============================================================================
     // load gateways
@@ -57,18 +57,18 @@ function root_tlbx = loadnisplib ()
     // =============================================================================
     // Create variables at level #0
     
-    nisplib = resume(nisplib)
+    libnisp = resume(libnisp)
 
 endfunction
 
 mprintf("Start NISP\n");
 
-if ( isdef("nisplib") ) then
+if ( isdef("libnisp") ) then
     warning("	Library is already loaded (""ulink(); clear libnisp;"" to unload.)");
     return;
 end
 
-loadnisplib();
-clear loadnisplib;
+loadlibnisp();
+clear loadlibnisp;
 
 

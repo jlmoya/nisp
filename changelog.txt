@@ -19,6 +19,7 @@ NISP (not released yet)
     * Restructured the manual.
     * Created help pages for nisp configuration functions from pseudo macros.
     * Moved directory for help pages of nisp functions.
+    * Added unit tests for nisp_* functions.
 
 ------------------------------------------------------------------------
 NISP (2.1)

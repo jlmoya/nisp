@@ -2,7 +2,6 @@
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
-
 //
 // assert_close --
 //   Returns 1 if the two real matrices computed and expected are close,
@@ -22,9 +21,8 @@ function flag = assert_close ( computed, expected, epsilon )
   else
     flag = 0;
   end
-  if flag <> 1 then pause,end
+  if flag <> 1 then bugmes();quit;end
 endfunction
-
 //
 // assert_equal --
 //   Returns 1 if the two real matrices computed and expected are equal.
@@ -38,25 +36,7 @@ function flag = assert_equal ( computed , expected )
   else
     flag = 0;
   end
-  if flag <> 1 then pause,end
+  if flag <> 1 then bugmes();quit;end
 endfunction
-//
-// Test the NISP support functions for verbose levels
-//
-level = nisp_verboselevelget();
-assert_equal ( level , 0 );
-nisp_verboselevelset ( 1 );
-level = nisp_verboselevelget();
-assert_equal ( level , 1 );
-nisp_verboselevelset ( 0 );
-level = nisp_verboselevelget();
-assert_equal ( level , 0 );
-// Test wrong verbose level
-// TODO : problem : the unit test system does not allow to test error cases.
-//nisp_verboselevelset ( -1 );
-
 // Test the initialization of the seed.
 nisp_initseed ( 0 );
-
-
-

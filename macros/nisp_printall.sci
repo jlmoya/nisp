@@ -13,7 +13,7 @@ function nisp_printall ( )
   //   This function allows to print a summary of all objects currently in use.
   //
   // Examples
-  //   nisp_printall ( )
+  // nisp_printall ( )
   //
   // // Create three variables, put them into a set.
   // rvu1 = randvar_new("Uniforme",-%pi,%pi);
@@ -24,16 +24,16 @@ function nisp_printall ( )
   // setrandvar_addrandvar ( srvu, rvu2);
   // setrandvar_addrandvar ( srvu, rvu3);
   // nisp_printall ( )
-  //
   // // Clean-up
   // setrandvar_destroy(srvu);
   // randvar_destroy(rvu1);
   // randvar_destroy(rvu2);
   // randvar_destroy(rvu3);
+  // // There must be no token anymore.
+  // nisp_printall ( )
   //
   // Authors
-  // Copyright (C) 2008-2009 - INRIA - Michael Baudin
-  // Copyright (C) 2010 - INRIA - Michael Baudin
+  // Copyright (C) 2008-2011 - INRIA - Michael Baudin
 
   mprintf ( "Class randvar\n")
   mprintf ( "  Number of objects : %d\n", randvar_size())

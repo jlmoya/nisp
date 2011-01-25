@@ -21,7 +21,7 @@ function path = nisp_getpath (  )
     //   ls(fullfile(path,"doc"))
     //
     // Authors
-    //   2011 - INRIA - Michael Baudin
+    //   Copyright (C) 2011 - INRIA - Michael Baudin
 
     [lhs, rhs] = argn()
     apifun_checkrhs ( "nisp_getpath" , rhs , 0 )
