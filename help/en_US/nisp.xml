@@ -30,7 +30,7 @@
       level = nisp_verboselevelget ( )
       nisp_verboselevelset ( level )
       nisp_initseed ( seed )
-      nisp_print ( )
+      nisp_printall ( )
       nisp_destroyall ( )
     </synopsis>
   </refsynopsisdiv>
@@ -134,7 +134,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>nisp_print ()</term>
+        <term>nisp_printall ()</term>
 
         <listitem>
           <para>

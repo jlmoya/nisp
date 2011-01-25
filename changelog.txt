@@ -17,6 +17,7 @@ NISP (not released yet)
     * Updated formatting of the LaTeX sources of the manual (added licence headers).
     * Moved nisp_getpath to a regular macro.
     * Restructured the manual.
+    * Created help pages for nisp configuration functions from pseudo macros.
 
 ------------------------------------------------------------------------
 NISP (2.1)

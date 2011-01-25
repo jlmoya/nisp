@@ -5,7 +5,12 @@ subdemolist = [
 "polychaos_product", "polychaos_product.sce"; ..
 "polychaos_ishigamimetamodel", "polychaos_ishigamimetamodel.sce"; ..
 "polychaos_ishigami", "polychaos_ishigami.sce"; ..
+"nisp_verboselevelset", "nisp_verboselevelset.sce"; ..
+"nisp_verboselevelget", "nisp_verboselevelget.sce"; ..
+"nisp_startup", "nisp_startup.sce"; ..
+"nisp_shutdown", "nisp_shutdown.sce"; ..
 "nisp_printall", "nisp_printall.sce"; ..
+"nisp_initseed", "nisp_initseed.sce"; ..
 "nisp_getpath", "nisp_getpath.sce"; ..
 "nisp_destroyall", "nisp_destroyall.sce"; ..
 "lognormale", "lognormale.sce"; ..

@@ -225,8 +225,22 @@ funmat = [
   "nisp_printall"
   "nisp_getpath"
   ];
-macrosdir = cwd +"../../macros";
-demosdir = cwd +"../../demos";
+macrosdir = fullfile(cwd,"..","..","macros");
+demosdir = fullfile(cwd,"..","..","demos");
+modulename = "NISP";
+helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
+//
+// Generate the static functions help from the pseudo macros
+helpdir = fullfile(cwd,"staticfunctions");
+funmat = [
+  "nisp_startup"
+  "nisp_shutdown"
+  "nisp_verboselevelset"
+  "nisp_verboselevelget"
+  "nisp_initseed"
+  ];
+macrosdir = fullfile(cwd,"pseudomacros");
+demosdir = fullfile(cwd,"..","..","demos");
 modulename = "NISP";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 
