@@ -219,7 +219,7 @@ endfunction
 cwd = get_absolute_file_path("update_help.sce");
 //
 // Generate the static functions help
-helpdir = fullfile(cwd,"staticfunctions");
+helpdir = fullfile(cwd,"nisp");
 funmat = [
   "nisp_destroyall"
   "nisp_printall"
@@ -231,7 +231,7 @@ modulename = "NISP";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 //
 // Generate the static functions help from the pseudo macros
-helpdir = fullfile(cwd,"staticfunctions");
+helpdir = fullfile(cwd,"nisp");
 funmat = [
   "nisp_startup"
   "nisp_shutdown"
@@ -239,7 +239,7 @@ funmat = [
   "nisp_verboselevelget"
   "nisp_initseed"
   ];
-macrosdir = fullfile(cwd,"pseudomacros");
+macrosdir = fullfile(cwd,"nisp");
 demosdir = fullfile(cwd,"..","..","demos");
 modulename = "NISP";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )

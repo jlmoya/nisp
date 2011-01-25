@@ -7,6 +7,6 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
 
-tbx_build_macros("optkelley", get_absolute_file_path('buildmacros.sce'));
+tbx_build_macros("NISP", get_absolute_file_path('buildmacros.sce'));
 
 clear tbx_build_macros;

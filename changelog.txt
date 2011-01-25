@@ -18,6 +18,7 @@ NISP (not released yet)
     * Moved nisp_getpath to a regular macro.
     * Restructured the manual.
     * Created help pages for nisp configuration functions from pseudo macros.
+    * Moved directory for help pages of nisp functions.
 
 ------------------------------------------------------------------------
 NISP (2.1)
