@@ -19,13 +19,13 @@ setrandvar_addrandvar ( srvu, rvu1);
 setrandvar_addrandvar ( srvu, rvu2);
 setrandvar_addrandvar ( srvu, rvu3);
 nisp_printall ( )
-halt()   // Press return to continue
- 
 // Clean-up
 setrandvar_destroy(srvu);
 randvar_destroy(rvu1);
 randvar_destroy(rvu2);
 randvar_destroy(rvu3);
+// There must be no token anymore.
+nisp_printall ( )
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

@@ -9,6 +9,7 @@ mode(1)
 
 nisp_startup ( )
 nisp_shutdown ( )
+nisp_startup ( )
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

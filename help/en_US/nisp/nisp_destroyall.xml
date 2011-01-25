@@ -65,8 +65,7 @@ setrandvar_tokens() // Must be []
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2008-2009 - INRIA - Michael Baudin</member>
-   <member>Copyright (C) 2010 - INRIA - Michael Baudin</member>
+   <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>

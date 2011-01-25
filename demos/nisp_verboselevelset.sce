@@ -15,6 +15,11 @@ nisp_verboselevelget ( )
 nisp_verboselevelset ( level )
 halt()   // Press return to continue
  
+// The following generates an error:
+// the level must be 0 or 1.
+nisp_verboselevelset ( -1 );
+halt()   // Press return to continue
+ 
 //========= E N D === O F === D E M O =========//
 //
 // Load this script into the editor

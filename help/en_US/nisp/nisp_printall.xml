@@ -52,12 +52,13 @@ setrandvar_addrandvar ( srvu, rvu1);
 setrandvar_addrandvar ( srvu, rvu2);
 setrandvar_addrandvar ( srvu, rvu3);
 nisp_printall ( )
-
 // Clean-up
 setrandvar_destroy(srvu);
 randvar_destroy(rvu1);
 randvar_destroy(rvu2);
 randvar_destroy(rvu3);
+// There must be no token anymore.
+nisp_printall ( )
 
    ]]></programlisting>
 </refsection>
@@ -65,8 +66,7 @@ randvar_destroy(rvu3);
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2008-2009 - INRIA - Michael Baudin</member>
-   <member>Copyright (C) 2010 - INRIA - Michael Baudin</member>
+   <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>

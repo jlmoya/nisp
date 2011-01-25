@@ -20,6 +20,7 @@ NISP (not released yet)
     * Created help pages for nisp configuration functions from pseudo macros.
     * Moved directory for help pages of nisp functions.
     * Added unit tests for nisp_* functions.
+    * Fixed description of the randvar_size, setrandvar_size and polychaos_size functions.
 
 ------------------------------------------------------------------------
 NISP (2.1)

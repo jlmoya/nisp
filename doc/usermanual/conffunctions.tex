@@ -23,7 +23,7 @@ They are presented in the figure \ref{fig-nisp-methodsoutline}.
 \scifun{nisp\_shutdown ()} & Shuts down the NISP toolbox. \\
 \scifun{level = nisp\_verboselevelget ()} & Returns the current verbose level. \\
 \scifun{nisp\_verboselevelset ( level )} & Sets the value of the verbose level. \\
-\scifun{nisp\_initseed ( seed )} & \\
+\scifun{nisp\_initseed ( seed )} & Sets the seed of the uniform random number generator. \\
 \scifun{nisp\_destroyall} & Destroy all current objects. \\
 \scifun{nisp\_getpath} & Returns the path to the current module. \\
 \scifun{nisp\_printall} & Prints all current objects. \\
@@ -36,7 +36,7 @@ They are presented in the figure \ref{fig-nisp-methodsoutline}.
 
 The user has no need to explicitely call the \scifun{nisp\_startup ()}
 and \scifun{nisp\_shutdown ()} functions. Indeed, these functions are 
-called automatically by the \emph{etc/nisp.startup} and \emph{etc/nisp.shutdown}
+called automatically by the \emph{etc/NISP.start} and \emph{etc/NISP.quit}
 scripts, located in the toolbox directory structure.
 
 The \scifun{nisp\_initseed ( seed )} is especially useful when we want to 

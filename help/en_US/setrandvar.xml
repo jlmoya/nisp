@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
- * Ajouter ici d'éventuels commentaires sur le fichier XML
+ * Copyright (C) 2008-2011 - INRIA - Michael Baudin
 -->
 <refentry version="5.0-subset Scilab" xml:id="nisp_setrandvar" xml:lang="fr"
           xmlns="http://docbook.org/ns/docbook"
@@ -9,9 +9,6 @@
           xmlns:ns4="http://www.w3.org/1999/xhtml"
           xmlns:mml="http://www.w3.org/1998/Math/MathML"
           xmlns:db="http://docbook.org/ns/docbook">
-  <info>
-    <pubdate>$LastChangedDate: 16-12-2008 $</pubdate>
-  </info>
 
   <refnamediv>
     <refname>setrandvar</refname>
@@ -23,48 +20,54 @@
     <title>SYNOPSIS</title>
 
     <synopsis>
-    tokenmatrix = setrandvar_tokens ()
-    nb = setrandvar_size ()
-    srv = setrandvar_new ( )
-    srv = setrandvar_new ( n )
-    srv = setrandvar_new ( file )
-    setrandvar_destroy ( srv )
-    setrandvar_setsample ( srv , name , np )
-    setrandvar_setsample ( srv , k , i , value )
-    setrandvar_setsample ( srv , k , value )
-    setrandvar_setsample ( srv , value )
-    setrandvar_save ( srv , file )
-    np = setrandvar_getsize ( srv )
-    sample = setrandvar_getsample ( srv , k , i )
-    sample = setrandvar_getsample ( srv , k )
-    sample = setrandvar_getsample ( srv )
-    setrandvar_getlog ( srv )
-    nx = setrandvar_getdimension ( srv )
-    setrandvar_freememory ( srv )
-    setrandvar_buildsample ( srv , srv2 )
-    setrandvar_buildsample ( srv , name , np )
-    setrandvar_buildsample ( srv , name , np , ne )
-    setrandvar_addrandvar ( srv , rv )
+      tokenmatrix = setrandvar_tokens ()
+      nb = setrandvar_size ()
+      srv = setrandvar_new ( )
+      srv = setrandvar_new ( n )
+      srv = setrandvar_new ( file )
+      setrandvar_destroy ( srv )
+      setrandvar_setsample ( srv , name , np )
+      setrandvar_setsample ( srv , k , i , value )
+      setrandvar_setsample ( srv , k , value )
+      setrandvar_setsample ( srv , value )
+      setrandvar_save ( srv , file )
+      np = setrandvar_getsize ( srv )
+      sample = setrandvar_getsample ( srv , k , i )
+      sample = setrandvar_getsample ( srv , k )
+      sample = setrandvar_getsample ( srv )
+      setrandvar_getlog ( srv )
+      nx = setrandvar_getdimension ( srv )
+      setrandvar_freememory ( srv )
+      setrandvar_buildsample ( srv , srv2 )
+      setrandvar_buildsample ( srv , name , np )
+      setrandvar_buildsample ( srv , name , np , ne )
+      setrandvar_addrandvar ( srv , rv )
     </synopsis>
   </refsynopsisdiv>
 
   <refsection>
     <title>Description</title>
 
-    <para>The setrandvar_new function allows to create a new set of random
-    variables. The setrandvar_destroy function allows to destroy an existing
-    set of random variables.</para>
+    <para>
+      The setrandvar_new function allows to create a new set of random
+      variables. The setrandvar_destroy function allows to destroy an existing
+      set of random variables.
+    </para>
 
-    <para>The setrandvar_new function returns a token which is a unique
-    identifier for the new set of random variables. Indeed, when a new set is
-    created, a counter is updated which corresponds to the returned token.
-    This way, each token is unique and can correspond only to one single
-    set.</para>
+    <para>
+      The setrandvar_new function returns a token which is a unique
+      identifier for the new set of random variables. Indeed, when a new set is
+      created, a counter is updated which corresponds to the returned token.
+      This way, each token is unique and can correspond only to one single
+      set.
+    </para>
 
-    <para>The functions setrandvar_tokens and setrandvar_size allow to manage
-    the sets which have already been created. The function setrandvar_size
-    returns the number of sets, while the setrandvar_tokens function returns
-    the list of current sets.</para>
+    <para>
+      The functions setrandvar_tokens and setrandvar_size allow to manage
+      the sets which have already been created. The function setrandvar_size
+      returns the number of sets, while the setrandvar_tokens function returns
+      the matrix of current tokens.
+    </para>
   </refsection>
 
   <refsection>
@@ -77,8 +80,10 @@
         <term>tokenmatrix = randvar_tokens ()</term>
 
         <listitem>
-          <para>Returns a 1x(n) matrix containing the tokens of current random
-          variables, where n is the number of random variables.</para>
+          <para>
+            Returns a 1-by-n matrix of floating point integers representing the current setrandvar tokens, 
+            where n is the number of tokens.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -86,8 +91,10 @@
         <term>n = setrandvar_size ()</term>
 
         <listitem>
-          <para>Returns a 1x(n) matrix containing the tokens of current random
-          variables, where n is the number of random variables.</para>
+          <para>
+            Returns a 1-by-1 matrix containing the current number of setrandvar tokens currently in use,
+            where n is the number of tokens.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -103,8 +110,10 @@
         <term>srv = setrandvar_new ( n )</term>
 
         <listitem>
-          <para>Creates a new set of n uniformly distributed random
-          variables.</para>
+          <para>
+            Creates a new set of n uniformly distributed random
+            variables.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -112,8 +121,10 @@
         <term>srv = setrandvar_new ( file )</term>
 
         <listitem>
-          <para>Creates a new set of random variables from an existing
-          file.</para>
+          <para>
+            Creates a new set of random variables from an existing
+            file.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -129,8 +140,10 @@
         <term>setrandvar_setsample ( srv , name , np )</term>
 
         <listitem>
-          <para>Initialize the number of simulation to np and stores the name
-          of the sampling.</para>
+          <para>
+            Initialize the number of simulation to np and stores the name
+            of the sampling.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -138,10 +151,12 @@
         <term>setrandvar_setsample ( srv , k , i , value )</term>
 
         <listitem>
-          <para>Set the value of the the sample input #i with 1&#8804;
-          i&#8804; nx where nx is the number of input random variables of the
-          sample #k with 1&#8804; k&#8804; np, where np is the number of
-          simulations.</para>
+          <para>
+            Set the value of the the sample input #i with 1&#8804;
+            i&#8804; nx where nx is the number of input random variables of the
+            sample #k with 1&#8804; k&#8804; np, where np is the number of
+            simulations.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -149,9 +164,11 @@
         <term>setrandvar_setsample ( srv , k , value )</term>
 
         <listitem>
-          <para>Set the sample #k with 1&#8804; k&#8804; np, where np is the
-          number of simulations and value is a matrix with size 1 x (nx) where
-          nx is the number of input random variables.</para>
+          <para>
+            Set the sample #k with 1&#8804; k&#8804; np, where np is the
+            number of simulations and value is a matrix with size 1 x (nx) where
+            nx is the number of input random variables.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -159,9 +176,11 @@
         <term>setrandvar_setsample ( srv , value )</term>
 
         <listitem>
-          <para>Set the experiment matrix, where value is a matrix with size
-          (np) x (nx), where np is the number of experiments and nx is the
-          number of input random variables.</para>
+          <para>
+            Set the experiment matrix, where value is a matrix with size
+            (np) x (nx), where np is the number of experiments and nx is the
+            number of input random variables.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -177,8 +196,10 @@
         <term>np = setrandvar_getsize ( srv )</term>
 
         <listitem>
-          <para>Returns the number of experiments of the set random
-          variable</para>
+          <para>
+            Returns the number of experiments of the set random
+            variable
+          </para>
         </listitem>
       </varlistentry>
 
@@ -186,9 +207,11 @@
         <term>sample = setrandvar_getsample ( srv , k , i )</term>
 
         <listitem>
-          <para>returns the sample input #i=1,...nx where nx is the number of
-          random variables of the sample #k, where 1&#8804; k&#8804; np, where
-          np is the number of experiments.</para>
+          <para>
+            returns the sample input #i=1,...nx where nx is the number of
+            random variables of the sample #k, where 1&#8804; k&#8804; np, where
+            np is the number of experiments.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -196,9 +219,11 @@
         <term>sample = setrandvar_getsample ( srv , k )</term>
 
         <listitem>
-          <para>Returns the sample #k as a matrix with size 1 x (nx), where
-          1&#8804; k&#8804; np, np is the number of experiments and nx is the
-          number of input random variables.</para>
+          <para>
+            Returns the sample #k as a matrix with size 1 x (nx), where
+            1&#8804; k&#8804; np, np is the number of experiments and nx is the
+            number of input random variables.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -206,9 +231,11 @@
         <term>sample = setrandvar_getsample ( srv )</term>
 
         <listitem>
-          <para>Returns the sampling matrix with size (np) x (nx), where np is
-          the number of experiments and nx is the number of input random
-          variables.</para>
+          <para>
+            Returns the sampling matrix with size (np) x (nx), where np is
+            the number of experiments and nx is the number of input random
+            variables.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -241,9 +268,9 @@
 
         <listitem>
           <para>
-          Build a sampling from the other set srv2. 
-          Uses density transformation methods to produce the sampling for srv, 
-          given the sampling of srv2.
+            Build a sampling from the other set srv2.
+            Uses density transformation methods to produce the sampling for srv,
+            given the sampling of srv2.
           </para>
         </listitem>
       </varlistentry>
@@ -252,41 +279,44 @@
         <term>setrandvar_buildsample ( srv , name , np )</term>
 
         <listitem>
-          <para>Build a sampling with sampling method "name" and np
-          experiments. (TODO : clarify the difference between np as
-          experiments and np as degree)</para>
+          <para>
+            Build a sampling with sampling method "name" and np
+            experiments. (TODO : clarify the difference between np as
+            experiments and np as degree)
+          </para>
 
-          <para>The list of possible values for the input argument "name" is
-          the following. <itemizedlist>
+          <para>
+            The list of possible values for the input argument "name" is
+            the following. <itemizedlist>
               <listitem>
                 <para>
-                   "MonteCarlo" In that case, np is the number of experiments.
-                 </para>
+                  "MonteCarlo" In that case, np is the number of experiments.
+                </para>
               </listitem>
 
               <listitem>
-                 <para>
-                   "Lhs" In that case, np is the number of experiments.
-                 </para>
+                <para>
+                  "Lhs" In that case, np is the number of experiments.
+                </para>
               </listitem>
 
               <listitem>
-                 <para>
-                   "QmcSobol" In that case, np is the number of experiments.
-                 </para>
+                <para>
+                  "QmcSobol" In that case, np is the number of experiments.
+                </para>
               </listitem>
 
               <listitem>
-                 <para>
-                   "Quadrature" The random variables must be normalized.
-                 </para>
+                <para>
+                  "Quadrature" The random variables must be normalized.
+                </para>
               </listitem>
 
               <listitem>
-                 <para>
-                   "Petras" In that case, np is the degree of the polynomial which must be lower
-                   or equal to 40. The random variables must be normalized.
-                 </para>
+                <para>
+                  "Petras" In that case, np is the degree of the polynomial which must be lower
+                  or equal to 40. The random variables must be normalized.
+                </para>
               </listitem>
 
               <listitem>
@@ -304,7 +334,8 @@
               <listitem>
                 <para>"SmolyakClenshawCurtis" </para>
               </listitem>
-            </itemizedlist></para>
+            </itemizedlist>
+          </para>
         </listitem>
       </varlistentry>
 
@@ -312,8 +343,10 @@
         <term>setrandvar_buildsample ( srv , name , np , ne )</term>
 
         <listitem>
-          <para>Build a sampling with sampling method "name" and np
-          experiments, with selected ne samples.</para>
+          <para>
+            Build a sampling with sampling method "name" and np
+            experiments, with selected ne samples.
+          </para>
         </listitem>
       </varlistentry>
 
@@ -330,42 +363,46 @@
   <refsection>
     <title>Example</title>
 
-    <para>In the following example, we build a Monte-Carlo design of
-    experiments, with 2 input random variables. The first variable is
-    associated with a Normal distribution function and the second variable is
-    associated with a Uniform distribution function. The simulation is based
-    on 1000 experiments.</para>
+    <para>
+      In the following example, we build a Monte-Carlo design of
+      experiments, with 2 input random variables. The first variable is
+      associated with a Normal distribution function and the second variable is
+      associated with a Uniform distribution function. The simulation is based
+      on 1000 experiments.
+    </para>
 
-    <para>The function nisp_initseed is used to set the value of the seed to
-    zero, so that the results can be reproduced. The setrandvar_new function
-    is used to create a new set of random variables. Then we create two new
-    random variables with the randvar_new function. These two variables are
-    added to the set with the setrandvar_addrandvar function. The
-    setrandvar_buildsample allows to build the design of experiments, which
-    can be retrieved as matrix with the setrandvar_getsample function. The
-    sampling matrix has np=1000 rows and 2 columns (one for each input
-    variable).</para>
+    <para>
+      The function nisp_initseed is used to set the value of the seed to
+      zero, so that the results can be reproduced. The setrandvar_new function
+      is used to create a new set of random variables. Then we create two new
+      random variables with the randvar_new function. These two variables are
+      added to the set with the setrandvar_addrandvar function. The
+      setrandvar_buildsample allows to build the design of experiments, which
+      can be retrieved as matrix with the setrandvar_getsample function. The
+      sampling matrix has np=1000 rows and 2 columns (one for each input
+      variable).
+    </para>
 
     <programlisting role="example">
-// Test setrandvar_buildsample with ( name , np ) and with MonteCarlo
-nisp_initseed ( 0 );
-srv = setrandvar_new ( );
-rv1 = randvar_new("Normale",1.0,0.5);
-rv2 = randvar_new("Uniforme",1.0,2.5);
-setrandvar_addrandvar ( srv , rv1 );
-setrandvar_addrandvar ( srv , rv2 );
-np = 1000;
-name = "MonteCarlo";
-setrandvar_buildsample ( srv , name , np );
-sampling = setrandvar_getsample ( srv );
-// Check sampling of random variable #1
-mean(sampling(1:np,1))
-// Check sampling of random variable #2
-mean(sampling(1:np,2))
-setrandvar_destroy(srv);
-randvar_destroy(rv1);
-randvar_destroy(rv2);
-</programlisting>
+      // Test setrandvar_buildsample with ( name , np ) and with MonteCarlo
+      nisp_initseed ( 0 );
+      srv = setrandvar_new ( );
+      rv1 = randvar_new("Normale",1.0,0.5);
+      rv2 = randvar_new("Uniforme",1.0,2.5);
+      setrandvar_addrandvar ( srv , rv1 );
+      setrandvar_addrandvar ( srv , rv2 );
+      np = 1000;
+      name = "MonteCarlo";
+      setrandvar_buildsample ( srv , name , np );
+      sampling = setrandvar_getsample ( srv );
+      // Check sampling of random variable #1
+      mean(sampling(1:np,1))
+      // Check sampling of random variable #2
+      mean(sampling(1:np,2))
+      setrandvar_destroy(srv);
+      randvar_destroy(rv1);
+      randvar_destroy(rv2);
+    </programlisting>
   </refsection>
 
   <refsection>
@@ -377,8 +414,11 @@ randvar_destroy(rv2);
   <refsection>
     <title>Authors</title>
 
-    <para>Jean-Marc Martinez, 2009, CEA</para>
-
-    <para>Michael Baudin, 2009, Digiteo</para>
+    <para>
+      Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
+    </para>
+    <para>
+      Copyright (C) 2008-2011 - INRIA - Michael Baudin
+    </para>
   </refsection>
 </refentry>

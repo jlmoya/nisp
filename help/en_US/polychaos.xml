@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
- * Ajouter ici d'éventuels commentaires sur le fichier XML
+ * Copyright (C) 2008-2011 - INRIA - Michael Baudin
+ * Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 -->
 <refentry version="5.0-subset Scilab"
           xml:id="polychaos"
@@ -11,9 +12,6 @@
           xmlns:ns4="http://www.w3.org/1999/xhtml"
           xmlns:mml="http://www.w3.org/1998/Math/MathML"
           xmlns:db="http://docbook.org/ns/docbook">
-  <info>
-    <pubdate>$LastChangedDate: 16-12-2008 $</pubdate>
-  </info>
 
   <refnamediv>
     <refname>polychaos</refname>
@@ -139,8 +137,8 @@
         </term>
         <listitem>
           <para>
-            Returns a 1x(n) matrix containing the tokens of current polynomials,
-            where n is the number of polynomials.
+            Returns a 1-by-n matrix of floating point integers representing the current polychaos tokens,
+            where n is the number of tokens.
           </para>
         </listitem>
       </varlistentry>
@@ -151,8 +149,8 @@
         </term>
         <listitem>
           <para>
-            Returns a 1x(n) matrix containing the tokens of current polynomials,
-            where n is the number of polynomials.
+            Returns a 1-by-1 matrix containing the current number of polychaos tokens currently in use,
+            where n is the number of tokens.
           </para>
         </listitem>
       </varlistentry>
@@ -972,10 +970,10 @@
             Compute the coefficient of pc based on another polynomial chaos pc2, by
             setting some input variables which indices are given in varopt to a constant value given
             in invalue.
-            The polynomial pc2 has n variables while pc has n-nopt variables where nopt &#60; n. 
+            The polynomial pc2 has n variables while pc has n-nopt variables where nopt &#60; n.
             The variables invalue and varopt should both be column vectors, with the same
-            number of rows nopt. 
-            The invalue variable contains input values of the stochastic variable x, 
+            number of rows nopt.
+            The invalue variable contains input values of the stochastic variable x,
             while the variable varopt contains input variable indices.
           </para>
         </listitem>
@@ -1032,8 +1030,12 @@
   <refsection>
     <title>Authors</title>
 
-    <para>Jean-Marc Martinez, 2009, CEA</para>
-    <para>Michael Baudin, 2009, Digiteo</para>
+    <para>
+      Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
+    </para>
+    <para>
+      Copyright (C) 2008-2011 - INRIA - Michael Baudin
+    </para>
   </refsection>
 
 </refentry>
