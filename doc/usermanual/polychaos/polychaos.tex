@@ -5,11 +5,11 @@
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
-\chapter{The \scifunction{polychaos} class}
+\chapter{The \scifun{polychaos} class}
 
 \section{Introduction}
 
-The \scifunction{polychaos} class allows to manage a polynomial chaos 
+The \scifun{polychaos} class allows to manage a polynomial chaos 
 expansion. The coefficients of the expansion are computed based on given 
 numerical experiments which creates the association between the inputs 
 and the outputs. Once computed, the expansion can be used as a regular 
@@ -29,7 +29,7 @@ that is, it is independent of both the NISP library and Scilab. It can be used
 as a meta-model.
 
 The figure \ref{fig-polychaos-methodsoutline} presents the most 
-commonly used methods available in the \scifunction{polychaos} class.
+commonly used methods available in the \scifun{polychaos} class.
 More methods are presented in figure \ref{fig-polychaos-methodsoutline2}.
 The inline help contains the detailed calling sequence for each 
 function and will not be repeated here. More than 50 methods are 
@@ -40,29 +40,29 @@ available and most of them will not be presented here.
 \begin{tabular}{|l|}
 \hline
 \textbf{Constructors}\\
- \scifunction{pc = polychaos\_new ( file )} \\
- \scifunction{pc = polychaos\_new ( srv , ny )} \\
- \scifunction{pc = polychaos\_new ( pc , nopt , varopt )} \\
+ \scifun{pc = polychaos\_new ( file )} \\
+ \scifun{pc = polychaos\_new ( srv , ny )} \\
+ \scifun{pc = polychaos\_new ( pc , nopt , varopt )} \\
 \hline
 \textbf{Methods}\\
- \scifunction{polychaos\_setsizetarget ( pc , np )} \\
- \scifunction{polychaos\_settarget ( pc , output ) } \\
- \scifunction{polychaos\_setinput ( pc , invalue )} \\
- \scifunction{polychaos\_setdimoutput ( pc , ny )} \\
- \scifunction{polychaos\_setdegree ( pc , no )} \\
- \scifunction{polychaos\_getvariance ( pc )} \\
- \scifunction{polychaos\_getmean ( pc )} \\
+ \scifun{polychaos\_setsizetarget ( pc , np )} \\
+ \scifun{polychaos\_settarget ( pc , output ) } \\
+ \scifun{polychaos\_setinput ( pc , invalue )} \\
+ \scifun{polychaos\_setdimoutput ( pc , ny )} \\
+ \scifun{polychaos\_setdegree ( pc , no )} \\
+ \scifun{polychaos\_getvariance ( pc )} \\
+ \scifun{polychaos\_getmean ( pc )} \\
 \hline
 \textbf{Destructor}\\
- \scifunction{polychaos\_destroy (pc) } \\
+ \scifun{polychaos\_destroy (pc) } \\
 \hline
 \textbf{Static methods}\\
- \scifunction{tokenmatrix = polychaos\_tokens ()} \\
- \scifunction{nb = polychaos\_size () } \\
+ \scifun{tokenmatrix = polychaos\_tokens ()} \\
+ \scifun{nb = polychaos\_size () } \\
 \hline
 \end{tabular}
 \end{center}
-\caption{Outline of the methods of the \scifunction{polychaos} class}
+\caption{Outline of the methods of the \scifun{polychaos} class}
 \label{fig-polychaos-methodsoutline}
 \end{figure}
 
@@ -71,34 +71,34 @@ available and most of them will not be presented here.
 \begin{tabular}{|l|}
 \hline
 \textbf{Methods}\\
- \scifunction{output = polychaos\_gettarget ( pc )} \\
- \scifunction{np = polychaos\_getsizetarget ( pc )} \\
- \scifunction{polychaos\_getsample ( pc , k , ovar )} \\
- \scifunction{polychaos\_getquantile ( pc , k )} \\
- \scifunction{polychaos\_getsample ( pc )} \\
- \scifunction{polychaos\_getquantile ( pc , alpha )} \\
- \scifunction{polychaos\_getoutput ( pc )} \\
- \scifunction{polychaos\_getmultind ( pc )} \\
- \scifunction{polychaos\_getlog ( pc )} \\
- \scifunction{polychaos\_getinvquantile ( pc , threshold )} \\
- \scifunction{polychaos\_getindextotal ( pc )} \\
- \scifunction{polychaos\_getindexfirst ( pc )} \\
- \scifunction{ny = polychaos\_getdimoutput ( pc )} \\
- \scifunction{nx = polychaos\_getdiminput ( pc )} \\
- \scifunction{p = polychaos\_getdimexp ( pc )} \\
- \scifunction{no = polychaos\_getdegree ( pc )} \\
- \scifunction{polychaos\_getcovariance ( pc )} \\
- \scifunction{polychaos\_getcorrelation ( pc )} \\
- \scifunction{polychaos\_getanova ( pc )} \\
- \scifunction{polychaos\_generatecode ( pc , filename , funname )} \\
- \scifunction{polychaos\_computeoutput ( pc )} \\
- \scifunction{polychaos\_computeexp ( pc , srv , method )} \\
- \scifunction{polychaos\_computeexp ( pc , pc2 , invalue , varopt )} \\
- \scifunction{polychaos\_buildsample ( pc , type , np , order )} \\
+ \scifun{output = polychaos\_gettarget ( pc )} \\
+ \scifun{np = polychaos\_getsizetarget ( pc )} \\
+ \scifun{polychaos\_getsample ( pc , k , ovar )} \\
+ \scifun{polychaos\_getquantile ( pc , k )} \\
+ \scifun{polychaos\_getsample ( pc )} \\
+ \scifun{polychaos\_getquantile ( pc , alpha )} \\
+ \scifun{polychaos\_getoutput ( pc )} \\
+ \scifun{polychaos\_getmultind ( pc )} \\
+ \scifun{polychaos\_getlog ( pc )} \\
+ \scifun{polychaos\_getinvquantile ( pc , threshold )} \\
+ \scifun{polychaos\_getindextotal ( pc )} \\
+ \scifun{polychaos\_getindexfirst ( pc )} \\
+ \scifun{ny = polychaos\_getdimoutput ( pc )} \\
+ \scifun{nx = polychaos\_getdiminput ( pc )} \\
+ \scifun{p = polychaos\_getdimexp ( pc )} \\
+ \scifun{no = polychaos\_getdegree ( pc )} \\
+ \scifun{polychaos\_getcovariance ( pc )} \\
+ \scifun{polychaos\_getcorrelation ( pc )} \\
+ \scifun{polychaos\_getanova ( pc )} \\
+ \scifun{polychaos\_generatecode ( pc , filename , funname )} \\
+ \scifun{polychaos\_computeoutput ( pc )} \\
+ \scifun{polychaos\_computeexp ( pc , srv , method )} \\
+ \scifun{polychaos\_computeexp ( pc , pc2 , invalue , varopt )} \\
+ \scifun{polychaos\_buildsample ( pc , type , np , order )} \\
 \hline
 \end{tabular}
 \end{center}
-\caption{More methods from the \scifunction{polychaos} class}
+\caption{More methods from the \scifun{polychaos} class}
 \label{fig-polychaos-methodsoutline2}
 \end{figure}
 
@@ -109,7 +109,7 @@ can be found in the section \ref{section-nisp-oo-system}.
 \section{Examples}
 
 In this section, we present to examples of use of the 
-\scifunction{polychaos} class.
+\scifun{polychaos} class.
 
 \subsection{Product of two random variables}
 
@@ -120,7 +120,7 @@ This script is based on the NISP methodology, which has been presented in
 the Introduction chapter. We will use the figure \ref{NISP-methodology} as 
 a framework and will follow the steps in order.
 
-In the following Scilab script, we define the function \scifunction{Example}
+In the following Scilab script, we define the function \scifun{Example}
 which takes a vector of size 2 as input and returns a scalar as output.
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -131,7 +131,7 @@ endfunction
 
 We now create a collection of two stochastic (normalized) random
 variables. Since the random variables are normalized, we use the 
-default parameters of the \scifunction{randvar\_new} function.
+default parameters of the \scifun{randvar\_new} function.
 The normalized collection is stored in the variable \scivar{srvx}.
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -172,7 +172,7 @@ setrandvar_buildsample ( srvu , srvx );
 The next steps will be to create the polynomial and actually perform the DOE.
 But before doing this, we can take a look at the DOE associated 
 with the stochastic and uncertain collection of random variables. 
-We can use the \scifunction{setrandvar\_getsample} twice and get 
+We can use the \scifun{setrandvar\_getsample} twice and get 
 the following output.
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -207,14 +207,14 @@ The stochastic (normalized) \scivar{srvx} DOE has been created first,
 then the \scivar{srvu} has been deduced from \scivar{srvx} based on random variable 
 transformations.
 
-We now use the \scifunction{polychaos\_new} function and 
+We now use the \scifun{polychaos\_new} function and 
 create a new polynomial \scivar{pc}. The number of input variables corresponds to the 
 number of variables in the stochastic collection \scivar{srvx}, that is 2,
 and the number of output variables is given as the input argument 
 \scivar{ny}. In this particular case, the number of experiments to 
 perform is equal to \scivar{np=9}, as returned by the 
-\scifunction{setrandvar\_getsize} function. This parameter is passed to the 
-polynomial \scivar{pc} with the \scifunction{polychaos\_setsizetarget} 
+\scifun{setrandvar\_getsize} function. This parameter is passed to the 
+polynomial \scivar{pc} with the \scifun{polychaos\_setsizetarget} 
 function.
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -229,10 +229,10 @@ We perform this loop in the Scilab language and make a loop over the
 index \scivar{k}, which represents the index of the current experiment,
 while \scivar{np} is the total number of experiments to perform. 
 For each loop, we get the input from the uncertain collection \scivar{srvu}
-with the \scifunction{setrandvar\_getsample} function, 
-pass it to the \scifunction{Exemple} function, get back the 
+with the \scifun{setrandvar\_getsample} function, 
+pass it to the \scifun{Exemple} function, get back the 
 output which is then transferred to the polynomial \scivar{pc}
-by the \scifunction{polychaos\_settarget} function.
+by the \scifun{polychaos\_settarget} function.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 for k=1:np
@@ -259,7 +259,7 @@ Experiment #9, input =[1.8660254 2.3309475],	 output = 4.349607
 
 We can compute the polynomial expansion based on numerical integration
 so that the coefficients of the polynomial are determined.
-This is done with the \scifunction{polychaos\_computeexp} function,
+This is done with the \scifun{polychaos\_computeexp} function,
 which stands for "compute the expansion".
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -268,8 +268,8 @@ polychaos_computeexp(pc,srvx,"Integration");
 \end{lstlisting}
 
 Everything is now ready for the sensitivity analysis.
-Indeed, the \scifunction{polychaos\_getmean} returns the mean
-while the \scifunction{polychaos\_getvariance} returns the variance.
+Indeed, the \scifun{polychaos\_getmean} returns the mean
+while the \scifun{polychaos\_getvariance} returns the variance.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 average = polychaos_getmean(pc);
@@ -314,7 +314,7 @@ setrandvar_destroy(srvx);
 
 In this section, we present the Ishigami test case.
 
-The function \scifunction{Exemple} is the model that we consider 
+The function \scifun{Exemple} is the model that we consider 
 in this numerical experiment. This function takes a vector of size 
 3 in input and returns a scalar output.
 \lstset{language=scilabscript}
@@ -344,8 +344,8 @@ setrandvar_addrandvar ( srvu, rvu3);
 \end{lstlisting}
 
 The collection of stochastic variables is created with the 
-function \scifunction{setrandvar\_new}. The calling sequence 
-\scifunction{srvx = setrandvar\_new( nx )} allows to create 
+function \scifun{setrandvar\_new}. The calling sequence 
+\scifun{srvx = setrandvar\_new( nx )} allows to create 
 a collection of \scivar{nx=3} random variables uniform in the interval
 $[0,1]$. Then we create a Petras DOE for the stochastic collection
 \scivar{srvx} and transform it into a DOE for the uncertain parameters 
@@ -359,7 +359,7 @@ setrandvar_buildsample(srvx,"Petras",degre);
 setrandvar_buildsample( srvu , srvx );
 \end{lstlisting}
 
-We use the \scifunction{polychaos\_new} function and create the 
+We use the \scifun{polychaos\_new} function and create the 
 new polynomial \scivar{pc} with 3 inputs and 1 output.
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -422,8 +422,8 @@ Indice de sensibilite Totale
 
 We now focus on the variance generated by the variables \#1 and 
 \#3. We set the group to the empty group with the 
-\scifunction{polychaos\_setgroupempty} function and 
-add variables with the \scifunction{polychaos\_setgroupaddvar} function.
+\scifun{polychaos\_setgroupempty} function and 
+add variables with the \scifun{polychaos\_setgroupaddvar} function.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 groupe = [1 3];
@@ -440,7 +440,7 @@ Part de la variance d'un groupe de variables
     Groupe X1 et X2 =0.557674
 \end{lstlisting}
 
-The function \scifunction{polychaos\_getanova} prints the 
+The function \scifun{polychaos\_getanova} prints the 
 functionnal decomposition of the normalized variance.
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -460,11 +460,11 @@ The previous script produces the following output.
 
 We can compute the density function associated with the output 
 variable of the function. In order to compute it, we use the 
-\scifunction{polychaos\_buildsample} function and create a Latin
+\scifun{polychaos\_buildsample} function and create a Latin
 Hypercube Sampling with 10000 experiments. The 
-\scifunction{polychaos\_getsample} function allows to quiery the 
+\scifun{polychaos\_getsample} function allows to quiery the 
 polynomial and get the outputs.
-We plot it with the \scifunction{histplot} Scilab graphic function, 
+We plot it with the \scifun{histplot} Scilab graphic function, 
 which produces the figure \ref{fig-polychaos-ishigami-output}.
 \lstset{language=scilabscript}
 \begin{lstlisting}

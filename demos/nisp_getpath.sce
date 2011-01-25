@@ -7,7 +7,7 @@ mode(1)
 // Demo of nisp_getpath.sci
 //
 
-path = nisp_getpath ( )
+path = nisp_getpath (  )
 // See the provided documents in the doc directory.
 ls(fullfile(path,"doc"))
 halt()   // Press return to continue

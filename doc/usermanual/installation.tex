@@ -60,17 +60,17 @@ source code, without having a compiler installed in the system.
 
 Installing the Scilab-NISP toolbox from ATOMS requires the following steps:
 \begin{itemize}
-\item \scifunction{atomsList()}: prints the list of current toolboxes,
-\item \scifunction{atomsShow()}: prints informations about a toolbox,
-\item \scifunction{atomsInstall()}: installs a toolbox on the system,
-\item \scifunction{atomsLoad()}: loads a toolbox.
+\item \scifun{atomsList()}: prints the list of current toolboxes,
+\item \scifun{atomsShow()}: prints informations about a toolbox,
+\item \scifun{atomsInstall()}: installs a toolbox on the system,
+\item \scifun{atomsLoad()}: loads a toolbox.
 \end{itemize}
 Once installed and loaded, the toolbox will be available on the system
 from session to session, so that there is no need to load the 
 toolbox again: it will be available right from the start of the 
 session.
 
-In the following Scilab session, we use the \scifunction{atomsList()}
+In the following Scilab session, we use the \scifun{atomsList()}
 function to print the list of all ATOMS toolboxes.
 
 \lstset{language=scilabsession}
@@ -86,7 +86,7 @@ sndfile_toolbox - Read & write sound files
        stixbox - Statistics toolbox for Scilab 5.2
 \end{lstlisting}
 
-In the following Scilab session, we use the \scifunction{atomsShow()}
+In the following Scilab session, we use the \scifun{atomsShow()}
 function to print the details about the NISP toolbox.
 
 \lstset{language=scilabsession}
@@ -118,7 +118,7 @@ Scilab Version : >= 5.2.0
                 Use cases are presented in the demos directory.
 \end{lstlisting}
 
-In the following Scilab session, we use the \scifunction{atomsInstall()}
+In the following Scilab session, we use the \scifun{atomsInstall()}
 function to download and install the binary version of the toolbox 
 corresponding to the current operating system. 
 \lstset{language=scilabsession}
@@ -127,9 +127,9 @@ corresponding to the current operating system.
 ans  =
 !NISP  2.1  allusers  D:\Programs\SC3623~1\contrib\NISP\2.1  I  !
 \end{lstlisting}
-The \scivar{"allusers"} option of the \scifunction{atomsInstall} function can be 
+The \scivar{"allusers"} option of the \scifun{atomsInstall} function can be 
 used to install the toolbox for all the users of this computer.
-We finally load the toolbox with the \scifunction{atomsLoad()} function.
+We finally load the toolbox with the \scifun{atomsLoad()} function.
 \lstset{language=scilabsession}
 \begin{lstlisting}
 -->atomsLoad("NISP")

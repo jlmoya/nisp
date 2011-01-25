@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>nisp_getpath</refname><refpurpose>Prints the path to the current module.</refpurpose>
+    <refname>nisp_getpath</refname><refpurpose>Returns the path to the current module.</refpurpose>
   </refnamediv>
 
 
@@ -24,24 +24,23 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   path = nisp_getpath ( )
+   path = nisp_getpath (  )
    
    </synopsis>
 </refsynopsisdiv>
 
 <refsection>
-   <title>Description</title>
-   <para>
-This function allows to get the path to the current module.
-   </para>
-   <para>
-</para>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>path :</term>
+      <listitem><para> a 1-by-1 matrix of strings, the path to the current module.</para></listitem></varlistentry>
+   </variablelist>
 </refsection>
 
 <refsection>
    <title>Examples</title>
    <programlisting role="example"><![CDATA[
-path = nisp_getpath ( )
+path = nisp_getpath (  )
 // See the provided documents in the doc directory.
 ls(fullfile(path,"doc"))
 
@@ -51,7 +50,7 @@ ls(fullfile(path,"doc"))
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2010 - INRIA - Michael Baudin</member>
+   <member>2011 - INRIA - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>

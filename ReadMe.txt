@@ -1,7 +1,7 @@
 Non Intrusive Spectral Projection Toolbox
-v2.2 - September 2009
 
 Purpose
+=======
 
 This toolbox allows to approximate a given model,
 which is associated with input random variables.
@@ -26,6 +26,11 @@ The internal design of the system is based on the following components :
    retrieved.
 The current toolbox provides an object-oriented approach of the C++ NISP library.
 
+This module depends on the apifun module.
+
+Features
+========
+
 The following list presents the features provided by the NISP toolbox :
  * Manage various types of random variables : uniform, normal, exponential, log-normal,
  * Generate random numbers from a given random variable,
@@ -39,7 +44,7 @@ OPUS project :
 
 http://opus-project.fr/
 
-within the workpackage 2.1.1 "Construction de méta-modèles".
+within the workpackage 2.1.1 "Construction de mÃ©ta-modÃ¨les".
 This project has received funding by Agence Nationale de la recherche :
 
 http://www.agence-nationale-recherche.fr/
@@ -48,10 +53,24 @@ See in the help provided in the help/en_US directory of the
 toolbox for more information about its use.
 Use cases are presented in the demos directory.
 
-Author
+Authors
+=======
 
-Jean-Marc Martinez - CEA
-Michael Baudin - Digiteo
+ * Jean-Marc Martinez - CEA
+ * Michael Baudin - Digiteo
+
+Forge
+-----
+
+http://forge.scilab.org/index.php/p/nisp/
+
+ATOMS
+-----
+
+http://atoms.scilab.org/toolboxes/NISP
+
+TODO
+====
 
 TODO list
  * fix settarget , gettarget for the size of output
@@ -72,4 +91,16 @@ TODO list
   void GetQuantile(double alpha, double * quantile );
   void GetQuantileWilks(double alpha, double beta, double * quantile );
   void GetInvQuantile(double seuil, double * quantile);
+
+Acknowledgements
+----------------
+
+ * Paul Beaucaire
+
+Licence
+-------
+
+This toolbox is released under the terms of the GNU Lesser General Public License license :
+
+http://www.gnu.org/copyleft/lesser.html
 

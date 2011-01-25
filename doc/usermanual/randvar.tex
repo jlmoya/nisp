@@ -4,16 +4,25 @@
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
-\chapter{The \scifunction{randvar} class}
+\chapter{The \scifun{randvar} class}
 
-In this section, we present the "randvar" class, which allows 
+In this section, we present the \scifun{randvar} class, which allows 
 to define a random variable, and to generate random numbers from a 
 given distribution function.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{The distribution functions}
 
+In this section, we present the distribution functions provided by the 
+\scifun{randvar} class. 
+We especially present the Log-normal distribution function.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Overview}
+
 The table \ref{fig-randvar-distributionsfunctions} gives the list of 
-distribution functions which are available with the "randvar" class \cite{pelat2006}.
+distribution functions which are available with the \scifun{randvar} class \cite{pelat2006}.
 
 \begin{figure}
 \begin{center}
@@ -47,36 +56,16 @@ $ & $\frac{b-a}{\ln(b)-\ln(a)}$ & $\frac{1}{2} \frac{b^2-a^2}{\ln(b)-\ln(a)} - E
 \end{tabular}
 \end{footnotesize}
 \end{center}
-\caption{Distributions functions of the "randvar" class. -- The expected value is denoted by $E(X)$ and the 
+\caption{Distributions functions of the \scifun{randvar} class. -- The expected value is denoted by $E(X)$ and the 
 variance is denoted by $V(X)$.}
 \label{fig-randvar-distributionsfunctions}
 \end{figure}
 
-For the "LogNormale" law, the distribution function is usually defined by the 
-expected value $\mu$ and the standard deviation $\sigma$ of the underlying Normal random variable.
-But, when we create a LogNormale \scifunction{randvar}, the parameters to pass to the 
-constructor are the expected value of the LogNormal random variable $E(X)$ and 
-the standard deviation of the underlying Normale random variable $\sigma$. 
-The expected value and the variance of the Log Normal law are given by 
-\begin{eqnarray}
-E(X) &=& \exp\left(\mu + \frac{1}{2} \sigma^2\right)\\
-V(X) &=& \left(\exp(\sigma^2) - 1\right)\exp\left(2\mu + \sigma^2\right).
-\end{eqnarray}
-It is possible to invert these formulas, in the situation where the 
-given parameters are the expected value and the variance of the Log Normal random variable.
-We can invert completely the previous equations and get
-\begin{eqnarray}
-\mu &=& \ln(E(X)) - \frac{1}{2} \ln \left( 1 + \frac{V(X)}{E(X)^2} \right)\\
-\sigma^2 &=& \ln \left( 1 + \frac{V(X)}{E(X)^2}\right).
-\end{eqnarray}
-In particular, the expected value $\mu$ of with the Normal random variable satisfies the equation 
-\begin{eqnarray}
-\mu = \ln(E(X)) - \sigma^2.
-\end{eqnarray}
-
+Each distribution functions have zero, one or two parameters.
 One random variable can be specified by giving explicitely 
-its parameters or by using default parameters. The parameters for 
-all distribution function are presented in figure \ref{fig-randvar-distributionsdefault}, 
+its parameters or by using default parameters. 
+The parameters for all distribution function are presented in the 
+figure \ref{fig-randvar-distributionsdefault}, 
 which also presents the conditions which must be satisfied by 
 the parameters.
 
@@ -102,14 +91,43 @@ Name & Parameter \#1 : $a$ & Parameter \#2 : $b$ & Conditions\\
 \label{fig-randvar-distributionsdefault}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Parameters of the Log-normal distribution}
+
+For the "LogNormale" law, the distribution function is usually defined by the 
+expected value $\mu$ and the standard deviation $\sigma$ of the underlying Normal random variable.
+But, when we create a LogNormale \scifun{randvar}, the parameters to pass to the 
+constructor are the expected value of the LogNormal random variable $E(X)$ and 
+the standard deviation of the underlying Normale random variable $\sigma$. 
+The expected value and the variance of the Log Normal law are given by 
+\begin{eqnarray}
+E(X) &=& \exp\left(\mu + \frac{1}{2} \sigma^2\right)\\
+V(X) &=& \left(\exp(\sigma^2) - 1\right)\exp\left(2\mu + \sigma^2\right).
+\end{eqnarray}
+It is possible to invert these formulas, in the situation where the 
+given parameters are the expected value and the variance of the Log Normal random variable.
+We can invert completely the previous equations and get
+\begin{eqnarray}
+\mu &=& \ln(E(X)) - \frac{1}{2} \ln \left( 1 + \frac{V(X)}{E(X)^2} \right)\\
+\sigma^2 &=& \ln \left( 1 + \frac{V(X)}{E(X)^2}\right).
+\end{eqnarray}
+In particular, the expected value $\mu$ of with the Normal random variable satisfies the equation 
+\begin{eqnarray}
+\mu = \ln(E(X)) - \sigma^2.
+\end{eqnarray}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Methods}
 
 In this section, we give an overview of the methods which are available in
-the "randvar" class. 
+the \scifun{randvar} class. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Overview}
 
-The figure \ref{fig-randvar-methodsoutline} presents the methods available in the \scifunction{randvar} class.
+The figure \ref{fig-randvar-methodsoutline} presents the methods available in the \scifun{randvar} class.
 The inline help contains the detailed calling sequence for each function and will 
 not be repeated here.
 
@@ -118,24 +136,26 @@ not be repeated here.
 \begin{tabular}{|l|}
 \hline
 \textbf{Constructors}\\
-\scifunction{rv = randvar\_new ( type [, options])} \\
+\scifun{rv = randvar\_new ( type [, options])} \\
 \hline
 \textbf{Methods}\\
-\scifunction{value = randvar\_getvalue ( rv [, options] )} \\
-\scifunction{randvar\_getlog ( rv )} \\
+\scifun{value = randvar\_getvalue ( rv [, options] )} \\
+\scifun{randvar\_getlog ( rv )} \\
 \hline
 \textbf{Destructor}\\
-\scifunction{randvar\_destroy ( rv )} \\
+\scifun{randvar\_destroy ( rv )} \\
 \hline
 \textbf{Static methods}\\
-\scifunction{rvlist = randvar\_tokens ()} \\
-\scifunction{nbrv = randvar\_size ()} \\
+\scifun{rvlist = randvar\_tokens ()} \\
+\scifun{nbrv = randvar\_size ()} \\
 \hline
 \end{tabular}
 \end{center}
-\caption{Outline of the methods of the \scifunction{randvar} class.}
+\caption{Outline of the methods of the \scifun{randvar} class.}
 \label{fig-randvar-methodsoutline}
 \end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{The Oriented-Object system}
 \label{section-nisp-oo-system}
@@ -145,20 +165,20 @@ emulate an oriented-object programming with Scilab. We also
 present the naming convention we used to create the names 
 of the functions.
 
-The \scifunction{randvar} class provides the following functions.
+The \scifun{randvar} class provides the following functions.
 \begin{itemize}
-\item The constructor function \scifunction{randvar\_new} allows to create 
+\item The constructor function \scifun{randvar\_new} allows to create 
 a new random variable and returns a \emph{token} \scivar{rv}.
-\item The method \scifunction{randvar\_getvalue} takes the token \scivar{rv}
+\item The method \scifun{randvar\_getvalue} takes the token \scivar{rv}
 as its first argument. In fact, all methods takes as their first argument the 
 object on which they apply.
-\item The destructor \scifunction{randvar\_destroy} allows to delete 
+\item The destructor \scifun{randvar\_destroy} allows to delete 
 the current object from the memory of the library.
-\item The static methods \scifunction{randvar\_tokens} and 
-\scifunction{randvar\_size} allows to quiery the current object
-which are in use. More specifically, the \scifunction{randvar\_size}
+\item The static methods \scifun{randvar\_tokens} and 
+\scifun{randvar\_size} allows to quiery the current object
+which are in use. More specifically, the \scifun{randvar\_size}
 function returns the number of current randvar objects and the 
-\scifunction{randvar\_tokens} returns the list of current randvar
+\scifun{randvar\_tokens} returns the list of current randvar
 objects.
 \end{itemize}
 
@@ -167,8 +187,8 @@ with practical uses of the toolbox.
 
 Assume that we start Scilab and that the toolbox is automatically
 loaded. At startup, there are no objects, so that the 
-\scifunction{randvar\_size} function returns 0 and the 
-\scifunction{randvar\_tokens} function returns an empty matrix.
+\scifun{randvar\_size} function returns 0 and the 
+\scifun{randvar\_tokens} function returns an empty matrix.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 -->nb = randvar_size()
@@ -212,7 +232,7 @@ containing regular double precision floating point numbers.
 
 We assume that we have now made our job with the random variables, so that it 
 is time to destroy the random variables. We call the 
-\scifunction{randvar\_destroy} functions, which destroys the variables.
+\scifun{randvar\_destroy} functions, which destroys the variables.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 -->randvar_destroy(vu1);
@@ -232,9 +252,11 @@ memory space.
 \end{lstlisting}
 
 Scilab is a wonderful tool to experiment algorithms
-and make simulations. It happens sometimes that we are 
+and make simulations. 
+It happens sometimes that we are 
 managing many variables at the same time and it may happen
-that, at some point, we are lost. The static methods provides 
+that, at some point, we are lost. 
+The static methods provides 
 tools to be able to recover from such a situation 
 without closing our Scilab session.
 
@@ -248,10 +270,10 @@ In the following session, we create two random variables.
  vu2  =
     4.  
 \end{lstlisting}
-For some reason, assume that we have lost the token 
+Assume now that we have lost the token 
 associated with the variable \scivar{vu2}.
-We can easily simulate this situation by using the 
-\scifunction{clear}, which destroys a variable from
+We can easily simulate this situation, by using the 
+\scifun{clear}, which destroys a variable from
 Scilab's memory space.
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -263,7 +285,7 @@ Undefined variable: vu2
 It is now impossible to generate values from the variable \scivar{vu2}.
 Moreover, it may be difficult to know exactly what went wrong 
 and what exact variable is lost.
-At any time, we can use the \scifunction{randvar\_tokens} function
+At any time, we can use the \scifun{randvar\_tokens} function
 in order to get the list of current variables. Deleting these variables 
 allows to clean the memory space properly, without memory loss.
 \lstset{language=scilabscript}
@@ -282,30 +304,34 @@ allows to clean the memory space properly, without memory loss.
      []
 \end{lstlisting}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Examples}
 
 In this section, we present to examples of use of the 
-\scifunction{randvar} class. The first example presents the simulation
+\scifun{randvar} class. The first example presents the simulation
 of a Normal random variable and the generation of 1000 random variables.
 The second example presents the transformation of a Uniform outcome 
 into a LogUniform outcome.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{A sample session}
 
 We present a sample Scilab session, where the 
-"randvar" class is used to generate samples from the Normale law.
+\scifun{randvar} class is used to generate samples from the Normale law.
 
 In the following Scilab session, we create a Normale random variable
-and compute samples from this law. The \scifunction{nisp\_initseed}
+and compute samples from this law. The \scifun{nisp\_initseed}
 function is used to initialize the seed for the uniform random variable 
-generator. Then we use the \scifunction{randvar\_new} function to create 
+generator. Then we use the \scifun{randvar\_new} function to create 
 a new random variable from the Normale law with mean 1. and standard 
 deviation 0.5. The main loop allows to compute 1000 samples 
-from this law, based on calls to the \scifunction{randvar\_getvalue} 
-function. Once the samples are computed, we use the Scilab function \scifunction{mean}
+from this law, based on calls to the \scifun{randvar\_getvalue} 
+function. Once the samples are computed, we use the Scilab function \scifun{mean}
 to check that the mean is close to 1 (which is the expected value of the 
 Normale law, when the number of samples is infinite). 
-Finally, we use the \scifunction{randvar\_destroy} function
+Finally, we use the \scifun{randvar\_destroy} function
 to destroy our random variable.
 
 \lstset{language=scilabscript}
@@ -322,11 +348,13 @@ computed = variance (values); // Expectation of the variance : 0.5^2
 randvar_destroy(rv);
 \end{lstlisting}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{Variable transformations}
 
 In this section, we present the transformation of uniform random variables 
 into other types of variables. 
-The transformations which are available in the "randvar" class are 
+The transformations which are available in the \scifun{randvar} class are 
 presented in figure \ref{fig-randvar-transformationsavail}.
 We begin the analysis by a presentation of the theory required to perform
 transformations. Then we present some of the many the transformations which are provided by the 
@@ -397,12 +425,12 @@ library.
 \hline
 \end{tabular}
 \end{center}
-\caption{Variable transformations available in the \scifunction{randvar} class.}
+\caption{Variable transformations available in the \scifun{randvar} class.}
 \label{fig-randvar-transformationsavail}
 \end{figure}
 
 We now present some additionnal details for the function
-\scifunction{randvar\_getvalue ( rv , rv2 , value2 )}. 
+\scifun{randvar\_getvalue ( rv , rv2 , value2 )}. 
 This method allows to transform a random variable sample 
 from one law to another.
 The statement 
@@ -421,7 +449,7 @@ Then we create a second random variable \scivar{rv2} from
 a Uniforme law and parameters $a=2$, $b=3$.
 The main loop is based on the transformation of a sample computed 
 from \scivar{rv2} into a sample from \scivar{rv}.
-The \scifunction{mean} allows to check that the transformed 
+The \scifun{mean} allows to check that the transformed 
 samples have an mean value which corresponds to the random 
 variable \scivar{rv}.
 
@@ -450,6 +478,8 @@ The transformation depends on the \emph{mother} random variable
 Specific transformations are provided for all many combinations
 of the two distribution functions.
 These transformations will be analysed in the next sections.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Uniform random number generation}
 

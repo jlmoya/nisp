@@ -1,5 +1,4 @@
-// Copyright (C) 2009 - INRIA - Michael Baudin
-// Copyright (C) 2010 - INRIA - Michael Baudin
+// Copyright (C) 2009 - 2011 - INRIA - Michael Baudin
 
 //
 // NISP.start --
@@ -56,22 +55,16 @@ function root_tlbx = loadnisplib ()
     mprintf("\tType ""help nisp_overview"" for quick start.\n");
 
     // =============================================================================
-    // Create a function which returns the path to the module
-
-    longpath = getlongpathname(root_tlbx)
-    deff("path=nisp_getpath()","path="""+longpath+"""");
-    
-    // =============================================================================
     // Create variables at level #0
     
-    [nisplib,nisp_getpath] = resume(nisplib,nisp_getpath)
+    nisplib = resume(nisplib)
 
 endfunction
 
 mprintf("Start NISP\n");
 
 if ( isdef("nisplib") ) then
-    warning("	Library is already loaded (""clear libnisp;"" to unload.)");
+    warning("	Library is already loaded (""ulink(); clear libnisp;"" to unload.)");
     return;
 end
 

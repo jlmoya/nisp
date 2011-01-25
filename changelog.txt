@@ -15,6 +15,8 @@ NISP (not released yet)
     * Updated building system.
     * Added non-regression test for ticket #210 : The computeoutput / getoutput functions do not work.
     * Updated formatting of the LaTeX sources of the manual (added licence headers).
+    * Moved nisp_getpath to a regular macro.
+    * Restructured the manual.
 
 ------------------------------------------------------------------------
 NISP (2.1)

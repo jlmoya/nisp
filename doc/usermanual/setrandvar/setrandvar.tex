@@ -5,15 +5,15 @@
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
-\chapter{The \scifunction{setrandvar} class}
+\chapter{The \scifun{setrandvar} class}
 
-In this chapter, we presen the \scifunction{setrandvar} class.
+In this chapter, we presen the \scifun{setrandvar} class.
 The first section gives a brief outline of the features of this 
 class and the second section present several examples.
 
 \section{Introduction}
 
-The \scifunction{setrandvar} class allows to manage a collection 
+The \scifun{setrandvar} class allows to manage a collection 
 of random variables and to build a Design Of Experiments (DOE).
 Several types of DOE are provided:
 \begin{itemize}
@@ -28,7 +28,7 @@ have to perform loops to manage the complete DOE. Hence, good performances
 can be observed, even if the language still is interpreted.
 
 The figure \ref{fig-setrandvar-methodsoutline} presents the methods available 
-in the \scifunction{setrandvar} class.
+in the \scifun{setrandvar} class.
 A complete description of the input and output arguments of each function is available 
 in the inline help and will not be repeated here.
 
@@ -37,38 +37,38 @@ in the inline help and will not be repeated here.
 \begin{tabular}{|l|}
 \hline
 \textbf{Constructors}\\
-\scifunction{srv = setrandvar\_new ( )} \\
-\scifunction{srv = setrandvar\_new ( n )} \\
-\scifunction{srv = setrandvar\_new ( file )} \\
+\scifun{srv = setrandvar\_new ( )} \\
+\scifun{srv = setrandvar\_new ( n )} \\
+\scifun{srv = setrandvar\_new ( file )} \\
 \hline
 \textbf{Methods}\\
-\scifunction{setrandvar\_setsample ( srv , name , np )} \\
-\scifunction{setrandvar\_setsample ( srv , k , i , value )} \\
-\scifunction{setrandvar\_setsample ( srv , k , value )} \\
-\scifunction{setrandvar\_setsample ( srv , value )} \\
-\scifunction{setrandvar\_save ( srv , file )} \\
-\scifunction{np = setrandvar\_getsize ( srv )} \\
-\scifunction{sample = setrandvar\_getsample ( srv , k , i )} \\
-\scifunction{sample = setrandvar\_getsample ( srv , k )} \\
-\scifunction{sample = setrandvar\_getsample ( srv )} \\
-\scifunction{setrandvar\_getlog ( srv )} \\
-\scifunction{nx = setrandvar\_getdimension ( srv )} \\
-\scifunction{setrandvar\_freememory ( srv )} \\
-\scifunction{setrandvar\_buildsample ( srv , srv2 )} \\
-\scifunction{setrandvar\_buildsample ( srv , name , np )} \\
-\scifunction{setrandvar\_buildsample ( srv , name , np , ne )} \\
-\scifunction{setrandvar\_addrandvar ( srv , rv )} \\
+\scifun{setrandvar\_setsample ( srv , name , np )} \\
+\scifun{setrandvar\_setsample ( srv , k , i , value )} \\
+\scifun{setrandvar\_setsample ( srv , k , value )} \\
+\scifun{setrandvar\_setsample ( srv , value )} \\
+\scifun{setrandvar\_save ( srv , file )} \\
+\scifun{np = setrandvar\_getsize ( srv )} \\
+\scifun{sample = setrandvar\_getsample ( srv , k , i )} \\
+\scifun{sample = setrandvar\_getsample ( srv , k )} \\
+\scifun{sample = setrandvar\_getsample ( srv )} \\
+\scifun{setrandvar\_getlog ( srv )} \\
+\scifun{nx = setrandvar\_getdimension ( srv )} \\
+\scifun{setrandvar\_freememory ( srv )} \\
+\scifun{setrandvar\_buildsample ( srv , srv2 )} \\
+\scifun{setrandvar\_buildsample ( srv , name , np )} \\
+\scifun{setrandvar\_buildsample ( srv , name , np , ne )} \\
+\scifun{setrandvar\_addrandvar ( srv , rv )} \\
 \hline
 \textbf{Destructor}\\
-\scifunction{setrandvar\_destroy ( srv )} \\
+\scifun{setrandvar\_destroy ( srv )} \\
 \hline
 \textbf{Static methods}\\
-\scifunction{tokenmatrix = setrandvar\_tokens ()} \\
-\scifunction{nb = setrandvar\_size ()} \\
+\scifun{tokenmatrix = setrandvar\_tokens ()} \\
+\scifun{nb = setrandvar\_size ()} \\
 \hline
 \end{tabular}
 \end{center}
-\caption{Outline of the methods of the \scifunction{setrandvar} class}
+\caption{Outline of the methods of the \scifun{setrandvar} class}
 \label{fig-setrandvar-methodsoutline}
 \end{figure}
 
@@ -77,7 +77,7 @@ can be found in the section \ref{section-nisp-oo-system}.
 
 \section{Examples}
 
-In this section, we present examples of use of the \scifunction{setrandvar}
+In this section, we present examples of use of the \scifun{setrandvar}
 class. In the first example, we present a Scilab session where we create 
 a Latin Hypercube Sampling. In the second part, we present various 
 types of DOE which can be generated with this class.
@@ -89,7 +89,7 @@ In our example, the DOE is based on two random variables, the first
 being Normal with mean 1.0 and standard deviation 0.5 and the second being Uniform
 in the interval $[2,3]$.
 
-We begin by defining two random variables with the \scifunction{randvar\_new} function.
+We begin by defining two random variables with the \scifun{randvar\_new} function.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 vu1 = randvar_new("Normale",1.0,0.5);
@@ -97,7 +97,7 @@ vu2 = randvar_new("Uniforme",2.0,3.0);
 \end{lstlisting}
 
 Then, we create a collection of random variables with the 
-\scifunction{setrandvar\_new} function which creates here an empty 
+\scifun{setrandvar\_new} function which creates here an empty 
 collection of random variables. Then we add the two random 
 variables to the collection.
 \lstset{language=scilabscript}
@@ -116,7 +116,7 @@ setrandvar_buildsample ( srv , "Lhs" , 1000 );
 
 At this point, the DOE is stored in the memory space of the NISP 
 library, but we do not have a direct access to it.
-We now call the \scifunction{setrandvar\_getsample} function and 
+We now call the \scifun{setrandvar\_getsample} function and 
 store that DOE into the \scivar{sampling} matrix.
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -186,9 +186,9 @@ my_handle.children.title.text = "Variable #2 : Uniforme,2.0,3.0";
 \label{fig-setrandvar-lhs_2D_var2}
 \end{figure}
 
-We can use the \scifunction{mean} and \scifunction{variance} on each 
+We can use the \scifun{mean} and \scifun{variance} on each 
 random variable and check that the expected result is computed.
-We insist on the fact that the \scifunction{mean} and \scifunction{variance}
+We insist on the fact that the \scifun{mean} and \scifun{variance}
 functions are not provided by the NISP library: these are pre-defined 
 functions which are available in the Scilab library. That means
 that any Scilab function can be now used to process the data 
@@ -269,7 +269,7 @@ setrandvar_destroy(srv);
 \end{figure}
 
 It is easy to change the type of sampling by modifying the 
-second argument of the \scifunction{setrandvar\_buildsample} function.
+second argument of the \scifun{setrandvar\_buildsample} function.
 This way, we can create the Petras, Quadrature and Sobol sampling presented
 in figures \ref{fig-setrandvar-petras_2D}, \ref{fig-setrandvar-quadrature_2D} and 
 \ref{fig-setrandvar-sobol_2D}.
