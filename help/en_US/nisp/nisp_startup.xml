@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from nisp_startup.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_startup" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>nisp_startup</refname><refpurpose>Starts up the NISP toolbox.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   nisp_startup ( )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This function allows to connect Scilab to the NISP library.
+<itemizedlist>
+<listitem>
+<para>
+The function connects the standard output to the Scilab message system, so that the messages
+are printed in Scilab's console, instead of the terminal.
+</para>
+</listitem>
+<listitem>
+<para>
+The function connects the Nisp error function to Scilab's error function, so that error messages are
+generated when required.
+</para>
+</listitem>
+<listitem>
+<para>
+The function initializes to the seed of the random number
+generator, so that the behaviour of the toolbox can be reproduced.
+</para>
+</listitem>
+</itemizedlist>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+nisp_startup ( )
+nisp_shutdown ( )
+nisp_startup ( )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

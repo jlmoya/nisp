@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>nisp_initseed</refname><refpurpose>Sets the current verbose level.</refpurpose>
+    <refname>nisp_initseed</refname><refpurpose>Sets the seed of the uniform random number generator.</refpurpose>
   </refnamediv>
 
 

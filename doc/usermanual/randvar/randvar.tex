@@ -359,31 +359,61 @@ We present a sample Scilab session, where the
 \scifun{randvar} class is used to generate samples from the Normale law.
 
 In the following Scilab session, we create a Normale random variable
-and compute samples from this law. The \scifun{nisp\_initseed}
+and compute samples from this law. 
+The \scifun{nisp\_initseed}
 function is used to initialize the seed for the uniform random variable 
-generator. Then we use the \scifun{randvar\_new} function to create 
+generator. 
+Then we use the \scifun{randvar\_new} function to create 
 a new random variable from the Normale law with mean 1. and standard 
-deviation 0.5. The main loop allows to compute 1000 samples 
+deviation 0.5. 
+The main loop allows to compute 1000 samples 
 from this law, based on calls to the \scifun{randvar\_getvalue} 
-function. Once the samples are computed, we use the Scilab function \scifun{mean}
+function. 
+Once the samples are computed, we use the Scilab function \scifun{mean}
 to check that the mean is close to 1 (which is the expected value of the 
 Normale law, when the number of samples is infinite). 
 Finally, we use the \scifun{randvar\_destroy} function
 to destroy our random variable.
-
+Once done, we plot the empirical distribution function of this sample, 
+with 50 classes.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 nisp_initseed ( 0 );
-rv = randvar_new("Normale" , 1.0 , 0.5 );
+mu = 1.0;
+sigma = 0.5;
+rv = randvar_new("Normale" , mu , sigma);
 nbshots = 1000;
 values = zeros(nbshots);
 for i=1:nbshots
   values(i) = randvar_getvalue(rv);
 end
-computed = mean (values); // Expectation of the mean : 1.0
-computed = variance (values); // Expectation of the variance : 0.5^2
+mymean = mean (values);
+mysigma = st_deviation(values);
+myvariance = variance (values);
+mprintf("Mean is : %f (expected = %f)\n", mymean, mu);
+mprintf("Standard deviation is : %f (expected = %f)\n", mysigma, sigma);
+mprintf("Variance is : %f (expected = %f)\n", myvariance, sigma^2);
 randvar_destroy(rv);
+histplot(50,values)
+xtitle("Empirical normal probability distribution function","X","P(x)")
 \end{lstlisting}
+
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Mean is : 0.988194 (expected = 1.000000)
+Standard deviation is : 0.505186 (expected = 0.500000)
+Variance is : 0.255213 (expected = 0.250000)
+\end{lstlisting}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{randvar/demorandvar_normalpdf.png}
+\end{center}
+\caption{The empirical probability distribution function of a Normal random variable with 1000 samples.}
+\label{fig-randvar-demonormalpdf}
+\end{figure}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -480,7 +510,8 @@ of the random variable \scivar{rv} by transformation of \scivar{value2} from the
 of random variable \scivar{rv2}.
 
 In the following session, we transform a uniform random variable sample 
-into a LogUniform variable sample. We begin to create a random variable 
+into a LogUniform variable sample. 
+We begin to create a random variable 
 \scivar{rv} from a LogUniform law and parameters $a=10$, $b=20$. 
 Then we create a second random variable \scivar{rv2} from 
 a Uniforme law and parameters $a=2$, $b=3$.
