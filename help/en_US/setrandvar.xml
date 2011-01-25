@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
+ * Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 -->
 <refentry version="5.0-subset Scilab" xml:id="nisp_setrandvar" xml:lang="fr"
           xmlns="http://docbook.org/ns/docbook"
