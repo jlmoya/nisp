@@ -11,6 +11,7 @@ In this chapter, we presen the \scifun{setrandvar} class.
 The first section gives a brief outline of the features of this 
 class and the second section present several examples.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Introduction}
 
 The \scifun{setrandvar} class allows to manage a collection 
@@ -75,6 +76,8 @@ in the inline help and will not be repeated here.
 More informations about the Oriented Object system used in this toolbox
 can be found in the section \ref{section-nisp-oo-system}.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Examples}
 
 In this section, we present examples of use of the \scifun{setrandvar}
@@ -82,6 +85,216 @@ class. In the first example, we present a Scilab session where we create
 a Latin Hypercube Sampling. In the second part, we present various 
 types of DOE which can be generated with this class.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{A Monte-Carlo design with 2 variables}
+
+
+In the following example, we build a Monte-Carlo design of experiments, with 2 input random variables. 
+The first variable is associated with a Normal distribution function and the second variable is associated 
+with a Uniform distribution function. 
+The simulation is based on 1000 experiments.
+
+The function \scifun{nisp\_initseed} is used to set the value of the seed to zero, 
+so that the results can be reproduced. 
+The \scifun{setrandvar\_new} function is used to create a 
+new set of random variables. 
+Then we create two new random variables with the \scifun{randvar\_new} function. 
+These two variables are added to the set with the \scifun{setrandvar\_addrandvar} function. 
+The \scifun{setrandvar\_buildsample} allows to build the design of experiments, 
+which can be retrieved as matrix with the \scifun{setrandvar\_getsample} function. 
+The sampling matrix has \scivar{np} rows and 2 columns (one for each input variable).
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+nisp_initseed(0);
+rvu1 = randvar_new("Normale",1,3);
+rvu2 = randvar_new("Uniforme",2,3);
+//
+srvu = setrandvar_new();
+setrandvar_addrandvar ( srvu, rvu1);
+setrandvar_addrandvar ( srvu, rvu2);
+//
+np = 5000;
+setrandvar_buildsample(srvu, "MonteCarlo",np);
+sampling = setrandvar_getsample(srvu);
+// Check sampling of random variable #1
+mean(sampling(:,1)) // Expectation : 1
+// Check sampling of random variable #2
+mean(sampling(:,2)) // Expectation : 2.5
+//
+scf();
+histplot(50,sampling(:,1));
+xtitle("Empirical histogram of X1");
+scf();
+histplot(50,sampling(:,2));
+xtitle("Empirical histogram of X2");
+//
+// Clean-up
+setrandvar_destroy(srvu);
+randvar_destroy(rvu1);
+randvar_destroy(rvu2);
+\end{lstlisting}
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->mean(sampling(:,1)) // Expectation : 1
+ ans  =
+    1.0064346  
+-->mean(sampling(:,2)) // Expectation : 2.5
+ ans  =
+    2.5030984  
+\end{lstlisting}
+The prevous script also produces the figures \ref{fig-setrandvar-demoMC2var-x1} and 
+\ref{fig-setrandvar-demoMC2var-x2}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/demo_MonteCarlo2var-x1.pdf}
+\end{center}
+\caption{Monte-Carlo Sampling - Normal random variable.}
+\label{fig-setrandvar-demoMC2var-x1}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/demo_MonteCarlo2var-x2.pdf}
+\end{center}
+\caption{Monte-Carlo Sampling - Uniform random variable.}
+\label{fig-setrandvar-demoMC2var-x2}
+\end{figure}
+
+We may now want to add the exact distribution to these histograms and compare. 
+The Normal distribution function is not provided by Scilab, but is provided 
+by the Stixbox module. 
+Indeed, the \scifun{dnorm} function of the Stixbox module computes the 
+Normal probability distribution function. 
+In order to install this module, we can run the \scifun{atomsInstall} function, 
+as in the following script.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+atomsInstall("stixbox")
+\end{lstlisting}
+The following script compares the empirical and theoretical distributions. 
+\lstset{language=scilabscript}
+\begin{lstlisting}
+scf();
+histplot(50,sampling(:,1));
+xtitle("Empirical histogram of X1");
+x=linspace(-15,15,1000);
+y = dnorm(x,1,3);
+plot(x,y,"r-")
+legend(["Empirical","Exact"]);
+\end{lstlisting}
+
+The previous script produces the figure \ref{fig-setrandvar-demoMC2var-x1-compare}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/demo_MonteCarlo2var-x1-compare.pdf}
+\end{center}
+\caption{Monte-Carlo Sampling - Histogram and exact distribution functions for the first variable.}
+\label{fig-setrandvar-demoMC2var-x1-compare}
+\end{figure}
+
+The following script performs the same comparison for the second variable.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+scf();
+histplot(50,sampling(:,2));
+xtitle("Empirical histogram of X2");
+x=linspace(2,3,1000);
+y=ones(1000,1);
+plot(x,y,"r-");
+\end{lstlisting}
+
+The previous script produces the figure \ref{fig-setrandvar-demoMC2var-x2-compare}.
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/demo_MonteCarlo2var-x2-compare.pdf}
+\end{center}
+\caption{Monte-Carlo Sampling - Histogram and exact distribution functions for the second variable.}
+\label{fig-setrandvar-demoMC2var-x2-compare}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{A Monte-Carlo design with 2 variables}
+
+In this section, we create a Monte-Carlo design with 2 variables.
+
+We are going to use the exponential distribution function, which is not 
+defined in Scilab. 
+The following \scifun{exppdf} function computes the probability distribution 
+function of the exponential distribution function.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function p = exppdf ( x , lambda )
+  p = lambda.*exp(-lambda.*x)
+endfunction
+\end{lstlisting}
+
+The following script creates a Monte-Carlo sampling where 
+the first variable is Normal and the second variable is Exponential.
+Then we compare the empirical histogram and the exact distribution 
+function.
+We use the \scifun{dnorm} function defined in the Stixbox module.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+nisp_initseed ( 0 );
+rv1 = randvar_new("Normale",1.0,0.5);
+rv2 = randvar_new("Exponentielle",5.);
+// Définition d'un groupe de variables aléatoires
+srv = setrandvar_new ( );
+setrandvar_addrandvar ( srv , rv1 );
+setrandvar_addrandvar ( srv , rv2 );
+np = 1000;
+setrandvar_buildsample ( srv , "MonteCarlo" , np );
+//
+sampling = setrandvar_getsample ( srv );
+// Check sampling of random variable #1
+mean(sampling(:,1)), variance(sampling(:,1))
+// Check sampling of random variable #2
+min(sampling(:,2)), max(sampling(:,2))
+// Plot
+scf();
+histplot(40, sampling(:,1))
+x = linspace(-1,3,1000)';
+p = dnorm(x,1,0.5);
+plot(x,p,"r-")
+xtitle("Empirical histogram of X1","X","P(X)");
+legend(["Empirical","Exact"]);
+scf();
+histplot(40, sampling(:,2))
+x = linspace(0,2,1000)';
+p = exppdf ( x , 5 );
+plot(x,p,"r-")
+xtitle("Empirical histogram of X2","X","P(X)");
+legend(["Empirical","Exact"]);
+// Clean-up
+setrandvar_destroy(srv);
+randvar_destroy(rv1);
+randvar_destroy(rv2);
+\end{lstlisting}
+
+The previous script produces the figures \ref{fig-setrandvar-MonteCarlo2-x1} and 
+\ref{fig-setrandvar-MonteCarlo2-x2}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/demo_MonteCarlo2-x1-compare.pdf}
+\end{center}
+\caption{Monte-Carlo Sampling - Histogram and exact distribution functions for the first variable.}
+\label{fig-setrandvar-MonteCarlo2-x1}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{setrandvar/demo_MonteCarlo2-x2-compare.pdf}
+\end{center}
+\caption{Monte-Carlo Sampling - Histogram and exact distribution functions for the second variable.}
+\label{fig-setrandvar-MonteCarlo2-x2}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{A LHS design}
 
 In this section, we present the creation of a Latin Hypercube Sampling.
@@ -131,8 +344,7 @@ The following script allows to plot the sampling, which is is presented
 in figure \ref{fig-setrandvar-lhs_2D}.
 \lstset{language=scilabscript}
 \begin{lstlisting}
-wnum = 100001
-my_handle             = scf(wnum);
+my_handle = scf();
 clf(my_handle,"reset");
 plot(sampling(:,1),sampling(:,2));
 my_handle.children.children.children.line_mode = "off";
@@ -157,14 +369,12 @@ are presented in figures \ref{fig-setrandvar-lhs_2D_var1} and \ref{fig-setrandva
 \lstset{language=scilabscript}
 \begin{lstlisting}
 // Plot Var #1
-wnum = 100002
-my_handle             = scf(wnum);
+my_handle = scf();
 clf(my_handle,"reset");
 histplot ( 50 , sampling(:,1))
 my_handle.children.title.text = "Variable #1 : Normale,1.0,0.5";
 // Plot Var #2
-wnum = 100003
-my_handle             = scf(wnum);
+my_handle = scf();
 clf(my_handle,"reset");
 histplot ( 50 , sampling(:,2))
 my_handle.children.title.text = "Variable #2 : Uniforme,2.0,3.0";
@@ -221,7 +431,8 @@ randvar_destroy(vu2)
 setrandvar_destroy(srv)
 \end{lstlisting}
 
-\subsection{Other types of DOE}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Other types of DOEs}
 
 The following Scilab session allows to generate a Monte-Carlo
 sampling with two uniform variables in the interval $[-1,1]$.

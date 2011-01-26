@@ -62,30 +62,13 @@ int sci_polychaos_getindexfirst (char *fname)
 		ny = pc-> GetDimensionOutput();
 		nRows=nx;
 		nCols=ny;
-		// Allocate a double ** and put the index matrix in it.
-		indMatrix = new double * [nx];
-		for(int k = 0; k < nx; k++) {
-			indMatrix[k] = new double[ny];
-		}
-		pc -> GetIndiceFirstOrder ( indMatrix );
-		// Copy the double ** into the double *
 		iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
-		// The main loop is based on a line by line browsing of the output matrix,
-		// which is stored in Fortran order, i.e. column by column.
-		// For each line #k, the routine dcopy 
-		//   * reads the variable sampleMatrix[k] element by element (i.e. INCX = 1), 
-		//   * writes the variable pdblFinalVar is column by column (i.e. INCY = ny).
-		// The first element of the line #k of the output matrix is at index pdblFinalVar+k.
-		int INCX = 1;
-		int INCY = ny;
-		// Fill Scilab's matrix with sample, row by row
-		for(int k = 0; k < nx; k++) {
-			C2F(dcopy)(&ny,indMatrix[k],&INCX,pdblFinalVar+k,&INCY);
+		for(int j = 1; j <= ny; j++) {
+			for(int i = 1; i <= nx; i++) {
+				*(pdblFinalVar + (j-1) * nx + (i-1)) = pc -> GetIndiceFirstOrder ( i , j  );
+			}
 		}
-		for(int k = 0; k < nx; k++) {
-			delete [] indMatrix[k];
-		}
-		delete [] indMatrix;
+
 		LhsVar(1) = Rhs+1;
 	} else if ( Rhs == 2 ) {
 		// polychaos_getvariance ( token , ivar )

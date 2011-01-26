@@ -266,7 +266,7 @@
       randvar_destroy(rv);
 
       histplot(50,values)
-      xtitle("Empirical normal probability distribution function","X","P(x)")
+      xtitle("Histogram of X","X","P(x)")
     </programlisting>
 
   </refsection>

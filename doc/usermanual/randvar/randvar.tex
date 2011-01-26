@@ -395,7 +395,7 @@ mprintf("Standard deviation is : %f (expected = %f)\n", mysigma, sigma);
 mprintf("Variance is : %f (expected = %f)\n", myvariance, sigma^2);
 randvar_destroy(rv);
 histplot(50,values)
-xtitle("Empirical normal probability distribution function","X","P(x)")
+xtitle("Histogram of X","X","P(x)")
 \end{lstlisting}
 
 The previous script produces the following output.
@@ -410,7 +410,7 @@ Variance is : 0.255213 (expected = 0.250000)
 \begin{center}
 \includegraphics[width=14cm]{randvar/demorandvar_normalpdf.png}
 \end{center}
-\caption{The empirical probability distribution function of a Normal random variable with 1000 samples.}
+\caption{The histogram of a Normal random variable with 1000 samples.}
 \label{fig-randvar-demonormalpdf}
 \end{figure}
 

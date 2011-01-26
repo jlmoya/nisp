@@ -598,6 +598,8 @@ cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
 // Test polychaos_getquantile ( pc , alpha , ovar )
 // Test polychaos_getquantile ( pc , alpha );
 // TODO : bug under : linux = 1.79917, windows = 1.556641
+// TODO : increase the number of experiments np from 10 to 10000 or simplify the model.
+// TODO : For example: if X is uniform, if the model is Y=X then the variance of the quantile is alpha*(1-alpha)/np
 
 nisp_initseed ( 0 );
 [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();

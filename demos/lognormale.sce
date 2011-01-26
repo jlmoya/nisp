@@ -26,6 +26,23 @@ function p = lognormalcdf ( x , mu , sigma )
   p(ii) = 0.5 * erfc ( c )
 endfunction
 
+function y = erfcinv_bad ( x )
+  // Temporary workaround: this is not an accurate implementation
+  y = erfinv(1-x)
+endfunction
+
+function y = erfcinv ( x )
+  // This is accurate, even if x is small:
+  // erfcinv ( 10^-20 ) is 6.6015806223551425615163916324187
+  y = -cdfnor("X",0,1,x/2,1-x/2)/sqrt(2)
+endfunction
+
+function x = lognormalinv ( p , mu , sigma )
+  c = erfcinv(2*p)
+  x = exp(mu - c*sqrt(2)*sigma)
+endfunction
+
+
 // See Dider Pelat, "Bases et méthodes pour le traitement de données"
 scf();
 x = linspace ( 0 , 5 , 1000 );
@@ -46,7 +63,7 @@ p = lognormalpdf ( x , 0.0 , 1/2 );
 plot ( x , p , "y" );
 p = lognormalpdf ( x , 0.0 , 1/4 );
 plot ( x , p , "r" );
-legend ( ["s=1/4" "s=1/2" "s=1" "s=3/2" "s=10" ] );
+legend ( ["s=10" "s=3/2" "s=1" "s=1/2" "s=1/4"] );
 h = gca();
 h.data_bounds =[
     0.    0.
@@ -67,8 +84,15 @@ p = lognormalcdf ( x , 0.0 , 1/2 );
 plot ( x , p , "y" );
 p = lognormalcdf ( x , 0.0 , 1/4 );
 plot ( x , p , "r" );
-legend ( ["s=1/4" "s=1/2" "s=1" "s=3/2" "s=10" ] );
+legend ( ["s=10" "s=3/2" "s=1" "s=1/2" "s=1/4"] );
 xtitle("The log-normale cumulated distribution function","X","P(x)");
+//
+// Check the inverse lognormale
+mu = 1;
+sigma=10;
+x=2;
+p = lognormalcdf ( x , mu , sigma ); // 0.4877603
+x = lognormalinv ( p , mu , sigma ) // Must be 2
 //
 // Load this script into the editor
 //

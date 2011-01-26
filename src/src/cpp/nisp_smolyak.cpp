@@ -448,7 +448,9 @@ void smolyak(SetRandomVariable * gx, string type, int degre) {
   
   // Algo pas du tout efficace !!!
   // Si formules emboitees on doit retirer les doublons
-  // if(type=="SmolyakGauss") return; // Formule non emboitees pour Gauss
+  if(type=="SmolyakGauss") {
+	  return; // Formule non emboitees pour Gauss
+  }
 
   // Si doublon on recopie le poids dans celui qui lui correspond puis on le met a 0
   int k1, k2, flag;

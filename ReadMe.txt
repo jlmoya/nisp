@@ -73,7 +73,7 @@ TODO
 ====
 
 TODO list
- * let the user set the seed.
+ * let the user get the seed.
  * fix settarget , gettarget for the size of output
  * fix setinput for the size of input
  * fix getoutput for the size of ovar
@@ -98,6 +98,7 @@ Acknowledgements
 ----------------
 
  * Paul Beaucaire
+ * Allan Cornet
 
 Licence
 -------
