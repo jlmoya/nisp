@@ -5,7 +5,7 @@
 //
 // Un petit exemple, adapté du document de spécification
 //
-// "Spécifications scientifiques et informatiques : Chaos Polynomial"
+// "Specifications scientifiques et informatiques : Chaos Polynomial"
 // D-WP1/08/01/A 
 // MARTINEZ JM. - CEA
 //

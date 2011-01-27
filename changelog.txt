@@ -31,6 +31,7 @@ NISP (not released yet)
     * Added nisp_buildlhs for a classical Lhs design.
     * Added erfcinv, lognormalpdf, lognormalcdf, lognormalinv.
     * Added exppdf, expcdf, expinv.
+    * Added comparison between naive method, Homma-Saltelli and Chaos Polynomials.
 
 ------------------------------------------------------------------------
 NISP (2.1)
