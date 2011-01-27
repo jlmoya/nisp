@@ -4,10 +4,10 @@
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
-// <-- Non-regression test for bug 211 -->
+// <-- Non-regression test for bug 210 -->
 //
 // <-- URL -->
-// http://forge.scilab.org/index.php/p/nisp/issues/21/
+// http://forge.scilab.org/index.php/p/nisp/issues/210/
 //
 // <-- Short Description -->
 // The computeoutput / getoutput functions do not work.

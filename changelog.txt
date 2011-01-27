@@ -21,7 +21,8 @@ NISP (not released yet)
     * Moved directory for help pages of nisp functions.
     * Added unit tests for nisp_* functions.
     * Fixed description of the randvar_size, setrandvar_size and polychaos_size functions.
-    * Fixed bug in getindexfirst.
+    * Fixed bug in getindexfirst bug 222.
+    * Added non regression test for bug 222.
 
 ------------------------------------------------------------------------
 NISP (2.1)
