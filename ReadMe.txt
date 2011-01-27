@@ -93,6 +93,7 @@ TODO list
   void GetQuantileWilks(double alpha, double beta, double * quantile );
   void GetInvQuantile(double seuil, double * quantile);
  * Create the values = randvar_getvalue(rv,nbshots) calling sequence to avoid for loops.
+ * Add unit tests for erfcinv, lognormalpdf, cdf, inv and exppdf, cdf, inv.
 
 Acknowledgements
 ----------------
