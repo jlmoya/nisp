@@ -3,8 +3,11 @@ Non Intrusive Spectral Projection Toolbox
 Purpose
 =======
 
-This toolbox allows to approximate a given model,
-which is associated with input random variables.
+This module allows to perform sensitivity analysis. 
+This is the analysis of uncertainty in the 
+output of a given module, depending on uncertainty in its 
+inputs. 
+
 The internal design of the system is based on the following components :
  * nisp provides function to configure the global behaviour of the 
    toolbox. This allows to startup and shutdown the library, configure and
