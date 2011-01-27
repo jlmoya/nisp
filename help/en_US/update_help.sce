@@ -113,7 +113,7 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename , v
   //   Generates a demonstration gateway.
   //
   //   If demosdir is an empty matrix, do not generate the demonstrations.
-  //   Last update : 04/10/2010.
+  //   Last update : 27/01/2011.
   //
   // Author
   //   2010, Michael Baudin
@@ -133,10 +133,12 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename , v
   //
   // 2. Generate each .xml and each .sce from the .sci
   flist = ls(macrosdir)';
+  nbfiles = 0
   for f = flist
     issci = regexp(f,"/(.*).sci/");
     kf = find(funarray==basename(f))
     if ( issci <> [] & kf <> [] ) then
+      nbfiles = nbfiles + 1
       scifile = fullfile ( macrosdir , f )
       if ( verbose ) then
         mprintf("Processing %s\n",scifile);
@@ -179,6 +181,9 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename , v
         end
       end
     end
+  end
+  if ( nbfiles == 0 ) then
+    error(sprintf(gettext("%s: Wrong macros directory %s: no file in it.\n"),"updatehelp",macrosdir));
   end
   //
   // 3. Generates the Demonstration gateway
@@ -243,4 +248,20 @@ macrosdir = fullfile(cwd,"nisp");
 demosdir = fullfile(cwd,"..","..","demos");
 modulename = "NISP";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
+//
+// Generate the support functions help pages
+helpdir = fullfile(cwd,"support");
+funmat = [
+  "nisp_buildlhs"
+  "nisp_erfcinv"
+  "nisp_lognormalpdf"
+  "nisp_lognormalcdf"
+  "nisp_lognormalinv"
+  ];
+macrosdir = fullfile(cwd,"..","..","macros");
+demosdir = fullfile(cwd,"..","..","demos");
+modulename = "NISP";
+helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
+
+  
 

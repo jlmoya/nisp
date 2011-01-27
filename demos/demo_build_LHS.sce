@@ -7,7 +7,7 @@
 
 // References
 //
-// "A User?s Guide to LHS: Sandia?s Latin Hypercube Sampling Software"
+// "A User's Guide to LHS: Sandia's Latin Hypercube Sampling Software"
 // Gregory D. Wyss and Kelly H. Jorgensen
 // 1998
 //
@@ -20,15 +20,14 @@
 // s: the number of variables
 // sampling: a n x s matrix, where each row represents the experiment
 function sampling = lhsampling ( s , n )
-  cut = linspace ( 0 , 1 , n + 1 )
+  cut = linspace ( 0 , 1 , n + 1 )'
   // Fill points uniformly in each interval
+  u = grand(n,s,"unf",0,1)
+  a = cut(1 : n)
+  b = cut(2 : n+1)
   rdpoints = zeros(n,s)
-  for i = 1 : n
-    a = cut(i)
-    b = cut(i+1)
-    for j = 1 : s
-      rdpoints ( i , j ) = grand(1,1,"unf",0,1) * (b-a) + a
-    end
+  for j = 1 : s
+    rdpoints(:,j)  = u(:,j) .* (b-a) + a
   end
   // Make the random pairings
   sampling = zeros(n,s)
@@ -38,14 +37,11 @@ function sampling = lhsampling ( s , n )
   end
 endfunction
 
-gphcs = 1000
-
-gphcs = gphcs + 1
-scf(gphcs)
-n = 5
-s =  2
+scf();
+n = 5;
+s =  2;
 sampling = lhsampling ( s , n );
-plot ( sampling(:,1) , sampling(:,2) , "bo" )
+plot ( sampling(:,1) , sampling(:,2) , "bo" );
 // Add the cuts
 cut = linspace ( 0 , 1 , n + 1 );
 for i = 1 : n + 1
@@ -55,18 +51,15 @@ for i = 1 : n + 1
   plot( [0 1] , [cut(i) cut(i)] , "-" )
 end
 
-gphcs = gphcs + 1
-scf(gphcs)
-n = 1000
-s =  2
+scf();
+n = 1000;
+s =  2;
 sampling = lhsampling ( s , n );
-plot ( sampling(:,1) , sampling(:,2) , "bo" )
+plot ( sampling(:,1) , sampling(:,2) , "bo" );
 
-gphcs = gphcs + 1
-scf(gphcs)
-histplot ( 50 , sampling(:,1))
+scf();
+histplot ( 50 , sampling(:,1));
 
-gphcs = gphcs + 1
-scf(gphcs)
-histplot ( 50 , sampling(:,2))
+scf();
+histplot ( 50 , sampling(:,2));
 

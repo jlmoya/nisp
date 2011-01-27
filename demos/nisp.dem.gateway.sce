@@ -10,10 +10,16 @@ subdemolist = [
 "nisp_startup", "nisp_startup.sce"; ..
 "nisp_shutdown", "nisp_shutdown.sce"; ..
 "nisp_printall", "nisp_printall.sce"; ..
+"nisp_lognormalpdf", "nisp_lognormalpdf.sce"; ..
+"nisp_lognormalinv", "nisp_lognormalinv.sce"; ..
+"nisp_lognormalcdf", "nisp_lognormalcdf.sce"; ..
 "nisp_initseed", "nisp_initseed.sce"; ..
 "nisp_getpath", "nisp_getpath.sce"; ..
+"nisp_erfcinv", "nisp_erfcinv.sce"; ..
 "nisp_destroyall", "nisp_destroyall.sce"; ..
+"nisp_buildlhs", "nisp_buildlhs.sce"; ..
 "lognormale", "lognormale.sce"; ..
+"exponential", "exponential.sce"; ..
 "demo_setrandvar_Sobol", "demo_setrandvar_Sobol.sce"; ..
 "demo_setrandvar_quadrature", "demo_setrandvar_quadrature.sce"; ..
 "demo_setrandvar_petras", "demo_setrandvar_petras.sce"; ..

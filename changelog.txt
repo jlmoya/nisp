@@ -27,6 +27,9 @@ NISP (not released yet)
     * Fixed bug #211 : the "SmolyakGauss" sampling did not work.
     * Fixed bug #230 : The example in the help of polychaos was uncomplete.
     * Fixed bug #216 : The functions in the polychaos help page were not sorted.
+    * Added examples for LhsMinMax design.
+    * Added nisp_buildlhs for a classical Lhs design.
+    * Added erfcinv, lognormalpdf, lognormalcdf, lognormalinv.
 
 ------------------------------------------------------------------------
 NISP (2.1)
