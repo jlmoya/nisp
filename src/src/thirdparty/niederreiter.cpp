@@ -1,3 +1,9 @@
+//
+// Copyright (C) 2007 - John Burkardt
+//
+// This file is released under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+//
 # include <cstdlib>
 # include <iostream>
 # include <iomanip>

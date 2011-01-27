@@ -1,13 +1,14 @@
+//
+// The Sobol Quasirandom Sequence 
+//
+//    Copyright (C) 2003 - John Burkardt
+//    Copyright (C) 2009 - INRIA - Michael Baudin
+//
+// This file is released under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+//
 // http://people.sc.fsu.edu/~burkardt/cpp_src/sobol/sobol.C
 //
-// SOBOL
-// The Sobol Quasirandom Sequence 
-//  Author:
-//
-//    John Burkardt
-
-//
-// 2009 - INRIA - Michael Baudin
 #include <cstdlib>
 #include <iostream>
 #include <sstream>

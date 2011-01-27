@@ -1,8 +1,11 @@
-// 2006-2009 - CEA - Jean-Marc Martinez
-/*!
-  \file   nisp_ort.C
-  \brief  Calcul des polynomes orthogonaux
-*/
+//
+// Calcul des polynomes orthogonaux
+//
+// Copyright (C)  2006-2009 - CEA - Jean-Marc Martinez
+//
+// This file is released under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+//
 
 #include <math.h>
 

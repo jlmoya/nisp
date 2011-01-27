@@ -1,3 +1,11 @@
+//
+// Copyright (C)  2006-2009 - CEA - Jean-Marc Martinez
+// Copyright (C)  2009 - Digiteo - Michael Baudin
+//
+// This file is released under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+//
+
 #ifndef _NISP_POLYRULE_H_
 #define _NISP_POLYRULE_H_
 

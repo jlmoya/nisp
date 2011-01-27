@@ -1,4 +1,4 @@
-
+//
 // Copyright (C) 2008 - INRIA - Michael Baudin
 // Copyright (C) 2009 - Digiteo - Michael Baudin
 //

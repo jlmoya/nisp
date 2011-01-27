@@ -30,11 +30,11 @@ How to compile NISP under Linux
 
 	tar xzf NispOpus.tgz
 
-2 - Vérifier la création du répertoire NispV2.1
+2 - VÃ©rifier la crÃ©ation du rÃ©pertoire NispV2.1
 
 3 - aller dans NispV2.1
 
-4 - Vérifier par ls -als la présence de :
+4 - VÃ©rifier par ls -als la prÃ©sence de :
 
 total 32
 4 drwxr-xr-x  7 jm088440 gletr 4096 2009-07-15 15:15 ./
@@ -45,7 +45,7 @@ total 32
 4 drwxr-xr-x  3 jm088440 gletr 4096 2009-07-15 14:04 Usecase/
 
 
-5 - aller dans le répertoire src et faire :
+5 - aller dans le rÃ©pertoire src et faire :
 	
 	make all
 
@@ -58,12 +58,12 @@ This creates the lib directory, which contains :
 
 	setenv LD_LIBRARY_PATH /path/to/NispV2.1/lib:$LD_LIBRARY_PATH
 
-7 - aller dans le répertoire NispV2.1/Usecase/Example1 et faire
+7 - aller dans le rÃ©pertoire NispV2.1/Usecase/Example1 et faire
 	
 	make all
 
-8 - Puis sous le même répertoire pour construire une representation fonctionnelle
-    à base de chaos polynomial de degre 5 de cet exemple simple, faire :
+8 - Puis sous le mÃªme rÃ©pertoire pour construire une representation fonctionnelle
+    Ã  base de chaos polynomial de degre 5 de cet exemple simple, faire :
 
 	nisp 5
 
@@ -90,4 +90,11 @@ The files provided are :
 Compiling the source code generates the following files :
 - src/cpp/libnisp_c.dll : the dll for the C++ library
 - src/fortran/libnisp_f.dll : the dll for the Fortran library
+
+Licence
+-------
+Nisp Library
+
+This toolbox is released under the terms of the GNU Lesser General Public License license :
+http://www.gnu.org/copyleft/lesser.html
 

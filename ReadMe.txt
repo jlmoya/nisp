@@ -35,9 +35,9 @@ The following list presents the features provided by the NISP toolbox :
  * Manage various types of random variables : uniform, normal, exponential, log-normal,
  * Generate random numbers from a given random variable,
  * Transform an outcome from a given random variable into another,
- * Manage various sampling methods for sets of random variables: Monte-Carlo, Sobol, Latin Hypercube Sampling, various samplings based on Smolyak.
+ * Manage various sampling methods for sets of random variables: Monte-Carlo, Sobol, Latin Hypercube Sampling, various samplings based on Smolyak Cubature points.
  * Manage polynomial chaos expansion and get specific outputs, including: mean, variance, quantile, correlation, etc...
-Generate the C source code which computes the output of the polynomial chaos expansion.
+ * Generate the C source code which computes the output of the polynomial chaos expansion.
 
 This toolbox has been created in the context of the 
 OPUS project :

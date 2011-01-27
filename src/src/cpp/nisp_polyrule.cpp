@@ -1,5 +1,10 @@
-// 2006-2009 - CEA - Jean-Marc Martinez
-// 2009 - INRIA - Michael Baudin
+//
+// Copyright (C)  2004 - 2008 - John Burkardt
+//
+// This file is released under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+//
+
 #include <cmath>
 
 #include "nisp_polyrule.h"

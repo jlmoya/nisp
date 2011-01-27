@@ -6,10 +6,13 @@
 //
 // http://people.sc.fsu.edu/~burkardt/cpp_src/blas1_d/blas1_d.C
 //
-//  Author:
-//    John Burkardt
+//    Copyright (C) 2005 - John Burkardt
+//    Copyright (C) 2009 - INRIA - Michael Baudin
+//
+// This file is released under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+//
 
-// 2009 - INRIA - Michael Baudin
 #include <cstdlib>
 #include <iostream>
 #include <iomanip>

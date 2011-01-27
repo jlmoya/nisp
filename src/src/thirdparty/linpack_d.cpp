@@ -5,12 +5,12 @@
 //
 // http://people.sc.fsu.edu/~burkardt/cpp_src/linpack_d/linpack_d.html
 //
-//  Author:
-//    John Burkardt
-
+//    Copyright (C) 2005 - John Burkardt
+//    Copyright (C) 2009 - INRIA - Michael Baudin
 //
-// 2009 - INRIA - Michael Baudin
-// Modified to create the header.
+// This file is released under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+//
 #include <cstdlib>
 #include <iostream>
 #include <iomanip>

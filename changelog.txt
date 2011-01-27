@@ -23,6 +23,7 @@ NISP (not released yet)
     * Fixed description of the randvar_size, setrandvar_size and polychaos_size functions.
     * Fixed bug in getindexfirst bug 222.
     * Added non regression test for bug 222.
+    * Updated licence headers.
 
 ------------------------------------------------------------------------
 NISP (2.1)
