@@ -17,21 +17,35 @@
     <refpurpose>A class to manage a random variable.</refpurpose>
   </refnamediv>
 
-  <refsynopsisdiv>
-    <title>SYNOPSIS</title>
+  <refsection>
+    <title>Static Functions</title>
 
     <synopsis>
       tokenmatrix = randvar_tokens ()
       nb = randvar_size ()
+    </synopsis>
+  </refsection>
+
+    <refsection>
+    <title>Creation/Destruction</title>
+
+    <synopsis>
       rv = randvar_new ( name , a , b )
       rv = randvar_new ( name , a )
       rv = randvar_new ( name )
       randvar_destroy ( rv )
+    </synopsis>
+  </refsection>
+
+      <refsection>
+    <title>Methods</title>
+
+    <synopsis>
       value = randvar_getvalue ( rv )
       value = randvar_getvalue ( rv , rv2 , value2 )
       randvar_getlog ( rv )
     </synopsis>
-  </refsynopsisdiv>
+  </refsection>
 
   <refsection>
     <title>Description</title>
@@ -63,11 +77,8 @@
 
   </refsection>
 
-
   <refsection>
-    <title>Functions</title>
-
-    <para>The following functions are available.</para>
+    <title>Static Functions</title>
 
     <variablelist>
       <varlistentry>
@@ -94,6 +105,15 @@
         </listitem>
       </varlistentry>
 
+      </variablelist>
+
+
+    </refsection>
+
+  <refsection>
+    <title>Creation/Destruction</title>
+
+    <variablelist>
 
       <varlistentry>
         <term>
@@ -193,16 +213,16 @@
         </listitem>
       </varlistentry>
 
-      <varlistentry>
-        <term>
-          randvar getlog ( rv )
-        </term>
-        <listitem>
-          <para>
-            Prints a log for the current random variable.
-          </para>
-        </listitem>
-      </varlistentry>
+    </variablelist>
+
+
+  </refsection>
+
+  <refsection>
+    <title>Methods</title>
+
+    <variablelist>
+
 
       <varlistentry>
         <term>
@@ -226,6 +246,18 @@
           </para>
         </listitem>
       </varlistentry>
+
+      <varlistentry>
+        <term>
+          randvar getlog ( rv )
+        </term>
+        <listitem>
+          <para>
+            Prints a log for the current random variable.
+          </para>
+        </listitem>
+      </varlistentry>
+
     </variablelist>
   </refsection>
 
@@ -272,6 +304,38 @@
   </refsection>
 
   <refsection>
+    <title>
+      Example of <literal>randvar_getlog</literal>
+    </title>
+
+    <para>
+      In the following session, we use the <literal>randvar_getlog</literal> function 
+      and print a Normal variable in the console.
+    </para>
+
+        <programlisting role="example">
+        mu = 1.0;
+        sigma = 0.5;
+        rv = randvar_new("Normale" , mu , sigma);
+        randvar_getlog(rv);
+        randvar_destroy(rv);
+      </programlisting>
+
+    <para>
+      The previous script produces the following output.
+    </para>
+
+    <programlisting role="example">
+        ***********************************************
+        Nisp(RandomVariable::GetLog) for RandomVariable
+        Normale : 1 : 0.5
+        ***********************************************
+      </programlisting>
+
+    </refsection>
+
+  <refsection>
+          
     <title>Authors</title>
     <para>
       Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez

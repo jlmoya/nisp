@@ -17,34 +17,62 @@
     <refpurpose>A class to manage a set of random variables.</refpurpose>
   </refnamediv>
 
-  <refsynopsisdiv>
-    <title>SYNOPSIS</title>
+  <refsection>
+    <title>Static Functions</title>
 
     <synopsis>
       tokenmatrix = setrandvar_tokens ()
       nb = setrandvar_size ()
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Creation/Destruction</title>
+
+    <synopsis>
       srv = setrandvar_new ( )
       srv = setrandvar_new ( n )
       srv = setrandvar_new ( file )
       setrandvar_destroy ( srv )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Configuration</title>
+
+    <synopsis>
+      setrandvar_addrandvar ( srv , rv )
+      np = setrandvar_getsize ( srv )
+      nx = setrandvar_getdimension ( srv )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Samples</title>
+
+    <synopsis>
       setrandvar_setsample ( srv , name , np )
       setrandvar_setsample ( srv , k , i , value )
       setrandvar_setsample ( srv , k , value )
       setrandvar_setsample ( srv , value )
-      setrandvar_save ( srv , file )
-      np = setrandvar_getsize ( srv )
       sample = setrandvar_getsample ( srv , k , i )
       sample = setrandvar_getsample ( srv , k )
       sample = setrandvar_getsample ( srv )
-      setrandvar_getlog ( srv )
-      nx = setrandvar_getdimension ( srv )
-      setrandvar_freememory ( srv )
       setrandvar_buildsample ( srv , srv2 )
       setrandvar_buildsample ( srv , name , np )
       setrandvar_buildsample ( srv , name , np , ne )
-      setrandvar_addrandvar ( srv , rv )
     </synopsis>
-  </refsynopsisdiv>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Miscellaneous</title>
+
+    <synopsis>
+      setrandvar_save ( srv , file )
+      setrandvar_getlog ( srv )
+      setrandvar_freememory ( srv )
+    </synopsis>
+  </refsection>
 
   <refsection>
     <title>Description</title>
@@ -72,9 +100,7 @@
   </refsection>
 
   <refsection>
-    <title>Functions</title>
-
-    <para>The following functions are available.</para>
+    <title>Static Functions</title>
 
     <variablelist>
       <varlistentry>
@@ -82,7 +108,7 @@
 
         <listitem>
           <para>
-            Returns a 1-by-n matrix of floating point integers representing the current setrandvar tokens, 
+            Returns a 1-by-n matrix of floating point integers representing the current setrandvar tokens,
             where n is the number of tokens.
           </para>
         </listitem>
@@ -98,6 +124,15 @@
           </para>
         </listitem>
       </varlistentry>
+
+    </variablelist>
+
+  </refsection>
+
+  <refsection>
+    <title>Creation/Destruction</title>
+
+    <variablelist>
 
       <varlistentry>
         <term>srv = setrandvar_new ( )</term>
@@ -136,6 +171,52 @@
           <para>Destroys the current object.</para>
         </listitem>
       </varlistentry>
+
+    </variablelist>
+
+  </refsection>
+
+  <refsection>
+    <title>Methods: Configuration</title>
+
+    <variablelist>
+
+      <varlistentry>
+        <term>setrandvar_addrandvar ( srv , rv )</term>
+
+        <listitem>
+          <para>Add the random variable "rv" to the set.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>np = setrandvar_getsize ( srv )</term>
+
+        <listitem>
+          <para>
+            Returns the number of experiments of the set random
+            variable
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>nx = setrandvar_getdimension ( srv )</term>
+
+        <listitem>
+          <para>Returns the number of input random variables.</para>
+        </listitem>
+      </varlistentry>
+
+
+    </variablelist>
+
+  </refsection>
+
+  <refsection>
+    <title>Methods: Samples</title>
+
+    <variablelist>
 
       <varlistentry>
         <term>setrandvar_setsample ( srv , name , np )</term>
@@ -186,25 +267,6 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_save ( srv , file )</term>
-
-        <listitem>
-          <para>Save the set into the file.</para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>np = setrandvar_getsize ( srv )</term>
-
-        <listitem>
-          <para>
-            Returns the number of experiments of the set random
-            variable
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
         <term>sample = setrandvar_getsample ( srv , k , i )</term>
 
         <listitem>
@@ -237,30 +299,6 @@
             the number of experiments and nx is the number of input random
             variables.
           </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>setrandvar_getlog ( srv )</term>
-
-        <listitem>
-          <para>Prints out a log of the set of random variables.</para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>nx = setrandvar_getdimension ( srv )</term>
-
-        <listitem>
-          <para>Returns the number of input random variables.</para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>setrandvar_freememory ( srv )</term>
-
-        <listitem>
-          <para>Free the memory of the current set.</para>
         </listitem>
       </varlistentry>
 
@@ -351,13 +389,43 @@
         </listitem>
       </varlistentry>
 
+    </variablelist>
+
+  </refsection>
+
+
+  <refsection>
+    <title>Methods: Miscellaneous</title>
+
+    <variablelist>
+
       <varlistentry>
-        <term>setrandvar_addrandvar ( srv , rv )</term>
+        <term>setrandvar_save ( srv , file )</term>
 
         <listitem>
-          <para>Add the random variable "rv" to the set.</para>
+          <para>Save the set into the file.</para>
         </listitem>
       </varlistentry>
+
+
+
+      <varlistentry>
+        <term>setrandvar_getlog ( srv )</term>
+
+        <listitem>
+          <para>Prints out a log of the set of random variables.</para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>setrandvar_freememory ( srv )</term>
+
+        <listitem>
+          <para>Free the memory of the current set.</para>
+        </listitem>
+      </varlistentry>
+
+
     </variablelist>
   </refsection>
 
@@ -385,33 +453,33 @@
     </para>
 
     <programlisting role="example">
-nisp_initseed(0);
-rvu1 = randvar_new("Normale",1,3);
-rvu2 = randvar_new("Uniforme",2,3);
-//
-srvu = setrandvar_new();
-setrandvar_addrandvar ( srvu, rvu1);
-setrandvar_addrandvar ( srvu, rvu2);
-//
-np = 5000;
-setrandvar_buildsample(srvu, "MonteCarlo",np);
-sampling = setrandvar_getsample(srvu);
-// Check sampling of random variable #1
-mean(sampling(1:np,1))
-// Check sampling of random variable #2
-mean(sampling(1:np,2))
-//
-scf();
-histplot(50,sampling(:,1));
-xtitle("Empirical histogram of X1");
-scf();
-histplot(50,sampling(:,2));
-xtitle("Empirical histogram of X2");
-//
-// Clean-up
-setrandvar_destroy(srvu);
-randvar_destroy(rvu1);
-randvar_destroy(rvu2);
+      nisp_initseed(0);
+      rvu1 = randvar_new("Normale",1,3);
+      rvu2 = randvar_new("Uniforme",2,3);
+      //
+      srvu = setrandvar_new();
+      setrandvar_addrandvar ( srvu, rvu1);
+      setrandvar_addrandvar ( srvu, rvu2);
+      //
+      np = 5000;
+      setrandvar_buildsample(srvu, "MonteCarlo",np);
+      sampling = setrandvar_getsample(srvu);
+      // Check sampling of random variable #1
+      mean(sampling(1:np,1))
+      // Check sampling of random variable #2
+      mean(sampling(1:np,2))
+      //
+      scf();
+      histplot(50,sampling(:,1));
+      xtitle("Empirical histogram of X1");
+      scf();
+      histplot(50,sampling(:,2));
+      xtitle("Empirical histogram of X2");
+      //
+      // Clean-up
+      setrandvar_destroy(srvu);
+      randvar_destroy(rvu1);
+      randvar_destroy(rvu2);
     </programlisting>
   </refsection>
 
@@ -431,4 +499,5 @@ randvar_destroy(rvu2);
       Copyright (C) 2008-2011 - INRIA - Michael Baudin
     </para>
   </refsection>
+
 </refentry>

@@ -3,9 +3,9 @@
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 //
-// Un petit exemple, adapté du document de spécification
+// Un petit exemple, adaptÃ© du document de spÃ©cification
 //
-// "Spécifications scientifiques et informatiques : Chaos Polynomial"
+// "SpÃ©cifications scientifiques et informatiques : Chaos Polynomial"
 // D-WP1/08/01/A 
 // MARTINEZ JM. - CEA
 //
@@ -45,12 +45,12 @@ end
 // 8. Compute the coefficients of the polynomial expansion
 polychaos_setdegree(pc,degre);
 polychaos_computeexp(pc,srvx,"Integration");
-// 4.6 Edition de l'analyse de sensibilité
+// 9. Get the sensitivity indices
 average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
 mprintf("Mean    = %f\n",average);
 mprintf("Variance    = %f\n",var);
-mprintf("Indice de sensibilité du 1er ordre\n");
+mprintf("Indice de sensibilitÃ© du 1er ordre\n");
 mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
 mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
 mprintf("Indice de sensibilite Totale\n");

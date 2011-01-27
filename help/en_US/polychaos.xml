@@ -19,90 +19,152 @@
     <refpurpose>A class to manage a Polynomial Chaos expansion.</refpurpose>
   </refnamediv>
 
-  <refsynopsisdiv>
-    <title>SYNOPSIS</title>
-
+  <refsection>
+    <title>Static Functions</title>
     <synopsis>
       tokenmatrix = polychaos_tokens ()
       nb = polychaos_size ()
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Creation/Destruction</title>
+    <synopsis>
       pc = polychaos_new ( file )
       pc = polychaos_new ( srv , ny )
       pc = polychaos_new ( pc , nopt , varopt )
       polychaos_destroy (pc)
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Target</title>
+    <synopsis>
+      polychaos_setsizetarget ( pc , np )
+      np = polychaos_getsizetarget ( pc )
       polychaos_settarget ( pc , k , j , output )
       polychaos_settarget ( pc , k , output )
       polychaos_settarget ( pc , output )
-      polychaos_setsizetarget ( pc , np )
-      polychaos_setinput ( pc , ivar , invalue )
-      polychaos_setinput ( pc , invalue )
-      polychaos_setgroupempty ( pc )
-      polychaos_setgroupaddvar ( pc , ivar )
-      polychaos_setdimoutput ( pc , ny )
-      polychaos_setdegree ( pc , no )
-      polychaos_setanova ( pc )
-      polychaos_save ( pc , file )
-      polychaos_realisation ( pc )
-      polychaos_readtarget ( pc , file )
-      polychaos_propagateinput ( pc )
-      polychaos_propagateinput ( pc , inputvector )
-      polychaos_getvariance ( pc , ovar )
-      polychaos_getvariance ( pc )
       output = polychaos_gettarget ( pc , k , j )
       output = polychaos_gettarget ( pc , k )
       output = polychaos_gettarget ( pc )
-      np = polychaos_getsizetarget ( pc )
-      polychaos_getsample ( pc , k , ovar )
-      polychaos_getquantile ( pc , k )
-      polychaos_getsample ( pc )
-      polychaos_getquantwilks ( pc , walpha , wbeta , ovar )
-      polychaos_getquantwilks ( pc , walpha , wbeta )
-      polychaos_getquantile ( pc , alpha , ovar )
-      polychaos_getquantile ( pc , alpha )
-      polychaos_getoutput ( pc , ovar )
-      polychaos_getoutput ( pc )
-      polychaos_getmultind ( pc )
+      polychaos_freememtarget ( pc )
+      polychaos_readtarget ( pc , file )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Configuration</title>
+    <synopsis>
+      polychaos_setdegree ( pc , no )
+      no = polychaos_getdegree ( pc )
+      polychaos_setdimoutput ( pc , ny )
+      ny = polychaos_getdimoutput ( pc )
+      nx = polychaos_getdiminput ( pc )
+      p = polychaos_getdimexp ( pc )
+      polychaos_computeexp ( pc , srv , method )
+      polychaos_computeexp ( pc , pc2 , invalue , varopt )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Sensitivity Analysis</title>
+    <synopsis>
       polychaos_getmean ( pc , ovar )
       polychaos_getmean ( pc )
-      polychaos_getlog ( pc )
-      polychaos_getinvquantile ( pc , threshold , ovar )
-      polychaos_getinvquantile ( pc , threshold )
+      polychaos_getvariance ( pc , ovar )
+      polychaos_getvariance ( pc )
       polychaos_getindextotal ( pc , ivar , ovar )
       polychaos_getindextotal ( pc , ivar )
       polychaos_getindextotal ( pc )
       polychaos_getindexfirst ( pc , ivar , ovar )
       polychaos_getindexfirst ( pc , ivar )
       polychaos_getindexfirst ( pc )
-      polychaos_getgroupinter ( pc , ovar )
-      polychaos_getgroupinter ( pc )
-      polychaos_getgroupind ( pc , ovar )
-      polychaos_getgroupind ( pc )
-      ny = polychaos_getdimoutput ( pc )
-      nx = polychaos_getdiminput ( pc )
-      p = polychaos_getdimexp ( pc )
-      no = polychaos_getdegree ( pc )
       polychaos_getcovariance ( pc , ovar1 , ovar2 )
       polychaos_getcovariance ( pc )
       polychaos_getcorrelation ( pc , ovar1 , ovar2 )
       polychaos_getcorrelation ( pc )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Sampling</title>
+    <synopsis>
+      polychaos_buildsample ( pc , type , np , order )
+      polychaos_getsample ( pc , k , ovar )
+      polychaos_getsample ( pc , k )
+      polychaos_getsample ( pc )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Groups of variables</title>
+    <synopsis>
+      polychaos_setgroupempty ( pc )
+      polychaos_setgroupaddvar ( pc , ivar )
+      polychaos_getgroupinter ( pc , ovar )
+      polychaos_getgroupinter ( pc )
+      polychaos_getgroupind ( pc , ovar )
+      polychaos_getgroupind ( pc )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Data files</title>
+    <synopsis>
+      polychaos_generatecode ( pc , filename , funname )
+      polychaos_save ( pc , file )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Meta-Model</title>
+    <synopsis>
+      polychaos_setinput ( pc , ivar , invalue )
+      polychaos_setinput ( pc , invalue )
+      polychaos_propagateinput ( pc )
+      polychaos_propagateinput ( pc , inputvector )
+      polychaos_computeoutput ( pc , input )
+      polychaos_computeoutput ( pc )
+      polychaos_getoutput ( pc , ovar )
+      polychaos_getoutput ( pc )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Quantiles</title>
+    <synopsis>
+      polychaos_getquantile ( pc , k )
+      polychaos_getquantile ( pc , alpha , ovar )
+      polychaos_getquantile ( pc , alpha )
+      polychaos_getquantwilks ( pc , walpha , wbeta , ovar )
+      polychaos_getquantwilks ( pc , walpha , wbeta )
+      polychaos_getinvquantile ( pc , threshold , ovar )
+      polychaos_getinvquantile ( pc , threshold )
+    </synopsis>
+  </refsection>
+
+  <refsection>
+    <title>Methods: Miscellaneous</title>
+    <synopsis>
+      polychaos_realisation ( pc )
+      polychaos_getlog ( pc )
+      polychaos_getmultind ( pc )
       polychaos_getanovaordco ( pc , threshold , r )
       polychaos_getanovaordco ( pc , threshold )
       polychaos_getanovaord ( pc )
+      polychaos_setanova ( pc )
       polychaos_getanova ( pc )
       polychaos_getanova ( pc , r )
-      polychaos_generatecode ( pc , filename , funname )
-      polychaos_freememtarget ( pc )
-      polychaos_computeoutput ( pc , input )
-      polychaos_computeoutput ( pc )
-      polychaos_computeexp ( pc , srv , method )
-      polychaos_computeexp ( pc , pc2 , invalue , varopt )
-      polychaos_buildsample ( pc , type , np , order )
     </synopsis>
-  </refsynopsisdiv>
+  </refsection>
+
+<!-- 
+   * =================================================== 
+-->
 
   <refsection>
     <title>Description</title>
-
-
 
     <para>
       The polychaos_new function allows to create a new polynomial.
@@ -125,10 +187,13 @@
 
   </refsection>
 
-  <refsection>
-    <title>Functions</title>
 
-    <para>The following functions are available.</para>
+  <!-- 
+   * =================================================== 
+   -->
+
+  <refsection>
+    <title>Static Functions</title>
 
     <variablelist>
       <varlistentry>
@@ -155,6 +220,18 @@
         </listitem>
       </varlistentry>
 
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+  <refsection>
+    <title>Creation/Destruction</title>
+
+    <variablelist>
       <varlistentry>
         <term>
           pc = polychaos_new ( srv , ny )
@@ -200,6 +277,42 @@
         </listitem>
       </varlistentry>
 
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+    <title>Methods: Target</title>
+
+    <variablelist>
+
+      <varlistentry>
+        <term>
+          polychaos_setsizetarget ( pc , np )
+        </term>
+        <listitem>
+          <para>
+            Set the number of experiments to np.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          np = polychaos_getsizetarget ( pc )
+        </term>
+        <listitem>
+          <para>
+            Returns the number of experiments.
+          </para>
+        </listitem>
+      </varlistentry>
+      
       <varlistentry>
         <term>
           polychaos_settarget ( pc , k , j , output )
@@ -231,165 +344,6 @@
           <para>
             Set the output matrix where output is a matrix with size (np) x (ny), where np is the number
             of experiments and ny is the number of ouput random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_setsizetarget ( pc , np )
-        </term>
-        <listitem>
-          <para>
-            Set the number of experiments to np.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_setinput ( pc , ivar , value )
-        </term>
-        <listitem>
-          <para>
-            Set the input of input variable #ivar to value, where 1 &#8804; ivar &#8804; nx,
-            where nx is the number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_setinput ( pc , invalue )
-        </term>
-        <listitem>
-          <para>
-            Set the input as a 1 x (nx) matrix, where nx is the number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_setgroupempty ( pc )
-        </term>
-        <listitem>
-          <para>
-            Setup an empty group of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_setgroupaddvar ( pc , ivar )
-        </term>
-        <listitem>
-          <para>
-            Adds an input variable ivar to the group, with 1 &#8804; ivar &#8804; nx, where nx is the
-            number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_setdimoutput ( pc , ny )
-        </term>
-        <listitem>
-          <para>
-            Set the number of output random variables to ny.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_setdegree ( pc , no )
-        </term>
-        <listitem>
-          <para>
-            Set the degree of the polynomial.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_save ( pc , file )
-        </term>
-        <listitem>
-          <para>
-            Saves the polynomial chaos into file.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_realisation ( pc )
-        </term>
-        <listitem>
-          <para>
-            A realisation of the polynomial chaos viewed as a random variable. The scalar value is obtained via value=polychaos_getoutput(pc,ovar)
-            where 1 &#8804; ovar &#8804; ny or as a vector with value=polychaos_getoutput(pc)
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_readtarget ( pc , file )
-        </term>
-        <listitem>
-          <para>
-            Read the output of the experiments from the file.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_propagateinput ( pc )
-        </term>
-        <listitem>
-          <para>
-            Propagate an input which has been set with the setinput method.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_propagateinput ( pc , inputvector )
-        </term>
-        <listitem>
-          <para>
-            Propagate the given input data, where value is a 1 x (nx) matrix, with
-            nx the number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_getvariance ( pc , ovar )
-        </term>
-        <listitem>
-          <para>
-            Returns the variance of the output variable which index is ovar, where 1 &#8804; ovar &#8804; ny.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_getvariance ( pc )
-        </term>
-        <listitem>
-          <para>
-            Returns the variance of the all output variables, as a 1 x (ny) matrix, where
-            ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -431,131 +385,168 @@
 
       <varlistentry>
         <term>
-          np = polychaos_getsizetarget ( pc )
+          polychaos_freememtarget ( pc )
         </term>
         <listitem>
           <para>
-            Returns the number of experiments.
+            Free the memory associated with the output of the experiments.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          polychaos_getsample ( pc , k , ovar )
+          polychaos_readtarget ( pc , file )
         </term>
         <listitem>
           <para>
-            Returns the sample of experiment #k, where 1 &#8804; k &#8804; np,
-            for output variable #ovar, where 1 &#8804; ovar &#8804; ny
+            Read the output of the experiments from the file.
+          </para>
+        </listitem>
+      </varlistentry>
+
+
+    </variablelist>
+
+    </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+
+    <title>Methods: Configuration</title>
+
+    <variablelist>
+
+      <varlistentry>
+        <term>
+          polychaos_setdegree ( pc , no )
+        </term>
+        <listitem>
+          <para>
+            Set the degree of the polynomial.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          polychaos_getsample ( pc , k )
+          no = polychaos_getdegree ( pc )
         </term>
         <listitem>
           <para>
-            Returns the sample of experiment #k, where 1 &#8804; k &#8804; np,
-            as a (1) x ny matrix, where ny is the number of output random variables.
+            Returns the degree of the polynomial.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          polychaos_getsample ( pc )
+          polychaos_setdimoutput ( pc , ny )
         </term>
         <listitem>
           <para>
-            Returns the sampling as a (np) x (ny) matrix, where np is the number of
-            experiments and ny is the number of output random variables.
+            Set the number of output random variables to ny.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          polychaos_getquantile ( pc , alpha , ovar )
+          ny = polychaos_getdimoutput ( pc )
         </term>
         <listitem>
           <para>
-            Returns the quantile of order alpha for output random variable #ovar, where 1 &#8804; ovar &#8804; ny,
-            where ny is the number of output random variables.
+            Returns the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          polychaos_getquantile ( pc , alpha )
+          nx = polychaos_getdiminput ( pc )
         </term>
         <listitem>
           <para>
-            Returns the quantiles of order alpha for all output variables,
-            as a (1) x ny matrix, where ny is the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-      <varlistentry>
-        <term>
-          polychaos_getquantwilks ( pc , alpha , beta , ovar )
-        </term>
-        <listitem>
-          <para>
-            Returns the Wilks quantile of order alpha with confidence beta for output variable #ovar, where 1 &#8804; ovar &#8804; ny
+            Returns the number of input random variables.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          polychaos_getquantwilks ( pc , alpha , beta )
+          p = polychaos_getdimexp ( pc )
         </term>
         <listitem>
           <para>
-            Returns the Wilks quantiles of order alpha with confidence beta for all output variables,
-            as a (1) x ny matrix, where ny is the number of output random variables.
+            Returns the dimension of the expansion.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          polychaos_getoutput ( pc , ovar )
+          polychaos_computeexp ( pc , srv , method )
         </term>
         <listitem>
           <para>
-            Returns the output for output variable #ovar, where 1 &#8804; ovar &#8804; ny,
-            where ny is the number of output random variables.
+            Computes the coefficients of the polynomial chaos expansion
+            where srv is a setrandvar token and method is
+            a string representing the computation algorithm.
+          </para>
+          <para>
+            The list of possible values for the string method is :
+            <itemizedlist>
+              <listitem>
+                <para>
+                  "Integration"
+                </para>
+              </listitem>
+              <listitem>
+                <para>
+                  "Regression"
+                </para>
+              </listitem>
+            </itemizedlist>
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          polychaos_getoutput ( pc )
+          polychaos_computeexp ( pc , pc2 , invalue , varopt )
         </term>
         <listitem>
           <para>
-            Returns the outputs for all output variables,
-            as a (1) x ny matrix, where ny is the number of output random variables.
+            Compute the coefficient of pc based on another polynomial chaos pc2, by
+            setting some input variables which indices are given in varopt to a constant value given
+            in invalue.
+            The polynomial pc2 has n variables while pc has n-nopt variables where nopt &#60; n.
+            The variables invalue and varopt should both be column vectors, with the same
+            number of rows nopt.
+            The invalue variable contains input values of the stochastic variable x,
+            while the variable varopt contains input variable indices.
           </para>
         </listitem>
       </varlistentry>
 
-      <varlistentry>
-        <term>
-          polychaos_getmultind ( pc )
-        </term>
-        <listitem>
-          <para>
-            Prints the multiple indices.
-          </para>
-        </listitem>
-      </varlistentry>
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+
+    <title>Methods: Sensitivity Analysis</title>
+
+    <variablelist>
 
       <varlistentry>
         <term>
@@ -581,38 +572,26 @@
         </listitem>
       </varlistentry>
 
+
       <varlistentry>
         <term>
-          polychaos_getlog ( pc )
+          polychaos_getvariance ( pc , ovar )
         </term>
         <listitem>
           <para>
-            Prints out a log of current polynomial.
+            Returns the variance of the output variable which index is ovar, where 1 &#8804; ovar &#8804; ny.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          polychaos_getinvquantile ( pc , threshold , ovar )
+          polychaos_getvariance ( pc )
         </term>
         <listitem>
           <para>
-            Returns the probability of having an output variable ovar over a given threshold,
-            where 1 &#8804; ovar &#8804; ny with ny the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_getinvquantile ( pc , threshold )
-        </term>
-        <listitem>
-          <para>
-            returns the probability of having an output variable
-            over a given threshold, as a 1 x (ny) matrix with ny the
-            number of output random variables.
+            Returns the variance of the all output variables, as a 1 x (ny) matrix, where
+            ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -692,97 +671,7 @@
           </para>
         </listitem>
       </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_getgroupinter ( pc , ovar )
-        </term>
-        <listitem>
-          <para>
-            Returns the interaction indice of an output variable ovar, where 1 &#8804; ovar &#8804; ny,
-            where ny is the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_getgroupinter ( pc )
-        </term>
-        <listitem>
-          <para>
-            Returns all interaction indices, as a 1 x (ny) matrix, where ny is the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_getgroupind ( pc , ovar )
-        </term>
-        <listitem>
-          <para>
-            Returns the sensitivity indice of an output variable ovar, where 1 &#8804; ovar &#8804; ny,
-            where ny is the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_getgroupind ( pc )
-        </term>
-        <listitem>
-          <para>
-            Returns all sensitivity indices, as a 1 x (ny) matrix, where ny is the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          ny = polychaos_getdimoutput ( pc )
-        </term>
-        <listitem>
-          <para>
-            Returns the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          nx = polychaos_getdiminput ( pc )
-        </term>
-        <listitem>
-          <para>
-            Returns the number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          p = polychaos_getdimexp ( pc )
-        </term>
-        <listitem>
-          <para>
-            Returns the dimension of the expansion.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          no = polychaos_getdegree ( pc )
-        </term>
-        <listitem>
-          <para>
-            Returns the degree of the polynomial.
-          </para>
-        </listitem>
-      </varlistentry>
-
+      
       <varlistentry>
         <term>
           polychaos_getcovariance ( pc , ovar1 , ovar2 )
@@ -830,6 +719,456 @@
           </para>
         </listitem>
       </varlistentry>
+
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+
+    <title>Methods: Sampling</title>
+
+    <variablelist>
+
+      <varlistentry>
+        <term>
+          polychaos_buildsample ( pc , type , np , order )
+        </term>
+        <listitem>
+          <para>
+            Build an internal sampling of given type with size np. If order=0 sample is not ordered
+            else sample is ordered to prepare its using for quantile calculation.
+          </para>
+          <para>
+            The list of possible values for the input argument "type" is the following.
+            <itemizedlist>
+              <listitem>
+                <para>
+                  "MonteCarlo"
+                </para>
+              </listitem>
+              <listitem>
+                <para>
+                  "Lhs"
+                </para>
+              </listitem>
+              <listitem>
+                <para>
+                  "QmcSobol"
+                </para>
+              </listitem>
+            </itemizedlist>
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getsample ( pc , k , ovar )
+        </term>
+        <listitem>
+          <para>
+            Returns the sample of experiment #k, where 1 &#8804; k &#8804; np,
+            for output variable #ovar, where 1 &#8804; ovar &#8804; ny
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getsample ( pc , k )
+        </term>
+        <listitem>
+          <para>
+            Returns the sample of experiment #k, where 1 &#8804; k &#8804; np,
+            as a (1) x ny matrix, where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getsample ( pc )
+        </term>
+        <listitem>
+          <para>
+            Returns the sampling as a (np) x (ny) matrix, where np is the number of
+            experiments and ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+
+    <title>Methods: Groups of variables</title>
+
+    <variablelist>
+
+      <varlistentry>
+        <term>
+          polychaos_setgroupempty ( pc )
+        </term>
+        <listitem>
+          <para>
+            Setup an empty group of input random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_setgroupaddvar ( pc , ivar )
+        </term>
+        <listitem>
+          <para>
+            Adds an input variable ivar to the group, with 1 &#8804; ivar &#8804; nx, where nx is the
+            number of input random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getgroupinter ( pc , ovar )
+        </term>
+        <listitem>
+          <para>
+            Returns the interaction indice of an output variable ovar, where 1 &#8804; ovar &#8804; ny,
+            where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getgroupinter ( pc )
+        </term>
+        <listitem>
+          <para>
+            Returns all interaction indices, as a 1 x (ny) matrix, where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getgroupind ( pc , ovar )
+        </term>
+        <listitem>
+          <para>
+            Returns the sensitivity indice of an output variable ovar, where 1 &#8804; ovar &#8804; ny,
+            where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getgroupind ( pc )
+        </term>
+        <listitem>
+          <para>
+            Returns all sensitivity indices, as a 1 x (ny) matrix, where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+
+    <title>Methods: Data Files</title>
+
+    <variablelist>
+
+      <varlistentry>
+        <term>
+          polychaos_generatecode ( pc , filename , funname )
+        </term>
+        <listitem>
+          <para>
+            Generates the source code to compute the polynomial chaos into the file filename.
+            The generated function name is funname.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_save ( pc , file )
+        </term>
+        <listitem>
+          <para>
+            Saves the polynomial chaos into file.
+          </para>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+
+    <title>Methods: Meta-Model</title>
+
+    <variablelist>
+
+      <varlistentry>
+        <term>
+          polychaos_setinput ( pc , ivar , value )
+        </term>
+        <listitem>
+          <para>
+            Set the input of input variable #ivar to value, where 1 &#8804; ivar &#8804; nx,
+            where nx is the number of input random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_setinput ( pc , invalue )
+        </term>
+        <listitem>
+          <para>
+            Set the input as a 1 x (nx) matrix, where nx is the number of input random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_propagateinput ( pc )
+        </term>
+        <listitem>
+          <para>
+            Propagate an input which has been set with the setinput method.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_propagateinput ( pc , inputvector )
+        </term>
+        <listitem>
+          <para>
+            Propagate the given input data, where value is a 1 x (nx) matrix, with
+            nx the number of input random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+      
+      <varlistentry>
+        <term>
+          polychaos_computeoutput ( pc , input )
+        </term>
+        <listitem>
+          <para>
+            Propagate the input matrix with size 1 x (nx) where nx is the number of input random variables and compute the output y.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_computeoutput ( pc )
+        </term>
+        <listitem>
+          <para>
+            Computes the output y with size ny, where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+
+      <varlistentry>
+        <term>
+          polychaos_getoutput ( pc , ovar )
+        </term>
+        <listitem>
+          <para>
+            Returns the output for output variable #ovar, where 1 &#8804; ovar &#8804; ny,
+            where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getoutput ( pc )
+        </term>
+        <listitem>
+          <para>
+            Returns the outputs for all output variables,
+            as a (1) x ny matrix, where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+
+    <title>Methods: Quantiles</title>
+
+    <variablelist>
+
+      <varlistentry>
+        <term>
+          polychaos_getquantile ( pc , alpha , ovar )
+        </term>
+        <listitem>
+          <para>
+            Returns the quantile of order alpha for output random variable #ovar, where 1 &#8804; ovar &#8804; ny,
+            where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getquantile ( pc , alpha )
+        </term>
+        <listitem>
+          <para>
+            Returns the quantiles of order alpha for all output variables,
+            as a (1) x ny matrix, where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+      <varlistentry>
+        <term>
+          polychaos_getquantwilks ( pc , alpha , beta , ovar )
+        </term>
+        <listitem>
+          <para>
+            Returns the Wilks quantile of order alpha with confidence beta for output variable #ovar, where 1 &#8804; ovar &#8804; ny
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getquantwilks ( pc , alpha , beta )
+        </term>
+        <listitem>
+          <para>
+            Returns the Wilks quantiles of order alpha with confidence beta for all output variables,
+            as a (1) x ny matrix, where ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getinvquantile ( pc , threshold , ovar )
+        </term>
+        <listitem>
+          <para>
+            Returns the probability of having an output variable ovar over a given threshold,
+            where 1 &#8804; ovar &#8804; ny with ny the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getinvquantile ( pc , threshold )
+        </term>
+        <listitem>
+          <para>
+            returns the probability of having an output variable
+            over a given threshold, as a 1 x (ny) matrix with ny the
+            number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+
+    <title>Methods: Miscellaneous</title>
+
+    <variablelist>
+
+
+      <varlistentry>
+        <term>
+          polychaos_realisation ( pc )
+        </term>
+        <listitem>
+          <para>
+            A realisation of the polynomial chaos viewed as a random variable. The scalar value is obtained via value=polychaos_getoutput(pc,ovar)
+            where 1 &#8804; ovar &#8804; ny or as a vector with value=polychaos_getoutput(pc)
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getlog ( pc )
+        </term>
+        <listitem>
+          <para>
+            Prints out a log of current polynomial.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          polychaos_getmultind ( pc )
+        </term>
+        <listitem>
+          <para>
+            Prints the multiple indices.
+          </para>
+        </listitem>
+      </varlistentry>
+
 
       <varlistentry>
         <term>
@@ -888,128 +1227,6 @@
         </listitem>
       </varlistentry>
 
-      <varlistentry>
-        <term>
-          polychaos_generatecode ( pc , filename , funname )
-        </term>
-        <listitem>
-          <para>
-            Generates the source code to compute the polynomial chaos into the file filename.
-            The generated function name is funname.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_freememtarget ( pc )
-        </term>
-        <listitem>
-          <para>
-            Free the memory associated with the output of the experiments.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_computeoutput ( pc , input )
-        </term>
-        <listitem>
-          <para>
-            Propagate the input matrix with size 1 x (nx) where nx is the number of input random variables and compute the output y.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_computeoutput ( pc )
-        </term>
-        <listitem>
-          <para>
-            Computes the output y with size ny, where ny is the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_computeexp ( pc , srv , method )
-        </term>
-        <listitem>
-          <para>
-            Computes the coefficients of the polynomial chaos expansion
-            where srv is a setrandvar token and method is
-            a string representing the computation algorithm.
-          </para>
-          <para>
-            The list of possible values for the string method is :
-            <itemizedlist>
-              <listitem>
-                <para>
-                  "Integration"
-                </para>
-              </listitem>
-              <listitem>
-                <para>
-                  "Regression"
-                </para>
-              </listitem>
-            </itemizedlist>
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_computeexp ( pc , pc2 , invalue , varopt )
-        </term>
-        <listitem>
-          <para>
-            Compute the coefficient of pc based on another polynomial chaos pc2, by
-            setting some input variables which indices are given in varopt to a constant value given
-            in invalue.
-            The polynomial pc2 has n variables while pc has n-nopt variables where nopt &#60; n.
-            The variables invalue and varopt should both be column vectors, with the same
-            number of rows nopt.
-            The invalue variable contains input values of the stochastic variable x,
-            while the variable varopt contains input variable indices.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_buildsample ( pc , type , np , order )
-        </term>
-        <listitem>
-          <para>
-            Build an internal sampling of given type with size np. If order=0 sample is not ordered
-            else sample is ordered to prepare its using for quantile calculation.
-          </para>
-          <para>
-            The list of possible values for the input argument "type" is the following.
-            <itemizedlist>
-              <listitem>
-                <para>
-                  "MonteCarlo"
-                </para>
-              </listitem>
-              <listitem>
-                <para>
-                  "Lhs"
-                </para>
-              </listitem>
-              <listitem>
-                <para>
-                  "QmcSobol"
-                </para>
-              </listitem>
-            </itemizedlist>
-          </para>
-        </listitem>
-      </varlistentry>
 
     </variablelist>
 
@@ -1018,12 +1235,60 @@
   <refsection>
     <title>Example</title>
     <programlisting role="example">
-      order=1;
-      polychaos_buildsample(pc, "MonteCarlo", 10000, order);
-      quantile=polychaos_getquantile(pc, 0.95);
-      proba=polychaos_getinvquantile(pc, quantile);
-      mprintf("Quantile is : %f \n", quantile);
-      mprintf("Proba is : %f (expected = %f)\n", proba, 0.95);
+      function y = Exemple (x)
+      y(1) = x(1) * x(2);
+      endfunction
+      // 1. Two stochastic (normalized) variables
+      vx1 = randvar_new("Normale");
+      vx2 = randvar_new("Uniforme");
+      // 2. A collection of stoch. variables.
+      srvx = setrandvar_new();
+      setrandvar_addrandvar ( srvx,vx1);
+      setrandvar_addrandvar ( srvx,vx2);
+      // 3. Two uncertain parameters
+      vu1 = randvar_new("Normale",1.0,0.5);
+      vu2 = randvar_new("Uniforme",1.0,2.5);
+      // 4. A collection of uncertain parameters
+      srvu = setrandvar_new();
+      setrandvar_addrandvar ( srvu,vu1);
+      setrandvar_addrandvar ( srvu,vu2);
+      // 5. Create the Design Of Experiments
+      degre = 2;
+      setrandvar_buildsample(srvx,"Quadrature",degre);
+      setrandvar_buildsample( srvu , srvx );
+      // 6. Create the polynomial
+      ny = 1;
+      pc = polychaos_new ( srvx , ny );
+      np = setrandvar_getsize(srvx);
+      polychaos_setsizetarget(pc,np);
+      // 7. Perform the DOE
+      for k=1:np
+      inputdata = setrandvar_getsample(srvu,k);
+      outputdata = Exemple(inputdata);
+      polychaos_settarget(pc,k,outputdata);
+      end
+      // 8. Compute the coefficients of the polynomial expansion
+      polychaos_setdegree(pc,degre);
+      polychaos_computeexp(pc,srvx,"Integration");
+      // 9. Get the sensitivity indices
+      average = polychaos_getmean(pc);
+      var = polychaos_getvariance(pc);
+      mprintf("Mean    = %f\n",average);
+      mprintf("Variance    = %f\n",var);
+      mprintf("First order sensitivity indices\n");
+      mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
+      mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
+      mprintf("Total sensitivity indices\n");
+      mprintf("    Variable X1 = %f\n",polychaos_getindextotal(pc,1));
+      mprintf("    Variable X2 = %f\n",polychaos_getindextotal(pc,2));
+      // Clean-up
+      polychaos_destroy(pc);
+      randvar_destroy(vu1);
+      randvar_destroy(vu2);
+      randvar_destroy(vx1);
+      randvar_destroy(vx2);
+      setrandvar_destroy(srvu);
+      setrandvar_destroy(srvx);
     </programlisting>
   </refsection>
 
