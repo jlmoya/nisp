@@ -1258,17 +1258,7 @@ double PolynomialChaos::GetQuantileWilks(double alpha, double beta, int j) {
 		return(0.);
 	}
 	int r = (int) ceil(nisp_invfcn(beta)*sqrt(alpha*(1.-alpha)*n));
-	/*double binomial(int, int);
-	int nc=(int) floor(n*(1.-alpha));
-	double s;
-	for(s=0.,r=0;r<=nc;r++) {
-	s += binomial(n,r) * pow(1.-alpha, (double) r) * pow(alpha, (double) (n-r));
-	if(s > 1. - beta) break;
-	}
-	*/
 	int k =  (int) floor(n*alpha) + r;
-	//int k = n-r;
-	//cout << "r = " << r << " k = " << k << " ns = " << ns << endl;
 	if(k<1) {
 		k=1;
 	}
