@@ -257,6 +257,9 @@ funmat = [
   "nisp_lognormalpdf"
   "nisp_lognormalcdf"
   "nisp_lognormalinv"
+  "nisp_exppdf"
+  "nisp_expcdf"
+  "nisp_expinv"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = fullfile(cwd,"..","..","demos");

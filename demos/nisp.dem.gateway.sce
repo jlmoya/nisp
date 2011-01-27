@@ -15,10 +15,12 @@ subdemolist = [
 "nisp_lognormalcdf", "nisp_lognormalcdf.sce"; ..
 "nisp_initseed", "nisp_initseed.sce"; ..
 "nisp_getpath", "nisp_getpath.sce"; ..
+"nisp_exppdf", "nisp_exppdf.sce"; ..
+"nisp_expinv", "nisp_expinv.sce"; ..
+"nisp_expcdf", "nisp_expcdf.sce"; ..
 "nisp_erfcinv", "nisp_erfcinv.sce"; ..
 "nisp_destroyall", "nisp_destroyall.sce"; ..
 "nisp_buildlhs", "nisp_buildlhs.sce"; ..
-"lognormale", "lognormale.sce"; ..
 "exponential", "exponential.sce"; ..
 "demo_setrandvar_Sobol", "demo_setrandvar_Sobol.sce"; ..
 "demo_setrandvar_quadrature", "demo_setrandvar_quadrature.sce"; ..

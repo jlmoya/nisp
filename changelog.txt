@@ -30,6 +30,7 @@ NISP (not released yet)
     * Added examples for LhsMinMax design.
     * Added nisp_buildlhs for a classical Lhs design.
     * Added erfcinv, lognormalpdf, lognormalcdf, lognormalinv.
+    * Added exppdf, expcdf, expinv.
 
 ------------------------------------------------------------------------
 NISP (2.1)
