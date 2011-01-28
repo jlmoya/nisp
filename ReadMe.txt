@@ -29,7 +29,11 @@ The internal design of the system is based on the following components :
    retrieved.
 The current toolbox provides an object-oriented approach of the C++ NISP library.
 
-This module depends on the apifun module.
+Dependencies
+------------
+
+ * This module depends on the apifun module.
+ * This module depends on the assert module.
 
 Features
 ========
@@ -97,6 +101,7 @@ TODO list
   void GetInvQuantile(double seuil, double * quantile);
  * Create the values = randvar_getvalue(rv,nbshots) calling sequence to avoid for loops.
  * Add unit tests for erfcinv, lognormalpdf, cdf, inv and exppdf, cdf, inv.
+ * Get the LHSmaxmin Matlab implementation from Burkardt : http://people.sc.fsu.edu/~jburkardt/m_src/ihs/ihs.m
 
 Acknowledgements
 ----------------

@@ -53,6 +53,7 @@ function root_tlbx = loadlibnisp ()
     // A Welcome message.
 
     mprintf("\tType ""help nisp_overview"" for quick start.\n");
+    mprintf("\tType ""demo_gui()"" and search for ""%s"" for Demonstrations.\n",modulename);
 
     // =============================================================================
     // Create variables at level #0

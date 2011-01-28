@@ -16,11 +16,7 @@ files = [
   "utils.cpp"
   "blas1_d.cpp"
   "dcdflib.cpp"
-  "faure.cpp"
-  "halton.cpp"
   "linpack_d.cpp"
-  "niederreiter.cpp"
-  "reversehalton.cpp"
   "sobol.cpp"
   ];
 

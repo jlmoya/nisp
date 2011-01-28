@@ -4,7 +4,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 
-function p =  = nisp_expcdf ( x , lambda )
+function p = nisp_expcdf ( x , lambda )
   // Computes the Exponential CDF.
   //
   // Calling Sequence

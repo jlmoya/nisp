@@ -326,7 +326,7 @@ void nisp_lhs(SetRandomVariable *gva, int np) {
 		gva->w[k]= pas;
 	}
 }
-// Quasi Monte Carlo Sobol sequence (Numerical Recipies)
+// Quasi Monte Carlo Sobol sequence 
 void nisp_qmcsobol(SetRandomVariable *gva, int np) {
 	gva->degre_max=-1;
 	int nx=gva->nx;
