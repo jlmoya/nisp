@@ -42,6 +42,7 @@ NISP (not released yet)
     * Removed nisp_index.cpp: moved into nisp_util.cpp
     * Removed nisp_random.cpp: moved into nisp_util.cpp
     * Moved nisp_gc.cpp into nisp_pc.cpp.
+    * Removed nisp_gc.cpp.
 
 ------------------------------------------------------------------------
 NISP (2.1)
