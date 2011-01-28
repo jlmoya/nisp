@@ -146,7 +146,6 @@ files = [
   "sci_polychaos_computeoutput.cpp"
   "sci_polychaos_setinput.cpp"
   "sci_polychaos_getanova.cpp"
-  "sci_polychaos_setanova.cpp"
   "sci_polychaos_getanovaord.cpp"
   "sci_polychaos_getanovaordco.cpp"
   "sci_polychaos_realisation.cpp"
