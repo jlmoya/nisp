@@ -71,3 +71,7 @@ pc1 = polychaos_new ( srvx1 , 1 );
 srvx2 = setrandvar_new( nx );
 pc2 = polychaos_new ( srvx2 , 1 );
 tokensmat = polychaos_tokens();
+assert_equal ( tokensmat , [0 1] );
+nisp_destroyall ( );
+tokensmat = polychaos_tokens();
+assert_equal ( tokensmat , [] );

@@ -8,29 +8,15 @@
 #ifndef _NISPTOOLS_SMOLYAK_H_
 #define _NISPTOOLS_SMOLYAK_H_
 
-#ifdef _MSC_VER
-	#if LIBNISPTOOLS_EXPORTS 
-		#define NISPTOOLS_IMPORTEXPORT __declspec (dllexport)
-	#else
-		#define NISPTOOLS_IMPORTEXPORT __declspec (dllimport)
-	#endif
-#else
-	#define NISPTOOLS_IMPORTEXPORT
-#endif
 
 
-#include "nisp_gva.h"
+void nisp_Build_MultiIndex_Filtre_norme_L1(vector<int *> * indices, int * min, int * max, int nx, int vmin, int vmax);
+void nisp_Compute_Coef_Cnp_Signe(int *coef_Cnp, int *signe, vector<int *> * indices, int nx, int l);
+int nisp_incrementation(int k[], int min[], int max[], int nx);
+void TrapezoidalRule(double x[], double w[], int n);
+void FejerRule(double x[], double w[], int n);
+void ClenshawCurtisRule(double x[], double w[], int n);
 
-#ifdef __cplusplus
-extern "C" {
-#endif 
-
-
-NISPTOOLS_IMPORTEXPORT void smolyak(SetRandomVariable * gx, string type, int degre);
-
-#ifdef __cplusplus
-}
-#endif 
 
 #endif /* _NISPTOOLS_SMOLYAK_H_ */
 

@@ -38,6 +38,7 @@ NISP (not released yet)
     * Added basic tests for nisp_exppdf, nisp_expcdf, nisp_expinv.
     * Added basic tests for nisp_lognormalpdf, nisp_lognormalcdf, nisp_lognormalinv.
     * Fixed ticket #212: the polychaos_readtarget function was undefined.
+	* Fixed ticket #235 : a part of nisp_util.cpp moved in SetRandomVariable.
 
 ------------------------------------------------------------------------
 NISP (2.1)

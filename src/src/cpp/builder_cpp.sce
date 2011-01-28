@@ -16,7 +16,6 @@ files = [
   "nisp_gc.cpp"
   "nisp_gva.cpp"
   "nisp_ind.cpp"
-  "nisp_index.cpp"
   "nisp_inv.cpp"
   "nisp_math.cpp"
   "nisp_msg.cpp"
@@ -25,11 +24,11 @@ files = [
   "nisp_pc.cpp"
   "nisp_polyrule.cpp"
   "nisp_qua.cpp"
-  "nisp_random.cpp"
   "nisp_smo.cpp"
   "nisp_util.cpp"
   "nisp_va.cpp"
   "nisp_smolyak.cpp"
+  "nisp_formqua.cpp"
   ];
 
 ldflags = "";

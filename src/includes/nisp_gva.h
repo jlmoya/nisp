@@ -102,6 +102,17 @@ class NISP_IMPORTEXPORT SetRandomVariable {
   void GetLog();
   // TODO : add WeightsSet, if the weights really are to be stored in this class
   // TODO : add WeightsGet, if the weights really are to be stored in this class
+  //
+  //===================================================
+  private:
+
+  void nisp_lhs(int np);
+  void nisp_qmcsobol(int np);
+  void nisp_lhsmaxmin(int np, int ne);
+  void nisp_petras(int degre);
+  void nisp_quadrature(int degre);
+  void nisp_montecarlo(int np);
+  void smolyak(string type, int degre);
 };
 
 #endif /* _NISP_GVA_H_ */

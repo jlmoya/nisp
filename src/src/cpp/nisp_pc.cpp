@@ -14,13 +14,14 @@
 #include <cmath> // necessaire a l'utilisation de sqrt()
 #include <stdlib.h>
 
+#include "linpack_d.h"
+
 #include "nisp_pc.h"
 #include "nisp_util.h"
 #include "nisp_ort.h"
 #include "nisp_math.h"
 #include "nisp_ind.h"
 #include "nisp_msg.h"
-#include "nisp_index.h"
 #include "nisp_inv.h"
 
 using namespace std;
@@ -28,6 +29,8 @@ using namespace std;
 #define HERMITE  1
 #define LEGENDRE 2
 #define LAGUERRE 3
+
+void nisp_coefficientsregression ( double **beta, double *Z, double **y, int p, int np, int ny);
 
 // ===========
 // Methodes PolynomialChaos
@@ -1561,4 +1564,68 @@ void PolynomialChaos::GetOutput ( double * output ) {
 	for(int j=1;j<=ny;j++) {
 		output[j] = y[j];
 	}
+}
+// Calcul des coefficients par integration (quadrature de Gauss)
+void CoefficientsIntegration(double **beta, double **Z, double *w, double **y, int p, int np, int ny) {
+	int i,j,k; double s;
+	for(j=1;j<=ny;j++) {
+		for(k=0;k<=p;k++) {
+			for(s=0.,i=1;i<=np;i++) {
+				s+=Z[i][k]*w[i]*y[i][j]; 
+			}
+			beta[j][k]=s;
+		}
+	}
+}
+
+void nisp_coefficientsregression(double **beta, double *Z, double **y, int p, int np, int ny) {
+	int i,j,k;
+
+	int m=np;
+	int n=p+1;
+	int lda=m;
+	int ldv=n;
+	int ldu=m;
+	int job = 21;
+	double * s = dvector(m+n);
+	double * e = dvector(m+n);
+	double * u = dvector(m*n);
+	double * v = dvector(n*n);
+	double * work = dvector(m);
+	double * tmp = dvector(n);
+
+	dsvdc(Z,lda,m,n,s,e,u,ldu,v,ldv,work,job);
+
+	// Transformation des vecteurs de la matrice V (regularisation)
+	double coef, alpha=1.e-6;
+	for(j=1;j<=n;j++) {
+		coef=0.; 
+		if(s[j-1]) {
+			coef=s[j-1]/(s[j-1]*s[j-1]+alpha);
+		}
+		for(i=1;i<=n;i++) {
+			v[(i-1)+(j-1)*n]=coef*v[(i-1)+(j-1)*n];
+		}
+	}
+	double st;
+	for(j=1;j<=ny;j++) {
+		for(i=1;i<=n;i++) {
+			for(st=0.,k=1;k<=m;k++) {
+				st+=u[(k-1)+(i-1)*m]*y[k][j];  
+			}
+			tmp[i-1]=st;
+		}
+		for(k=1;k<=n;k++) {
+			for(st=0.,i=1;i<=n;i++) {
+				st+=v[(k-1)+(i-1)*n]*tmp[i-1]; 
+			}
+			beta[j][k-1]=st;
+		}
+	}
+	free_dvector(s);
+	free_dvector(e);
+	free_dvector(u);
+	free_dvector(v);
+	free_dvector(work);
+	free_dvector(tmp);
 }

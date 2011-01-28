@@ -11,18 +11,26 @@
 #include <fstream>
 #include <string>
 #include <vector>
-
 #include <stdlib.h>
 #include <exception>
+#include <algorithm>
 
+#define _USE_MATH_DEFINES
+#include "math.h"
+
+#include "sobol.h"
 #include "nisp_gva.h"
 #include "nisp_util.h"
 #include "nisp_math.h"
 #include "nisp_msg.h"
 #include "nisp_smolyak.h"
+#include "nisp_smo.h"
+#include "nisp_qua.h"
+#include "nisp_formqua.h"
 
 using namespace std;
 
+void teststo(string type,double a, double b);
 
 // ===================
 // Methodes classe SetRandomVariable
@@ -123,31 +131,31 @@ void SetRandomVariable::BuildSample(string name, int n) {
 		FreeMemory();
 	}
 	if     (typesampling=="MonteCarlo") {
-		nisp_montecarlo(this,n);
+		this->nisp_montecarlo(n);
 	}
 	else if(typesampling=="Lhs")        {
-		nisp_lhs(this,n);
+		this->nisp_lhs(n);
 	}
 	else if(typesampling=="QmcSobol")   {
-		nisp_qmcsobol(this,n);
+		this->nisp_qmcsobol(n);
 	}
 	else if(typesampling=="Quadrature") {
-		nisp_quadrature(this,n);
+		this->nisp_quadrature(n);
 	}
 	else if(typesampling=="Petras")     {
-		nisp_petras(this,n);
+		this->nisp_petras(n);
 	}
 	else if(typesampling=="SmolyakGauss")   {
-		smolyak(this,typesampling,n); // JMModif 26 mai 2009
+		this->smolyak(typesampling,n); // JMModif 26 mai 2009
 	}
 	else if(typesampling=="SmolyakTrapeze") {
-		smolyak(this,typesampling,n); // JMModif 26 mai 2009
+		this->smolyak(typesampling,n); // JMModif 26 mai 2009
 	}
 	else if(typesampling=="SmolyakFejer")   {
-		smolyak(this,typesampling,n); // JMModif 26 mai 2009
+		this->smolyak(typesampling,n); // JMModif 26 mai 2009
 	}
 	else if(typesampling=="SmolyakClenshawCurtis")   {
-		smolyak(this,typesampling,n); // JMModif 28 mai 2009
+		this->smolyak(typesampling,n); // JMModif 28 mai 2009
 	}
 	else {
 		ostringstream msg;
@@ -265,7 +273,7 @@ void SetRandomVariable::BuildSample(string name, int n, int ne) {
 		if(np) {
 			FreeMemory();
 		}
-		nisp_lhsmaxmin(this,n,ne);
+		this->nisp_lhsmaxmin(n,ne);
 	}
 	else {
 		ostringstream msg;
@@ -397,3 +405,519 @@ double SetRandomVariable::GetSample(int k, int i) {
 	return result;
 }
 
+// Latin Hypercube Sampling
+void SetRandomVariable::nisp_lhs(int np) {
+	this->degre_max=-1;
+	int nx=this->nx;
+	if(nx<1) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(nisp_lhs) : stochastic dimension " << nx << " < 1" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	this->np=np;
+	this->x=dmatrix(np+1,nx+1); 
+	this->w=dvector(np+1);
+	int k,j; 
+	double pas=1./(double) np;
+	vector<double> v(np);
+	for(k=0;k<np;k++) {
+		v[k]=(0.5 + (double) k)*pas;
+	}
+	for(j=1;j<=nx;j++) {
+		random_shuffle(v.begin(),v.end());
+		for(k=1;k<=np;k++) {
+			this->x[k][j]=this->va[j-1]->pdfChange(v[k-1]);
+		}
+	}
+	for(k=1;k<=np;k++) {
+		this->w[k]= pas;
+	}
+}
+// Quasi Monte Carlo Sobol sequence 
+void SetRandomVariable::nisp_qmcsobol(int np) {
+	RandomVariable *va;
+	this->degre_max=-1;
+	int nx=this->nx;
+	if(nx<1) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(nisp_qmcsobol) : stochastic dimension " << nx << " < 1" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	this->np=np; 
+	this->x=dmatrix(np+1,nx+1); 
+	this->w=dvector(np+1);
+
+	long long int seed=0;
+
+	double * x = dvector(nx);
+	double pas=1./(double) np;
+	int k,j;
+	i8_sobol(nx, &seed, x); // on passe le premier point qui est toujours x[i]=0 i=0,1,...,nx-1
+	for(k=1;k<=np;k++) {
+		i8_sobol(nx, &seed, x);
+		for(j=1;j<=nx;j++) {
+			va = this->va[j-1];
+			this->x[k][j]=va->pdfChange(x[j-1]);
+		}
+		this->w[k]=pas;
+	}
+	free_dvector(x);
+}
+// Latin Hypercube Sampling critere Max Min
+void SetRandomVariable::nisp_lhsmaxmin(int np, int ne) {
+	int i,j,k,ii,kk,k1;
+	double **xt,dmin,dmaxmin,d,dx;
+	int nx=this->nx;
+	if(nx<1) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(nisp_lhsmaxmin) : stochastic dimension " << nx << " < 1" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	this->np=np; 
+	this->x=dmatrix(np+1,nx+1); 
+	this->w=dvector(np+1);
+	this->degre_max=-1;
+	vector<double> v(np); 
+	double pas=1./((double) np);
+	for(k=0;k<np;k++) {
+		v[k]=(0.5 + (double) k)*pas;
+	}
+	dmaxmin=0.;
+	xt=dmatrix(np+1,nx+1);
+	for(int b=1;b<=ne;b++) {
+		for(j=1;j<=nx;j++) {
+			random_shuffle(v.begin(),v.end());
+			for(k=1;k<=np;k++) {
+				xt[k][j]=v[k-1];
+			}
+		}
+		// MaxMin
+		dmin=1.e45;
+		for(k=1;k<=np;k++) {
+			for(k1=k+1;k1<=np;k1++) {
+				for(d=0.,i=1;i<=nx;i++) { 
+					dx=xt[k][i]-xt[k1][i]; 
+					d+=dx*dx;
+				}
+				if(d<dmin) {
+					dmin=d;
+				}
+			}
+		}
+		if(dmaxmin<dmin) { // Sauvegarde du plan Maximisant la plus petite distance entre 2 points
+			dmaxmin=dmin;
+			for(ii=1;ii<=nx;ii++) {
+				for(kk=1;kk<=np;kk++) {
+					this->x[kk][ii]=xt[kk][ii];
+				}
+			}
+		}
+	}
+	// Changements de variable
+	for(i=1;i<=nx;i++) {
+		for(k=1;k<=np;k++) {
+			this->x[k][i]=this->va[i-1]->pdfChange(this->x[k][i]);
+		}
+	}
+	free_dmatrix(xt,np+1);
+	for(k=1;k<=np;k++) {
+		this->w[k]=pas;
+	}
+}
+// Quadrature Tensorisee
+void SetRandomVariable::nisp_quadrature(int degre) {
+	int nx=this->nx;
+	int nq=degre+1; // le nombre de points doit etre egal au degre + 1
+
+	if(nx<1) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(nisp_quadrature) : stochastic dimension = " << nx << " < 1" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	if(degre<0) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(nisp_quadrature) : degree of quadrature == " << degre << " < 0" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	// degr?
+	this->degre_max=degre;
+	// On verifie que les variables aleatoires sont normalisees
+	int j,np;
+	for(j=1;j<=nx;j++) {
+		teststo(this->va[j-1]->type,this->va[j-1]->a,this->va[j-1]->b);
+	}
+	for(np=1,j=1;j<=nx;j++) {
+		np=np*nq;
+	}
+	this->np=np;
+	this->x=dmatrix(np+1,nx+1); 
+	this->w=dvector(np+1);
+	// Calcul la quadrature tensorisee
+	double **xqt, **wqt;
+	xqt=dmatrix(nx+1,nq+1); 
+	wqt=dmatrix(nx+1,nq+1);
+	for(j=1;j<=nx;j++) {
+		Quadrature(xqt[j],wqt[j],nq,this->va[j-1]->type);
+	}
+	QuadratureTensorise(this->x,this->w,xqt,wqt,nx,nq,np);
+	free_dmatrix(xqt,nx+1); free_dmatrix(wqt,nx+1);
+}
+// Quadrature Tensorisee Incomplete (Smolyak, Petras)
+// Le niveau correspond au degre max des PC qu'on peut calculer
+void SetRandomVariable::nisp_petras(int degre) {
+	int niveau=degre;
+	if(degre<1) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(nisp_petras) : degree of cubature == " << degre << " < 1" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	if(niveau>40) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(nisp_petras) : level of cubature == " << niveau << " > 40 (value max of the level)" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	int k,icpt,i,j,nnx,q,nquad;
+	double *ps,*ws;
+	int nx=this->nx;
+	if(nx<1) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(nisp_petras) : stochastic dimension = " << nx << " < 1" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	// Degre maximum
+	this->degre_max=degre;
+	// On verifie que les variables aleatoires sont normalisees
+	for(j=1;j<=nx;j++) {
+		teststo(this->va[j-1]->type,this->va[j-1]->a,this->va[j-1]->b);
+	}
+	nnx=nx;
+	q=niveau+nnx;
+	size_smolyak(&nnx,&q,&nquad);
+	ws=dvector(nquad+1);
+	ps=dvector(nquad*nnx + 1);
+	quad_smolyak(&nx,&q,ps,ws);
+	this->np=nquad;
+	this->x=dmatrix(nquad+1,nx+1);
+	this->w=dvector(nquad+1);
+	for(k=1,icpt=0,i=0;i<nquad;i++) {
+		for(j=1;j<=this->nx;j++) {
+			this->x[k][j]=this->va[j-1]->pdfChange(ps[icpt++]);
+		}
+		this->w[k]=ws[i];
+		k++;
+	}
+	free_dvector(ws);
+	free_dvector(ps);
+}
+// Monte Carlo
+void SetRandomVariable::nisp_montecarlo(int np) {
+	this->degre_max=-1;
+	int nx=this->nx;
+	if(nx<1) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(nisp_montecarlo) : stochastic dimension " << nx << " < 1" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	this->np=np; 
+	this->x=dmatrix(np+1,nx+1); 
+	this->w=dvector(np+1);
+	int k,j; 
+	double pas=1./(double) np;
+	for(k=1;k<=np;k++) {
+		for(j=1;j<=nx;j++) {
+			this->x[k][j]=this->va[j-1]->GetValue();
+		}
+	}
+	for(k=1;k<=np;k++) {
+		this->w[k]= pas;
+	}
+}
+// Formule est exacte au degre 2*l-1
+// On peut donc construire des polynomes de degre l-1
+// Remarque : on peut integrer des polynomes de dege > 2*l-1 en faisant
+// une legere erreur.
+// Par exemple n=9 l=3, l'integrale de x**8 dans [0,1] = 0.11111 et on
+// trouve 0.108458 et donc une erreur de l'ordre de 3%
+//
+//
+// type = {"SmolyakTrapeze", "SmolyakGauss", "SmolyakFejer"}
+// Pour Fejer : le niveau est degre + 1
+//            : si on veut calculer un PC de degre 5 => niveau 6
+//            : REMARQUE : si la vraie fonction est un polynome de degre d+1
+//                         le calcul des coefficients du PC de degre d est exacte
+// Pour Gauss : idem 
+// IMPORTANT : ces regles sont penalisantes lorsque la dimension
+//             est petite. Par exemple en prenant nx=2 Fejer de niveau 7
+//             permet de calculer un PC de degre 11 > 6 !! 
+//
+// Methodologie : pour nx < 3 utiliser la quadrature tensorisee
+//
+void SetRandomVariable::smolyak(string type, int degre) {
+	int nx=this->nx;
+	int l;
+	if(type=="SmolyakGauss") {
+		l=degre+1; // comme pour Quadrature tensorisee
+	}
+	else {
+		l=degre + 1; // la meme regle pour Fejer (voir ci dessous)
+	}
+	// si nx==2 : si degre<=5  l=degre+1
+	//               degre<=7  l=6
+	//               degre<=11 l=7
+	//               degre<=15 l=8
+	//               degre<=23 l=9
+	// si nx==3 : si degre<=5  l=degre+1
+	//               degre<=7  l=7
+	//               degre==8  l=8
+	//               degre==9  l=8
+	//               degre==10 l=9
+	// si nx==4  on prend la regle l=degre+1
+
+	if(nx<1) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(smolyak) : stochastic dimension = " << nx << " < 1" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	if(degre<0) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(smolyak) : degree  == " << degre << " < 0" << endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+	// Formule de quadrature a 1 dimension
+	//FormuleQuadrature * fq[nx];
+	vector<FormuleQuadrature *> fq(nx);
+	for(int i=0;i<nx;i++) {
+		fq[i]=new FormuleQuadrature(this->va[i]->type,type,l);
+	}
+
+	// Points et poids de la sparse grid
+	// Ils seront ensuite recopies dans le champ (x et w) dans this (SetRandomVariable)
+	vector<double *> * point  = new vector<double *>();
+	vector<double>   * weight = new vector<double>();
+
+	// Creation des multi indices dont la norme L1
+	// est comprise entre l et l+nx-1 (bornes incluses)
+	vector<int *>   * indices = new vector<int *>();
+	int * min = ivector(nx);
+	int * max = ivector(nx);
+	for(int i=0;i<nx;i++) {
+		min[i]=1;
+	}
+	for(int i=0;i<nx;i++) {
+		max[i]=l;
+	}
+	nisp_Build_MultiIndex_Filtre_norme_L1(indices,min,max,nx,l,l+nx-1);
+
+	int * coef_Cnp = ivector(indices->size());
+	int * signe    = ivector(indices->size());
+	nisp_Compute_Coef_Cnp_Signe(coef_Cnp,signe,indices,nx,l);
+
+	vector<int *>::iterator it;
+	int *k,i,j=0;
+	int * nmin = ivector(nx); // premier point : en general 1
+	int * nmax = ivector(nx); // dernier point : en general egal au nombre maximal de points de
+	// la quadrature a une dimension
+	int * kc   = ivector(nx);
+
+	double * xc = dvector(nx);
+	double * xcc;
+	double poids;
+	for(i=0;i<nx;i++) nmin[i]=1;
+	for(it=indices->begin();it!=indices->end();++it) {
+		k=*it; // c'est k qui determine la tensorisation
+		// initialisation du multi indice courant
+		for(i=0;i<nx;i++) 
+		{
+			kc[i]=nmin[i];
+		}
+		// Premier point ...
+		for(poids=coef_Cnp[j]*signe[j],i=0;i<nx;i++) 
+		{
+			poids=poids*fq[i]->w[k[i]-1][0];
+		}
+		for(i=0;i<nx;i++) {
+			xc[i]=fq[i]->x[k[i]-1][0];
+		}
+		xcc = dvector(nx); for(i=0;i<nx;i++) 
+			xcc[i]=xc[i]; point->push_back(xcc);
+		weight->push_back(poids);
+
+		// ... et points suivants eventuellement
+		for(i=0;i<nx;i++) nmax[i]=fq[i]->np[k[i]-1];
+		while(nisp_incrementation(kc,nmin,nmax,nx)) {
+			for(poids=coef_Cnp[j]*signe[j],i=0;i<nx;i++) 
+			{
+				poids=poids*fq[i]->w[k[i]-1][kc[i]-1];
+			}
+			for(i=0;i<nx;i++) 
+			{
+				xc[i]=fq[i]->x[k[i]-1][kc[i]-1];
+			}
+			xcc = dvector(nx); 
+			for(i=0;i<nx;i++) 
+			{
+				xcc[i]=xc[i]; 
+			}
+			point->push_back(xcc);
+			weight->push_back(poids);
+		}
+		j++; // l'indice pour coef_Cnp et signe
+	}
+
+	// On sauvegarde le plan stochastique dans this (SetRandomVariable)
+	int np=point->size();
+	this->typesampling=type;
+	this->degre_max=degre;
+	this->x=dmatrix(np+1,nx+1);
+	this->w=dvector(np+1);
+	this->np=np;
+	int ki=0;
+	double *xp,wp;
+	vector<double *>::iterator ipoint;
+	for(ipoint=point->begin();ipoint!=point->end();++ipoint) {
+		xp=*ipoint;
+		wp=(*weight)[ki];
+		for(int i=0;i<nx;i++) 
+		{
+			this->x[ki+1][i+1]=xp[i];
+		}
+		this->w[ki+1]=wp;
+		ki++;
+	}
+
+	// nettoyage
+	free_dvector(xc);
+	free_ivector(coef_Cnp);
+	free_ivector(signe);
+	free_ivector(min);
+	free_ivector(max);
+	for(it=indices->begin();it!=indices->end();++it) {
+		k=*it;
+		free_ivector(k);
+	}
+
+	// Algo pas du tout efficace !!!
+	// Si formules emboitees on doit retirer les doublons
+	if(type=="SmolyakGauss") {
+		return; // Formule non emboitees pour Gauss
+	}
+
+	// Si doublon on recopie le poids dans celui qui lui correspond puis on le met a 0
+	int k1, k2, flag;
+	for(k1=1;k1<=np;k1++) {
+		if(this->w[k1]) {
+			for(k2=k1+1;k2<=np;k2++) {
+				if(this->w[k2]) {
+					flag=1;
+					for(i=1;i<=nx;i++) 
+					{
+						if(fabs(this->x[k1][i]-this->x[k2][i])>1.e-6) {
+							flag=0;
+							i=nx+1;
+						}
+					}
+					if(flag) {
+						this->w[k1]+=this->w[k2];
+						this->w[k2]=0.;
+					}
+				}
+			}
+		}
+	}
+
+	// Nombre de points differents (on ne compte pas ceux pour lesquels le poids = 0)
+	int npr=0;
+	for(k1=1;k1<=np;k1++) {
+		if(this->w[k1]) {
+			npr++;
+		}
+	}
+
+	// On reconstitue l'echantillon
+	double **xr = dmatrix(npr+1,nx+1);
+	double *wr  = dvector(npr+1);
+	int kt;
+	for(kt=1,k1=1;k1<=np;k1++) {
+		if(this->w[k1]) {
+			for(i=1;i<=nx;i++) {
+				xr[kt][i]=this->x[k1][i];
+			}
+			wr[kt]=this->w[k1];
+			kt++;
+		}
+	}
+	free_dmatrix(this->x,np+1);
+	free_dvector(this->w);
+	this->x=xr;
+	this->w=wr;
+	this->np=npr;
+	for(int i=0;i<nx;i++) {
+		delete fq[i];
+	}
+	delete point;
+	delete weight;
+	delete indices;
+}
+
+// Test des variables stochastiques
+void teststo(string type,double a, double b) {
+	int test=0;
+	if(type=="Normale")            { 
+		if((a==0.)&&(b=1.)) {
+			test=1;
+		}
+	}
+	else if(type=="Uniforme")      { 
+		if((a==0.)&&(b=1.)) {
+			test=1;
+		}
+	}
+	else if(type=="Exponentielle") { 
+		if((a==1.)&&(b=1.)) {
+			test=1;
+		}
+	}
+	if(!test) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(teststo) : variables are not stochastic " << type << " " << a << " " << b << endl;
+		nisp_error ( msg.str() );
+	}
+}
+// Test des variables stochastiques uniformes
+void testnor(string type,double a, double b) {
+	int test=0;
+	if(type=="Uniforme")            { 
+		if((a==0.)&&(b=1.)) {
+			test=1;
+		}
+	}
+	if(!test) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(teststo) : variables are not stochastic-uniform " << type << " " << a << " " << b << endl;
+		nisp_error ( msg.str() );
+	}
+}

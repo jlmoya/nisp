@@ -79,6 +79,8 @@ class NISP_IMPORTEXPORT RandomVariable {
   void SetDefaultParameters();
   void AssignFunction();
   void CheckParameters();
+  double pdfChange ( RandomVariable *mere, double x);
+  double pdfChange ( double z);
 };
 
 __END_DECLS
