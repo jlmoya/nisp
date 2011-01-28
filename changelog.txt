@@ -36,6 +36,7 @@ NISP (not released yet)
     * Updated nisp_erfcinv for robustness.
     * Added missing help pages for support functions.
     * Added basic tests for nisp_exppdf, nisp_expcdf, nisp_expinv.
+    * Added basic tests for nisp_lognormalpdf, nisp_lognormalcdf, nisp_lognormalinv.
 
 ------------------------------------------------------------------------
 NISP (2.1)
