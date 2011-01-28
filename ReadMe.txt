@@ -102,6 +102,7 @@ TODO list
  * Create the values = randvar_getvalue(rv,nbshots) calling sequence to avoid for loops.
  * Add unit tests for lognormalpdf, cdf, inv and exppdf, cdf, inv.
  * Get the LHSmaxmin Matlab implementation from Burkardt : http://people.sc.fsu.edu/~jburkardt/m_src/ihs/ihs.m
+ * TODO : remove nisp_gc.cpp
 
 Acknowledgements
 ----------------

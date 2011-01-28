@@ -41,6 +41,7 @@ NISP (not released yet)
     * Fixed ticket #235 : a part of nisp_util.cpp moved in SetRandomVariable.
     * Removed nisp_index.cpp: moved into nisp_util.cpp
     * Removed nisp_random.cpp: moved into nisp_util.cpp
+    * Moved nisp_gc.cpp into nisp_pc.cpp.
 
 ------------------------------------------------------------------------
 NISP (2.1)

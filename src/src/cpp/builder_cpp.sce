@@ -13,7 +13,6 @@ cpp_dir   = get_absolute_file_path("builder_cpp.sce");
 src_path  = "c";
 linknames = ["nisp"];
 files = [
-  "nisp_gc.cpp"
   "nisp_gva.cpp"
   "nisp_ind.cpp"
   "nisp_inv.cpp"
