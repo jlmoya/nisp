@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from nisp_exppdf.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_exppdf" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>nisp_exppdf</refname><refpurpose>Computes the Exponential PDF.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   p = nisp_exppdf ( x , lambda )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x:</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>lambda :</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>p:</term>
+      <listitem><para> a matrix of doubles, the probability</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This function computes the Exponential PDF.
+This function is vectorized but all the input arguments must have the same size.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// http://en.wikipedia.org/wiki/Exponential_distribution
+scf();
+x = linspace(0,5,1000);
+p = nisp_exppdf ( x , 0.5 );
+plot(x,p, "r-" );
+p = nisp_exppdf ( x , 1 );
+plot(x,p, "m-" );
+p = nisp_exppdf ( x , 1.5 );
+plot(x,p, "c-" );
+xtitle("Exponential Probability Distribution Function","X","P(X)");
+legend(["lambda=0.5","lambda=","lambda=1.5"]);
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>Wikipedia, Exponential distribution function, http://en.wikipedia.org/wiki/Exponential_distribution</para>
+</refsection>
+</refentry>

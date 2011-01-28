@@ -34,6 +34,7 @@ NISP (not released yet)
     * Added comparison between naive method, Homma-Saltelli and Chaos Polynomials.
     * Added unit test for nisp_erfcinv. 
     * Updated nisp_erfcinv for robustness.
+    * Added missing help pages for support functions.
 
 ------------------------------------------------------------------------
 NISP (2.1)

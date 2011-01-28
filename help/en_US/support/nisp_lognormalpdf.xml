@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from nisp_lognormalpdf.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_lognormalpdf" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>nisp_lognormalpdf</refname><refpurpose>Computes the Lognormal PDF.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   p = nisp_lognormalpdf ( x , mu , sigma )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x:</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>mu:</term>
+      <listitem><para> a matrix of doubles, the mean of the underlying normal variable</para></listitem></varlistentry>
+   <varlistentry><term>sigma:</term>
+      <listitem><para> a matrix of doubles, the variance of the underlying normal variable</para></listitem></varlistentry>
+   <varlistentry><term>p:</term>
+      <listitem><para> a matrix of doubles, the probability</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This function computes the Lognormal PDF.
+This function is vectorized but all the input arguments must have the same size.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// See Dider Pelat, "Bases et méthodes pour le traitement de données"
+scf();
+x = linspace ( 0 , 5 , 1000 );
+p = nisp_lognormalpdf ( x , 0.0 , 1.0 );
+plot ( x , p );
+xtitle("The log-normale probability distribution function","X","P(x)");
+
+// See http://en.wikipedia.org/wiki/File:Lognormal_distribution_PDF.png
+scf();
+x = linspace ( 0 , 5 , 1000 );
+p = nisp_lognormalpdf ( x , 0.0 , 10 );
+plot ( x , p , "k" );
+p = nisp_lognormalpdf ( x , 0.0 , 3/2 );
+plot ( x , p , "b" );
+p = nisp_lognormalpdf ( x , 0.0 , 1 );
+plot ( x , p , "g" );
+p = nisp_lognormalpdf ( x , 0.0 , 1/2 );
+plot ( x , p , "y" );
+p = nisp_lognormalpdf ( x , 0.0 , 1/4 );
+plot ( x , p , "r" );
+legend ( ["s=10" "s=3/2" "s=1" "s=1/2" "s=1/4"] );
+xtitle("The log-normale probability distribution function","X","P(x)");
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>Dider Pelat, "Bases et méthodes pour le traitement de données", section 8.2.8, "Loi log-normale".</para>
+   <para>Wikipedia, Lognormal probability distribution function, http://en.wikipedia.org/wiki/File:Lognormal_distribution_PDF.png</para>
+   <para>Wikipedia, Lognormal cumulated distribution function, http://en.wikipedia.org/wiki/File:Lognormal_distribution_CDF.png</para>
+</refsection>
+</refentry>
