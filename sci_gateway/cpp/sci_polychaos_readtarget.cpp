@@ -31,9 +31,8 @@ int sci_polychaos_readtarget (char *fname)
 	double *pdblFinalVar = NULL; //SCILAB return Var
 	PolynomialChaos * pc = NULL;
 	double * mydata = NULL;
-	int np;
 	char ** stringdata = NULL;
-	char * name;
+	char * file = NULL;
 
 	CheckRhs(2,2) ;
 	CheckLhs(0,1) ;

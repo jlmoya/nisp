@@ -66,6 +66,7 @@ namelist = [
 "polychaos_getquantile" "sci_polychaos_getquantile"
 "polychaos_getquantwilks" "sci_polychaos_getquantwilks"
 "polychaos_getsample" "sci_polychaos_getsample"
+"polychaos_readtarget" "sci_polychaos_readtarget"
 "polychaos_setgroupempty" "sci_polychaos_setgroupempty"
 "polychaos_setgroupaddvar" "sci_polychaos_setgroupaddvar"
 "polychaos_computeoutput" "sci_polychaos_computeoutput"
@@ -152,6 +153,7 @@ files = [
   "sci_polychaos_realisation.cpp"
   "sci_polychaos_save.cpp"
   "sci_polychaos_generatecode.cpp"
+  "sci_polychaos_readtarget.cpp"
   ];
 ldflags = ""
 

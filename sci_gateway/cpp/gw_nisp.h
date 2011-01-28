@@ -84,6 +84,7 @@ extern "C" {
 	int sci_polychaos_realisation (char *fname);
 	int sci_polychaos_save (char *fname);
 	int sci_polychaos_generatecode (char *fname);
+	int sci_polychaos_readtarget (char *fname);
 
 /* ==================================================================== */
 

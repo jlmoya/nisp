@@ -78,6 +78,7 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   int *groupe;
   //! Expectation conditionnal
   int *rank;
+  //===================================================
  public:
   /** @name Constructor and Destructor
    **/
@@ -202,6 +203,8 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   void GetInvQuantile(double seuil, double * quantile);
   // Free the allocated memory
   void FreeMemory();
+  //
+  //===================================================
   private:
   //! Propagation of input which has been specified by SetInput()
   // TODO : What for ? It is called by ComputeOutput anyway, so is it really necessary ? May be it should be kept private.
@@ -210,8 +213,8 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   // TODO : remove this function, since setinput serves the same purpose
   void PropagateInput(double *input);
   //
-  void PolynomialChaos::coefficients_integration (SetRandomVariable *gva);
-  void PolynomialChaos::coefficients_regression(SetRandomVariable *gva);
+  void coefficients_integration (SetRandomVariable *gva);
+  void coefficients_regression(SetRandomVariable *gva);
 
 };
 #endif /* _NISP_PC_H_ */

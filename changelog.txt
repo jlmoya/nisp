@@ -21,12 +21,12 @@ NISP (not released yet)
     * Moved directory for help pages of nisp functions.
     * Added unit tests for nisp_* functions.
     * Fixed description of the randvar_size, setrandvar_size and polychaos_size functions.
-    * Fixed bug #222 : the polychaos_getindexfirst function did not work.
-    * Added non regression test for bug #222.
+    * Fixed ticket #222 : the polychaos_getindexfirst function did not work.
+    * Added non regression test for ticket #222.
     * Updated licence headers.
-    * Fixed bug #211 : the "SmolyakGauss" sampling did not work.
-    * Fixed bug #230 : The example in the help of polychaos was uncomplete.
-    * Fixed bug #216 : The functions in the polychaos help page were not sorted.
+    * Fixed ticket #211 : the "SmolyakGauss" sampling did not work.
+    * Fixed ticket #230 : The example in the help of polychaos was uncomplete.
+    * Fixed ticket #216 : The functions in the polychaos help page were not sorted.
     * Added examples for LhsMinMax design.
     * Added nisp_buildlhs for a classical Lhs design.
     * Added erfcinv, lognormalpdf, lognormalcdf, lognormalinv.
@@ -37,6 +37,7 @@ NISP (not released yet)
     * Added missing help pages for support functions.
     * Added basic tests for nisp_exppdf, nisp_expcdf, nisp_expinv.
     * Added basic tests for nisp_lognormalpdf, nisp_lognormalcdf, nisp_lognormalinv.
+    * Fixed ticket #212: the polychaos_readtarget function was undefined.
 
 ------------------------------------------------------------------------
 NISP (2.1)
