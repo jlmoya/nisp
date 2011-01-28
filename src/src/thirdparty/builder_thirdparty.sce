@@ -18,6 +18,7 @@ files = [
   "dcdflib.cpp"
   "linpack_d.cpp"
   "sobol.cpp"
+  "smolyak.cpp"
   ];
 
 ldflags = "";

@@ -7,8 +7,6 @@
 #ifndef _NISP_UTIL_H_
 #define _NISP_UTIL_H_
 
-#include "nisp_va.h"
-#include "nisp_gva.h"
 
 int nisp_calculP ( int,int);
 int nisp_puissance2 ( int);

@@ -15,16 +15,18 @@
 #include <stdlib.h> // pour random
 
 
+// From Thirdparty
 #include "dcdflib.h"
+#include "smolyak.h"
 #include "linpack_d.h"
+
+// From NISP
 #include "nisp_gva.h"
 #include "nisp_inv.h"
 #include "nisp_math.h"
 #include "nisp_msg.h"
 #include "nisp_pc.h"
 #include "nisp_qua.h"
-#include "nisp_random.h"
-#include "nisp_smo.h"
 #include "nisp_util.h"
 
 using namespace std;

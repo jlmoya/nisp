@@ -18,13 +18,16 @@
 #define _USE_MATH_DEFINES
 #include "math.h"
 
+// From Thirdparties
 #include "sobol.h"
+#include "smolyak.h"
+
+// From NISP
 #include "nisp_gva.h"
 #include "nisp_util.h"
 #include "nisp_math.h"
 #include "nisp_msg.h"
 #include "nisp_smolyak.h"
-#include "nisp_smo.h"
 #include "nisp_qua.h"
 #include "nisp_formqua.h"
 

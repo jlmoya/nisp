@@ -43,6 +43,7 @@ NISP (not released yet)
     * Removed nisp_random.cpp: moved into nisp_util.cpp
     * Moved nisp_gc.cpp into nisp_pc.cpp.
     * Removed nisp_gc.cpp.
+    * Moved smolyak building into thirdparties.
 
 ------------------------------------------------------------------------
 NISP (2.1)

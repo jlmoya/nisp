@@ -23,7 +23,6 @@ files = [
   "nisp_pc.cpp"
   "nisp_polyrule.cpp"
   "nisp_qua.cpp"
-  "nisp_smo.cpp"
   "nisp_util.cpp"
   "nisp_va.cpp"
   "nisp_smolyak.cpp"
