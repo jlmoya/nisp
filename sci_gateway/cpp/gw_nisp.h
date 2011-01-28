@@ -68,14 +68,11 @@ extern "C" {
 	int sci_polychaos_getgroupinter (char *fname);
 	int sci_polychaos_getinvquantile (char *fname);
 	int sci_polychaos_buildsample (char *fname);
-	int sci_polychaos_getoutput (char *fname);
 	int sci_polychaos_getquantile (char *fname);
 	int sci_polychaos_getquantwilks (char *fname);
 	int sci_polychaos_getsample (char *fname);
 	int sci_polychaos_setgroupempty (char *fname);
 	int sci_polychaos_setgroupaddvar (char *fname);
-	int sci_polychaos_computeoutput (char *fname);
-	int sci_polychaos_setinput (char *fname);
 	int sci_polychaos_computeexp (char *fname);
 	int sci_polychaos_getanova (char *fname);
 	int sci_polychaos_getanovaord (char *fname);
@@ -84,6 +81,7 @@ extern "C" {
 	int sci_polychaos_save (char *fname);
 	int sci_polychaos_generatecode (char *fname);
 	int sci_polychaos_readtarget (char *fname);
+	int sci_polychaos_compute (char *fname);
 
 /* ==================================================================== */
 

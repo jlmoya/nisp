@@ -103,16 +103,15 @@ polychaos_computeexp(pc,srvx,"Integration");
 
 // Input of the polynomial : stochastic random variables in [0,1]
 x = [0.15 0.30 0.45];     
+computed = polychaos_compute ( pc , x );
 
 // input of ishigami : in [-pi,pi]
 // We could directly set u = (x - 0.5) * 2. * %pi; 
 // but the following is more general:
-u(1) = randvar_getvalue ( rvu1 , rvx1 , x(1) )
-u(2) = randvar_getvalue ( rvu2 , rvx2 , x(2) )
-u(3) = randvar_getvalue ( rvu3 , rvx3 , x(3) )
+u(1) = randvar_getvalue ( rvu1 , rvx1 , x(1) );
+u(2) = randvar_getvalue ( rvu2 , rvx2 , x(2) );
+u(3) = randvar_getvalue ( rvu3 , rvx3 , x(3) );
 
-polychaos_computeoutput ( pc , x );
-computed = polychaos_getoutput ( pc );
 expected = ishigami(u);
 
 assert_close ( computed, expected, 1.e-4 );

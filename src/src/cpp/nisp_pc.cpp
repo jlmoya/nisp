@@ -1565,6 +1565,12 @@ void PolynomialChaos::GetOutput ( double * output ) {
 		output[j] = y[j];
 	}
 }
+void PolynomialChaos::Compute(double *input, double *output) {
+	PropagateInput ( input );
+	ComputeOutput();
+	GetOutput ( output );
+}
+
 // Calcul des coefficients par integration (quadrature de Gauss)
 void CoefficientsIntegration(double **beta, double **Z, double *w, double **y, int p, int np, int ny) {
 	int i,j,k; double s;

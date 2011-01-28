@@ -120,14 +120,7 @@
   <refsection>
     <title>Methods: Meta-Model</title>
     <synopsis>
-      polychaos_setinput ( pc , ivar , invalue )
-      polychaos_setinput ( pc , invalue )
-      polychaos_propagateinput ( pc )
-      polychaos_propagateinput ( pc , inputvector )
-      polychaos_computeoutput ( pc , input )
-      polychaos_computeoutput ( pc )
-      polychaos_getoutput ( pc , ovar )
-      polychaos_getoutput ( pc )
+      output = polychaos_compute ( pc , input )
     </synopsis>
   </refsection>
 
@@ -941,93 +934,13 @@
 
       <varlistentry>
         <term>
-          polychaos_setinput ( pc , ivar , value )
+          output = polychaos_compute ( pc , input )
         </term>
         <listitem>
           <para>
-            Set the input of input variable #ivar to value, where 1 &#8804; ivar &#8804; nx,
-            where nx is the number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_setinput ( pc , invalue )
-        </term>
-        <listitem>
-          <para>
-            Set the input as a 1 x (nx) matrix, where nx is the number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_propagateinput ( pc )
-        </term>
-        <listitem>
-          <para>
-            Propagate an input which has been set with the setinput method.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_propagateinput ( pc , inputvector )
-        </term>
-        <listitem>
-          <para>
-            Propagate the given input data, where value is a 1 x (nx) matrix, with
-            nx the number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-      
-      <varlistentry>
-        <term>
-          polychaos_computeoutput ( pc , input )
-        </term>
-        <listitem>
-          <para>
-            Propagate the input matrix with size 1 x (nx) where nx is the number of input random variables and compute the output y.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_computeoutput ( pc )
-        </term>
-        <listitem>
-          <para>
-            Computes the output y with size ny, where ny is the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-
-      <varlistentry>
-        <term>
-          polychaos_getoutput ( pc , ovar )
-        </term>
-        <listitem>
-          <para>
-            Returns the output for output variable #ovar, where 1 &#8804; ovar &#8804; ny,
-            where ny is the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          polychaos_getoutput ( pc )
-        </term>
-        <listitem>
-          <para>
-            Returns the outputs for all output variables,
-            as a (1) x ny matrix, where ny is the number of output random variables.
+            Compute the <literal>output</literal> as a 1-by-ny matrix of doubles,
+            depending on the <literal>input</literal> as a 1-by-nx matrix of doubles.
+            Evaluates the value of the chaos polynomial (uses it as a meta-model).
           </para>
         </listitem>
       </varlistentry>

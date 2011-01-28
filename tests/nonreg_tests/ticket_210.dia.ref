@@ -3,10 +3,10 @@
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
-// <-- Non-regression test for bug 211 -->
+// <-- Non-regression test for bug 210 -->
 //
 // <-- URL -->
-// http://forge.scilab.org/index.php/p/nisp/issues/21/
+// http://forge.scilab.org/index.php/p/nisp/issues/210/
 //
 // <-- Short Description -->
 // The computeoutput / getoutput functions do not work.
@@ -88,26 +88,13 @@ end
 polychaos_computeexp(pc,srvx,"Integration");
 // Input of the polynomial : stochastic random variables in [0,1]
 x = [0.15 0.30 0.45];     
+computed = polychaos_compute ( pc , x );
 // input of ishigami : in [-pi,pi]
 // We could directly set u = (x - 0.5) * 2. * %pi; 
 // but the following is more general:
-u(1) = randvar_getvalue ( rvu1 , rvx1 , x(1) )
- u  =
- 
-  - 2.1991149  
-u(2) = randvar_getvalue ( rvu2 , rvx2 , x(2) )
- u  =
- 
-  - 2.1991149  
-  - 1.2566371  
-u(3) = randvar_getvalue ( rvu3 , rvx3 , x(3) )
- u  =
- 
-  - 2.1991149  
-  - 1.2566371  
-  - 0.3141593  
-polychaos_computeoutput ( pc , x );
-computed = polychaos_getoutput ( pc );
+u(1) = randvar_getvalue ( rvu1 , rvx1 , x(1) );
+u(2) = randvar_getvalue ( rvu2 , rvx2 , x(2) );
+u(3) = randvar_getvalue ( rvu3 , rvx3 , x(3) );
 expected = ishigami(u);
 assert_close ( computed, expected, 1.e-4 );
 polychaos_destroy(pc);

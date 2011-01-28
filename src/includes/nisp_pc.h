@@ -113,18 +113,6 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   //TODO : void WriteTarget(char *file); : Write a set of target to a file;
   //! Freeing the target memory 
   void FreeMemoryTarget();
-  //! Set an input : i=1,...,nx
-  void SetInput(int i, double x);
-  //! Computation of output y[1...ny]
-  void ComputeOutput();
-    //! Computation of output in relation with input : input[1...nx]
-  // TODO : What for ? ComputeOutput should take both input and output as argument so that one call should be sufficient ?
-  // TODO : remove this function, since setinput serves the same purpose
-  void ComputeOutput(double *input);
-  //! Get an output (rank of output is 1 by default) : i=1,...,nx
-  double GetOutput(int=1);
-  //! Computation of output output[1...ny]
-  void GetOutput ( double * output );
   // TODO : why giving a SetRandomVariable once again ? It has already been given at object's creation.
   //! Computation of coefficients by method ("Integration", "Regression")
   // TODO : remove the string, take an integer as argument, define the possible integers as NISP_EXPANSION_REGRESSION, NISP_EXPANSION_INTEGRATION, etc...
@@ -201,6 +189,8 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   void GetInvQuantile(double seuil, double * quantile);
   // Free the allocated memory
   void FreeMemory();
+  //! Compute the output[1...ny], depending on the input.
+  void Compute(double *input, double *output);
   //
   //===================================================
   private:
@@ -215,6 +205,18 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   void coefficients_regression(SetRandomVariable *gva);
   //! Preparation on the ANOVA decomposition (for Sobol'indices)
   void SetAnova();
+  //! Set an input : i=1,...,nx
+  void SetInput(int i, double x);
+  //! Computation of output y[1...ny]
+  void ComputeOutput();
+    //! Computation of output in relation with input : input[1...nx]
+  // TODO : What for ? ComputeOutput should take both input and output as argument so that one call should be sufficient ?
+  // TODO : remove this function, since setinput serves the same purpose
+  void ComputeOutput(double *input);
+  //! Get an output (rank of output is 1 by default) : i=1,...,nx
+  double GetOutput(int=1);
+  //! Computation of output output[1...ny]
+  void GetOutput ( double * output );
 
 };
 #endif /* _NISP_PC_H_ */

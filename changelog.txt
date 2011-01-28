@@ -45,6 +45,7 @@ NISP (not released yet)
     * Removed nisp_gc.cpp.
     * Moved smolyak building into thirdparties.
     * Fixed ticket #229: the polychaos_setanova function was useless.
+    * Fixed ticket #217: the polychaos_computeoutput, getoutput, setinput functions are replaced by polychaos_compute.
 
 ------------------------------------------------------------------------
 NISP (2.1)

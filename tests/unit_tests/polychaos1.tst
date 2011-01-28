@@ -551,44 +551,11 @@ expected = 0.1;
 assert_close ( computed , expected , %eps );
 cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
 
-// Test polychaos_setinput ( pc , ivar , invalue )
-// Test polychaos_computeoutput ( pc )
-// Test polychaos_getoutput ( pc , ovar )
+// Test polychaos_compute ( pc , x )
 [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
 polychaos_computeexp(pc,srvx,"Integration");
 x = [0.1 0.9];
-polychaos_setinput ( pc , 1 , x(1) );
-polychaos_setinput ( pc , 2 , x(2) );
-polychaos_computeoutput ( pc );
-computed = polychaos_getoutput ( pc , 1 );
-u(1) = randvar_getvalue ( vu1 , rvx1 , x(1) );
-u(2) = randvar_getvalue ( vu2 , rvx2 , x(2) );
-expected = Exemple(u);
-assert_close ( computed , expected , 1.e-7 );
-cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
-
-// Test polychaos_setinput ( pc , invalue )
-// Test polychaos_computeoutput ( pc )
-// Test polychaos_getoutput ( pc );
-[ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
-polychaos_computeexp(pc,srvx,"Integration");
-x = [0.1 0.9];
-polychaos_setinput ( pc , x );
-polychaos_computeoutput ( pc );
-computed = polychaos_getoutput ( pc );
-u(1) = randvar_getvalue ( vu1 , rvx1 , x(1) );
-u(2) = randvar_getvalue ( vu2 , rvx2 , x(2) );
-expected = Exemple(u);
-assert_close ( computed , expected , 1.e-7 );
-cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
-
-// Test polychaos_computeoutput ( pc , invalue )
-// Test polychaos_getoutput ( pc );
-[ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
-polychaos_computeexp(pc,srvx,"Integration");
-x = [0.1 0.9];
-polychaos_computeoutput ( pc , x );
-computed = polychaos_getoutput ( pc );
+computed = polychaos_compute ( pc , x );
 u(1) = randvar_getvalue ( vu1 , rvx1 , x(1) );
 u(2) = randvar_getvalue ( vu2 , rvx2 , x(2) );
 expected = Exemple(u);
@@ -688,7 +655,6 @@ randvar_destroy(rv2);
 randvar_destroy(rvx1);
 randvar_destroy(rvx2);
 
-// Test polychaos_setanova ( pc )
 // Test polychaos_getanova ( pc )
 // Test polychaos_getanova ( pc , r )
 // Test polychaos_getanovaord ( pc )
@@ -699,7 +665,6 @@ randvar_destroy(rvx2);
 // Test polychaos_getanovaordco ( pc , threshold , r )
 [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
 polychaos_computeexp(pc,srvx,"Integration");
-polychaos_setanova ( pc );
 polychaos_getanova ( pc );
 polychaos_getanova ( pc , 1 );
 polychaos_getanovaord ( pc );

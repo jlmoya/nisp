@@ -102,6 +102,13 @@ TODO list
  * Create the values = randvar_getvalue(rv,nbshots) calling sequence to avoid for loops.
  * Add unit tests for lognormalpdf, cdf, inv and exppdf, cdf, inv.
  * Get the LHSmaxmin Matlab implementation from Burkardt : http://people.sc.fsu.edu/~jburkardt/m_src/ihs/ihs.m
+ * TODO : remove "polychaos_getoutput" "sci_polychaos_getoutput"
+"polychaos_computeoutput" "sci_polychaos_computeoutput"
+"polychaos_setinput" "sci_polychaos_setinput"
+  "sci_polychaos_getoutput.cpp"
+  "sci_polychaos_computeoutput.cpp"
+  "sci_polychaos_setinput.cpp"
+
 
 Acknowledgements
 ----------------
