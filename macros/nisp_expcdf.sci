@@ -18,6 +18,8 @@ function p = nisp_expcdf ( x , lambda )
   // Description
   //   This function computes the Exponential CDF.
   // This function is vectorized but all the input arguments must have the same size.
+  // 
+  // TODO : improve implementation (check arguments, check inf, nan, etc...)
   //
   // Examples
   // // http://en.wikipedia.org/wiki/Exponential_distribution
@@ -39,5 +41,6 @@ function p = nisp_expcdf ( x , lambda )
   // Wikipedia, Exponential distribution function, http://en.wikipedia.org/wiki/Exponential_distribution
 
   q = exp(-lambda.*x)
+  p = 1-q
 endfunction
 

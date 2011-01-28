@@ -21,6 +21,15 @@ function y = nisp_erfcinv ( x )
   //   when x is close to 2: this might lead to inaccurate results.
   //
   // Examples
+  // nisp_erfcinv(1.e-3)
+  // expected = 2.326753765513525
+  //
+  // // Plot the function
+  // scf();
+  // x = linspace(1.e-5,2-1.e-5,1000);
+  // y = nisp_erfcinv(x);
+  // plot(x,y);
+  //
   // // This implementation is accurate, even if x is small:
   // nisp_erfcinv ( 10^-20 ) 
   // expected = 6.6015806223551425615163916324187

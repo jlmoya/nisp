@@ -19,6 +19,18 @@ function p = nisp_exppdf ( x , lambda )
   //   This function computes the Exponential PDF.
   // This function is vectorized but all the input arguments must have the same size.
   //
+  // The exponential distribution with rate lambda has density
+  //
+  // <latex>
+  // \begin{eqnarray}
+  // f(x) = \lambda e^{- \lambda x}
+  // \end{eqnarray}
+  // </latex>
+  //
+  // for x >= 0.
+  // 
+  // TODO : improve implementation (check arguments, check inf, nan, etc...)
+  //
   // Examples
   // // http://en.wikipedia.org/wiki/Exponential_distribution
   // scf();

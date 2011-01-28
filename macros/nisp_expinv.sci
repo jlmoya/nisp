@@ -19,6 +19,8 @@ function x = nisp_expinv ( p , lambda )
   //   This function computes the Exponential Quantile.
   // This function is vectorized but all the input arguments must have the same size.
   // This function might be inaccurate when p is close to 1. 
+  // 
+  // TODO : improve implementation (check arguments, check inf, nan, etc...)
   //
   // Examples
   // // Check the inversion

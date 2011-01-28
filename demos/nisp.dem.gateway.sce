@@ -2,6 +2,9 @@
 // PLEASE DO NOT EDIT
 demopath = get_absolute_file_path("NISP.dem.gateway.sce");
 subdemolist = [
+"product_naive", "product_naive.sce"; ..
+"product_hommasaltelli", "product_hommasaltelli.sce"; ..
+"polychaos_product2", "polychaos_product2.sce"; ..
 "polychaos_product", "polychaos_product.sce"; ..
 "polychaos_ishigamimetamodel", "polychaos_ishigamimetamodel.sce"; ..
 "polychaos_ishigami", "polychaos_ishigami.sce"; ..
