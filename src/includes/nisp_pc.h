@@ -134,8 +134,6 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   void ComputeChaosExpansion(PolynomialChaos * pc, double *input, int *var_opt, int nopt);
   //! Save the polynomial chaos in a "file"
   void Save(char *file);
-  //! Preparation on the ANOVA decomposition (for Sobol'indices)
-  void SetAnova();
   //! Mean
   double GetMean(int=1);
   void GetMean(double * mean);
@@ -215,6 +213,8 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   //
   void coefficients_integration (SetRandomVariable *gva);
   void coefficients_regression(SetRandomVariable *gva);
+  //! Preparation on the ANOVA decomposition (for Sobol'indices)
+  void SetAnova();
 
 };
 #endif /* _NISP_PC_H_ */

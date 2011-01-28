@@ -153,7 +153,6 @@
       polychaos_getanovaordco ( pc , threshold , r )
       polychaos_getanovaordco ( pc , threshold )
       polychaos_getanovaord ( pc )
-      polychaos_setanova ( pc )
       polychaos_getanova ( pc )
       polychaos_getanova ( pc , r )
     </synopsis>

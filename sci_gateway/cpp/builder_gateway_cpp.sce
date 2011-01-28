@@ -72,7 +72,6 @@ namelist = [
 "polychaos_computeoutput" "sci_polychaos_computeoutput"
 "polychaos_setinput" "sci_polychaos_setinput"
 "polychaos_getanova" "sci_polychaos_getanova"
-"polychaos_setanova" "sci_polychaos_setanova"
 "polychaos_getanovaord" "sci_polychaos_getanovaord"
 "polychaos_getanovaordco" "sci_polychaos_getanovaordco"
 "polychaos_realisation" "sci_polychaos_realisation"

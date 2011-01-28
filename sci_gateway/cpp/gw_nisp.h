@@ -77,7 +77,6 @@ extern "C" {
 	int sci_polychaos_computeoutput (char *fname);
 	int sci_polychaos_setinput (char *fname);
 	int sci_polychaos_computeexp (char *fname);
-	int sci_polychaos_setanova (char *fname);
 	int sci_polychaos_getanova (char *fname);
 	int sci_polychaos_getanovaord (char *fname);
 	int sci_polychaos_getanovaordco (char *fname);
