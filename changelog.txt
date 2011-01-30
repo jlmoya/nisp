@@ -51,6 +51,8 @@ NISP (not released yet)
       are replaced by polychaos_compute.
       (Backward compatibility lost)
     * Forgot to commit nisp_formqua.cpp and nisp_formqua.h
+    * Updated the manual: filled the theory for the first order nonlinear sensitivity indices.
+    * Updated the manual: filled the theory for product example.
 
 ------------------------------------------------------------------------
 NISP (2.1)

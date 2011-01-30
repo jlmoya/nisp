@@ -7,7 +7,10 @@
 
 \chapter{Theory}
 
-In this chapter, we present the theory which is used in the library.
+In this chapter, we (extremely) briefly present the theory which is used 
+in the library.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Sensitivity analysis}
 Consider the model
@@ -81,8 +84,220 @@ This way, we can order the input variables so that we can
 reduce the variability of the most important input variables,
 in order to, finally, reduce the variability of $\bY$.
 
+More details on this topic can be found in the papers of Homma and 
+Saltelli \cite{HommaSaltelli1996} or in the work of Sobol \cite{Sobol1993}.
+The Thesis by Jacques \cite{JacquesThese2005} presents an overview 
+of sensitivity analysis.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Sensitivity analysis for linear models}
+
+TODO...
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Sensitivity analysis for nonlinear models}
+
+Let us focus on one particular input $X_i$ of the model $f$, with 
+$i=1,2,\ldots,p$. 
+If we set $X_i$ to a particular value, say $x_i$ for example, 
+then the variance of the output $Y$ surely decreases, because 
+the variable $X_i$ is not randome anymore. 
+We can then measure the conditionnal variance given $X_i$, denoted 
+by $V(Y|X_i=x_i)$.
+
+Since $X_i$ is a random variable, the conditionnal variance 
+$V(Y|X_i=x_i)$ is a random variable. 
+We are interested in the average value of this variance, that is, 
+we are interested in $E(V(Y|X_i))$. 
+If $X_i$ has a large weight in the variance $V(Y)$, then 
+$E(V(Y|X_i))$ is small. 
+
+The theorem of the total variance states that, if $V(Y)$ is finite, 
+then 
+\begin{eqnarray}
+V(Y) = V(E(Y|X_i)) + E(V(Y|X_i)).
+\end{eqnarray}
+
+If $X_i$ has a large weight in the variance $V(Y)$, then 
+$V(E(Y|X_i))$ is large. 
+
+The first order sensivity indice of $Y$ to the variable $X_i$ is defined by 
+\begin{eqnarray}
+S_i  = \frac{V(E(Y|X_i))}{V(Y)},
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+The sensitivity indice measures the part of the variance which 
+is caused by the uncertainty in $X_i$.
+
+We can compute the sensitivity indice when the function $f$ is linear. 
+Assume that the output $Y$ depends linearily on the input $X_i$:
+\begin{eqnarray}
+Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
+\end{eqnarray}
+where $\beta_i \in \RR$, for $i=0,1,2,\ldots,p$.
+Then
+\begin{eqnarray}
+E(Y|X_i) = \beta_0 + \sum_{i=1,2,\ldots,i-1,i+1,\ldots,p} \beta_i E(X_i) + \beta_i X_i,
+\end{eqnarray}
+since the expection of a sum is the sum of expectations.
+Then,
+\begin{eqnarray}
+V(E(Y|X_i)) 
+&=& V(\beta_i X_i) \\
+&=& \beta_i^2 V(X_i),
+\end{eqnarray}
+since the variance of a constant term is zero.
+Therefore, the sensitivity index of $Y$ to the variable 
+$X_i$ is 
+\begin{eqnarray}
+S_i  = \frac{\beta_i^2 V(X_i)}{V(Y)},
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Examples}
+
+In this section, we present examples of sensitivity analysis. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{Product function}
+
+The goal of this example is to show that, in some cases, we 
+have to consider the interations between the variables.
+
+Consider the function 
+\begin{eqnarray}
+Y = X_1 X_2,
+\end{eqnarray}
+where $X_1$ and $X_2$ are two independent normal random variables 
+with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
+and $\sigma_2^2$. 
+
+Let us compute the expectation of the random variable $Y$.
+The expectation of $Y$ is 
+\begin{eqnarray}
+E(Y) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} X_1 X_2 F(X_1,X_2) dx_1 dx_2,
+\end{eqnarray}
+where $F(x_1,x_2)$ is the joint probability distribution function 
+of the variables $X_1$ and $X_2$. 
+Since $X_1$ and $X_2$ are independent variables, we 
+have
+\begin{eqnarray}
+F(x_1,x_2) = F_1(X_1) F_2(X_2),
+\end{eqnarray}
+where $F_1$ is the probability distribution function of $X_1$ and 
+$F_2$ is the probability distribution function of $X_2$.
+Then, we have 
+\begin{eqnarray}
+E(Y) 
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} X_1 X_2 F_1(X_1) F_2(X_2) dx_1 dx_2 \\
+&=& \left( \int_{-\infty}^{\infty}  X_1 F_1(X_1) dx_1 \right)  \left( \int_{-\infty}^{\infty} X_2  F_2(X_2) dx_2 \right). \\
+&=& E(X_1) E(X_2).
+\end{eqnarray}
+Therefore, 
+\begin{eqnarray}
+E(Y) 
+&=& \mu_1 \mu_2.
+\end{eqnarray}
+
+The variance of $Y$ is 
+\begin{eqnarray}
+V(Y) = E(Y^2)-E(Y)^2.
+\end{eqnarray}
+The expectation $E(Y^2)$ is 
+\begin{eqnarray}
+E(Y^2) 
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (X_1 X_2)^2 F(x_1,x_2) dx_1 dx_2 \\
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (X_1 X_2)^2 F_1(X_1) F_2(X_2) dx_1 dx_2 \\
+&=& \left( \int_{-\infty}^{\infty}  X_1^2 F_1(X_1) dx_1 \right)  \left( \int_{-\infty}^{\infty} X_2^2  F_2(X_2) dx_2 \right), \\
+&=& E(X_1^2) E(X_2^2).
+\end{eqnarray}
+Now, we have 
+\begin{eqnarray}
+V(X_1) = E(X_1^2) - E(X_1)^2, \\
+V(X_2) = E(X_2^2) - E(X_2)^2,
+\end{eqnarray}
+which leads to 
+\begin{eqnarray}
+E(X_1^2) = V(X_1) + E(X_1)^2, \\
+E(X_2^2) = V(X_2) + E(X_2)^2.
+\end{eqnarray}
+Therefore,
+\begin{eqnarray}
+E(Y^2) 
+&=& (V(X_1) + E(X_1)^2) (V(X_2) + E(X_2)^2) \\
+&=& (\sigma_1^2 + \mu_1^2) (\sigma_2^2 + \mu_2^2).
+\end{eqnarray}
+Finally, we get 
+\begin{eqnarray}
+V(Y) = (\sigma_1^2 + \mu_1^2) (\sigma_2^2 + \mu_2^2) - (\mu_1 \mu_2)^2.
+\end{eqnarray}
+We can expand the previous equality and get
+\begin{eqnarray}
+V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2 + \mu_1^2 \mu_2^2 - (\mu_1 \mu_2)^2.
+\end{eqnarray}
+The last two terms of the previous equality can be simplified, so that we get
+\begin{eqnarray}
+V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
+\end{eqnarray}
+
+The sensitivity indices can be computed from the definitions
+\begin{eqnarray}
+S_1 = \frac{V(E(Y|X_1))}{V(Y)}, \\
+S_2 = \frac{V(E(Y|X_2))}{V(Y)}.
+\end{eqnarray}
+We have $E(Y|X_1) = E(X_2) X_1 = \mu_2 X_1$. Similarily, $E(Y|X_2) = \mu_1 X_2$. 
+Hence 
+\begin{eqnarray}
+S_1 = \frac{V(\mu_2 X_1)}{V(Y)}, \\
+S_2 = \frac{V( X_2)}{V(Y)}.
+\end{eqnarray}
+We get 
+\begin{eqnarray}
+S_1 = \frac{\mu_2^2 V(X_1)}{V(Y)}, \\
+S_2 = \frac{\mu_1^2 V(X_2)}{V(Y)}.
+\end{eqnarray}
+Finally, the first order sensitivity indices are 
+\begin{eqnarray}
+S_1 = \frac{\mu_2^2 \sigma_1^2}{V(Y)}, \\
+S_2 = \frac{\mu_1^2 \sigma_2^2}{V(Y)}.
+\end{eqnarray}
+
+Since $\sigma_1^2 \sigma_2^2 \geq 0$, we have 
+\begin{eqnarray}
+\mu_2^2 \sigma_1^2 + \mu_1^2 \sigma_2^2 \leq V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
+\end{eqnarray}
+We divide the previous inequality by $V(Y)$, and 
+get 
+\begin{eqnarray}
+\frac{\mu_2^2 \sigma_1^2}{V(Y)} + \frac{\mu_1^2 \sigma_2^2}{V(Y)} \leq 1.
+\end{eqnarray}
+Therefore, the sum of the first order sensitivity indices satisfies the inequality 
+\begin{eqnarray}
+S_1 + S_2 \leq 1.
+\end{eqnarray}
+
+Hence, in this example, one part of the variance $V(Y)$ cannot be explained 
+neither by $X_1$ alone, or by $X_2$ alone, because it is caused by the 
+interactions between $X_1$ and $X_2$.
+We define by $S_{12}$ the sensitivity index associated with the group of 
+variables $(X_1,X_2)$ as 
+\begin{eqnarray}
+S_{12} = 1 - S_1 - S_2 = \frac{\sigma_1^2 \sigma_2^2}{V(Y)}.
+\end{eqnarray}
+
+
+
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{Ishigami function}
 
 
