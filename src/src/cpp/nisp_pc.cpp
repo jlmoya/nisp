@@ -11,6 +11,7 @@
 #include <fstream>
 #include <string>
 #include <vector>
+#include <cstring>
 #include <cmath> // necessaire a l'utilisation de sqrt()
 #include <stdlib.h>
 

@@ -13,14 +13,16 @@ NISP (not released yet)
     * Fixed bug in the .xml formatting of polychaos.xml.
     * Renamed NISP_library to src.
     * Updated building system.
-    * Added non-regression test for ticket #210 : The computeoutput / getoutput functions do not work.
+    * Added non-regression test for ticket #210 : 
+      The computeoutput / getoutput functions do not work.
     * Updated formatting of the LaTeX sources of the manual (added licence headers).
     * Moved nisp_getpath to a regular macro.
     * Restructured the manual.
     * Created help pages for nisp configuration functions from pseudo macros.
     * Moved directory for help pages of nisp functions.
     * Added unit tests for nisp_* functions.
-    * Fixed description of the randvar_size, setrandvar_size and polychaos_size functions.
+    * Fixed description of the randvar_size, setrandvar_size and 
+      polychaos_size functions.
     * Fixed ticket #222 : the polychaos_getindexfirst function did not work.
     * Added non regression test for ticket #222.
     * Updated licence headers.
@@ -45,7 +47,10 @@ NISP (not released yet)
     * Removed nisp_gc.cpp.
     * Moved smolyak building into thirdparties.
     * Fixed ticket #229: the polychaos_setanova function was useless.
-    * Fixed ticket #217: the polychaos_computeoutput, getoutput, setinput functions are replaced by polychaos_compute.
+    * Fixed ticket #217: the polychaos_computeoutput, getoutput, setinput functions 
+      are replaced by polychaos_compute.
+      (Backward compatibility lost)
+    * Forgot to commit nisp_formqua.cpp and nisp_formqua.h
 
 ------------------------------------------------------------------------
 NISP (2.1)
