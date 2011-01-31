@@ -1,6 +1,10 @@
 changelog of the NISP Scilab Toolbox
 
 ------------------------------------------------------------------------
+NISP (not released yet)
+    * Updated manual: filled linear model.
+
+------------------------------------------------------------------------
 NISP (v2.2 - January 2011)
     * Fixed getgroupinter: wrong call to GetGroupIndice in the gateway. 12 Nov 2009
     * Un-commented the delete operators.

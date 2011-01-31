@@ -13,6 +13,10 @@ in the library.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Sensitivity analysis}
+
+In this section, we present the sensitivity analysis and emphasize 
+the difference between global and local analysis.
+
 Consider the model
 \begin{eqnarray}
 \bY = f(\bX),
@@ -45,9 +49,9 @@ is maximum,
 Consider the mapping presented in figure \ref{fig-sa-globallocal}.
 The $f$ mapping transforms the domain $D_X$ into the domain $D_Y$.
 If $f$ is sufficiently smooth, small perturbations of $X$ 
-generate small perturbations of $Y$. The local sensitivity 
-analysis focuses on the behaviour of the mapping in the 
-neighbourhood of on particular point $X\in\D_X$ toward a particular 
+generate small perturbations of $Y$. 
+The local sensitivity analysis focuses on the behaviour of the mapping in the 
+neighbourhood of a particular point $X\in D_X$ toward a particular 
 point $Y\in D_Y$. 
 The global sensisitivity analysis models the propagation 
 of uncertainties transforming the whole set $D_X$ into the 
@@ -91,9 +95,236 @@ of sensitivity analysis.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Sensitivity analysis for linear models}
+\section{Standardized regression coefficients of affine models}
 
-TODO...
+In this section, we present the standardized regression coefficients of 
+an affine model. 
+
+Assume that the random variables $X_i$ are independent, with 
+mean $E(X_i)$ and finite variances $V(X_i)$, for $i=1,2,\ldots,p$.
+Let us consider the random variable $Y$ as an affine function of the
+variables $X_i$:
+\begin{eqnarray}
+\label{eq-YlinearXindep}
+Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
+\end{eqnarray}
+where $\beta_i$ are real parameters, for $i=1,2,\ldots,p$.
+
+The expectation of the random variable $Y$ is 
+\begin{eqnarray}
+E(Y) = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i E(X_i).
+\end{eqnarray}
+Since the variables $X_i$ are independent, the variance of the 
+sum of variables is the sum of the variances. 
+Hence, 
+\begin{eqnarray}
+V(Y) 
+&=& V(\beta_0) + \sum_{i=1,2,\ldots,p} V(\beta_i X_i),
+\end{eqnarray}
+which leads to the equality
+\begin{eqnarray}
+V(Y) 
+&=& \sum_{i=1,2,\ldots,p} \beta_i^2 V(X_i).
+\end{eqnarray}
+Hence, each term $\beta_i^2 V(X_i)$ is the part of the 
+total variance $V(Y)$ which is caused by the variable $X_i$.
+
+The standardized regression coefficient is defined as 
+\begin{eqnarray}
+SRC_i = \frac{\beta_i^2 V(X_i)}{V(Y)},
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+
+Hence, the sum of the standardized regression coefficients is one:
+\begin{eqnarray}
+SRC_1 + SRC_2 + \ldots + SRC_p = 1.
+\end{eqnarray}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Link with the linear correlation coefficients}
+
+In this section, we present the link between the linear 
+correlation coefficients of an affine model, and the 
+standardized regression coefficients.
+
+Assume that the random variables $X_i$ are independent, with 
+mean $E(X_i)$ and finite variances $V(X_i)$, for $i=1,2,\ldots,p$.
+Let us consider the random variable $Y$, which depends linearily on the 
+variables $X_i$ by the relationship \ref{eq-YlinearXindep}.
+
+The linear correlation coefficient between $Y$ and $X_i$ is 
+\begin{eqnarray}
+\rho_{Y,X_i} = \frac{Cov(Y,X_i)}{\sqrt{V(Y)} \sqrt{V(X_i)}},
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+In the particular case of the affine model \ref{eq-YlinearXindep}, we 
+have 
+\begin{eqnarray}
+Cov(Y,X_i) 
+&=& Cov(\beta_0,X_i) + \beta_1 Cov(X_1,X_i)+ \beta_2 Cov(X_2,X_i) + \ldots + \\
+&& \beta_i Cov(X_i,X_i) + \ldots + \beta_p Cov(X_p,X_i).\\
+\end{eqnarray}
+Since the random variables $X_i$ are independent, we have $Cov(X_j,X_i) = 0$, 
+for any $j \neq i$. 
+Therefore, 
+\begin{eqnarray}
+Cov(Y,X_i) 
+&=& \beta_i Cov(X_i,X_i) \\
+&=& \beta_i V(X_i).
+\end{eqnarray}
+Hence, the correlation coefficient can be simplified into
+\begin{eqnarray}
+\rho_{Y,X_i} 
+&=& \frac{\beta_i V(X_i)}{\sqrt{V(Y)} \sqrt{V(X_i)}} \\
+&=& \frac{\beta_i \sqrt{V(X_i)}}{\sqrt{V(Y)}}.
+\end{eqnarray}
+We square the previous equality and get
+\begin{eqnarray}
+\rho_{Y,X_i}^2
+&=& \frac{\beta_i^2 V(X_i)}{V(Y)}.
+\end{eqnarray}
+Therefore, the square of the linear correlation coefficient is equal to the 
+first order sensitivity index, i.e. 
+\begin{eqnarray}
+\rho_{Y,X_i}^2 &=& SRC_i.
+\end{eqnarray}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Using scatter plots}
+
+In this section, we present an example of an affine model, 
+where the difference between local and global sensitivity 
+is made clearer by the use of scatter plots.
+
+Assume four independent random variables $X_i$, for $i=1,2,3,4$. 
+We assume that the variables $X_i$ are normally distributed, with 
+zero mean and $i^2$ variance.
+
+Let us consider the affine model
+\begin{eqnarray}
+Y = X_1 + X_2 + X_3 + X_4.
+\end{eqnarray}
+
+Notice that the derivative of $Y$ with respect to any of its input 
+is equal to one, i.e.
+\begin{eqnarray}
+\frac{\D Y}{\D X_i} = 1,
+\end{eqnarray}
+for $i=1,2,3,4$.
+This means that, locally, the inputs all have the same effect on the output.
+
+Let us compute the standardized regression coefficients of this model. 
+By hypothesis, the variance of each variable is
+\begin{eqnarray}
+V(X_1) = 1, \qquad V(X_2) = 4, \\
+V(X_3) = 9, \qquad V(X_4) = 16.
+\end{eqnarray}
+Since the variables are independent, the variance of the output $Y$ is 
+\begin{eqnarray}
+V(Y) = V(X_1) + V(X_2) + V(X_3) + V(X_4) = 30.
+\end{eqnarray}
+The standardized regression coefficient is 
+\begin{eqnarray}
+SRC_i = \frac{\beta_i^2 V(X_i)}{V(Y)} = \frac{i^2}{30},
+\end{eqnarray}
+for $i=1,2,3,4$. 
+More specifically, we have 
+\begin{eqnarray}
+SRC_1 = \frac{1}{30}, \qquad SRC_2 = \frac{4}{30}, \\
+SRC_3 = \frac{9}{30}, \qquad SRC_4 = \frac{16}{30}.
+\end{eqnarray}
+We have the following inequalities:
+\begin{eqnarray}
+SRC_4 > SRC_3 > SRC_2 > SRC_1.
+\end{eqnarray}
+This means that the variable which causes the most variance 
+in the output is $X_4$, while the variable which causes the 
+least variance in the output is $X_1.
+
+
+The script below performs the analysis with the NISP module. 
+The sampling is based on a Latin Hypercube Sampling design 
+with 5000 points.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y = Exemple (x)
+  y(:) = x(:,1) + x(:,2) + x(:,3) + x(:,4);
+endfunction
+
+function r = lincorrcoef ( x , y )
+    // Returns the linear correlation coefficient of x and y.
+    // The variables are expected to be column matrices with the same size.
+    x = x(:)
+    y = y(:)
+    mx = mean(x);
+    my = mean(y);
+    sx = sqrt(sum((x-mx).^2))
+    sy = sqrt(sum((y-my).^2))
+    r = (x-mx)'*(y-my) / sx / sy;
+endfunction
+
+// Initialisation de la graine aleatoire
+nisp_initseed ( 0 );
+
+// Create the random variables.
+rvu1 = randvar_new("Normale",0,1);
+rvu2 = randvar_new("Normale",0,2);
+rvu3 = randvar_new("Normale",0,3);
+rvu4 = randvar_new("Normale",0,4);
+srvu = setrandvar_new();
+setrandvar_addrandvar ( srvu, rvu1);
+setrandvar_addrandvar ( srvu, rvu2);
+setrandvar_addrandvar ( srvu, rvu3);
+setrandvar_addrandvar ( srvu, rvu4);
+// Create a sampling by a Latin Hypercube Sampling with size 5000.
+nbshots = 5000;
+setrandvar_buildsample(srvu, "Lhs",nbshots);
+sampling = setrandvar_getsample(srvu);
+// Perform the experiments.
+y=Exemple(sampling);
+// Scatter plots : y depending on X_i
+for k=1:4
+  scf();
+  plot(y,sampling(:,k),'rx');
+  xistr="X"+string(k);
+  xtitle("Scatter plot for "+xistr,xistr,"Y");
+end
+// Compute the sample linear correlation coefficients
+rho1 = lincorrcoef ( sampling(:,1) , y );
+SRC1 = rho1^2;
+SRC1expected = 1/30;
+mprintf("SRC_1=%.5f (expected=%.5f)\n",SRC1,SRC1expected);
+//
+rho2 = lincorrcoef ( sampling(:,2) , y );
+SRC2 = rho2^2;
+SRC2expected = 4/30;
+mprintf("SRC_2=%.5f (expected=%.5f)\n",SRC2,SRC2expected);
+//
+rho3 = lincorrcoef ( sampling(:,3) , y );
+SRC3 = rho3^2;
+SRC3expected = 9/30;
+mprintf("SRC_3=%.5f (expected=%.5f)\n",SRC3,SRC3expected);
+//
+rho4 = lincorrcoef ( sampling(:,4) , y );
+SRC4 = rho4^2;
+SRC4expected = 16/30;
+mprintf("SRC_4=%.5f (expected=%.5f)\n",SRC4,SRC4expected);
+\end{lstlisting}
+
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+SRC_1=0.03538 (expected=0.03333)
+SRC_2=0.12570 (expected=0.13333)
+SRC_3=0.31817 (expected=0.30000)
+SRC_4=0.54314 (expected=0.53333)
+\end{lstlisting}
+
+TODO : insert the plots.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -156,17 +387,16 @@ S_i  = \frac{\beta_i^2 V(X_i)}{V(Y)},
 \end{eqnarray}
 for $i=1,2,\ldots,p$.
 
+Hence, if we make the assumption that a model is affine, then the 
+empirical linear correlation coefficient can be used to estimate 
+the sensitivity indices.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Examples}
+\section{The effect of the interactions}
 
-In this section, we present examples of sensitivity analysis. 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{Product function}
-
+In this example, we consider a non-linear, non-additive model made 
+of the product of two independent random variables.
 The goal of this example is to show that, in some cases, we 
 have to consider the interations between the variables.
 
@@ -300,4 +530,5 @@ S_{12} = 1 - S_1 - S_2 = \frac{\sigma_1^2 \sigma_2^2}{V(Y)}.
 
 \subsection{Ishigami function}
 
+TODO
 
