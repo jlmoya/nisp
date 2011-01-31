@@ -1,12 +1,8 @@
-// ====================================================================
-// Copyright INRIA 2008-2009
-// Michael Baudin
-// This file is released into the public domain
-// ====================================================================
+// Copyright (C) 2010 - 2011 - INRIA - Michael Baudin
 //
-// builder.sce --
-//   Builder for the NISP Scilab Toolbox
-//
+// This file must be used under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+
 mode(-1);
 lines(0);
 // Uncomment to make a Debug version
