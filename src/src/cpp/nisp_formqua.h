@@ -1,19 +1,32 @@
-//
-// Copyright (C)  2006-2009 - CEA - Jean-Marc Martinez
-// Copyright (C)  2009 - 2011 - INRIA - Michael Baudin
-//
-// This file is released under the terms of the GNU Lesser General Public License license :
-// http://www.gnu.org/copyleft/lesser.html
-//
+// 2009 - INRIA - Michael Baudin
+// 2009 - Digiteo - Michael Baudin
 
 #ifndef _NISP_FORMQUA_H_
 #define _NISP_FORMQUA_H_
 
-#include <cstring>
+#include <vector>
 
+#ifdef _MSC_VER
+#pragma warning( disable : 4251 )
+#endif
+
+#include "nisp_va.h" // Class of random variables
 using namespace std;
 
-class FormuleQuadrature {
+
+#ifdef _MSC_VER
+	#if LIBNISP_EXPORTS 
+		#define NISP_IMPORTEXPORT __declspec (dllexport)
+	#else
+		#define NISP_IMPORTEXPORT __declspec (dllimport)
+	#endif
+#else
+	#define NISP_IMPORTEXPORT
+#endif
+
+
+
+class NISP_IMPORTEXPORT FormuleQuadrature {
 public:
 	string type;
 	int niveau;
@@ -24,5 +37,5 @@ public:
 	FormuleQuadrature(string type_va, string type_quadrature, int level);
 	~FormuleQuadrature();
 };
-#endif /* _NISP_FORMQUA_H_ */
 
+#endif /* _NISP_FORMQUA_H_ */

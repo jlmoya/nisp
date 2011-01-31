@@ -1,22 +1,28 @@
 //
 // Copyright (C)  2006-2009 - CEA - Jean-Marc Martinez
-// Copyright (C)  2009 - 2011 - INRIA - Michael Baudin
+// Copyright (C)  2009 - INRIA - Michael Baudin
 //
 // This file is released under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 //
-
-#include <string>
+#include <iostream>
+#include <sstream>
+#include <fstream>
 #include <vector>
+
+#define _USE_MATH_DEFINES
+#include "math.h"
+
+#include "nisp_pc.h"
 
 using namespace std;
 
-#include "nisp_formqua.h"
+#include "nisp_util.h"
 #include "nisp_math.h"
 #include "nisp_smolyak.h"
+#include "nisp_msg.h"
 #include "nisp_qua.h"
-
-
+#include "nisp_formqua.h"
 
 FormuleQuadrature::FormuleQuadrature(string type_va, string type_quadrature, int level) {
 	int i,j;
@@ -93,4 +99,3 @@ FormuleQuadrature::~FormuleQuadrature() {
 	}
 	free_ivector(np);
 }
-

@@ -4,9 +4,14 @@ Purpose
 =======
 
 This module allows to perform sensitivity analysis. 
-This is the analysis of uncertainty in the 
-output of a given module, depending on uncertainty in its 
+This is the analysis of the uncertainty in the 
+output of a given model, depending on the uncertainty in its 
 inputs. 
+
+The analysis is based on chaos polynomials, which are orthogonal 
+polynomials which are used as an approximation of the original model. 
+Once the coefficients of the chaos polynomial are computed, the 
+associated sensitivity indices are straightforward to get.
 
 The internal design of the system is based on the following components :
  * nisp provides function to configure the global behaviour of the 
