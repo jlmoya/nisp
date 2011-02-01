@@ -12,7 +12,7 @@
 tic();
 
 function y = Exemple (x)
-  y(1) = x(1) * x(2);
+  y(:,1) = x(:,1) .* x(:,2);
 endfunction
 // First variable
 // Normal
@@ -48,11 +48,18 @@ np = setrandvar_getsize(srvx);
 mprintf("Number of experiments : %d\n",np);
 polychaos_setsizetarget(pc,np);
 // 7. Perform the DOE
+if ( %f ) then
+// This is slow
 for k=1:np
   inputdata = setrandvar_getsample(srvu,k);
   outputdata = Exemple(inputdata);
   polychaos_settarget(pc,k,outputdata);
 end
+end
+// This is faster
+inputdata = setrandvar_getsample(srvu);
+outputdata = Exemple(inputdata);
+polychaos_settarget(pc,outputdata);
 // 8. Compute the coefficients of the polynomial expansion
 polychaos_setdegree(pc,degre);
 polychaos_computeexp(pc,srvx,"Integration");
@@ -63,7 +70,7 @@ var = polychaos_getvariance(pc);
 Vy_expectation = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
 mprintf("Mean    = %f (expectation = %f)\n",average,Ey_expectation);
 mprintf("Variance    = %f (expectation = %f)\n",var,Vy_expectation);
-mprintf("Indice de sensibilite du 1er ordre\n");
+mprintf("First order sensitivity index\n");
 S1 = polychaos_getindexfirst(pc,1);
 S1_expectation = ( mu2^2*sigma1^2 ) / Vy_expectation;
 mprintf("    Variable X1 = %f (expectation = %f)\n",S1,S1_expectation);
@@ -75,9 +82,11 @@ mprintf("    Variable X2 = %f (expectation = %f)\n",S2,S2_expectation);
 re = abs(S2- S2_expectation)/S2_expectation;
 mprintf("        Relative Error = %f\n", re);
 
-mprintf("Indice de sensibilite Totale\n");
-mprintf("    Variable X1 = %f\n",polychaos_getindextotal(pc,1));
-mprintf("    Variable X2 = %f\n",polychaos_getindextotal(pc,2));
+mprintf("Total sensitivity index\n");
+ST1 = polychaos_getindextotal(pc,1);
+mprintf("    Variable X1 = %f\n",ST1);
+ST2 = polychaos_getindextotal(pc,2);
+mprintf("    Variable X2 = %f\n",ST2);
 // Clean-up
 polychaos_destroy(pc);
 randvar_destroy(vu1);

@@ -55,11 +55,11 @@ var = polychaos_getvariance(pc);
 mprintf("Mean        = %f\n",average);
 mprintf("Variance    = %f\n",var);
 if ( %f ) then
-mprintf("Indice de sensibilité du 1er ordre\n");
+mprintf("First order sensitivity index\n");
 mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
 mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
 mprintf("    Variable X3 = %f\n",polychaos_getindexfirst(pc,3));
-mprintf("Indice de sensibilite Totale\n");
+mprintf("Total sensitivity index\n");
 mprintf("    Variable X1 = %f\n",polychaos_getindextotal(pc,1));
 mprintf("    Variable X2 = %f\n",polychaos_getindextotal(pc,2));
 mprintf("    Variable X3 = %f\n",polychaos_getindextotal(pc,3));
@@ -75,14 +75,14 @@ groupe = [1 3];
 polychaos_setgroupempty ( pc );
 polychaos_setgroupaddvar ( pc , groupe(1) );
 polychaos_setgroupaddvar ( pc , groupe(2) );
-mprintf("Part de la variance d''un groupe de variables\n");
+mprintf("Fraction of the variance of a group of variables\n");
 mprintf("    Groupe X1 et X2 =%f\n",polychaos_getgroupind(pc));
 
 // Edition de la décomposition fonctionnelle de la variance
 // la ligne 1 0 1 indique le groupe de variables X1 et X3
 // la valeur qui suit, indiquera la part de la variance expliquée par ce groupe
 // La somme de tous les termes est égale à 1 (variance normalisée)
-mprintf("Décomposition fonctionnelle de variance normalisée \n");
+mprintf("Anova decomposition of the normalized variance.\n");
 polychaos_getanova(pc);
 
 // Tracer de l'histogramme illustrant la densité de probabilité de la réponse
@@ -91,7 +91,7 @@ polychaos_buildsample(pc,"Lhs",10000,0);
 sample_output = polychaos_getsample(pc);
 my_handle = scf(10001);
 histplot(50,sample_output)
-xtitle("Fonction Ishigami - Histogramme normalisé");
+xtitle("Ishigami - Histogram");
 
 // Tracer des indices de sensibilité
 for i=1:nx
@@ -101,9 +101,8 @@ end
 my_handle = scf(10002);
 bar(indextotal,0.2,'blue');
 bar(indexfirst,0.15,'yellow');
-//legend(["totale" "premier ordre"],opt=5);
-legend(["totale" "premier ordre"],pos=1);
-xtitle("Fonction Ishigami - Indice de sensibilité");
+legend(["Total" "First order"],pos=1);
+xtitle("Ishigami - Sensitivity index");
 //
 // Clean-up
 //

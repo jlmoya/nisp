@@ -104,12 +104,15 @@ available and most of them will not be presented here.
 
 More informations about the Oriented Object system used in this toolbox
 can be found in the section \ref{section-nisp-oo-system}.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 
 \section{Examples}
 
 In this section, we present to examples of use of the 
 \scifun{polychaos} class.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Product of two random variables}
 
@@ -125,7 +128,7 @@ which takes a vector of size 2 as input and returns a scalar as output.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 function y = Exemple (x)
-  y(1) = x(1) * x(2);
+  y(:,1) = x(:,1) .* x(:,2)
 endfunction
 \end{lstlisting}
 
@@ -238,23 +241,33 @@ by the \scifun{polychaos\_settarget} function.
 for k=1:np
   inputdata = setrandvar_getsample(srvu,k);
   outputdata = Exemple(inputdata);
-  mprintf ( "Experiment #%d, input =[%s],\t output = %f\n", k, 
-    strcat(string(inputdata), " ") , outputdata )
+  mprintf ( "Experiment #%d, input =[%f %f], output = %f\n", k, ..
+    inputdata(1), inputdata(2) , outputdata )
   polychaos_settarget(pc,k,outputdata);
 end
 \end{lstlisting}
 The previous script produces the following output.
 \lstset{language=scilabscript}
 \begin{lstlisting}
-Experiment #1, input =[0.1339746 1.1690525],	 output = 0.156623
-Experiment #2, input =[0.1339746 1.75],	 output = 0.234456
-Experiment #3, input =[0.1339746 2.3309475],	 output = 0.312288
-Experiment #4, input =[1 1.1690525],	 output = 1.169052
-Experiment #5, input =[1 1.75],	 output = 1.750000
-Experiment #6, input =[1 2.3309475],	 output = 2.330948
-Experiment #7, input =[1.8660254 1.1690525],	 output = 2.181482
-Experiment #8, input =[1.8660254 1.75],	 output = 3.265544
-Experiment #9, input =[1.8660254 2.3309475],	 output = 4.349607
+Experiment #1, input =[0.133975 1.169052], output = 0.156623
+Experiment #2, input =[0.133975 1.750000], output = 0.234456
+Experiment #3, input =[0.133975 2.330948], output = 0.312288
+Experiment #4, input =[1.000000 1.169052], output = 1.169052
+Experiment #5, input =[1.000000 1.750000], output = 1.750000
+Experiment #6, input =[1.000000 2.330948], output = 2.330948
+Experiment #7, input =[1.866025 1.169052], output = 2.181482
+Experiment #8, input =[1.866025 1.750000], output = 3.265544
+Experiment #9, input =[1.866025 2.330948], output = 4.349607
+\end{lstlisting}
+
+There is actually a much faster way of computing the output. 
+Indeed, using vectorisation, we can compute all the outputs in one single 
+call to the \scifun{Exemple} function.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+inputdata = setrandvar_getsample(srvu);
+outputdata = Exemple(inputdata);
+polychaos_settarget(pc,outputdata);
 \end{lstlisting}
 
 We can compute the polynomial expansion based on numerical integration
@@ -276,7 +289,7 @@ average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
 mprintf("Mean    = %f\n",average);
 mprintf("Variance    = %f\n",var);
-mprintf("Indice de sensibilité du 1er ordre\n");
+mprintf("Indice de sensibilite du 1er ordre\n");
 mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
 mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
 mprintf("Indice de sensibilite Totale\n");
@@ -289,7 +302,7 @@ The previous script produces the following output.
 \begin{lstlisting}
 Mean    = 1.750000
 Variance    = 1.000000
-Indice de sensibilité du 1er ordre
+Indice de sensibilite du 1er ordre
     Variable X1 = 0.765625
     Variable X2 = 0.187500
 Indice de sensibilite Totale
@@ -310,6 +323,45 @@ setrandvar_destroy(srvu);
 setrandvar_destroy(srvx);
 \end{lstlisting}
 
+Prior to destroying the objects, we can inquire a little more 
+about the density of the output of the chaos polynomial.
+In the following script, we create a Latin Hypercube Sampling 
+made of 10 000 points. 
+Then get the output of the polynomial on these inputs and plot the 
+histogram of the output.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+polychaos_buildsample(pc,"Lhs",10000,0);
+sample_output = polychaos_getsample(pc);
+scf();
+histplot(50,sample_output);
+xtitle("Product function - Empirical Histogram","X","P(X)");
+\end{lstlisting}
+
+The previous script produces the figure \ref{fig-polychaos-product-output}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{polychaos/product_histogramPCoutput.pdf}
+\end{center}
+\caption{Product function - Histogram of the output on a LHS design with 10000 experiments.}
+\label{fig-polychaos-product-output}
+\end{figure}
+
+We may explore the following topics.
+\begin{itemize}
+\item Perform the same analysis where the variable 
+$X_2$ is a normal variable with mean 2 and standard deviation $2$.
+\item Check that the development in polynomial chaos on a Hermite-Hermite basis 
+does not allow to get exact results. 
+See that the convergence can be obtained by increasing the degree.
+\item Check that the development on a basis Hermite-Legendre 
+allows to get exact results with degree 2.
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{The Ishigami test case}
 
 In this section, we present the Ishigami test case.
@@ -322,9 +374,9 @@ in this numerical experiment. This function takes a vector of size
 function y = Exemple (x)
   a=7.;
   b=0.1;
-  s1=sin(x(1));
-  s2=sin(x(2));
-  y(1) = s1 + a*s2*s2 + b*x(3)*x(3)*x(3)*x(3)*s1;
+  s1=sin(x(:,1));
+  s2=sin(x(:,2));
+  y(:,1) = s1 + a.*s2.*s2 + b.*x(:,3).*x(:,3).*x(:,3).*x(:,3).*s1;
 endfunction
 \end{lstlisting}
 
@@ -368,16 +420,26 @@ pc = polychaos_new ( srvx , noutput );
 \end{lstlisting}
 
 The next step allows to perform the simulations associated with the 
-DOE prescribed by the collection \scivar{srvu}.
+DOE prescribed by the collection \scivar{srvu}. 
+Here, we must perform \scivar{np=751} experiments. 
 \lstset{language=scilabscript}
 \begin{lstlisting}
 np = setrandvar_getsize(srvu);
 polychaos_setsizetarget(pc,np);
+// This is slow
 for k=1:np
   inputdata = setrandvar_getsample(srvu,k);
   outputdata = Exemple(inputdata);
   polychaos_settarget(pc,k,outputdata);
 end
+\end{lstlisting}
+The previous loop works, but is slow when \scivar{np} is large. 
+Instead, the following script is fast because it uses vectorization. 
+\lstset{language=scilabscript}
+\begin{lstlisting}
+inputdata = setrandvar_getsample(srvu);
+outputdata = Exemple(inputdata);
+polychaos_settarget(pc,outputdata);
 \end{lstlisting}
 
 We can now compute the polynomial expansion by integration.
@@ -395,11 +457,11 @@ average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
 mprintf("Mean        = %f\n",average);
 mprintf("Variance    = %f\n",var);
-mprintf("Indice de sensibilité du 1er ordre\n");
+mprintf("First order sensitivity index\n");
 mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
 mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
 mprintf("    Variable X3 = %f\n",polychaos_getindexfirst(pc,3));
-mprintf("Indice de sensibilite Totale\n");
+mprintf("Total sensitivity index\n");
 mprintf("    Variable X1 = %f\n",polychaos_getindextotal(pc,1));
 mprintf("    Variable X2 = %f\n",polychaos_getindextotal(pc,2));
 mprintf("    Variable X3 = %f\n",polychaos_getindextotal(pc,3));
@@ -410,11 +472,11 @@ The previous script produces the following output.
 \begin{lstlisting}
 Mean        = 3.500000
 Variance    = 13.842473
-Indice de sensibilité du 1er ordre
+First order sensitivity index
     Variable X1 = 0.313953
     Variable X2 = 0.442325
     Variable X3 = 0.000000
-Indice de sensibilite Totale
+Total sensitivity index
     Variable X1 = 0.557675
     Variable X2 = 0.442326
     Variable X3 = 0.243721
@@ -430,13 +492,13 @@ groupe = [1 3];
 polychaos_setgroupempty ( pc );
 polychaos_setgroupaddvar ( pc , groupe(1) );
 polychaos_setgroupaddvar ( pc , groupe(2) );
-mprintf("Part de la variance d''un groupe de variables\n");
+mprintf("Fraction of the variance of a group of variables\n");
 mprintf("    Groupe X1 et X2 =%f\n",polychaos_getgroupind(pc));
 \end{lstlisting}
 The previous script produces the following output.
 \lstset{language=scilabscript}
 \begin{lstlisting}
-Part de la variance d'un groupe de variables
+Fraction of the variance of a group of variables
     Groupe X1 et X2 =0.557674
 \end{lstlisting}
 
@@ -470,15 +532,16 @@ which produces the figure \ref{fig-polychaos-ishigami-output}.
 \begin{lstlisting}
 polychaos_buildsample(pc,"Lhs",10000,0);
 sample_output = polychaos_getsample(pc);
+scf();
 histplot(50,sample_output)
-xtitle("Fonction Ishigami - Histogramme normalisé");
+xtitle("Ishigami - Histogram");
 \end{lstlisting}
 
 \begin{figure}[htbp]
 \begin{center}
 \includegraphics[width=14cm]{polychaos/ishigami_output.pdf}
 \end{center}
-\caption{Ishigami function - Histogram of the output variable on a LHS design with 10000 experiments}
+\caption{Ishigami function - Histogram of the variable on a LHS design with 10000 experiments.}
 \label{fig-polychaos-ishigami-output}
 \end{figure}
 
@@ -490,18 +553,18 @@ for i=1:nx
   indexfirst(i)=polychaos_getindexfirst(pc,i);
   indextotal(i)=polychaos_getindextotal(pc,i);
 end
-my_handle = scf(10002);
+scf();
 bar(indextotal,0.2,'blue');
 bar(indexfirst,0.15,'yellow');
-legend(["totale" "premier ordre"],pos=1);
-xtitle("Fonction Ishigami - Indice de sensibilité");
+legend(["Total" "First order"],pos=1);
+xtitle("Ishigami - Sensitivity indices");
 \end{lstlisting}
 
 \begin{figure}[htbp]
 \begin{center}
 \includegraphics[width=14cm]{polychaos/ishigami_sensitivity.png}
 \end{center}
-\caption{Ishigami function - Sensitivity indices}
+\caption{Ishigami function - Sensitivity indices.}
 \label{fig-polychaos-ishigami-sensitivity}
 \end{figure}
 

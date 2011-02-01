@@ -11,7 +11,7 @@
 //
 
 function y = Exemple (x)
-  y(1) = x(1) * x(2);
+  y(:,1) = x(:,1) * x(:,2)
 endfunction
 // 1. Two stochastic (normalized) variables
 vx1 = randvar_new("Normale");
@@ -37,11 +37,18 @@ pc = polychaos_new ( srvx , ny );
 np = setrandvar_getsize(srvx);
 polychaos_setsizetarget(pc,np);
 // 7. Perform the DOE
+// This is the slow way.
+if ( %f ) then
 for k=1:np
   inputdata = setrandvar_getsample(srvu,k);
   outputdata = Exemple(inputdata);
   polychaos_settarget(pc,k,outputdata);
 end
+end
+// This is the fast way.
+inputdata = setrandvar_getsample(srvu);
+outputdata = Exemple(inputdata);
+polychaos_settarget(pc,outputdata);
 // 8. Compute the coefficients of the polynomial expansion
 polychaos_setdegree(pc,degre);
 polychaos_computeexp(pc,srvx,"Integration");
@@ -50,12 +57,16 @@ average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
 mprintf("Mean    = %f\n",average);
 mprintf("Variance    = %f\n",var);
-mprintf("Indice de sensibilité du 1er ordre\n");
-mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
-mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
-mprintf("Indice de sensibilite Totale\n");
-mprintf("    Variable X1 = %f\n",polychaos_getindextotal(pc,1));
-mprintf("    Variable X2 = %f\n",polychaos_getindextotal(pc,2));
+mprintf("First order sensitivity index\n");
+S1 = polychaos_getindexfirst(pc,1);
+mprintf("    Variable X1 = %f\n",S1);
+S2 = polychaos_getindexfirst(pc,2);
+mprintf("    Variable X2 = %f\n",S2);
+mprintf("Total sensitivity index\n");
+ST1 = polychaos_getindextotal(pc,1);
+mprintf("    Variable X1 = %f\n",);
+ST2 = polychaos_getindextotal(pc,2);
+mprintf("    Variable X2 = %f\n",ST2);
 // Clean-up
 polychaos_destroy(pc);
 randvar_destroy(vu1);

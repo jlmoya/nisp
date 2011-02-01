@@ -5,10 +5,11 @@
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
-\chapter{Theory}
+\chapter{A tutorial introduction to sensitivity analysis}
 
 In this chapter, we (extremely) briefly present the theory which is used 
-in the library.
+in the library. 
+This section is a tutorial introduction to the NISP module.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -193,7 +194,7 @@ first order sensitivity index, i.e.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Using scatter plots}
+\section{Using scatter plots}
 
 In this section, we present an example of an affine model, 
 where the difference between local and global sensitivity 
@@ -567,14 +568,211 @@ variables $(X_1,X_2)$ as
 S_{12} = 1 - S_1 - S_2 = \frac{\sigma_1^2 \sigma_2^2}{V(Y)}.
 \end{eqnarray}
 
+The following Scilab script performs the sensitivity analysis 
+on the previous example. 
+We consider two normal variables, where the first variable has 
+mean 1.5 and standard deviation 0.5 while the second variable 
+has mean 3.5 and standard deviation 2.5.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y = Exemple (x)
+  y(:,1) = x(:,1) .* x(:,2);
+endfunction
+// First variable
+// Normal
+mu1 = 1.5;
+sigma1 = 0.5;
+// Second variable
+// Normal
+mu2 = 3.5;
+sigma2 = 2.5;
 
+// 1. Two stochastic (normalized) variables
+vx1 = randvar_new("Normale");
+vx2 = randvar_new("Normale");
+// 2. A collection of stoch. variables.
+srvx = setrandvar_new();
+setrandvar_addrandvar ( srvx,vx1);
+setrandvar_addrandvar ( srvx,vx2);
+// 3. Two uncertain parameters
+vu1 = randvar_new("Normale",mu1,sigma1);
+vu2 = randvar_new("Normale",mu2,sigma2);
+// 4. A collection of uncertain parameters
+srvu = setrandvar_new();
+setrandvar_addrandvar ( srvu,vu1);
+setrandvar_addrandvar ( srvu,vu2);
+// 5. Create the Design Of Experiments
+degre = 2;
+setrandvar_buildsample(srvx,"Quadrature",degre);
+setrandvar_buildsample( srvu , srvx );
+// 6. Create the polynomial
+ny = 1;
+pc = polychaos_new ( srvx , ny );
+np = setrandvar_getsize(srvx);
+mprintf("Number of experiments : %d\n",np);
+polychaos_setsizetarget(pc,np);
+// 7. Perform the DOE
+inputdata = setrandvar_getsample(srvu);
+outputdata = Exemple(inputdata);
+polychaos_settarget(pc,outputdata);
+// 8. Compute the coefficients of the polynomial expansion
+polychaos_setdegree(pc,degre);
+polychaos_computeexp(pc,srvx,"Integration");
+// 9. Get the sensitivity indices
+average = polychaos_getmean(pc);
+Ey_expectation= mu1*mu2;
+var = polychaos_getvariance(pc);
+Vy_expectation = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
+mprintf("Mean    = %f (expectation = %f)\n",average,Ey_expectation);
+mprintf("Variance    = %f (expectation = %f)\n",var,Vy_expectation);
+mprintf("First order sensitivity index\n");
+S1 = polychaos_getindexfirst(pc,1);
+S1_expectation = ( mu2^2*sigma1^2 ) / Vy_expectation;
+mprintf("    Variable X1 = %f (expectation = %f)\n",S1,S1_expectation);
+re = abs(S1- S1_expectation)/S1_expectation;
+mprintf("        Relative Error = %f\n", re);
+S2 = polychaos_getindexfirst(pc,2);
+S2_expectation = ( mu1^2*sigma2^2 ) / Vy_expectation;
+mprintf("    Variable X2 = %f (expectation = %f)\n",S2,S2_expectation);
+re = abs(S2- S2_expectation)/S2_expectation;
+mprintf("        Relative Error = %f\n", re);
 
+mprintf("Total sensitivity index\n");
+ST1 = polychaos_getindextotal(pc,1);
+mprintf("    Variable X1 = %f\n",ST1);
+ST2 = polychaos_getindextotal(pc,2);
+mprintf("    Variable X2 = %f\n",ST2);
+// Clean-up
+polychaos_destroy(pc);
+randvar_destroy(vu1);
+randvar_destroy(vu2);
+randvar_destroy(vx1);
+randvar_destroy(vx2);
+setrandvar_destroy(srvu);
+setrandvar_destroy(srvx);
+\end{lstlisting}
 
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}Number of experiments : 9
+Mean    = 5.250000 (expectation = 5.250000)
+Variance    = 18.687500 (expectation = 18.687500)
+First order sensitivity index
+    Variable X1 = 0.163880 (expectation = 0.163880)
+        Relative Error = 0.000000
+    Variable X2 = 0.752508 (expectation = 0.752508)
+        Relative Error = 0.000000
+Total sensitivity index
+    Variable X1 = 0.247492
+    Variable X2 = 0.836120
+\end{lstlisting}
 
+We see that the polynomial chaos performs an exact computation.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Ishigami function}
+\section{Sobol decomposition}
+
+Sobol \cite{Sobol1993} introduced the sensitivity index based on $V(E(Y|X_i))$ by 
+decomposing the function $f$ as a sum of function with an increasing number of 
+parameters. 
+
+We consider the function $f$ 
+\begin{eqnarray}
+\bY = f(x_1,x_2,\ldots,x_p),
+\end{eqnarray}
+where $x=(x_1,\ldots,x_p)\in[0,1]^p$.
+If $f$ can be integrated in $[0,1]^p$, then there is a unique 
+decomposition 
+\begin{eqnarray}
+\label{eq-soboldecomp}
+\bY = f_0 + \sum_{i=1,2,\ldots,p} f_i(x_i) + \sum_{1\leq i < j \leq p} f_{i,j}(x_i,x_j) + \ldots + 
+f_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
+\end{eqnarray}
+where $f_0$ is a constant and the function of the decomposition satisfy the equalities 
+\begin{eqnarray}
+\label{eq-sobolmeanzero}
+\int_0^1 f_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s})dx_{i_k} = 0,
+\end{eqnarray}
+for any $k=1,2,\ldots,s$ and any indices $\{i_1,\ldots,i_s\}\subset \{1,\ldots,p\}$.
+
+The equalities \ref{eq-sobolmeanzero} mean that the integral of each function with 
+respect to one of its variables is zero.
+The immediate consequence of this is that the decomposition functions are orthogonal, 
+i.e.
+\begin{eqnarray}
+\label{eq-sobolortho}
+\int_0^1 f_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) f_{j_1,\ldots,j_s}(x_{j_1},\ldots,x_{j_s})dx_1 \ldots dx_p = 0,
+\end{eqnarray}
+if $(i_1,\ldots,i_s) \neq (j_1,\ldots,j_s)$. 
+
+This because if the two set of indices $(i_1,\ldots,i_s)$ and $(j_1,\ldots,j_s)$, this means 
+that there is at least one index $k$ which appears in one index and not in the other. 
+By the equality \ref{eq-sobolmeanzero}, this implies that if we integrate with respect 
+to $x_k$, then the integral is zero.
+Since the integral in \ref{eq-sobolortho} is for all the variables, since implies that 
+all the integral is zero. 
+
+We are now going to explicitely compute the decomposition functions $f_0$, $f_i$, $f_{i,j}$, etc... 
+by integration the decomposition, using the orthogonality to simplify the results. 
+If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables, we get
+\begin{eqnarray}
+\int_0^1 f(x)dx = f_0.
+\end{eqnarray}
+If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables except $i$, we get
+\begin{eqnarray}
+\int_0^1 f(x)dx_{\sim i} = f_0 + f_i(x_i),
+\end{eqnarray}
+where $x_{\sim i}$ is the vector $x$ without its i-th component, i.e. 
+$x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
+If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables except $i$ and $j$, we get
+\begin{eqnarray}
+\int_0^1 f(x)dx_{\sim i,j} = f_0 + f_i(x_i) + f_j(x_j) + .
+\end{eqnarray}
+If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables except $i$ and $j$ and $k$, we get
+\begin{eqnarray}
+\int_0^1 f(x)dx_{\sim i,j,k} 
+&=& f_0 + f_i(x_i) + f_j(x_j) + f_k(x_k) + \\
+&& f_{i,j)(x_i,x_j) + f_{i,k)(x_i,x_k) + f_{j,k)(x_j,x_k) + f_{i,j,k)(x_i,x_j,x_k).
+\end{eqnarray}
+
+The previous computations allows to get the decomposition functions.
+\begin{eqnarray}
+f_0 &=& \int_0^1 f(x)dx \\
+f_i(x_i) &=& - f_0 + \int_0^1 f(x)dx_{\sim i} \\
+f_{i,j)(x_i,x_j) &=&- f_0 + f_i(x_i) + f_j(x_j) - \int_0^1 f(x)dx_{\sim i,j},
+\end{eqnarray}
+until the last term 
+\begin{eqnarray}
+f_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) = f(x) - f_0 - \sum_{i=1,2,\ldots,p} f_i(x_i) - \ldots - 
+\sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} f_{i_1,\ldots,i_{p-1}}(x_{i_1),\ldots,x_{i_{p-1}}).
+\end{eqnarray}
+The last term is obviously so that the equality \ref{eq-soboldecomp} is satisfied.
+
+We have considered a function where the variables are in $[0,1]^p$. 
+In fact, when we consider the more general model $Y=f(X_1,\ldots,X_p)$ where 
+the random variables $X_i$ are independent and uniform, the decomposition is still 
+valid.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Sobol decomposition of the variance}
+
+TODO
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Total sensitivity indices}
+
+TODO
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Ishigami function}
 
 TODO
 

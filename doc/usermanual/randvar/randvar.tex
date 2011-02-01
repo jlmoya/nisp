@@ -406,6 +406,8 @@ Standard deviation is : 0.505186 (expected = 0.500000)
 Variance is : 0.255213 (expected = 0.250000)
 \end{lstlisting}
 
+The previous script also produces the figure \ref{fig-randvar-demonormalpdf}.
+
 \begin{figure}[htbp]
 \begin{center}
 \includegraphics[width=14cm]{randvar/demorandvar_normalpdf.png}
@@ -529,17 +531,51 @@ b = 20.0;
 rv = randvar_new ( "LogUniforme" , a , b );
 rv2 = randvar_new ( "Uniforme" , 2 , 3 );
 nbshots = 1000;
-values = zeros(nbshots);
+valuesLou = zeros(nbshots);
 for i=1:nbshots
-  value2 = randvar_getvalue( rv2 );
-  values(i) = randvar_getvalue( rv , rv2 , value2 );
+  valuesUni(i) = randvar_getvalue( rv2 );
+  valuesLou(i) = randvar_getvalue( rv , rv2 , valuesUni(i) );
 end
-computed = mean (values);
-mu = (b-a)/(log(b)-log(a))
-expected = mu; // "computed" should be close to "expected"
+computed = mean (valuesLou);
+mu = (b-a)/(log(b)-log(a));
+expected = mu; 
+mprintf("Expectation=%.5f (expected=%.5f)\n",computed,expected);
+//
+scf();
+histplot(50,valuesUni);
+xtitle("Empirical histogram - Uniform variable","X","P(X)");
+scf();
+histplot(50,valuesLou);
+xtitle("Empirical histogram - Log-Uniform variable","X","P(X)");
 randvar_destroy(rv);
 randvar_destroy(rv2);
 \end{lstlisting}
+
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Expectation=14.63075 (expected=14.42695)
+\end{lstlisting}
+
+The previous script also produces the figures \ref{fig-randvar-uniform} and 
+\ref{fig-randvar-loguniform}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{randvar/randvar_uni.pdf}
+\end{center}
+\caption{The histogram of a Uniform random variable with 1000 samples.}
+\label{fig-randvar-uniform}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=14cm]{randvar/randvar_loguni.pdf}
+\end{center}
+\caption{The histogram of a Log-Uniform random variable with 1000 samples.}
+\label{fig-randvar-loguniform}
+\end{figure}
+
 
 The transformation depends on the \emph{mother} random variable 
 \scivar{rv1} and on the \emph{daughter} random variable \scivar{rv}.
