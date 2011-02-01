@@ -11,7 +11,7 @@
 //
 
 function y = Exemple (x)
-  y(:) = x(:,1) + x(:,2) + x(:,3) + x(:,4);
+  y(:) = x(:,1) + x(:,2) + x(:,3) + x(:,4)
 endfunction
 
 function r = lincorrcoef ( x , y )
@@ -19,11 +19,11 @@ function r = lincorrcoef ( x , y )
     // The variables are expected to be column matrices with the same size.
     x = x(:)
     y = y(:)
-    mx = mean(x);
-    my = mean(y);
+    mx = mean(x)
+    my = mean(y)
     sx = sqrt(sum((x-mx).^2))
     sy = sqrt(sum((y-my).^2))
-    r = (x-mx)'*(y-my) / sx / sy;
+    r = (x-mx)'*(y-my) / sx / sy
 endfunction
 
 // Initialisation de la graine aleatoire
@@ -72,5 +72,16 @@ rho4 = lincorrcoef ( sampling(:,4) , y );
 SRC4 = rho4^2;
 SRC4expected = 16/30;
 mprintf("SRC_4=%.5f (expected=%.5f)\n",SRC4,SRC4expected);
+//
+SUM = SRC1 + SRC2 + SRC3 + SRC4;
+SUMexpected = 1;
+mprintf("SUM=%.5f (expected=%.5f)\n",SUM,SUMexpected);
 
+//
+// Clean-up
+randvar_destroy(rvu1);
+randvar_destroy(rvu2);
+randvar_destroy(rvu3);
+randvar_destroy(rvu4);
+setrandvar_destroy(srvu);
 
