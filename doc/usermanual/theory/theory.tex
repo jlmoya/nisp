@@ -242,7 +242,7 @@ SRC_4 > SRC_3 > SRC_2 > SRC_1.
 \end{eqnarray}
 This means that the variable which causes the most variance 
 in the output is $X_4$, while the variable which causes the 
-least variance in the output is $X_1.
+least variance in the output is $X_1$.
 
 
 The script below performs the analysis with the NISP module. 
@@ -252,7 +252,7 @@ with 5000 points.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 function y = Exemple (x)
-  y(:) = x(:,1) + x(:,2) + x(:,3) + x(:,4);
+  y(:) = x(:,1) + x(:,2) + x(:,3) + x(:,4)
 endfunction
 
 function r = lincorrcoef ( x , y )
@@ -260,11 +260,11 @@ function r = lincorrcoef ( x , y )
     // The variables are expected to be column matrices with the same size.
     x = x(:)
     y = y(:)
-    mx = mean(x);
-    my = mean(y);
+    mx = mean(x)
+    my = mean(y)
     sx = sqrt(sum((x-mx).^2))
     sy = sqrt(sum((y-my).^2))
-    r = (x-mx)'*(y-my) / sx / sy;
+    r = (x-mx)'*(y-my) / sx / sy
 endfunction
 
 // Initialisation de la graine aleatoire
@@ -313,6 +313,17 @@ rho4 = lincorrcoef ( sampling(:,4) , y );
 SRC4 = rho4^2;
 SRC4expected = 16/30;
 mprintf("SRC_4=%.5f (expected=%.5f)\n",SRC4,SRC4expected);
+//
+SUM = SRC1 + SRC2 + SRC3 + SRC4;
+SUMexpected = 1;
+mprintf("SUM=%.5f (expected=%.5f)\n",SUM,SUMexpected);
+//
+// Clean-up
+randvar_destroy(rvu1);
+randvar_destroy(rvu2);
+randvar_destroy(rvu3);
+randvar_destroy(rvu4);
+setrandvar_destroy(srvu);
 \end{lstlisting}
 
 The previous script produces the following output.
@@ -322,9 +333,44 @@ SRC_1=0.03538 (expected=0.03333)
 SRC_2=0.12570 (expected=0.13333)
 SRC_3=0.31817 (expected=0.30000)
 SRC_4=0.54314 (expected=0.53333)
+SUM=1.00066 (expected=1.00000)
 \end{lstlisting}
 
-TODO : insert the plots.
+The previous script also produces the plots \ref{fig-affine-scatter1}, 
+\ref{fig-affine-scatter2}, \ref{fig-affine-scatter3} and 
+\ref{fig-affine-scatter4}.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{theory/affine_scatter_plot1.png}
+\end{center}
+\caption{Scatter plot for an affine model - Variable $X_1$.}
+\label{fig-affine-scatter1}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{theory/affine_scatter_plot2.png}
+\end{center}
+\caption{Scatter plot for an affine model - Variable $X_2$.}
+\label{fig-affine-scatter2}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{theory/affine_scatter_plot3.png}
+\end{center}
+\caption{Scatter plot for an affine model - Variable $X_3$.}
+\label{fig-affine-scatter3}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{theory/affine_scatter_plot4.png}
+\end{center}
+\caption{Scatter plot for an affine model - Variable $X_4$.}
+\label{fig-affine-scatter4}
+\end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
