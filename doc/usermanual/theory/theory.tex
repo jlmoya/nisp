@@ -726,7 +726,9 @@ variables except $i$, we get
 \int_0^1 f(x)dx_{\sim i} = f_0 + f_i(x_i),
 \end{eqnarray}
 where $x_{\sim i}$ is the vector $x$ without its i-th component, i.e. 
-$x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
+\begin{eqnarray}
+x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
+\end{eqnarray}
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$, we get
 \begin{eqnarray}
@@ -737,19 +739,20 @@ variables except $i$ and $j$ and $k$, we get
 \begin{eqnarray}
 \int_0^1 f(x)dx_{\sim i,j,k} 
 &=& f_0 + f_i(x_i) + f_j(x_j) + f_k(x_k) + \\
-&& f_{i,j)(x_i,x_j) + f_{i,k)(x_i,x_k) + f_{j,k)(x_j,x_k) + f_{i,j,k)(x_i,x_j,x_k).
+& & f_{i,j}(x_i,x_j) + f_{i,k}(x_i,x_k) + f_{j,k}(x_j,x_k) + f_{i,j,k}(x_i,x_j,x_k).
 \end{eqnarray}
 
 The previous computations allows to get the decomposition functions.
 \begin{eqnarray}
 f_0 &=& \int_0^1 f(x)dx \\
 f_i(x_i) &=& - f_0 + \int_0^1 f(x)dx_{\sim i} \\
-f_{i,j)(x_i,x_j) &=&- f_0 + f_i(x_i) + f_j(x_j) - \int_0^1 f(x)dx_{\sim i,j},
+f_{i,j}(x_i,x_j) &=&- f_0 + f_i(x_i) + f_j(x_j) - \int_0^1 f(x)dx_{\sim i,j},
 \end{eqnarray}
 until the last term 
 \begin{eqnarray}
-f_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) = f(x) - f_0 - \sum_{i=1,2,\ldots,p} f_i(x_i) - \ldots - 
-\sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} f_{i_1,\ldots,i_{p-1}}(x_{i_1),\ldots,x_{i_{p-1}}).
+f_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
+&=& f(x) - f_0 - \sum_{i=1,2,\ldots,p} f_i(x_i) - \ldots \\
+&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} f_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
 \end{eqnarray}
 The last term is obviously so that the equality \ref{eq-soboldecomp} is satisfied.
 
@@ -773,6 +776,193 @@ TODO
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Ishigami function}
+
+In this section, we consider the model 
+\begin{eqnarray}
+\label{eq-ishigamimodel}
+Y=f(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
+\end{eqnarray}
+where $X_1,X_2,X_3$ are three random variables uniform in $[-\pi,\pi]$.
+This implies that the distribution function of the variable $X_i$, 
+$f_i$, satisfies the equation 
+\begin{eqnarray}
+f_i(X_i) = \frac{1}{2\pi},
+\end{eqnarray}
+for $i=1,2,3$.
+
+
+We are going to compute the expectation, the variance and the sensitivity 
+indices of this function.
+Before this, we need auxialiary results which are presented first. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Elementary integration}
+
+We are going to prove that 
+\begin{eqnarray}
+\label{eq-sinsquare}
+\int_{-\pi}^{\pi} \sin^2(x)dx = \pi.
+\end{eqnarray}
+
+Indeed, if we integrate the $\sin^2(x)$ function by part, we get
+\begin{eqnarray}
+\int_{-\pi}^{\pi} \sin^2(x)dx 
+&=& \left[-\cos(x)\sin(x)\right]_{-\pi}^{\pi} - \int_{-\pi}^{\pi} (-\cos(x))\cos(x) dx \\
+&=& 0 + \int_{-\pi}^{\pi} \cos(x)^2 dx.
+\label{eq-sinsquare1}
+\end{eqnarray}
+On the other hand, the equality $\cos^2(x)+\sin^2(x)=1$ implies 
+\begin{eqnarray}
+\int_{-\pi}^{\pi} \sin^2(x)dx 
+&=& \int_{-\pi}^{\pi} (1 - \cos^2(x) ) dx  \\
+&=& 2\pi - \int_{-\pi}^{\pi} \cos^2(x) dx.
+\label{eq-sinsquare2}
+\end{eqnarray}
+We now combine \ref{eq-sinsquare1} and \ref{eq-sinsquare2} and get
+\begin{eqnarray}
+\int_{-\pi}^{\pi} \cos(x)^2 dx = 2\pi - \int_{-\pi}^{\pi} \cos^2(x) dx.
+\end{eqnarray}
+The previous equality implies that 
+\begin{eqnarray}
+2 \int_{-\pi}^{\pi} \cos(x)^2 dx = 2\pi,
+\end{eqnarray}
+which leads to 
+\begin{eqnarray}
+\int_{-\pi}^{\pi} \cos(x)^2 dx = \pi.
+\end{eqnarray}
+Finally, the previous equality, combined with \ref{eq-sinsquare1} immediately 
+leads to \ref{eq-sinsquare}.
+
+We are going to prove that 
+\begin{eqnarray}
+\label{eq-sin4}
+\int_{-\pi}^{\pi} \sin^4(x)dx = \frac{3\pi}{4}.
+\end{eqnarray}
+Indeed, if we integrate the $\sin^4(x)$ function by part, we get
+\begin{eqnarray}
+\int_{-\pi}^{\pi} \sin^4(x)dx 
+&=& \left[-\cos(x)\sin^3(x)\right]_{-\pi}^{\pi} - \int_{-\pi}^{\pi} (-\cos(x)) (3 \sin^2(x)\cos(x)) dx \\
+&=& 0 + 3 \int_{-\pi}^{\pi} \cos(x)^2 \sin^2(x) dx.
+\label{eq-sin41}
+\end{eqnarray}
+On the other hand, the equality $\cos^2(x)+\sin^2(x)=1$ implies  
+\begin{eqnarray}
+\int_{-\pi}^{\pi} \sin^4(x)dx 
+&=&\int_{-\pi}^{\pi} \sin^2(x) \sin^2(x)dx \\
+&=& \int_{-\pi}^{\pi} (1 - \cos^2(x) )\sin^2(x) dx  \\
+&=& \int_{-\pi}^{\pi} \sin^2(x) dx  - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
+\end{eqnarray}
+We plug the equality \ref{eq-sinsquare} into the previous equation and get
+\begin{eqnarray}
+\int_{-\pi}^{\pi} \sin^4(x)dx 
+&=& \pi - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
+\label{eq-sin42}
+\end{eqnarray}
+We combine \ref{eq-sin41} and \ref{eq-sin41} and get
+\begin{eqnarray}
+3 \int_{-\pi}^{\pi} \cos(x)^2 \sin^2(x) dx = \pi - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
+\end{eqnarray}
+The previous equation leads to 
+\begin{eqnarray}
+4 \int_{-\pi}^{\pi} \cos(x)^2 \sin^2(x) dx = \pi,
+\end{eqnarray}
+which implies 
+\begin{eqnarray}
+\int_{-\pi}^{\pi} \cos(x)^2 \sin^2(x) dx = \frac{\pi}{4},
+\label{eq-sin43}
+\end{eqnarray}
+We finally plug the equation \ref{eq-sin43} into \ref{eq-sin41} and 
+get the equation \ref{eq-sin4}.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Expectation and variance}
+
+By assumption, the three random variables $X_1$, $X_2$ and $X_3$ are independent, so that the 
+joint distribution function is the product of the three distribution functions 
+$f_i$, i.e.
+\begin{eqnarray}
+g_{1,2,3}(x_1,x_2,x_3) = g_1(x_1) g_2(x_2) g_3(x_3).
+\end{eqnarray}
+
+By definition, the expectation of the random variable $\sin(X_1)$ is 
+\begin{eqnarray}
+E(\sin(X_1)) 
+&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \sin(x_1) g_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
+&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \sin(x_1) g_1(x_1) g_2(x_2) g_3(x_3) dx_1 dx_2 dx_3 \\
+&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin(x_1) dx_1 \\
+&=& 0.
+\label{eq-ishigami-expsinx1}
+\end{eqnarray}
+
+By definition, the expectation of the random variable $\sin^2(X_2)$ is 
+\begin{eqnarray}
+E(\sin^2(X_2)) 
+&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \sin^2(x_2) g_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
+&=& \int_{-\pi}^{\pi} \sin^2(x_2) g_2(x_2) dx_2 \\
+&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin^2(x_2) dx_2.
+\end{eqnarray}
+The equality \ref{eq-sinsquare} then implies that 
+\begin{eqnarray}
+E(\sin^2(X_2)) &=& \frac{1}{2\pi} \cdot \pi  = \frac{1}{2}.
+\label{eq-ishigami-expsin2x2}
+\end{eqnarray}
+
+By definition, the expectation of the random variable $X_3^4$ is 
+\begin{eqnarray}
+E(X_3^4) 
+&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} x_3^4 g_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
+&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} x_3^4 g_1(x_1) g_2(x_2) g_3(x_3) dx_1 dx_2 dx_3 \\
+&=& \int_{-\pi}^{\pi} x_3^4 g_3(x_3) dx_3 \\
+&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} x_3^4  dx_3, \\
+&=& \frac{1}{2\pi} \left[ \frac{1}{5} x_3^5 \right]_{-\pi}^{\pi} \\
+&=& \frac{1}{2\pi} \left( \frac{1}{5} \pi^5 - \frac{1}{5} (-\pi)^5 \right) \\
+&=& \frac{1}{2\pi} \frac{2}{5} \pi^5 \\
+&=& \frac{1}{5} \pi^4.
+\label{eq-ishigami-expx34}
+\end{eqnarray}
+
+We are now going to use the expectations \ref{eq-ishigami-expsinx1}, 
+\ref{eq-ishigami-expsin2x2} and \ref{eq-ishigami-expx34} in order to 
+compute the expectation of the output $Y$. 
+The model \ref{eq-ishigamimodel} is a sum of functions. 
+Since the expectation of a sum of two random variables is the sum of the 
+expectations (be the variables independent or not), we have 
+\begin{eqnarray}
+E(Y) 
+&=& E(\sin(X_1)) + E(a \sin^2(X_1)) + E(bX_3^4 \sin(X_1)) \\
+&=& E(\sin(X_1)) + a E(\sin^2(X_1)) + b E(X_3^4 \sin(X_1)).
+\end{eqnarray}
+
+The expectation of the variable $X_3^4 \sin(X_1)$ is 
+\begin{eqnarray}
+E(X_3^4) 
+&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} ( x_3^4 \sin(x_1) ) g_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
+&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} ( x_3^4 \sin(x_1) ) g_1(x_1) g_2(x_2) g_3(x_3) dx_1 dx_2 dx_3 \\
+&=& E(X_3^4) E(\sin(X_1)).
+\end{eqnarray}
+
+Hence, the expectation of $Y$ is 
+\begin{eqnarray}
+E(Y) 
+&=& E(\sin(X_1)) + a E(\sin^2(X_1)) + b E(X_3^4) E(\sin(X_1)).
+\end{eqnarray}
+We now combine the equations \ref{eq-ishigami-expsinx1}, 
+\ref{eq-ishigami-expsin2x2} and \ref{eq-ishigami-expx34} and get
+\begin{eqnarray}
+E(Y) 
+&=& 0 + a \frac{1}{2} + b \frac{1}{5} \pi^4 \cdot 0 \\
+&=&  \frac{a}{2}.
+\end{eqnarray}
+
+
+TODO : the variance
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Sensitivity indices}
 
 TODO
 
