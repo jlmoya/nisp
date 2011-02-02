@@ -482,11 +482,13 @@ cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
 // Test polychaos_getgroupind ( pc )
 [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
 polychaos_computeexp(pc,srvx,"Integration");
+polychaos_setgroupempty ( pc );
+polychaos_setgroupaddvar ( pc , 1 );
 computed = polychaos_getgroupind ( pc , 1 );
-expected = 0.0;
+expected = 0.765625;
 assert_close ( computed , expected , 1.e-7 );
 computed = polychaos_getgroupind ( pc );
-expected = 0.0;
+expected = 0.765625;
 assert_close ( computed , expected , 1.e-7 );
 cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
 
@@ -540,14 +542,14 @@ nisp_initseed ( 0 );
 [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
 polychaos_computeexp(pc,srvx,"Integration");
 order = 1;
-np = 10;
+np = 10000;
 polychaos_buildsample ( pc , "MonteCarlo" , np , order );
 threshold = 0.5;
 computed = polychaos_getinvquantile ( pc , threshold , 1 );
-expected = 0.1;
+expected = 0.0827;
 assert_close ( computed , expected , %eps );
 computed = polychaos_getinvquantile ( pc , threshold );
-expected = 0.1;
+expected = 0.0827;
 assert_close ( computed , expected , %eps );
 cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
 
@@ -564,41 +566,39 @@ cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
 
 // Test polychaos_getquantile ( pc , alpha , ovar )
 // Test polychaos_getquantile ( pc , alpha );
-// TODO : bug under : linux = 1.79917, windows = 1.556641
-// TODO : increase the number of experiments np from 10 to 10000 or simplify the model.
-// TODO : For example: if X is uniform, if the model is Y=X then the variance of the quantile is alpha*(1-alpha)/np
+// For example: if X is uniform, if the model is Y=X then 
+// the variance of the quantile is alpha*(1-alpha)/np
 
 nisp_initseed ( 0 );
 [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
 polychaos_computeexp(pc,srvx,"Integration");
 order = 1;
-np = 10;
+np = 10000;
 polychaos_buildsample ( pc , "MonteCarlo" , np , order );
 alpha = 0.5;
 computed = polychaos_getquantile ( pc , alpha , 1 );
-expected = 1.556641;
+expected = 1.6357865;
 assert_close ( computed , expected , 1.e-7 );
 computed = polychaos_getquantile ( pc , alpha );
-expected = 1.556641;
+expected = 1.6357865;
 assert_close ( computed , expected , 1.e-7 );
 cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
 
 // Test polychaos_getquantwilks ( pc , walpha , wbeta , ovar )
 // Test polychaos_getquantwilks ( pc , walpha , wbeta );
-// TODO : windows = 1.8512433, linux = 2.2377241
 nisp_initseed ( 0 );
 [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
 polychaos_computeexp(pc,srvx,"Integration");
 order = 1;
-np = 10;
+np = 10000;
 polychaos_buildsample ( pc , "MonteCarlo" , np , order );
 walpha = 0.5;
 wbeta = 0.75;
 computed = polychaos_getquantwilks ( pc , walpha , wbeta , 1 );
-expected = 1.8512433;
+expected = 1.6450486;
 assert_close ( computed , expected , 1.e-7 );
 computed = polychaos_getquantwilks ( pc , walpha , wbeta );
-expected = 1.8512433;
+expected = 1.6450486;
 assert_close ( computed , expected , 1.e-7 );
 cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
 

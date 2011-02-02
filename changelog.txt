@@ -5,6 +5,9 @@ NISP (not released yet)
     * Updated manual: filled linear model.
     * Fixed ticket #252: The nisp_exppdf unit test did not pass on Linux.
     * Fixed ticket #254: The ticket_209 test does not pass on Linux.
+    * Fixed ticket #256 : The polychaos_getquantwilks test in polychaos failed.
+    * Fixed ticket #255: The polychaos_getquantile made the polychaos unit test fail.
+    * Fixed ticket #253: The polychaos1 unit test did not pass on Linux (getgroupind).
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)
