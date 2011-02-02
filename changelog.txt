@@ -3,6 +3,7 @@ changelog of the NISP Scilab Toolbox
 ------------------------------------------------------------------------
 NISP (not released yet)
     * Updated manual: filled linear model.
+    * Fixed ticket #252: The nisp_exppdf unit test did not pass on Linux.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

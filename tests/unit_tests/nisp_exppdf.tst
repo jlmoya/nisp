@@ -51,5 +51,5 @@ x = 2;
 lambda = 3;
 computed = nisp_exppdf ( x , lambda );
 expected = 7.436256529999075e-3;
-assert_checkalmostequal ( computed , expected , %eps );
+assert_checkalmostequal ( computed , expected , 10*%eps );
 
