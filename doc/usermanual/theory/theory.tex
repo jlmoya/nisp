@@ -680,14 +680,14 @@ parameters.
 
 We consider the function $f$ 
 \begin{eqnarray}
-\bY = f(x_1,x_2,\ldots,x_p),
+Y = f(x_1,x_2,\ldots,x_p),
 \end{eqnarray}
 where $x=(x_1,\ldots,x_p)\in[0,1]^p$.
 If $f$ can be integrated in $[0,1]^p$, then there is a unique 
 decomposition 
 \begin{eqnarray}
 \label{eq-soboldecomp}
-\bY = f_0 + \sum_{i=1,2,\ldots,p} f_i(x_i) + \sum_{1\leq i < j \leq p} f_{i,j}(x_i,x_j) + \ldots + 
+Y = f_0 + \sum_{i=1,2,\ldots,p} f_i(x_i) + \sum_{1\leq i < j \leq p} f_{i,j}(x_i,x_j) + \ldots + 
 f_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
 \end{eqnarray}
 where $f_0$ is a constant and the function of the decomposition satisfy the equalities 
@@ -733,7 +733,7 @@ x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$, we get
 \begin{eqnarray}
-\int_0^1 f(x)dx_{\sim i,j} = f_0 + f_i(x_i) + f_j(x_j) + .
+\int_0^1 f(x)dx_{\sim i,j} = f_0 + f_i(x_i) + f_j(x_j) + f_{i,j}(x_i,x_j).
 \end{eqnarray}
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$ and $k$, we get
@@ -747,7 +747,10 @@ The previous computations allows to get the decomposition functions.
 \begin{eqnarray}
 f_0 &=& \int_0^1 f(x)dx \label{eq-soboldecompf0} \\
 f_i(x_i) &=& - f_0 + \int_0^1 f(x)dx_{\sim i} \label{eq-soboldecompfi} \\
-f_{i,j}(x_i,x_j) &=&- f_0 + f_i(x_i) + f_j(x_j) - \int_0^1 f(x)dx_{\sim i,j}, \label{eq-soboldecompfij}
+f_{i,j}(x_i,x_j) &=&- f_0 - f_i(x_i) - f_j(x_j) + \int_0^1 f(x)dx_{\sim i,j}, \label{eq-soboldecompfij} \\
+f_{i,j,k}(x_i,x_j,x_k) 
+&=&- f_0 - f_i(x_i) - f_j(x_j) - f_k(x_k) - f_{i,j}(x_i,x_j)- f_{i,k}(x_i,x_k) \\
+ && - f_{j,k}(x_j,x_k) + \int_0^1 f(x)dx_{\sim i,j,k}, \label{eq-soboldecompfijk}
 \end{eqnarray}
 until the last term 
 \begin{eqnarray}
@@ -759,12 +762,71 @@ The last term is obviously so that the equality \ref{eq-soboldecomp} is satisfie
 
 We have considered a function where the variables are in $[0,1]^p$. 
 In fact, when we consider the more general model $Y=f(X_1,\ldots,X_p)$ where 
-the random variables $X_i$ are independent and uniform, the decomposition is still 
-valid.
+the random variables $X_i$ are independent and uniform in $[0,1]^p$, 
+the decomposition \ref{eq-soboldecomp} is still valid.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Sobol decomposition of the variance}
+\section{Decomposition of the expectation}
+\label{section-soboldecompexp}
+
+We can consider the decomposition \ref{eq-soboldecomp} in terms of expectation 
+and variance. 
+
+If we compute the expectation of $Y$ by the expression \ref{eq-soboldecomp}
+we get 
+\begin{eqnarray}
+E(Y) &=& f_0,
+\label{section-sde-exp}
+\end{eqnarray}
+which is an obvious consequence of the zero integral property \ref{eq-sobolmeanzero}.
+
+We can compute the first order decomposition functions $f_i$, by computing 
+the conditional expectation with respect to $X_i$. 
+Indeed, since the conditional expectation with respect to $X_i$ is 
+\begin{eqnarray}
+E(Y|X_i) &=& \int_0^1 f(x)dx_{\sim i},
+\end{eqnarray}
+for all $i=1,2,\ldots,p$, the equation \ref{eq-soboldecompfi} can be written as 
+\begin{eqnarray}
+f_i(x_i) &=& - f_0 + E(Y|X_i).
+\end{eqnarray}
+We now plug the equation \ref{section-sde-exp} into the previous equality, and 
+get
+\begin{eqnarray}
+f_i(x_i) &=& E(Y|X_i) - E(Y).
+\label{section-sde-expi}
+\end{eqnarray}
+
+Similarily, we can compute the first order decomposition functions $f_{i,j}$, by computing 
+the conditional expectation with respect to $X_i$ and $X_j$.
+Indeed, since the conditional expectation with respect to $X_i$ is 
+\begin{eqnarray}
+E(Y|X_i,X_j) &=& \int_0^1 f(x)dx_{\sim i,j},
+\end{eqnarray}
+for all $i=1,2,\ldots,p$, the equation \ref{eq-soboldecompfij} can be written as 
+\begin{eqnarray}
+f_{i,j}(x_i,x_j) 
+&=&- f_0 - f_i(x_i) - f_j(x_j) + E(Y|X_i,X_j),\\
+&=& E(Y|X_i,X_j) - E(Y) - E(Y|X_i) - E(Y|X_j).
+\label{section-sde-expij}
+\end{eqnarray}
+
+Similarily, the equation \ref{eq-soboldecompfijk} leads to
+\begin{eqnarray}
+f_{i,j,k}(x_i,x_j,x_k) 
+&=&- f_0 - f_i(x_i) - f_j(x_j) - f_k(x_k) - f_{i,j}(x_i,x_j)- f_{i,k}(x_i,x_k) \\
+ && - f_{j,k}(x_j,x_k) + E(Y|X_i,X_j,X_k). \\
+&=& E(Y|X_i,X_j,X_k) - E(Y) - E(Y|X_i) - E(Y|X_j) - E(Y|X_k)   \\
+ && - E(Y|X_i,X_j) - E(Y|X_i,X_k) - E(Y|X_j,X_k). 
+\label{section-sde-expijk}
+\end{eqnarray}
+
+TODO
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Decomposition of the variance}
 
 TODO
 
@@ -1049,7 +1111,9 @@ in the section \ref{section-soboldecomp}.
 By the equation \ref{eq-soboldecompfi}, we have 
 
 \begin{eqnarray}
-f_1(X_1) = blabla
+f_1(X_1) = - f_0 + \int_0^1 f(x)dx_{\sim 1}
 \end{eqnarray}
+
+
 
 TODO
