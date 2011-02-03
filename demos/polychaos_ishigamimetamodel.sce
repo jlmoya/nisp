@@ -5,18 +5,18 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 //
-// Using the meta-model associated with Ishigami
+// Using the meta-model associated with Ishigami.
 //
 
 function y = ishigami (x)
-  a=7.;
-  b=0.1;
-  s1=sin(x(1));
-  s2=sin(x(2));
-  y(1) = s1 + a*s2*s2 + b*x(3)*x(3)*x(3)*x(3)*s1;
+  a=7.
+  b=0.1
+  s1=sin(x(:,1))
+  s2=sin(x(:,2))
+  y(:,1) = s1 + a.*s2.^2 + b.*x(:,3).^4.*s1
 endfunction
 
-// Représentation du groupe des variables stochastiques
+// 1. Create a group of stochastic variables
 nx = 3;
 rvx1 = randvar_new("Uniforme");
 rvx2 = randvar_new("Uniforme");
@@ -27,7 +27,7 @@ setrandvar_addrandvar ( srvx , rvx1 );
 setrandvar_addrandvar ( srvx , rvx2 );
 setrandvar_addrandvar ( srvx , rvx3 );
 
-// 4.1 Représentation des paramètres incertains
+// 2. Create a group of uncertain variables
 rvu1 = randvar_new("Uniforme",-%pi,%pi);
 rvu2 = randvar_new("Uniforme",-%pi,%pi);
 rvu3 = randvar_new("Uniforme",-%pi,%pi);
@@ -37,31 +37,30 @@ setrandvar_addrandvar ( srvu, rvu1);
 setrandvar_addrandvar ( srvu, rvu2);
 setrandvar_addrandvar ( srvu, rvu3);
 
+// 3. Create a Petras sampling
 degre = 9;
 setrandvar_buildsample(srvx,"Petras",degre);
 setrandvar_buildsample( srvu , srvx );
 
-// Polynome de chaos
+// 4. Create the chaos polynomial
 pc = polychaos_new ( srvx , 1 );
 polychaos_setdegree(pc,degre);
 
-// Réalisation du plan d'expériences numériques
+// 5. Perform the experiments
 np = setrandvar_getsize(srvu);
 polychaos_setsizetarget(pc,np);
-for k=1:np
-  inputdata = setrandvar_getsample(srvu,k);
-  outputdata = ishigami(inputdata);
-  polychaos_settarget(pc,k,outputdata);
-end
+inputdata = setrandvar_getsample(srvu);
+outputdata = ishigami(inputdata);
+polychaos_settarget(pc,outputdata);
 
-// Calcul des coefficients
+// 6. Compute the coefficients by integration
 polychaos_computeexp(pc,srvx,"Integration");
 
 /////////////////////////////////////////////////////////////////
 
-// input of the polynomial : in [0,1]
+// Input of the polynomial : in [0,1]
 x = [0.15 0.30 0.45];     
-// input of ishigami : in [-pi,pi]
+// Input of ishigami : in [-pi,pi]
 // We could directly set u = (x - 0.5) * 2. * %pi; 
 // but the following is more general:
 u(1) = randvar_getvalue ( rvu1 , rvx1 , x(1) )

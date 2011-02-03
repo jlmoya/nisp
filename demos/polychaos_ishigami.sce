@@ -7,69 +7,67 @@
 
 
 function y = ishigami (x)
-  a=7.;
-  b=0.1;
-  s1=sin(x(1));
-  s2=sin(x(2));
-  y(1) = s1 + a*s2*s2 + b*x(3)*x(3)*x(3)*x(3)*s1;
+  a=7.
+  b=0.1
+  s1=sin(x(:,1))
+  s2=sin(x(:,2))
+  x34 = x(:,3).^4
+  y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
 
-// Représentation du groupe des variables stochastiques
+// 3 random variable uniform in [-pi,pi]
+a=7.;
+b=0.1;
+// Expectation
+exact.expectation = a/2;
+// Expectation
+exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
+
+// 1. Create a group of stochastic variables
 nx = 3;
 srvx = setrandvar_new( nx );
 
-// 4.1 Représentation des paramètres incertains
+// 2. Create a group of uncertain variables
 rvu1 = randvar_new("Uniforme",-%pi,%pi);
 rvu2 = randvar_new("Uniforme",-%pi,%pi);
 rvu3 = randvar_new("Uniforme",-%pi,%pi);
-
 srvu = setrandvar_new();
 setrandvar_addrandvar ( srvu, rvu1);
 setrandvar_addrandvar ( srvu, rvu2);
 setrandvar_addrandvar ( srvu, rvu3);
 
+// 3. Create a Petras sampling
 degre = 9;
 setrandvar_buildsample(srvx,"Petras",degre);
 setrandvar_buildsample( srvu , srvx );
 
-// Polynome de chaos
+// 4. Create the chaos polynomial
 pc = polychaos_new ( srvx , 1 );
 polychaos_setdegree(pc,degre);
 
-// Réalisation du plan d'expériences numériques
+// 5. Perform the experiments
 np = setrandvar_getsize(srvu);
+mprintf("Number of experiments = %d\n",np);
 polychaos_setsizetarget(pc,np);
-for k=1:np
-  inputdata = setrandvar_getsample(srvu,k);
-  outputdata = ishigami(inputdata);
-  polychaos_settarget(pc,k,outputdata);
-end
+inputdata = setrandvar_getsample(srvu);
+outputdata = ishigami(inputdata);
+polychaos_settarget(pc,outputdata);
 
-// Calcul des coefficients
+// 6. Compute the coefficients by integration
 polychaos_computeexp(pc,srvx,"Integration");
 
-// 4.6 Edition de l'analyse de sensibilité
+// 7. Get the sensitivity indices
 average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
 
-mprintf("Mean        = %f\n",average);
-mprintf("Variance    = %f\n",var);
-if ( %f ) then
-mprintf("First order sensitivity index\n");
-mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
-mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
-mprintf("    Variable X3 = %f\n",polychaos_getindexfirst(pc,3));
-mprintf("Total sensitivity index\n");
-mprintf("    Variable X1 = %f\n",polychaos_getindextotal(pc,1));
-mprintf("    Variable X2 = %f\n",polychaos_getindextotal(pc,2));
-mprintf("    Variable X3 = %f\n",polychaos_getindextotal(pc,3));
-else
-// Plus court !
-disp (" Indice du 1er ordre : "); disp ( polychaos_getindexfirst (pc )')
-disp (" Indice Totaux : "); disp ( polychaos_getindextotal (pc )')
-end
+mprintf("Mean        = %f (expected=%f)\n",average,exact.expectation);
+mprintf("Variance    = %f (expected=%f)\n",var,exact.var);
+disp (" First order sensitivity indice : "); 
+disp ( polychaos_getindexfirst (pc )')
+disp (" Total sensitivity indices: "); 
+disp ( polychaos_getindextotal (pc )')
 
-// Calcul de la part d'incertitude expliquée par
+// Calcul de la part d'incertitude expliquÃ©e par
 // le groupe des variables X1 et X2
 groupe = [1 3];
 polychaos_setgroupempty ( pc );
@@ -78,22 +76,22 @@ polychaos_setgroupaddvar ( pc , groupe(2) );
 mprintf("Fraction of the variance of a group of variables\n");
 mprintf("    Groupe X1 et X2 =%f\n",polychaos_getgroupind(pc));
 
-// Edition de la décomposition fonctionnelle de la variance
+// Edition de la dÃ©composition fonctionnelle de la variance
 // la ligne 1 0 1 indique le groupe de variables X1 et X3
-// la valeur qui suit, indiquera la part de la variance expliquée par ce groupe
-// La somme de tous les termes est égale à 1 (variance normalisée)
+// la valeur qui suit, indiquera la part de la variance expliquÃ©e par ce groupe
+// La somme de tous les termes est Ã©gale Ã  1 (variance normalisÃ©e)
 mprintf("Anova decomposition of the normalized variance.\n");
 polychaos_getanova(pc);
 
-// Tracer de l'histogramme illustrant la densité de probabilité de la réponse
-// approchée par le polynôme de chaos
+// Tracer de l'histogramme illustrant la densitÃ© de probabilitÃ© de la rÃ©ponse
+// approchÃ©e par le polynÃ´me de chaos
 polychaos_buildsample(pc,"Lhs",10000,0);
 sample_output = polychaos_getsample(pc);
 my_handle = scf(10001);
 histplot(50,sample_output)
 xtitle("Ishigami - Histogram");
 
-// Tracer des indices de sensibilité
+// Tracer des indices de sensibilitÃ©
 for i=1:nx
   indexfirst(i)=polychaos_getindexfirst(pc,i);
   indextotal(i)=polychaos_getindextotal(pc,i);

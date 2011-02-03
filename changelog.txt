@@ -9,6 +9,7 @@ NISP (not released yet)
     * Fixed ticket #255: The polychaos_getquantile made the polychaos unit test fail.
     * Fixed ticket #253: The polychaos1 unit test did not pass on Linux (getgroupind).
     * Update manual: filled first part of ishigami analysis.
+    * Update manual: computed the variance of the ishigami model.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

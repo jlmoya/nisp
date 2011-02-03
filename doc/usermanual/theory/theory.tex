@@ -672,6 +672,7 @@ We see that the polynomial chaos performs an exact computation.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Sobol decomposition}
+\label{section-soboldecomp}
 
 Sobol \cite{Sobol1993} introduced the sensitivity index based on $V(E(Y|X_i))$ by 
 decomposing the function $f$ as a sum of function with an increasing number of 
@@ -744,9 +745,9 @@ variables except $i$ and $j$ and $k$, we get
 
 The previous computations allows to get the decomposition functions.
 \begin{eqnarray}
-f_0 &=& \int_0^1 f(x)dx \\
-f_i(x_i) &=& - f_0 + \int_0^1 f(x)dx_{\sim i} \\
-f_{i,j}(x_i,x_j) &=&- f_0 + f_i(x_i) + f_j(x_j) - \int_0^1 f(x)dx_{\sim i,j},
+f_0 &=& \int_0^1 f(x)dx \label{eq-soboldecompf0} \\
+f_i(x_i) &=& - f_0 + \int_0^1 f(x)dx_{\sim i} \label{eq-soboldecompfi} \\
+f_{i,j}(x_i,x_j) &=&- f_0 + f_i(x_i) + f_j(x_j) - \int_0^1 f(x)dx_{\sim i,j}, \label{eq-soboldecompfij}
 \end{eqnarray}
 until the last term 
 \begin{eqnarray}
@@ -798,6 +799,13 @@ Before this, we need auxialiary results which are presented first.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Elementary integration}
 
+We first notice that the integral of the $\sin$ function in the interval $[-\pi,\pi]$ is 
+zero, since this function is symetric.
+Hence, 
+\begin{eqnarray}
+\int_{-\pi}^{\pi} \sin(x)dx = 0.
+\end{eqnarray}
+
 We are going to prove that 
 \begin{eqnarray}
 \label{eq-sinsquare}
@@ -808,7 +816,7 @@ Indeed, if we integrate the $\sin^2(x)$ function by part, we get
 \begin{eqnarray}
 \int_{-\pi}^{\pi} \sin^2(x)dx 
 &=& \left[-\cos(x)\sin(x)\right]_{-\pi}^{\pi} - \int_{-\pi}^{\pi} (-\cos(x))\cos(x) dx \\
-&=& 0 + \int_{-\pi}^{\pi} \cos(x)^2 dx.
+&=& 0 + \int_{-\pi}^{\pi} \cos^2(x) dx.
 \label{eq-sinsquare1}
 \end{eqnarray}
 On the other hand, the equality $\cos^2(x)+\sin^2(x)=1$ implies 
@@ -820,15 +828,15 @@ On the other hand, the equality $\cos^2(x)+\sin^2(x)=1$ implies
 \end{eqnarray}
 We now combine \ref{eq-sinsquare1} and \ref{eq-sinsquare2} and get
 \begin{eqnarray}
-\int_{-\pi}^{\pi} \cos(x)^2 dx = 2\pi - \int_{-\pi}^{\pi} \cos^2(x) dx.
+\int_{-\pi}^{\pi} \cos^2(x) dx = 2\pi - \int_{-\pi}^{\pi} \cos^2(x) dx.
 \end{eqnarray}
 The previous equality implies that 
 \begin{eqnarray}
-2 \int_{-\pi}^{\pi} \cos(x)^2 dx = 2\pi,
+2 \int_{-\pi}^{\pi} \cos^2(x) dx = 2\pi,
 \end{eqnarray}
 which leads to 
 \begin{eqnarray}
-\int_{-\pi}^{\pi} \cos(x)^2 dx = \pi.
+\int_{-\pi}^{\pi} \cos^2(x) dx = \pi.
 \end{eqnarray}
 Finally, the previous equality, combined with \ref{eq-sinsquare1} immediately 
 leads to \ref{eq-sinsquare}.
@@ -838,11 +846,12 @@ We are going to prove that
 \label{eq-sin4}
 \int_{-\pi}^{\pi} \sin^4(x)dx = \frac{3\pi}{4}.
 \end{eqnarray}
+
 Indeed, if we integrate the $\sin^4(x)$ function by part, we get
 \begin{eqnarray}
 \int_{-\pi}^{\pi} \sin^4(x)dx 
 &=& \left[-\cos(x)\sin^3(x)\right]_{-\pi}^{\pi} - \int_{-\pi}^{\pi} (-\cos(x)) (3 \sin^2(x)\cos(x)) dx \\
-&=& 0 + 3 \int_{-\pi}^{\pi} \cos(x)^2 \sin^2(x) dx.
+&=& 0 + 3 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
 \label{eq-sin41}
 \end{eqnarray}
 On the other hand, the equality $\cos^2(x)+\sin^2(x)=1$ implies  
@@ -860,15 +869,15 @@ We plug the equality \ref{eq-sinsquare} into the previous equation and get
 \end{eqnarray}
 We combine \ref{eq-sin41} and \ref{eq-sin41} and get
 \begin{eqnarray}
-3 \int_{-\pi}^{\pi} \cos(x)^2 \sin^2(x) dx = \pi - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
+3 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \pi - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
 \end{eqnarray}
 The previous equation leads to 
 \begin{eqnarray}
-4 \int_{-\pi}^{\pi} \cos(x)^2 \sin^2(x) dx = \pi,
+4 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \pi,
 \end{eqnarray}
 which implies 
 \begin{eqnarray}
-\int_{-\pi}^{\pi} \cos(x)^2 \sin^2(x) dx = \frac{\pi}{4},
+\int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \frac{\pi}{4},
 \label{eq-sin43}
 \end{eqnarray}
 We finally plug the equation \ref{eq-sin43} into \ref{eq-sin41} and 
@@ -877,7 +886,7 @@ get the equation \ref{eq-sin4}.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Expectation and variance}
+\subsection{Expectation}
 
 By assumption, the three random variables $X_1$, $X_2$ and $X_3$ are independent, so that the 
 joint distribution function is the product of the three distribution functions 
@@ -905,7 +914,9 @@ E(\sin^2(X_2))
 \end{eqnarray}
 The equality \ref{eq-sinsquare} then implies that 
 \begin{eqnarray}
-E(\sin^2(X_2)) &=& \frac{1}{2\pi} \cdot \pi  = \frac{1}{2}.
+E(\sin^2(X_2)) 
+&=& \frac{1}{2\pi} \cdot \pi  \\
+&=& \frac{1}{2}.
 \label{eq-ishigami-expsin2x2}
 \end{eqnarray}
 
@@ -937,7 +948,7 @@ E(Y)
 
 The expectation of the variable $X_3^4 \sin(X_1)$ is 
 \begin{eqnarray}
-E(X_3^4) 
+E(X_3^4 \sin(X_1)) 
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} ( x_3^4 \sin(x_1) ) g_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} ( x_3^4 \sin(x_1) ) g_1(x_1) g_2(x_2) g_3(x_3) dx_1 dx_2 dx_3 \\
 &=& E(X_3^4) E(\sin(X_1)).
@@ -953,16 +964,92 @@ We now combine the equations \ref{eq-ishigami-expsinx1},
 \begin{eqnarray}
 E(Y) 
 &=& 0 + a \frac{1}{2} + b \frac{1}{5} \pi^4 \cdot 0 \\
-&=&  \frac{a}{2}.
+&=& \frac{a}{2}.
+\end{eqnarray}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Variance}
+
+The variance of the output $Y$ is
+\begin{eqnarray}
+V(Y) &=& E(Y^2) - E(Y)^2 \\
+&=& E\left( \left(\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)\right)^2\right) - E(Y)^2 \\
+&=& E\left( \sin^2(X_1) + a^2 \sin^4(X_2) + b^2 X_3^8 \sin^2(X_1) + \right.\\
+  && \left. 2\sin(X_1) a \sin^2(X_2) +  2 \sin^2(X_1) b X_3^4 + \right.\\
+  && \left. 2 a \sin^2(X_2) b X_3^4 \sin(X_1) \right) - E(Y)^2 \\
+&=& E( \sin^2(X_1) ) + a^2 E(\sin^4(X_2)) + b^2 E(X_3^8) E(\sin^2(X_1)) + \\
+  && 2aE(\sin(X_1)) E(\sin^2(X_2)) + 2b E(\sin^2(X_1)) E(X_3^4) + \\
+  &&  2 ab E(\sin^2(X_2)) E(X_3^4) E(\sin(X_1)) - E(Y)^2.
+\end{eqnarray}
+By the equality \ref{eq-ishigami-expsinx1}, the expectation of $\sin(X_1)$ is zero in the interval $[-\pi,\pi]$.
+Therefore, the terms associated with $E(\sin(X_1))$ can be simplified in the previous 
+equality. 
+This leads to 
+\begin{eqnarray}
+V(Y) 
+&=& E(\sin^2(X_1)) + a^2 E(\sin^4(X_2)) + b^2 E(X_3^8)E(\sin^2(X_1)) + \\
+  && 2bE(X_3^4)E(\sin^2(X_1)) - E(Y)^2
+\label{eq-ishigami-variance2}
+\end{eqnarray}
+We now compute the terms appearing in the previous equality. 
+Actually, we do not have much to compute, since the equalities 
+\ref{eq-ishigami-expsin2x2} and \ref{eq-ishigami-expx34} are already 
+available. 
+Indeed, the equality \ref{eq-ishigami-expsin2x2} immediately leads to 
+\begin{eqnarray}
+E(\sin^2(X_1)) 
+&=& E(\sin^2(X_2))  \\
+&=& \frac{1}{2}.
+\label{eq-ishigami-expsin2x1}
+\end{eqnarray}
+What remains to compute is $E(\sin^4(X_2))$ and $E(X_3^8)$.
+
+By definition, the expectation of the random variable $X_3^4$ is 
+\begin{eqnarray}
+E(X_3^8) 
+&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} x_3^8  dx_3, \\
+&=& \frac{1}{2\pi} \left[ \frac{1}{9} x_3^9 \right]_{-\pi}^{\pi} \\
+&=& \frac{1}{2\pi} \left( \frac{1}{9} \pi^9 - \frac{1}{9} (-\pi)^9 \right) \\
+&=& \frac{1}{2\pi} \frac{2}{9} \pi^9 \\
+&=& \frac{1}{9} \pi^8.
+\label{eq-ishigami-expx38}
+\end{eqnarray}
+
+On the other hand, the expectation of the random variable $\sin^4(X_2)$ is 
+\begin{eqnarray}
+E(\sin^2(X_2)) 
+&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin^4(x_2) dx_2.
+\end{eqnarray}
+The equality \ref{eq-sin4} then implies that 
+\begin{eqnarray}
+E(\sin^4(X_2)) 
+&=& \frac{1}{2\pi} \cdot \frac{3\pi}{4} \\
+&=& \frac{3}{8}.
+\label{eq-ishigami-expsin4x2}
+\end{eqnarray}
+
+We now plug the equalities \ref{eq-ishigami-expsin2x1}, \ref{eq-ishigami-expx34}, 
+\ref{eq-ishigami-expx38} and \ref{eq-ishigami-expsin4x2} into \ref{eq-ishigami-variance2}, 
+and get
+\begin{eqnarray}
+V(Y) 
+&=& \frac{1}{2} + a^2 \frac{3}{8} + b^2 \frac{1}{9} \pi^8 \frac{1}{2} + 2b \frac{1}{5} \pi^4 \frac{1}{2} - \frac{a^2}{2^2} \\
+&=& \frac{1}{2} +  \frac{3a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5}   - \frac{a^2}{4}\\
+&=& \frac{1}{2} +  \frac{a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5}
+\label{eq-ishigami-variance}
 \end{eqnarray}
 
 
-TODO : the variance
-
-
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Sensitivity indices}
+\subsection{Sobol decomposition}
+
+In this section, we perform the Sobol decompotion of the function $f$, as presented 
+in the section \ref{section-soboldecomp}.
+
+By the equation \ref{eq-soboldecompfi}, we have 
+
+\begin{eqnarray}
+f_1(X_1) = blabla
+\end{eqnarray}
 
 TODO
-
