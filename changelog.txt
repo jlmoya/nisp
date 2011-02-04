@@ -20,6 +20,7 @@ NISP (not released yet)
     * Added demos on the LHS designs.
     * Simplified the demos for the setrandvar samplings.
     * Updated manual: added a separate note on performance.
+    * Updated manual: filled decomposition of the variance.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

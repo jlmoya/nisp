@@ -5,7 +5,7 @@
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
-\chapter{A tutorial introduction to sensitivity analysis}
+\chapter{An introduction to sensitivity analysis}
 
 In this chapter, we (extremely) briefly present the theory which is used 
 in the library. 
@@ -681,6 +681,7 @@ parameters.
 We consider the function $f$ 
 \begin{eqnarray}
 Y = f(x_1,x_2,\ldots,x_p),
+\label{eq-sde-f}
 \end{eqnarray}
 where $x=(x_1,\ldots,x_p)\in[0,1]^p$.
 If $f$ can be integrated in $[0,1]^p$, then there is a unique 
@@ -822,13 +823,100 @@ f_{i,j,k}(x_i,x_j,x_k)
 \label{section-sde-expijk}
 \end{eqnarray}
 
-TODO
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Decomposition of the variance}
+\label{section-decompvariance}
 
-TODO
+The variance of the function \ref{eq-sde-f} can be decomposed into
+\begin{eqnarray}
+V(Y)=\sum_{i=1}^p V_i + \sum_{1\leq i < j\leq p} V_{ij} + \ldots + V_{1,2,\ldots,p},
+\label{section-sde-vary}
+\end{eqnarray}
+where 
+\begin{eqnarray}
+V_i &=& V(E(Y|X_i)), \label{eq-sde-varvi1-1} \\
+V_{ij} &=& V(E(Y|X_i,X_j)) - V_i - V_j \\
+V_{i,j,k} &=& V(E(Y|X_i,X_j,X_k))  - V_{ij} - V_{ik} - V_{jk} - V_i - V_j - V_k, \\
+\ldots &&\\
+V_{1,2,\ldots,p} &=& V(Y) - \sum_{i=1}^p V_i - \sum_{1\leq i,j\leq p} V_{ij} 
+- \sum_{1\leq i_1 < i_2 <\ldots<i_{p-1}\leq p} V_{i_1 i_2 \ldots i_p}.
+\label{eq-sde-varv12p-1}
+\end{eqnarray}
+
+The previous equality is straigtforward, since the equality \ref{eq-sde-varv12p-1} is 
+so that the equality \ref{section-sde-vary} must be satisfied, i.e. the term 
+$V_{1,2,\ldots,p}$ is the difference between $V(Y)$ and all the variances associated with 
+lower orders.
+
+It can be proved that the terms of the variance decomposition \ref{section-sde-vary} 
+are the variances of the functions defined by \ref{section-sde-exp}, \ref{section-sde-expi}, 
+\ref{section-sde-expij},  \ref{section-sde-expijk}, i.e.
+\begin{eqnarray}
+V_{i_1,i_2,\ldots,i_s} = V(f_{i_1,i_2,\ldots,i_s}(X_{i_1},X_{i_2},\ldots,X_{i_s})),
+\end{eqnarray}
+for all indices $\{i_1,i_2,\ldots,i_p\}\in\{1,2,\ldots,p\}$.
+We can expand the previous equality to make it more explicit.
+\begin{eqnarray}
+V_i &=& V(f_i(X_i)), \label{eq-sde-varvi1-2} \\
+V_{ij} &=& V(f_{i,j}(X_i,X_j)), \\
+V_{ijk} &=& V(f_{i,j,k}(X_i,X_j,k)), \\
+\ldots&&\\
+V_{1,2,\ldots,p} &=& V(f_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)).
+\label{eq-sde-varv12p-2}
+\end{eqnarray}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Higher order sensitivity indices}
+
+The previous decomposition of the variance can be used in order 
+to compute sensitivity indices beyond the first order indices.
+Indeed, the first order indices are equal to 
+\begin{eqnarray}
+S_i &=& = \frac{V_i}{V(Y)} , \\
+S_{ij} &=& = \frac{V_{ij}}{V(Y)} , \\
+S_{ijk} &=& = \frac{V_{ijk}}{V(Y)} , \\
+\ldots && \\
+S_{1,2,\ldots,p} &=& = \frac{V_{1,2,\ldots,p}}{V(Y)}.
+\end{eqnarray}
+
+The order 2 sensitivity index $S_{ij}$ is associated with 
+the sensitivity of the variance of the output $Y$ to the interaction 
+of the inputs $X_i$ and $X_j$, which is not taken into account by the 
+effect of the variables $X_i$ and $X_j$ alone.
+The order 3 sensitivity index $S_{ijk}$ is associated with 
+the sensitivity of the variance of the output $Y$ to the interaction 
+of the inputs $X_i$, $X_j$ and $X_k$, which is not taken into account 
+neither by the effect of the variables alone, nor by the interactions of 
+two variables.
+
+Consider a function $f$ with three inputs, i.e. $p=3$. 
+There are three sensitivity indices of order 1, i.e. $S_1$, $S_2$ and $S_3$, 
+three sensitivity indices of order 2, i.e. $S_{12}$, $S_{13}$ and $S_{23}$, 
+and one sensitivity index of order 3, i.e. $S_{123}$.
+
+We can count the number of sensitivity indices of a general model with 
+$p$ input random variables. 
+There are obviously $p$ sensitivity indices of order one. 
+This corresponds to computing the list of subsets made of 1 index 
+in the set $\{1,2,\ldots,p\}$, which implies that that the number of 
+first order indices is $\choosefun{p}{1}=p$. 
+The number of second order indices corresponds to computing the list of 
+subsets made of 2 indices in the set $\{1,2,\ldots,p\}$, which implies that that the number of 
+second order indices is $\choosefun{p}{2}$. 
+Similarily, the number of third order indices is $\choosefun{p}{3}$. 
+In the end, the number of $p$ order sensitivity indices is $\choosefun{p}{p}$.
+Hence, the total number of sensitivity indices is 
+\begin{eqnarray}
+\choosefun{p}{1} + \choosefun{p}{2} + \ldots + \choosefun{p}{p}.
+\end{eqnarray}
+On the other hand, we know that 
+\begin{eqnarray}
+\choosefun{p}{0} + \choosefun{p}{1} + \choosefun{p}{2} + \ldots + \choosefun{p}{p} = 2^p.
+\end{eqnarray}
+Since $\choosefun{p}{0}=1$, we can conclude that the total number 
+of sensitivity indices is $2^p-1$ .
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1108,10 +1196,23 @@ V(Y)
 In this section, we perform the Sobol decompotion of the function $f$, as presented 
 in the section \ref{section-soboldecomp}.
 
-By the equation \ref{eq-soboldecompfi}, we have 
-
+By the equation \ref{section-sde-exp}, we have
 \begin{eqnarray}
-f_1(X_1) = - f_0 + \int_0^1 f(x)dx_{\sim 1}
+f_0 
+&=& E(Y) \\
+&=&\frac{a}{2}.
+\end{eqnarray}
+
+By the equation \ref{eq-soboldecompfi}, we have 
+\begin{eqnarray}
+f_1(X_1) 
+&=& - f_0 + \int_0^1 \int_0^1 f(x)dx_{\sim 1} \\
+&=& - \frac{a}{2} + \int_0^1 \int_0^1 f(x) dx_2 dx_3 \\
+&=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(x_1) + a \sin^2(x_2) + b x_3^4 \sin(x_1) \right) dx_2 dx_3\\
+&=& - \frac{a}{2} + \sin(x_1)  + a E(\sin^2(X_2)) + b E(x_3^4)\sin(x_1)\\
+&=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + bE(X_3^4)\sin(x_1)\\
+&=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + b\frac{\pi^4}{5} \sin(x_1)\\
+&=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right).
 \end{eqnarray}
 
 
