@@ -113,6 +113,10 @@ TODO list
   "sci_polychaos_getoutput.cpp"
   "sci_polychaos_computeoutput.cpp"
   "sci_polychaos_setinput.cpp"
+ * Get the exact sensitivity indices for the product x1*x2 with x1=Normal and x2=Uniform.
+ * Display the Petras sampling with increasing level.
+ * Add the chaos polynomial theory in the theory section.
+ * Add the computations from the gfunction, for the Dirichlet function.
 
 
 Acknowledgements
