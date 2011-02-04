@@ -32,6 +32,25 @@ function s = sensitivityindex(ya,yc)
   s= C(1,2)/ (st_deviation(ya) * st_deviation(yc))
 endfunction
 
+// 3 random variable uniform in [-pi,pi]
+a=7.;
+b=0.1;
+// Expectation
+exact.expectation = a/2;
+// Variance
+exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
+// First order sensitivity indices.
+exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
+exact.S2 = (a^2/8)/exact.var;
+exact.S3 = 0;
+exact.S12 = 0;
+exact.S23 = 0;
+exact.S13 = b^2*%pi^8/2*(1/9-1/25)/exact.var;
+exact.S123 = 0;
+exact.ST1 = exact.S1 + exact.S12 + exact.S13 + exact.S123;
+exact.ST2 = exact.S2 + exact.S12 + exact.S23 + exact.S123;
+exact.ST3 = exact.S3 + exact.S13 + exact.S23 + exact.S123;
+
 // Create the uncertain parameters
 rvu1 = randvar_new("Uniforme",-%pi,%pi);
 rvu2 = randvar_new("Uniforme",-%pi,%pi);
@@ -53,28 +72,64 @@ B = setrandvar_getsample(srvu);
 ya = ishigami(A);
 // Compute the first order sensitivity index for X1
 C = B;
-C(1:np,1)=A(1:np,1);
+C(:,1)=A(:,1);
 yc = ishigami(C);
 s1 = sensitivityindex(ya,yc);
-mprintf("S1 : %f (expected = %f)\n", s1, 0.3139);
+mprintf("S1 : %f (expected = %f)\n", s1, exact.S1);
 // Compute the first order sensitivity index for X2
 C = B;
-C(1:np,2)=A(1:np,2);
+C(:,2)=A(:,2);
 yc = ishigami(C);
 s2 = sensitivityindex(ya,yc);
-mprintf("S2 : %f (expected = %f)\n", s2, 0.4424);
+mprintf("S2 : %f (expected = %f)\n", s2, exact.S2);
 // Compute the first order sensitivity index for X3
 C = B;
-C(1:np,3)=A(1:np,3);
+C(:,3)=A(:,3);
 yc = ishigami(C);
 s3 = sensitivityindex(ya,yc);
-mprintf("S3 : %f (expected = %f)\n", s3, 0.0);
-// Compute the first order sensitivity index for {X1,X3}
-C = A;
-C(1:np,2)=B(1:np,2);
+mprintf("S3 : %f (expected = %f)\n", s3, exact.S3);
+// Compute the sensitivity index for {X1,X2}
+C = B;
+C(:,[1 2])=A(:,[1 2]);
 yc = ishigami(C);
-s13 = sensitivityindex(ya,yc);
-mprintf("S13 : %f (expected = %f)\n", s13, 0.5576);
+s12 = sensitivityindex(ya,yc)-s1-s2;
+mprintf("S12 : %f (expected = %f)\n", s12, exact.S12);
+// Compute the sensitivity index for {X1,X3}
+C = B;
+C(:,[1 3])=A(:,[1 3]);
+yc = ishigami(C);
+s13 = sensitivityindex(ya,yc)-s1-s3;
+mprintf("S13 : %f (expected = %f)\n", s13, exact.S13);
+// Compute the sensitivity index for {X2,X3}
+C = B;
+C(:,[2 3])=A(:,[2 3]);
+yc = ishigami(C);
+s23 = sensitivityindex(ya,yc)-s2-s3;
+mprintf("S23 : %f (expected = %f)\n", s23, exact.S23);
+// Compute the sensitivity index for {X1,X2,X3}
+C = B;
+C(:,[1 2 3])=A(:,[1 2 3]);
+yc = ishigami(C);
+s123 = sensitivityindex(ya,yc)-s1-s2-s3-s12-s23-s13;
+mprintf("S123 : %f (expected = %f)\n", s123, exact.S123);
+// Compute the total sensitivity index for X1
+C = A;
+C(:,1)=B(:,1);
+yc = ishigami(C);
+st1 = 1-sensitivityindex(ya,yc);
+mprintf("ST1 : %f (expected = %f)\n", st1, exact.ST1);
+// Compute the total sensitivity index for X2
+C = A;
+C(:,2)=B(:,2);
+yc = ishigami(C);
+st2 = 1-sensitivityindex(ya,yc);
+mprintf("ST2 : %f (expected = %f)\n", st2, exact.ST2);
+// Compute the total sensitivity index for X3
+C = A;
+C(:,3)=B(:,3);
+yc = ishigami(C);
+st3 = 1-sensitivityindex(ya,yc);
+mprintf("ST3 : %f (expected = %f)\n", st3, exact.ST3);
 
 //
 // Clean-up
