@@ -48,6 +48,9 @@ This function computes the Exponential CDF.
 This function is vectorized but all the input arguments must have the same size.
    </para>
    <para>
+TODO : improve implementation (check arguments, check inf, nan, etc...)
+   </para>
+   <para>
 </para>
 </refsection>
 

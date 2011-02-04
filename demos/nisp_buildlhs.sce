@@ -10,7 +10,7 @@ mode(1)
 // Create a Lhs design with 5 points in 2 dimensions.
 n = 5;
 s = 2;
-sampling = lhsampling ( s , n );
+sampling = nisp_buildlhs ( s , n );
 scf();
 plot ( sampling(:,1) , sampling(:,2) , "bo" );
 // Add the cuts
@@ -27,7 +27,7 @@ halt()   // Press return to continue
 n = 1000;
 s =  2;
 scf();
-sampling = lhsampling ( s , n );
+sampling = nisp_buildlhs ( s , n );
 plot ( sampling(:,1) , sampling(:,2) , "bo" );
 scf();
 histplot ( 50 , sampling(:,1));
@@ -40,7 +40,7 @@ halt()   // Press return to continue
 n = 1000;
 s =  2;
 scf();
-sampling = lhsampling ( s , n );
+sampling = nisp_buildlhs ( s , n );
 // First variable is normal
 mu = 2;
 sigma=3;

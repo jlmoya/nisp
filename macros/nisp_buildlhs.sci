@@ -25,7 +25,7 @@ function sampling = nisp_buildlhs ( s , n )
   // // Create a Lhs design with 5 points in 2 dimensions.
   //   n = 5;
   //   s = 2;
-  //   sampling = lhsampling ( s , n );
+  //   sampling = nisp_buildlhs ( s , n );
   //   scf();
   //   plot ( sampling(:,1) , sampling(:,2) , "bo" );
   //   // Add the cuts
@@ -41,7 +41,7 @@ function sampling = nisp_buildlhs ( s , n )
   //   n = 1000;
   //   s =  2;
   //   scf();
-  //   sampling = lhsampling ( s , n );
+  //   sampling = nisp_buildlhs ( s , n );
   //   plot ( sampling(:,1) , sampling(:,2) , "bo" );
   //   scf();
   //   histplot ( 50 , sampling(:,1));
@@ -53,7 +53,7 @@ function sampling = nisp_buildlhs ( s , n )
   // n = 1000;
   // s =  2;
   // scf();
-  // sampling = lhsampling ( s , n );
+  // sampling = nisp_buildlhs ( s , n );
   // // First variable is normal
   // mu = 2;
   // sigma=3;

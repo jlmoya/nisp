@@ -16,6 +16,10 @@ NISP (not released yet)
     * Added the ishigami demo with Sobol method.
     * Update manual: added ishigami analysis with Sobol method.
     * Created nisp_cov and nisp_corrcoef.
+    * Updated manual: added a section on the LHS samplings.
+    * Added demos on the LHS designs.
+    * Simplified the demos for the setrandvar samplings.
+    * Updated manual: added a separate note on performance.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

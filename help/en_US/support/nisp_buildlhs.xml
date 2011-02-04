@@ -57,7 +57,7 @@ This function changes the state of the grand uniform random number generator.
 // Create a Lhs design with 5 points in 2 dimensions.
 n = 5;
 s = 2;
-sampling = lhsampling ( s , n );
+sampling = nisp_buildlhs ( s , n );
 scf();
 plot ( sampling(:,1) , sampling(:,2) , "bo" );
 // Add the cuts
@@ -73,7 +73,7 @@ end
 n = 1000;
 s =  2;
 scf();
-sampling = lhsampling ( s , n );
+sampling = nisp_buildlhs ( s , n );
 plot ( sampling(:,1) , sampling(:,2) , "bo" );
 scf();
 histplot ( 50 , sampling(:,1));
@@ -85,7 +85,7 @@ histplot ( 50 , sampling(:,2));
 n = 1000;
 s =  2;
 scf();
-sampling = lhsampling ( s , n );
+sampling = nisp_buildlhs ( s , n );
 // First variable is normal
 mu = 2;
 sigma=3;

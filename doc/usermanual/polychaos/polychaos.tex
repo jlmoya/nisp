@@ -238,35 +238,6 @@ output which is then transferred to the polynomial \scivar{pc}
 by the \scifun{polychaos\_settarget} function.
 \lstset{language=scilabscript}
 \begin{lstlisting}
-// This is slow.
-for k=1:np
-  inputdata = setrandvar_getsample(srvu,k);
-  outputdata = Exemple(inputdata);
-  mprintf ( "Experiment #%d, input =[%f %f], output = %f\n", k, ..
-    inputdata(1), inputdata(2) , outputdata )
-  polychaos_settarget(pc,k,outputdata);
-end
-\end{lstlisting}
-The previous script produces the following output.
-\lstset{language=scilabscript}
-\begin{lstlisting}
-Experiment #1, input =[0.133975 1.169052], output = 0.156623
-Experiment #2, input =[0.133975 1.750000], output = 0.234456
-Experiment #3, input =[0.133975 2.330948], output = 0.312288
-Experiment #4, input =[1.000000 1.169052], output = 1.169052
-Experiment #5, input =[1.000000 1.750000], output = 1.750000
-Experiment #6, input =[1.000000 2.330948], output = 2.330948
-Experiment #7, input =[1.866025 1.169052], output = 2.181482
-Experiment #8, input =[1.866025 1.750000], output = 3.265544
-Experiment #9, input =[1.866025 2.330948], output = 4.349607
-\end{lstlisting}
-
-There is actually a much faster way of computing the output. 
-Indeed, using vectorisation, we can compute all the outputs in one single 
-call to the \scifun{Exemple} function.
-\lstset{language=scilabscript}
-\begin{lstlisting}
-// This is fast.
 inputdata = setrandvar_getsample(srvu);
 outputdata = Exemple(inputdata);
 polychaos_settarget(pc,outputdata);
@@ -364,6 +335,84 @@ allows to get exact results with degree 2.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\subsection{A note on performance}
+
+In this section, we emphasize vectorization which 
+can be used to improve the performance of a script when 
+we compute the output of a function on a given sampling.
+
+In order to use vectorization, the core feature that we used in 
+the \scifun{Exemple} is the use of the elementwise multiplication, 
+denoted by \scivar{.*}. 
+In the Exemple function below (reproduced here for simplicity), the 
+input \scivar{x} is a np-by-2 matrix of doubles, where np is the number 
+of experiments, and y is a np-by-1 matrix of doubles.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y = Exemple (x)
+  y(:,1) = x(:,1) .* x(:,2)
+endfunction
+\end{lstlisting}
+The elementwise multiplication allows to multiply the two first columns 
+of \scivar{x}, and sets the result into the output \scivar{y}, in 
+one single statement.
+Since Scilab uses optimized numerical libraries, this allows to 
+get the best performance in most situations. 
+
+In the previous section, we have shown that we can compute the 
+output of the \scifun{Exemple} function in one single call to the 
+function.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+outputdata = Exemple(inputdata);
+\end{lstlisting}
+This call allows to produce all the outputs as fast as possible 
+and is the recommended method. 
+The reason is that the previous script lets Scilab perform 
+computations with large matrices. 
+
+In fact, there is another, slower, method to perform the same computation. 
+We make a loop over the index \scivar{k}, which represents the index of the 
+current experiment, while \scivar{np} is the total number of experiments to perform. 
+For each loop, we get the input from the uncertain collection \scivar{srvu}
+with the \scifun{setrandvar\_getsample} function, 
+pass it to the \scifun{Exemple} function, get back the 
+output which is then transferred to the polynomial \scivar{pc}
+by the \scifun{polychaos\_settarget} function.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+// This is slow.
+for k=1:np
+  inputdata = setrandvar_getsample(srvu,k);
+  outputdata = Exemple(inputdata);
+  mprintf ( "Experiment #%d, input =[%f %f], output = %f\n", k, ..
+    inputdata(1), inputdata(2) , outputdata )
+  polychaos_settarget(pc,k,outputdata);
+end
+\end{lstlisting}
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Experiment #1, input =[0.133975 1.169052], output = 0.156623
+Experiment #2, input =[0.133975 1.750000], output = 0.234456
+Experiment #3, input =[0.133975 2.330948], output = 0.312288
+Experiment #4, input =[1.000000 1.169052], output = 1.169052
+Experiment #5, input =[1.000000 1.750000], output = 1.750000
+Experiment #6, input =[1.000000 2.330948], output = 2.330948
+Experiment #7, input =[1.866025 1.169052], output = 2.181482
+Experiment #8, input =[1.866025 1.750000], output = 3.265544
+Experiment #9, input =[1.866025 2.330948], output = 4.349607
+\end{lstlisting}
+
+While the previous script is perfectly correct, it can be very slow 
+when the number of experiments is large. 
+This is because the interpreter has to perform a large number 
+of loops with matrices of small size. 
+In general, this produces much slower script and should be avoided. 
+More details on this topic are presented in \cite{Proginscilab2010}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{The Ishigami test case}
 
 In this section, we present the Ishigami test case.
@@ -428,18 +477,6 @@ Here, we must perform \scivar{np=751} experiments.
 \begin{lstlisting}
 np = setrandvar_getsize(srvu);
 polychaos_setsizetarget(pc,np);
-// This is slow
-for k=1:np
-  inputdata = setrandvar_getsample(srvu,k);
-  outputdata = Exemple(inputdata);
-  polychaos_settarget(pc,k,outputdata);
-end
-\end{lstlisting}
-The previous loop works, but is slow when \scivar{np} is large. 
-Instead, the following script is fast because it uses vectorization. 
-\lstset{language=scilabscript}
-\begin{lstlisting}
-// This is fast
 inputdata = setrandvar_getsample(srvu);
 outputdata = Exemple(inputdata);
 polychaos_settarget(pc,outputdata);
@@ -544,7 +581,7 @@ xtitle("Ishigami - Histogram");
 \begin{center}
 \includegraphics[width=14cm]{polychaos/ishigami_output.pdf}
 \end{center}
-\caption{Ishigami function - Histogram of the variable on a LHS design with 10000 experiments.}
+\caption{Ishigami function - Histogram of the output of the chaos polynomial on a LHS design with 10 000 experiments.}
 \label{fig-polychaos-ishigami-output}
 \end{figure}
 

@@ -21,10 +21,8 @@ setrandvar_buildsample ( srv , "Petras" , 20 );
 
 sampling = setrandvar_getsample ( srv );
 
-wnum = 100001
-mprintf("Plotting sampling on window #%d...\n", wnum )
-my_handle             = scf(wnum);
-clf(my_handle,"reset");
+mprintf("Plotting sampling\n")
+my_handle = scf();
 plot(sampling(:,1),sampling(:,2));
 my_handle.children.children.children.line_mode = "off";
 my_handle.children.children.children.mark_mode = "on";

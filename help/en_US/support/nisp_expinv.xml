@@ -49,6 +49,9 @@ This function is vectorized but all the input arguments must have the same size.
 This function might be inaccurate when p is close to 1.
    </para>
    <para>
+TODO : improve implementation (check arguments, check inf, nan, etc...)
+   </para>
+   <para>
 </para>
 </refsection>
 

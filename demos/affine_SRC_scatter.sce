@@ -1,5 +1,5 @@
 // Copyright (C) 2009 - CEA - Jean-Marc Martinez
-// Copyright (C) 2009-2010 - DIGITEO - Michael Baudin
+// Copyright (C) 2009-2011 - INRIA - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
@@ -16,18 +16,6 @@ function y = Exemple (x)
   // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
   // y: a np-by-1 matrix of doubles
   y(:) = x(:,1) + x(:,2) + x(:,3) + x(:,4)
-endfunction
-
-function r = lincorrcoef ( x , y )
-    // Returns the linear correlation coefficient of x and y.
-    // The variables are expected to be column matrices with the same size.
-    x = x(:)
-    y = y(:)
-    mx = mean(x)
-    my = mean(y)
-    sx = sqrt(sum((x-mx).^2))
-    sy = sqrt(sum((y-my).^2))
-    r = (x-mx)'*(y-my) / sx / sy
 endfunction
 
 // Initialisation de la graine aleatoire
@@ -57,22 +45,22 @@ for k=1:4
   xtitle("Scatter plot for "+xistr,xistr,"Y");
 end
 // Compute the sample linear correlation coefficients
-rho1 = lincorrcoef ( sampling(:,1) , y );
+rho1 = nisp_corrcoef ( sampling(:,1) , y );
 SRC1 = rho1^2;
 SRC1expected = 1/30;
 mprintf("SRC_1=%.5f (expected=%.5f)\n",SRC1,SRC1expected);
 //
-rho2 = lincorrcoef ( sampling(:,2) , y );
+rho2 = nisp_corrcoef ( sampling(:,2) , y );
 SRC2 = rho2^2;
 SRC2expected = 4/30;
 mprintf("SRC_2=%.5f (expected=%.5f)\n",SRC2,SRC2expected);
 //
-rho3 = lincorrcoef ( sampling(:,3) , y );
+rho3 = nisp_corrcoef ( sampling(:,3) , y );
 SRC3 = rho3^2;
 SRC3expected = 9/30;
 mprintf("SRC_3=%.5f (expected=%.5f)\n",SRC3,SRC3expected);
 //
-rho4 = lincorrcoef ( sampling(:,4) , y );
+rho4 = nisp_corrcoef ( sampling(:,4) , y );
 SRC4 = rho4^2;
 SRC4expected = 16/30;
 mprintf("SRC_4=%.5f (expected=%.5f)\n",SRC4,SRC4expected);

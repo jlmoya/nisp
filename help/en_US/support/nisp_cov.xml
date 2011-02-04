@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from nisp_cov.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_cov" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>nisp_cov</refname><refpurpose>Returns the empirical covariance matrix of x and y.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   C = nisp_cov ( x , y )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x:</term>
+      <listitem><para> a n-by-1 matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>y:</term>
+      <listitem><para> a n-by-1 matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>C:</term>
+      <listitem><para> a 2-by-2 matrix of doubles, the empirical covariance</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Returns the empirical covariance matrix, normalized by n-1,
+where n is the number of observations.
+TODO : add the normalization by n
+TODO : add the C=cov(x) calling sequence
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+x = [1;2];
+y = [3;4];
+C = nisp_cov (x,y)
+expected = [0.5,0.5;0.5,0.5]
+
+x = [230;181;165;150;97;192;181;189;172;170];
+y = [125;99;97;115;120;100;80;90;95;125];
+expected = [1152.4556,-88.911111;-88.911111,244.26667]
+C = nisp_cov (x,y)
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2011 - INRIA - Michael Baudin</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Introduction to probability and statistics for engineers and scientists.", Sheldon Ross</para>
+</refsection>
+</refentry>

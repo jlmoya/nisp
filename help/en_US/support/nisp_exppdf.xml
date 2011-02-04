@@ -48,6 +48,22 @@ This function computes the Exponential PDF.
 This function is vectorized but all the input arguments must have the same size.
    </para>
    <para>
+The exponential distribution with rate lambda has density
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+f(x) = \lambda e^{- \lambda x}
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+for x &gt;= 0.
+   </para>
+   <para>
+TODO : improve implementation (check arguments, check inf, nan, etc...)
+   </para>
+   <para>
 </para>
 </refsection>
 

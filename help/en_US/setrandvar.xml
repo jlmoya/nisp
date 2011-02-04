@@ -522,7 +522,7 @@
       sampling = setrandvar_getsample ( srv );
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
-      xtitle("LHS Design","X1,"X2");
+      xtitle("LHS Design","X1","X2");
       // Add the cuts
       cut = linspace ( 0 , 1 , np + 1 );
       for i = 1 : np + 1

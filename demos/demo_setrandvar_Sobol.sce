@@ -17,9 +17,8 @@ setrandvar_addrandvar ( srv , vu2 );
 mprintf("Building Sobol sampling with 1000 experiments ...\n")
 setrandvar_buildsample ( srv , "QmcSobol" , 1000 );
 sampling = setrandvar_getsample ( srv );
-wnum = 100001;
-mprintf("Plotting sampling on window #%d...\n", wnum )
-my_handle             = scf(wnum);
+mprintf("Plotting sampling\n")
+my_handle             = scf();
 plot(sampling(:,1),sampling(:,2));
 my_handle.children.children.children.line_mode = "off";
 my_handle.children.children.children.mark_mode = "on";

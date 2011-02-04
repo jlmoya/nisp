@@ -23,8 +23,10 @@ subdemolist = [
 "nisp_expcdf", "nisp_expcdf.sce"; ..
 "nisp_erfcinv", "nisp_erfcinv.sce"; ..
 "nisp_destroyall", "nisp_destroyall.sce"; ..
+"nisp_cov", "nisp_cov.sce"; ..
+"nisp_corrcoef", "nisp_corrcoef.sce"; ..
 "nisp_buildlhs", "nisp_buildlhs.sce"; ..
-"exponential", "exponential.sce"; ..
+"ishigami_hommasaltelli", "ishigami_hommasaltelli.sce"; ..
 "demo_setrandvar_Sobol", "demo_setrandvar_Sobol.sce"; ..
 "demo_setrandvar_quadrature", "demo_setrandvar_quadrature.sce"; ..
 "demo_setrandvar_petras", "demo_setrandvar_petras.sce"; ..
@@ -36,5 +38,6 @@ subdemolist = [
 "demo_randvar1", "demo_randvar1.sce"; ..
 "demo_build_LHS", "demo_build_LHS.sce"; ..
 "AxialStressedBeam", "AxialStressedBeam.sce"; ..
+"affine_SRC_scatter", "affine_SRC_scatter.sce"; ..
 ];
 subdemolist(:,2) = demopath + subdemolist(:,2)
