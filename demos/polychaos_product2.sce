@@ -38,6 +38,15 @@ sigma1 = 0.5;
 mu2 = 3.5;
 sigma2 = 2.5;
 
+// Exact results
+exact.expectation = mu1*mu2;
+exact.var = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
+exact.S1 = ( mu2^2*sigma1^2 ) / exact.var;
+exact.S2 = ( mu1^2*sigma2^2 ) / exact.var;
+exact.S12 = ( sigma1^2*sigma2^2 ) / exact.var;
+exact.ST1 = exact.S1 + exact.S12;
+exact.ST2 = exact.S2 + exact.S12;
+
 // 1. Two stochastic (normalized) variables
 vx1 = randvar_new("Normale");
 vx2 = randvar_new("Normale");
@@ -71,28 +80,15 @@ polychaos_setdegree(pc,degre);
 polychaos_computeexp(pc,srvx,"Integration");
 // 9. Get the sensitivity indices
 average = polychaos_getmean(pc);
-Ey_expectation= mu1*mu2;
 var = polychaos_getvariance(pc);
-Vy_expectation = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
-mprintf("Mean    = %f (expectation = %f)\n",average,Ey_expectation);
-mprintf("Variance    = %f (expectation = %f)\n",var,Vy_expectation);
-mprintf("First order sensitivity index\n");
-S1 = polychaos_getindexfirst(pc,1);
-S1_expectation = ( mu2^2*sigma1^2 ) / Vy_expectation;
-mprintf("    Variable X1 = %f (expectation = %f)\n",S1,S1_expectation);
-re = abs(S1- S1_expectation)/S1_expectation;
-mprintf("        Relative Error = %f\n", re);
-S2 = polychaos_getindexfirst(pc,2);
-S2_expectation = ( mu1^2*sigma2^2 ) / Vy_expectation;
-mprintf("    Variable X2 = %f (expectation = %f)\n",S2,S2_expectation);
-re = abs(S2- S2_expectation)/S2_expectation;
-mprintf("        Relative Error = %f\n", re);
-
-mprintf("Total sensitivity index\n");
-ST1 = polychaos_getindextotal(pc,1);
-mprintf("    Variable X1 = %f\n",ST1);
-ST2 = polychaos_getindextotal(pc,2);
-mprintf("    Variable X2 = %f\n",ST2);
+mprintf("Mean     = %f (expectation = %f)\n",average,exact.expectation);
+mprintf("Variance = %f (expectation = %f)\n",var,exact.var);
+S = polychaos_getindexfirst(pc);
+mprintf("S1 = %f (expectation = %f)\n",S(1),exact.S1);
+mprintf("S2 = %f (expectation = %f)\n",S(2),exact.S2);
+ST = polychaos_getindextotal(pc);
+mprintf("ST1 = %f (expectation = %f)\n",ST(1),exact.ST1);
+mprintf("ST2 = %f (expectation = %f)\n",ST(2),exact.ST2);
 // Clean-up
 polychaos_destroy(pc);
 randvar_destroy(vu1);
@@ -101,6 +97,8 @@ randvar_destroy(vx1);
 randvar_destroy(vx2);
 setrandvar_destroy(srvu);
 setrandvar_destroy(srvx);
+t = toc();
+mprintf("Time = %f (s)\n", t);
 //
 // Load this script into the editor
 //
@@ -108,6 +106,4 @@ filename = 'polychaos_product2.sce';
 dname = get_absolute_file_path(filename);
 editor ( dname + filename );
 
-t = toc();
-mprintf("Time = %f (s)\n", t);
 

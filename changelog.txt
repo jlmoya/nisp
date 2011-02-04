@@ -21,6 +21,8 @@ NISP (not released yet)
     * Simplified the demos for the setrandvar samplings.
     * Updated manual: added a separate note on performance.
     * Updated manual: filled decomposition of the variance.
+    * Updated manual: filled sensitivity analysis of Ishigami.
+    * Updated demos: computed exact sensitivity indices of Ishigami.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

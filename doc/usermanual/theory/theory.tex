@@ -130,11 +130,14 @@ V(Y)
 Hence, each term $\beta_i^2 V(X_i)$ is the part of the 
 total variance $V(Y)$ which is caused by the variable $X_i$.
 
-The standardized regression coefficient is defined as 
+\begin{definition}
+(\emph{Standardized Regression Coefficient})
+The standardized regression coefficient is 
 \begin{eqnarray}
 SRC_i = \frac{\beta_i^2 V(X_i)}{V(Y)},
 \end{eqnarray}
 for $i=1,2,\ldots,p$.
+\end{definition}
 
 Hence, the sum of the standardized regression coefficients is one:
 \begin{eqnarray}
@@ -401,11 +404,15 @@ V(Y) = V(E(Y|X_i)) + E(V(Y|X_i)).
 If $X_i$ has a large weight in the variance $V(Y)$, then 
 $V(E(Y|X_i))$ is large. 
 
+\begin{definition}
+(\emph{First order sensitivity indices})
 The first order sensivity indice of $Y$ to the variable $X_i$ is defined by 
 \begin{eqnarray}
 S_i  = \frac{V(E(Y|X_i))}{V(Y)},
 \end{eqnarray}
 for $i=1,2,\ldots,p$.
+\end{definition}
+
 The sensitivity indice measures the part of the variance which 
 is caused by the uncertainty in $X_i$.
 
@@ -562,10 +569,10 @@ S_1 + S_2 \leq 1.
 Hence, in this example, one part of the variance $V(Y)$ cannot be explained 
 neither by $X_1$ alone, or by $X_2$ alone, because it is caused by the 
 interactions between $X_1$ and $X_2$.
-We define by $S_{12}$ the sensitivity index associated with the group of 
+We define by $S_{1,2}$ the sensitivity index associated with the group of 
 variables $(X_1,X_2)$ as 
 \begin{eqnarray}
-S_{12} = 1 - S_1 - S_2 = \frac{\sigma_1^2 \sigma_2^2}{V(Y)}.
+S_{1,2} = 1 - S_1 - S_2 = \frac{\sigma_1^2 \sigma_2^2}{V(Y)}.
 \end{eqnarray}
 
 The following Scilab script performs the sensitivity analysis 
@@ -678,12 +685,14 @@ Sobol \cite{Sobol1993} introduced the sensitivity index based on $V(E(Y|X_i))$ b
 decomposing the function $f$ as a sum of function with an increasing number of 
 parameters. 
 
-We consider the function $f$ 
+\begin{proposition}
+(\emph{Sobol decomposition})
+Consider the function $f$ 
 \begin{eqnarray}
 Y = f(x_1,x_2,\ldots,x_p),
 \label{eq-sde-f}
 \end{eqnarray}
-where $x=(x_1,\ldots,x_p)\in[0,1]^p$.
+where $x_1,\ldots,x_p\in[0,1]$.
 If $f$ can be integrated in $[0,1]^p$, then there is a unique 
 decomposition 
 \begin{eqnarray}
@@ -697,6 +706,40 @@ where $f_0$ is a constant and the function of the decomposition satisfy the equa
 \int_0^1 f_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s})dx_{i_k} = 0,
 \end{eqnarray}
 for any $k=1,2,\ldots,s$ and any indices $\{i_1,\ldots,i_s\}\subset \{1,\ldots,p\}$.
+\end{proposition}
+
+
+\begin{example}
+\emph{(Sobol decomposition)}
+Consider the case $p=3$, i.e. consider the function
+\begin{eqnarray}
+Y = f(x_1,x_2,x_3),
+\end{eqnarray}
+where $x_1,x_2,x_3\in[0,1]$.
+The Sobol decomposition theorem states that there exists functions $f_1,f_2,f_3,f_{12},f_{13},f_{23}$ and 
+$f_{123}$ such that 
+\begin{eqnarray}
+f(x_1,x_2,x_3) 
+&=& f_1(x_1) + f_2(x_2) + f_3(x_3) + f_{12}(x_1,x_2)+ \\
+&&f_{13}(x_1,x_3) + f_{23}(x_2,x_3) + f_{123}(x_1,x_2,x_3),
+\end{eqnarray}
+such that 
+\begin{eqnarray}
+&&\int_0^1 f_1(x_1) dx_1 = 0, \qquad 
+\int_0^1 f_2(x_2) dx_2 = 0, \qquad 
+\int_0^1 f_3(x_3) dx_3 = 0, \\
+&&\int_0^1 f_{12}(x_1,x_2) dx_1 = 0, \qquad 
+\int_0^1 f_{12}(x_1,x_2) dx_2 = 0, \\
+&&\int_0^1 f_{13}(x_1,x_3) dx_1 = 0, \qquad 
+\int_0^1 f_{13}(x_1,x_3) dx_3 = 0, \\
+&&\int_0^1 f_{23}(x_2,x_3) dx_2 = 0, \qquad 
+\int_0^1 f_{23}(x_2,x_3) dx_3 = 0, \\
+&&\int_0^1 f_{123}(x_1,x_2,x_3) dx_1 = 0, \qquad 
+\int_0^1 f_{123}(x_1,x_2,x_3) dx_2 = 0,  \\
+&&\int_0^1 f_{123}(x_1,x_2,x_3) dx_3 = 0.
+\end{eqnarray}
+\end{example}
+
 
 The equalities \ref{eq-sobolmeanzero} mean that the integral of each function with 
 respect to one of its variables is zero.
@@ -872,7 +915,9 @@ V_{1,2,\ldots,p} &=& V(f_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)).
 
 The previous decomposition of the variance can be used in order 
 to compute sensitivity indices beyond the first order indices.
-Indeed, the first order indices are equal to 
+\begin{definition}
+(\emph{High order sensitivity indices})
+The sensitivity indices are equal to 
 \begin{eqnarray}
 S_i &=& = \frac{V_i}{V(Y)} , \\
 S_{ij} &=& = \frac{V_{ij}}{V(Y)} , \\
@@ -880,6 +925,7 @@ S_{ijk} &=& = \frac{V_{ijk}}{V(Y)} , \\
 \ldots && \\
 S_{1,2,\ldots,p} &=& = \frac{V_{1,2,\ldots,p}}{V(Y)}.
 \end{eqnarray}
+\end{definition}
 
 The order 2 sensitivity index $S_{ij}$ is associated with 
 the sensitivity of the variance of the output $Y$ to the interaction 
@@ -896,6 +942,12 @@ There are three sensitivity indices of order 1, i.e. $S_1$, $S_2$ and $S_3$,
 three sensitivity indices of order 2, i.e. $S_{12}$, $S_{13}$ and $S_{23}$, 
 and one sensitivity index of order 3, i.e. $S_{123}$.
 
+\begin{proposition}
+(\emph{Number of sensitivity indices})
+The total number of sensitivity indices is $2^p-1$.
+\end{proposition}
+
+\begin{proof}
 We can count the number of sensitivity indices of a general model with 
 $p$ input random variables. 
 There are obviously $p$ sensitivity indices of order one. 
@@ -917,12 +969,47 @@ On the other hand, we know that
 \end{eqnarray}
 Since $\choosefun{p}{0}=1$, we can conclude that the total number 
 of sensitivity indices is $2^p-1$ .
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Total sensitivity indices}
 
-TODO
+In this section, we present the total sensitivity indices. 
+
+We are interested in all the sensitivity indices $S_i$, $S_{ij}$, $S_{ijk}$, etc...
+associated with a given variable $X_i$. 
+For example, we are interested in the sensitivity indices associated 
+with $X_2$, in a function with $p=3$ parameters. 
+In this case, the associated sensitivity indices are $S_2$, $S_{12}$, 
+$S_{23}$ and $S_{123}$. 
+The associated indices are $(2)$, $(12)$, $(23)$ and $(123)$, that is, 
+all the indices containing $2$.
+
+Let us denote by $C_i$, the set of indices $(i_1,i_2,\ldots,i_s)$ containing $i$. 
+More formally, $C_i$ is the set of indices $(i_1,i_2,\ldots,i_s)$ such that 
+$i_1,i_2,\ldots,i_s\in\{1,2,\ldots,p\}$ and there is a $j\in\{1,2,\ldots,s\}$ such that $i_j=i$.
+In the previous example, we have $C_2=\{(2),(12),(23),(123)\}$. 
+
+\begin{definition}
+(\emph{Total sensitivity indices})
+For any $i=1,2,\ldots,p$, the total sensitivity index $ST_i$ 
+with respect to the variable $X_i$ is the 
+sum of all the sensitivity indices associated with the variable $X_i$, i.e. 
+\begin{eqnarray}
+ST_i = \sum_{k\in C_i} S_k.
+\end{eqnarray}
+\end{definition}
+
+\begin{example}
+\emph{(Total sensitivity indices)}
+Consider the case $p=3$. The total sensitivity index associated 
+with $X_2$ is 
+\begin{eqnarray}
+ST_2 = S_2 + S_2 + S_{12} + S_{23} + S_{123}.
+\end{eqnarray}
+\end{example}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1203,6 +1290,9 @@ f_0
 &=&\frac{a}{2}.
 \end{eqnarray}
 
+We are first interested in the first order decomposition functions $f_1$, 
+$f_2$ and $f_3$ and their associated variances $V_1$, $V_2$ and $V_3$.
+
 By the equation \ref{eq-soboldecompfi}, we have 
 \begin{eqnarray}
 f_1(X_1) 
@@ -1215,9 +1305,178 @@ f_1(X_1)
 &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right).
 \end{eqnarray}
 
+The variance of $f_1$ is
+\begin{eqnarray}
+V_1 
+&=& V(f_1(X_1)) \\
+&=& E(f_1(X_1)^2) - E(f_1(X_1))^2.
+\end{eqnarray}
+But the equality \ref{eq-sobolmeanzero} states that the integral 
+of any function $f_i$ with respect to its arguments is zero.
+Hence $E(f_1(X_1))=0$.
+This implies 
+\begin{eqnarray}
+V_1 
+&=& E(f_1(X_1)^2) \\
+&=& E\left( \left(\sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \right)^2\right) \\
+&=& E(\sin^2(x_1)) \left(1 + b\frac{\pi^4}{5} \right)\\
+&=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2.
+\end{eqnarray}
 
+Similarily, we have 
+\begin{eqnarray}
+f_2(X_2) 
+&=& - f_0 + \int_0^1 \int_0^1 f(x)dx_{\sim 2} \\
+&=& - \frac{a}{2} + \int_0^1 \int_0^1 f(x) dx_1 dx_3 \\
+&=& - \frac{a}{2} + E(\sin(X_1)) + a \sin^2(X_2) + b E(X_3^4)E(\sin(X_1)) \\
+&=& - \frac{a}{2} + a \sin^2(X_2).
+\end{eqnarray}
 
-TODO
+Hence,
+\begin{eqnarray}
+V_2 
+&=& E(f_2(X_2)^2) \\
+&=& E((- \frac{a}{2} + a \sin^2(X_2))^2) \\
+&=& E(\frac{a^2}{4} + a^2 \sin^4(X_2) - a^2 \sin^2(X_2)) \\
+&=& \frac{a^2}{4} + a^2 E( \sin^4(X_2) ) - a^2 E(\sin^2(X_2)) \\
+&=& \frac{a^2}{4} + \frac{3}{8} a^2 -  \frac{a^2}{2} \\
+&=& \frac{a^2}{8}.
+\end{eqnarray}
+
+Similarily, we have 
+\begin{eqnarray}
+f_3(X_3) 
+&=& - f_0 + \int_0^1 \int_0^1 f(x)dx_{\sim 3} \\
+&=& - \frac{a}{2} + \int_0^1 \int_0^1 f(x) dx_1 dx_2 \\
+&=& - \frac{a}{2} + E(\sin(X_1)) + a E(\sin^2(X_2)) + b X_3 E(\sin(X_1)) \\
+&=& - \frac{a}{2} + \frac{a}{2} \\
+&=&0.
+\end{eqnarray}
+
+Hence, 
+\begin{eqnarray}
+V_3 
+&=& E(f_3(X_3)^2) \\
+&=& 0.
+\end{eqnarray}
+
+We can immediately conclude that $S_3$ is zero. 
+The fact that $S_3$ is zero illustrates the fact that conditional variances 
+may be difficult to analyze. 
+Indeed, the equation $S_3=0$ implies that the fraction of the variance that 
+can be explained by the effect of $X_3$ alone is zero. 
+It does not imply that the variable $X_3$ has no effect: $X_3$ as an effect, 
+when we consider its interaction with $X_1$, because of the $b\sin(X_1)$ term.
+
+We are now interested in the second order decomposition functions $f_{1,2}$, 
+$f_{1,3}$ and $f_{2,3}$.
+
+We have 
+\begin{eqnarray}
+f_{1,2}(X_1,X_2) 
+&=& - f_0 - f_1(X_1) - f_2(X_2) + \int_0^1 f(x)dx_{\sim 1,2} \\
+&=& - f_0 - f_1(X_1) - f_2(X_2) + \int_0^1  f(x) dx_3 \\
+&=& - \frac{a}{2} - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) + \frac{a}{2} - a \sin^2(X_2) + \\
+&& \sin(X_1) + a\sin^2(X_2) + bE(X_3^4)\sin(X_1) \\
+&=&  - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) - a \sin^2(X_2) + \\
+&& \sin(X_1) + a\sin^2(X_2) + b \frac{\pi^4}{5} \sin(X_1) \\
+&=&0.
+\end{eqnarray}
+Hence, 
+\begin{eqnarray}
+V_{1,2} 
+&=& V(f_{1,2}(X_1,X_2)) \\
+&=& 0.
+\end{eqnarray}
+
+We can immediately conclude that $S_{1,2}$ is zero. 
+This can be predicted from the equation \ref{eq-ishigamimodel}, since there 
+is no interaction between the variables $X_1$ and $X_2$.
+
+We have 
+\begin{eqnarray}
+f_{1,3}(X_1,X_3) 
+&=& - f_0 - f_1(X_1) - f_3(X_3) + \int_0^1 f(x) dx_{\sim 1,3} \\
+&=& - f_0 - f_1(X_1) - f_3(X_3) + \int_0^1 f(x) dx_2 \\
+&=& - \frac{a}{2} - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) + \\
+&& \sin(X_1) + aE(\sin^2(X_2)) + b X_3^4 \sin(X_1) \\
+&=& - \frac{a}{2} - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) + 
+ \sin(X_1) + \frac{a}{2} + b X_3^4 \sin(X_1) \\
+&=&  - \sin(X_1) b\frac{\pi^4}{5}  + b X_3^4 \sin(X_1) \\
+&=&  b \sin(X_1) \left( X_3^4 - \frac{\pi^4}{5} \right).
+\end{eqnarray}
+
+Hence, 
+\begin{eqnarray}
+V_{1,3} 
+&=& V(f_{1,3}(X_1,X_3)) \\
+&=& E(f_{1,3}(X_1,X_3)^2) - E(f_{1,3}(X_1,X_3))^2
+\end{eqnarray}
+The equality \ref{eq-sobolmeanzero} implies that $E(f_{1,3}(X_1,X_3))=0$. 
+Hence, 
+\begin{eqnarray}
+V_{1,3} 
+&=& E(f_{1,3}(X_1,X_3)^2) \\
+&=& b^2 E(\sin^2(X_1)) E(\left( X_3^4 - \frac{\pi^4}{5} \right)^2)\\
+&=& \frac{b^2}{2} E( X_3^8 + \frac{\pi^8}{25} - 2 X_3^4 \frac{\pi^4}{5})\\
+&=& \frac{b^2}{2} ( E(X_3^8) + \frac{\pi^8}{25} - 2 E(X_3^4) \frac{\pi^4}{5})\\
+&=& \frac{b^2}{2} ( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^4}{5} \frac{\pi^4}{5})\\
+&=& \frac{b^2}{2} ( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^8}{25})\\
+&=& \frac{b^2}{2} ( \frac{\pi^8}{9} - \frac{\pi^8}{25}) \\
+&=& \frac{b^2 \pi^8}{2} ( \frac{1}{9} - \frac{1}{25}).
+\end{eqnarray}
+
+Finally, we can compute the function $f_{1,2,3}$ and the variance $V_{1,2,3}$.
+We have 
+\begin{eqnarray}
+f_{1,2,3}(X_1,X_2,X_3) 
+&=& - f_0 - f_1(X_1) - f_2(X_2) - f_3(X_3) - f_{1,2}(X_1,X_2)  \\
+&&  - f_{1,3}(X_1,X_3) - f_{2,3}(X_2,X_3) + f(X_1,X_2,X_3) \\
+&=&0.
+\end{eqnarray}
+Hence 
+\begin{eqnarray}
+V_{1,2,3} = 0.
+\end{eqnarray}
+
+The following script allows to get the results associated 
+with the parameters $a=7$ and $b=0.1$.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+a=7.;
+b=0.1;
+exact.expectation = a/2;
+exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
+exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
+exact.S2 = (a^2/8)/exact.var;
+exact.S3 = 0;
+exact.S12 = 0;
+exact.S23 = 0;
+exact.S13 = b^2*%pi^8/2*(1/9-1/25)/exact.var;
+exact.S123 = 0;
+exact.ST1 = exact.S1 + exact.S12 + exact.S13 + exact.S123;
+exact.ST2 = exact.S2 + exact.S12 + exact.S23 + exact.S123;
+exact.ST3 = exact.S3 + exact.S13 + exact.S23 + exact.S123;
+\end{lstlisting}
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->exact
+ exact  =
+   expectation: 3.5
+   var: 13.844588
+   S1: 0.3139052
+   S2: 0.4424111
+   S3: 0
+   S12: 0
+   S23: 0
+   S13: 0.2436837
+   S123: 0
+   ST1: 0.5575889
+   ST2: 0.4424111
+   ST3: 0.2436837
+\end{lstlisting}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{The Sobol method for sensitivity analysis}
