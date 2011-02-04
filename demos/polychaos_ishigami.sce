@@ -4,9 +4,15 @@
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
-
+//
+// Test the chaos polynomial decomposition on the Ishigami function.
+// Three uniform variables in [-pi,pi].
+// Create a Petras sampling and compute the coefficients of the polynomial 
+// by integration.
+//
 
 function y = ishigami (x)
+  // Returns the value of 
   a=7.
   b=0.1
   s1=sin(x(:,1))

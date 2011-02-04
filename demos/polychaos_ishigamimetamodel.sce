@@ -5,7 +5,12 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 //
-// Using the meta-model associated with Ishigami.
+// Test the chaos polynomial decomposition on the Ishigami function.
+// Three uniform variables in [-pi,pi].
+// Create a Petras sampling and compute the coefficients of the polynomial 
+// by integration.
+//
+// Shows how to use the chaos polynomial meta-model approximating the Ishigami function.
 //
 
 function y = ishigami (x)

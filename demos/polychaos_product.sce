@@ -1,9 +1,20 @@
+// Copyright (C) 2009 - CEA - Jean-Marc Martinez
 // Copyright (C) 2008-2009 - INRIA - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 //
-// Un petit exemple, adapté du document de spécification
+
+//
+// Test the chaos polynomial decomposition on the product x1*x2 function.
+// Two random variables:
+// * a normal random variable with mu=1.0 and sigma=0.5,
+// * a uniform random variable in [1,2.5].
+// Create a Quadrature sampling and compute the coefficients of the polynomial 
+// by integration.
+// Use a degree 2 polynomial.
+//
+
 //
 // "Specifications scientifiques et informatiques : Chaos Polynomial"
 // D-WP1/08/01/A 
@@ -11,7 +22,11 @@
 //
 
 function y = Exemple (x)
-  y(:,1) = x(:,1) * x(:,2)
+  // Returns the output y of the product x1 * x2.
+  // Parameters
+  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
+  // y: a np-by-1 matrix of doubles
+  y(:,1) = x(:,1).* x(:,2)
 endfunction
 // 1. Two stochastic (normalized) variables
 vx1 = randvar_new("Normale");
@@ -37,15 +52,6 @@ pc = polychaos_new ( srvx , ny );
 np = setrandvar_getsize(srvx);
 polychaos_setsizetarget(pc,np);
 // 7. Perform the DOE
-// This is the slow way.
-if ( %f ) then
-for k=1:np
-  inputdata = setrandvar_getsample(srvu,k);
-  outputdata = Exemple(inputdata);
-  polychaos_settarget(pc,k,outputdata);
-end
-end
-// This is the fast way.
 inputdata = setrandvar_getsample(srvu);
 outputdata = Exemple(inputdata);
 polychaos_settarget(pc,outputdata);
@@ -64,7 +70,7 @@ S2 = polychaos_getindexfirst(pc,2);
 mprintf("    Variable X2 = %f\n",S2);
 mprintf("Total sensitivity index\n");
 ST1 = polychaos_getindextotal(pc,1);
-mprintf("    Variable X1 = %f\n",);
+mprintf("    Variable X1 = %f\n",ST1);
 ST2 = polychaos_getindextotal(pc,2);
 mprintf("    Variable X2 = %f\n",ST2);
 // Clean-up

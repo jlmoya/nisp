@@ -5,12 +5,19 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 //
-// Compute the first order sensitivity indices, the Homma-Saltelli way.
+// Compute the first order sensitivity indices of the product x1*x2 function.
+// Uses the Sobol, Homma, Saltelli method.
+// Two normal variables in [-pi,pi], mu1=2.5, sigma1=0.5, mu2=3.5, sigma2=2.5.
+// Uses Monte-Carlo experiments to compute the sensitivity indices.
 //
 
 tic();
 
 function y = Exemple (x)
+  // Returns the output y of the product x1 * x2.
+  // Parameters
+  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
+  // y: a np-by-1 matrix of doubles
   y(:,1) = x(:,1) .* x(:,2)
 endfunction
 

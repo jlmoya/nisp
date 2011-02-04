@@ -238,6 +238,7 @@ output which is then transferred to the polynomial \scivar{pc}
 by the \scifun{polychaos\_settarget} function.
 \lstset{language=scilabscript}
 \begin{lstlisting}
+// This is slow.
 for k=1:np
   inputdata = setrandvar_getsample(srvu,k);
   outputdata = Exemple(inputdata);
@@ -265,6 +266,7 @@ Indeed, using vectorisation, we can compute all the outputs in one single
 call to the \scifun{Exemple} function.
 \lstset{language=scilabscript}
 \begin{lstlisting}
+// This is fast.
 inputdata = setrandvar_getsample(srvu);
 outputdata = Exemple(inputdata);
 polychaos_settarget(pc,outputdata);
@@ -372,11 +374,11 @@ in this numerical experiment. This function takes a vector of size
 \lstset{language=scilabscript}
 \begin{lstlisting}
 function y = Exemple (x)
-  a=7.;
-  b=0.1;
-  s1=sin(x(:,1));
-  s2=sin(x(:,2));
-  y(:,1) = s1 + a.*s2.*s2 + b.*x(:,3).*x(:,3).*x(:,3).*x(:,3).*s1;
+  a=7.
+  b=0.1
+  s1=sin(x(:,1))
+  s2=sin(x(:,2))
+  y(:,1) = s1 + a.*s2.*s2 + b.*x(:,3).*x(:,3).*x(:,3).*x(:,3).*s1
 endfunction
 \end{lstlisting}
 
@@ -437,6 +439,7 @@ The previous loop works, but is slow when \scivar{np} is large.
 Instead, the following script is fast because it uses vectorization. 
 \lstset{language=scilabscript}
 \begin{lstlisting}
+// This is fast
 inputdata = setrandvar_getsample(srvu);
 outputdata = Exemple(inputdata);
 polychaos_settarget(pc,outputdata);

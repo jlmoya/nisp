@@ -3,15 +3,30 @@
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 //
-// Un petit exemple, adapte du document de specification
+
 //
+// Test the chaos polynomial decomposition on the product x1*x2 function.
+// Two random variables:
+// * a normal random variable with mu=1.0 and sigma=0.5,
+// * a normal random variable with mu=3.5 and sigma=2.5.
+// Create a Quadrature sampling and compute the coefficients of the polynomial 
+// by integration.
+// Use a degree 2 polynomial.
+// The exact decomposition is known.
+//
+// References
 // "Specifications scientifiques et informatiques : Chaos Polynomial"
 // D-WP1/08/01/A 
 // MARTINEZ JM. - CEA
 //
+
 tic();
 
 function y = Exemple (x)
+  // Returns the output y of the product x1 * x2.
+  // Parameters
+  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
+  // y: a np-by-1 matrix of doubles
   y(:,1) = x(:,1) .* x(:,2);
 endfunction
 // First variable
@@ -48,15 +63,6 @@ np = setrandvar_getsize(srvx);
 mprintf("Number of experiments : %d\n",np);
 polychaos_setsizetarget(pc,np);
 // 7. Perform the DOE
-if ( %f ) then
-// This is slow
-for k=1:np
-  inputdata = setrandvar_getsample(srvu,k);
-  outputdata = Exemple(inputdata);
-  polychaos_settarget(pc,k,outputdata);
-end
-end
-// This is faster
 inputdata = setrandvar_getsample(srvu);
 outputdata = Exemple(inputdata);
 polychaos_settarget(pc,outputdata);

@@ -11,6 +11,10 @@
 //
 
 function y = Exemple (x)
+  // Returns the output y of an affine function.
+  // Parameters
+  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
+  // y: a np-by-1 matrix of doubles
   y(:) = x(:,1) + x(:,2) + x(:,3) + x(:,4)
 endfunction
 

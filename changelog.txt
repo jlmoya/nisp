@@ -10,6 +10,9 @@ NISP (not released yet)
     * Fixed ticket #253: The polychaos1 unit test did not pass on Linux (getgroupind).
     * Update manual: filled first part of ishigami analysis.
     * Update manual: computed the variance of the ishigami model.
+    * Update manual: moved light png figures into pdf.
+    * Added comments in the demos.
+    * Vectorized all scripts.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)
