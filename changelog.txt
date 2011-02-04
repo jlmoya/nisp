@@ -13,6 +13,9 @@ NISP (not released yet)
     * Update manual: moved light png figures into pdf.
     * Added comments in the demos.
     * Vectorized all scripts.
+    * Added the ishigami demo with Sobol method.
+    * Update manual: added ishigami analysis with Sobol method.
+    * Created nisp_cov and nisp_corrcoef.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

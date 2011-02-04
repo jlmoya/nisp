@@ -14,11 +14,16 @@
 //
 
 function y = ishigami (x)
+  // Returns the output y of the product x1 * x2.
+  // Parameters
+  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
+  // y: a np-by-1 matrix of doubles
   a=7.
   b=0.1
   s1=sin(x(:,1))
   s2=sin(x(:,2))
-  y(:,1) = s1 + a.*s2.^2 + b.*x(:,3).^4.*s1
+  x34 = x(:,3).^4
+  y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
 
 // 1. Create a group of stochastic variables

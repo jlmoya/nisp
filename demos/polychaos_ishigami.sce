@@ -12,7 +12,10 @@
 //
 
 function y = ishigami (x)
-  // Returns the value of 
+  // Returns the output y of the product x1 * x2.
+  // Parameters
+  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
+  // y: a np-by-1 matrix of doubles
   a=7.
   b=0.1
   s1=sin(x(:,1))

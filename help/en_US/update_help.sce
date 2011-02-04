@@ -260,6 +260,8 @@ funmat = [
   "nisp_exppdf"
   "nisp_expcdf"
   "nisp_expinv"
+  "nisp_corrcoef"
+  "nisp_cov"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = fullfile(cwd,"..","..","demos");
