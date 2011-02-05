@@ -262,6 +262,7 @@ funmat = [
   "nisp_expinv"
   "nisp_corrcoef"
   "nisp_cov"
+  "nisp_sobolfo"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = fullfile(cwd,"..","..","demos");
