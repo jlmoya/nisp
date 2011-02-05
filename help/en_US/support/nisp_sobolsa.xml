@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from nisp_sobolsa.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_sobolsa" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>nisp_sobolsa</refname><refpurpose>Returns the first order sensitivity indices.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   s = nisp_sobolsa ( func , nx )
+   s = nisp_sobolsa ( func , nx , randgen )
+   s = nisp_sobolsa ( func , nx , randgen , n )
+   [ s , nbevalf ] = nisp_sobolsa ( ... )
+   [ s , nbevalf , st ] = nisp_sobolsa ( ... )
+   [ s , nbevalf , st , mi , si ] = nisp_sobolsa ( ... )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>func :</term>
+      <listitem><para> a function or a list, the name of the function to be evaluated.</para></listitem></varlistentry>
+   <varlistentry><term>nx :</term>
+      <listitem><para> a 1-by-1 matrix of floating point integers, the number of inputs of the function.</para></listitem></varlistentry>
+   <varlistentry><term>randgen :</term>
+      <listitem><para> a function or a list, the random number generator. (default = uniform random variables)</para></listitem></varlistentry>
+   <varlistentry><term>n :</term>
+      <listitem><para> a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index</para></listitem></varlistentry>
+   <varlistentry><term>s :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the first order sensitivity indices</para></listitem></varlistentry>
+   <varlistentry><term>nbevalf :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the actual number of function evaluations.</para></listitem></varlistentry>
+   <varlistentry><term>st :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the total sensitivity indices</para></listitem></varlistentry>
+   <varlistentry><term>mi :</term>
+      <listitem><para> a m-by-nx matrix of doubles, the multi-indices of the variables in si, where m=2^nx - 1. Each row in mi represents a group of variables. We have mi(k,i) = 1 if Xi is in the group of variables and 0 if not.</para></listitem></varlistentry>
+   <varlistentry><term>si :</term>
+      <listitem><para> a m-by-1 matrix of doubles, the partial sensitivity indices.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+The algorithm uses the Sobol method to compute the first order
+sensitivity indices;
+   </para>
+   <para>
+The function should have header y = func ( x ) where x is a m-by-nx matrix of doubles,
+where m is the number of experiments to perform, nx is the number of input
+random variables, and y is a m-by-1 matrix of doubles.
+   </para>
+   <para>
+It might happen that the function requires additionnal
+arguments to be evaluated.
+In this case, we can use the following feature.
+The function func can also be a list, with header y = f ( m , n , x , a1 , a2 , ... ).
+In this case the func variable should hold the list (f,a1,a2,...) and the
+input arguments a1, a2, will be automatically be appended at the
+end of the calling sequence of rg.
+   </para>
+   <para>
+The random number generator must have header x = randgen ( m , n , i ) where
+m is a 1-by-1 matrix of floating point integers,
+n is a 1-by-1 matrix of floating point integers,
+i is a 1-by-1 matrix of floating point integers representing the index of the
+input variable,
+and x is a m-by-n matrix of doubles.
+On output, x must contain random numbers sampled from the distribution
+function associated with the input variable #i, for i=1,2,...,nx.
+   </para>
+   <para>
+It might happen that the random number generator requires additionnal
+arguments to be evaluated.
+In this case, we can use the following feature.
+The function randgen can also be a list, with header u = rg ( m , n , i , a1 , a2 , ... ).
+In this case the randgen variable should hold the list (rg,a1,a2,...) and the
+input arguments a1, a2, will be automatically be appended at the
+end of the calling sequence of rg.
+   </para>
+   <para>
+TODO : test it on a 4 input variables test case.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Compute the first order sensitivity indices of the ishigami function.
+// Three random variables uniform in [-pi,pi].
+function y = ishigami (x)
+a=7.
+b=0.1
+s1=sin(x(:,1))
+s2=sin(x(:,2))
+x34 = x(:,3).^4
+y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
+endfunction
+function x = myrandgen ( m , n , i )
+x = grand(m,n,"unf",-%pi,%pi)
+endfunction
+a=7.;
+b=0.1;
+exact.expectation = a/2;
+exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
+exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
+exact.S2 = (a^2/8)/exact.var;
+exact.S3 = 0;
+n = 1000;
+nx = 3;
+[ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , myrandgen , n );
+mprintf("S1 : %f (expected = %f)\n", s(1), exact.S1);
+mprintf("S2 : %f (expected = %f)\n", s(2), exact.S2);
+mprintf("S3 : %f (expected = %f)\n", s(3), exact.S3);
+
+// See the variability of the sensitivity indices.
+for k = 1 : 100
+[ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , myrandgen , 1000 );
+sall(k,:) = s';
+end
+scf();
+subplot(2,2,1);
+histplot(10,sall(:,1));
+xtitle("Variability of the sensitivity index for X1","X","P(X)");
+subplot(2,2,2);
+histplot(10,sall(:,2));
+xtitle("Variability of the sensitivity index for X2","X","P(X)");
+subplot(2,2,3);
+histplot(10,sall(:,3));
+xtitle("Variability of the sensitivity index for X3","X","P(X)");
+
+// See the convergence of the sensitivity indices
+n=10;
+stacksize("max");
+for k = 1 : 100
+tic();
+[ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , myrandgen , n );
+sc(k,:) = s';
+t = toc();
+mprintf("Run #%d, n=%d, t=%.2f (s)\n",k,n,t);
+if ( t > 1 ) then
+break
+end
+n = 1.2*n;
+end
+h = scf();
+subplot(1,2,1);
+plot(1:k,sc(1:k,1),"bx-");
+plot(1:k,sc(1:k,2),"ro-");
+plot(1:k,sc(1:k,3),"g*-");
+xtitle("Convergence of the sensitivity indices","Number of simulations","S");
+legend(["S1","S2","S3"]);
+subplot(1,2,2);
+plot(1:k,abs(sc(1:k,1)-exact.S1),"bx-");
+plot(1:k,abs(sc(1:k,2)-exact.S2),"ro-");
+plot(1:k,abs(sc(1:k,3)-exact.S3),"g*-");
+xtitle("Convergence of the sensitivity indices","Number of simulations","|S-exact|");
+legend(["S1","S2","S3"]);
+h.children(1).log_flags="lnn";
+
+// Compute the total sensivity indices.
+[ s , nbevalf , st ] = nisp_sobolsa ( ishigami , nx , myrandgen )
+
+// Compute all the sensivity indices.
+[ s , nbevalf , st , mi , si ] = nisp_sobolsa ( ishigami , nx , myrandgen )
+// The ANOVA decomposition can be seen more easily in
+[mi si]
+// The sum of si is 1.
+sum(si) // expected = 1.
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin - 2011 - DIGITEO</member>
+   </simplelist>
+</refsection>
+</refentry>

@@ -23,6 +23,7 @@ NISP (not released yet)
     * Updated manual: filled decomposition of the variance.
     * Updated manual: filled sensitivity analysis of Ishigami.
     * Updated demos: computed exact sensitivity indices of Ishigami.
+    * Added nisp_sobolsa, the Sobol method for sensitivity analysis.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)
