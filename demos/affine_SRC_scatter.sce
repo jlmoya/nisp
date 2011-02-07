@@ -40,7 +40,7 @@ y=Exemple(sampling);
 // Scatter plots : y depending on X_i
 for k=1:4
   scf();
-  plot(y,sampling(:,k),'rx');
+  plot(sampling(:,k),y,'rx');
   xistr="X"+string(k);
   xtitle("Scatter plot for "+xistr,xistr,"Y");
 end

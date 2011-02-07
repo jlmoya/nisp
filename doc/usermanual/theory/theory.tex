@@ -78,7 +78,7 @@ E(Y) = \int_{D_X} y f_Y(y)dy,
 \end{eqnarray}
 and an estimate of its variance
 \begin{eqnarray}
-Var(Y) = \int_{D_X} (y-E(Y)) f_Y(y)dy.
+V(Y) = \int_{D_X} (y-E(Y)) f_Y(y)dy.
 \end{eqnarray}
 We might also be interested in the computation of the 
 probability over a threshold. 
@@ -293,7 +293,7 @@ y=Exemple(sampling);
 // Scatter plots : y depending on X_i
 for k=1:4
   scf();
-  plot(y,sampling(:,k),'rx');
+  plot(sampling(:,k),y,'rx');
   xistr="X"+string(k);
   xtitle("Scatter plot for "+xistr,xistr,"Y");
 end
@@ -382,14 +382,15 @@ The previous script also produces the plots \ref{fig-affine-scatter1},
 
 Let us focus on one particular input $X_i$ of the model $f$, with 
 $i=1,2,\ldots,p$. 
-If we set $X_i$ to a particular value, say $x_i$ for example, 
-then the variance of the output $Y$ surely decreases, because 
-the variable $X_i$ is not randome anymore. 
+If we set $X_i$ to a particular value, say $\hat{x}_i$ for example, 
+then the variance of the output $Y$ may decrease or 
+increase, depending on the value of 
+$\hat{x}_i$, because the variable $X_i$ is not random anymore. 
 We can then measure the conditionnal variance given $X_i$, denoted 
-by $V(Y|X_i=x_i)$.
+by $V(Y|X_i=\hat{x}_i)$.
 
-Since $X_i$ is a random variable, the conditionnal variance 
-$V(Y|X_i=x_i)$ is a random variable. 
+Since $X_i$ is a random variable, then the conditionnal variance 
+$V(Y|X_i=\hat{x}_i)$ is a random variable. 
 We are interested in the average value of this variance, that is, 
 we are interested in $E(V(Y|X_i))$. 
 If $X_i$ has a large weight in the variance $V(Y)$, then 
@@ -398,6 +399,7 @@ $E(V(Y|X_i))$ is small.
 The theorem of the total variance states that, if $V(Y)$ is finite, 
 then 
 \begin{eqnarray}
+\label{eq-totalcondvar}
 V(Y) = V(E(Y|X_i)) + E(V(Y|X_i)).
 \end{eqnarray}
 
@@ -765,14 +767,14 @@ variables, we get
 \begin{eqnarray}
 \int_0^1 f(x)dx = f_0.
 \end{eqnarray}
+Let us denote by $x_{\sim i}$ the vector $x$ without its i-th component, i.e. 
+\begin{eqnarray}
+x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
+\end{eqnarray}
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$, we get
 \begin{eqnarray}
-\int_0^1 f(x)dx_{\sim i} = f_0 + f_i(x_i),
-\end{eqnarray}
-where $x_{\sim i}$ is the vector $x$ without its i-th component, i.e. 
-\begin{eqnarray}
-x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
+\int_0^1 f(x)dx_{\sim i} = f_0 + f_i(x_i).
 \end{eqnarray}
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$, we get
@@ -971,9 +973,51 @@ Since $\choosefun{p}{0}=1$, we can conclude that the total number
 of sensitivity indices is $2^p-1$ .
 \end{proof}
 
+The equation \ref{section-sde-vary} states that the sum of the partial variances $V_i$, $V_{i,j}$, 
+$V_{i,j,k}$, etc... is equal to the variance $V(Y)$. 
+We can divide the equation \ref{section-sde-vary} by $V(Y)$ and get 
+\begin{eqnarray}
+1=\sum_{i=1}^p \frac{V_i}{V(Y}) + \sum_{1\leq i < j\leq p} \frac{V_{ij}}{V(Y}) + \ldots 
++ \frac{V_{1,2,\ldots,p}}{V(Y}).
+\end{eqnarray}
+Hence, the sum of the sensitivity indices is equal to 1, i.e. 
+\begin{eqnarray}
+1=\sum_{i=1}^p S_i + \sum_{1\leq i < j\leq p} S_{i,j} + \ldots 
++ S_{1,2,\ldots,p}.
+\label{section-sde-sumvari}
+\end{eqnarray}
+
+\begin{example}
+\emph{(High order sensitivity indices)}
+Consider the case $p=3$. 
+We have 
+\begin{eqnarray}
+1 
+&=& S_1 + S_2 + S_3 + S_{12} + S_{23} + S_{13} + S_{123}.
+\end{eqnarray}
+\end{example}
+
+The total variance of $Y$ is 
+\begin{eqnarray}
+\label{eq-totalcondvar1}
+V(Y) = V(E(Y|X_i)) + E(V(Y|X_i)),
+\end{eqnarray}
+which implies 
+\begin{eqnarray}
+\label{eq-totalcondvar2}
+1 = \frac{V(E(Y|X_i))}{V(Y)} + \frac{E(V(Y|X_i))}{V(Y)}.
+\end{eqnarray}
+The term $\frac{V(E(Y|X_i))}{V(Y)}$ in the previous equality 
+is $S_i$, the first order sensitivity indice for $X_i$. 
+Hence 
+\begin{eqnarray}
+S_i  = 1 - \frac{E(V(Y|X_i))}{V(Y)}.
+\end{eqnarray}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Total sensitivity indices}
+\label{section-totalsensitivity}
 
 In this section, we present the total sensitivity indices. 
 
@@ -986,8 +1030,9 @@ $S_{23}$ and $S_{123}$.
 The associated indices are $(2)$, $(12)$, $(23)$ and $(123)$, that is, 
 all the indices containing $2$.
 
-Let us denote by $C_i$, the set of indices $(i_1,i_2,\ldots,i_s)$ containing $i$. 
-More formally, $C_i$ is the set of indices $(i_1,i_2,\ldots,i_s)$ such that 
+Let us denote by $M_i$, the set of $s$-tuples $(i_1,i_2,\ldots,i_s)$ containing $i$, 
+with $s\leq p$. 
+More formally, $M_i$ is the set of $s$-tuples $(i_1,i_2,\ldots,i_s)$ such that 
 $i_1,i_2,\ldots,i_s\in\{1,2,\ldots,p\}$ and there is a $j\in\{1,2,\ldots,s\}$ such that $i_j=i$.
 In the previous example, we have $C_2=\{(2),(12),(23),(123)\}$. 
 
@@ -997,7 +1042,7 @@ For any $i=1,2,\ldots,p$, the total sensitivity index $ST_i$
 with respect to the variable $X_i$ is the 
 sum of all the sensitivity indices associated with the variable $X_i$, i.e. 
 \begin{eqnarray}
-ST_i = \sum_{k\in C_i} S_k.
+ST_i = \sum_{k\in M_i} S_k.
 \end{eqnarray}
 \end{definition}
 
@@ -1006,9 +1051,37 @@ ST_i = \sum_{k\in C_i} S_k.
 Consider the case $p=3$. The total sensitivity index associated 
 with $X_2$ is 
 \begin{eqnarray}
-ST_2 = S_2 + S_2 + S_{12} + S_{23} + S_{123}.
+ST_2 = S_2 + S_{12} + S_{23} + S_{123}.
+\end{eqnarray}
+By the equation \ref{section-sde-sumvari}, we have 
+\begin{eqnarray}
+1 
+&=& S_1 + S_2 + S_3 + S_{12} + S_{23} + S_{13} + S_{123} \\
+&=& ST_2 + S_1 + S_3 + S_{13}.
+\end{eqnarray}
+In other words, the sum of the total sensitivity index with respect to $X_2$ 
+and the sensitivity indices not containing $2$ is 1.
+Hence, 
+\begin{eqnarray}
+ST_2 
+&=& 1 - S_1 - S_3 - S_{13}.
 \end{eqnarray}
 \end{example}
+
+We can make a link between the total sensitivity indice 
+$ST_i$ and the expectation of the conditionnal variance of the 
+variables different from $i$.
+We have 
+\begin{eqnarray}
+1 = \frac{V(E(Y|X_{\sim i}))}{V(Y)} + \frac{E(V(Y|X_{\sim i}))}{V(Y)}.
+\end{eqnarray}
+The term $\frac{E(V(Y|X_{\sim i}))}{V(Y)}$ is the total variance 
+$ST_i$ for the variable $X_i$.
+Hence,
+\begin{eqnarray}
+\label{eq-sti-condexp}
+ST_i  = 1 - \frac{V(E(Y|X_{\sim i}))}{V(Y)}.
+\end{eqnarray}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1794,17 +1867,102 @@ We now perform the experiments given in $C_1$:
 y_k^{C_1}= f (x_1^{C_1,k} , x_2^{C_1,k} , \ldots , x_p^{C_1,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
+The conditionnal expectation $E( E(Y|X_1)^2 )$ can then be 
+estimated by 
+\begin{eqnarray}
+\tilde{U}_1
+&=& \frac{1}{n-1} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_1}.
+\end{eqnarray}
+Finally, the sensitivity with respect to $X_1$ is 
+\begin{eqnarray}
+S_1 = \frac{\tilde{U}_1 - \tilde{E}(Y)}{\tilde{V}(Y)}.
+\end{eqnarray}
+
+More generally, we can estimate the first 
+order sensitivity index $S_i$, for $i=1,2,\ldots,p$.
+We create a sampling $C_i$ by using the i-th column of $A$ and the 
+remaining columns of $B$:
+\begin{eqnarray}
+C_i = 
+\left(
+\begin{array}{cccccc}
+x_1^{B,1} & x_2^{B,1} & \ldots & x_i^{A,1} & \ldots & x_p^{B,1} \\
+x_1^{B,2} & x_2^{B,2} & \ldots & x_i^{A,2} & \ldots & x_p^{B,2} \\
+\vdots    & \vdots    &        & \vdots    &        & \vdots \\
+x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_p^{B,n} \\
+\end{array}
+\right).
+\end{eqnarray}
+We now perform the experiments given in $C_i$:
+\begin{eqnarray}
+y_k^{C_i}= f (x_1^{C_i,k} , x_2^{C_i,k} , \ldots , x_p^{C_i,k}), 
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
 The conditionnal expectation $E( E(Y|X_i)^2 )$ can then be 
 estimated by 
 \begin{eqnarray}
 \tilde{U}_i
-&=& \frac{1}{n-1} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_1}.
+&=& \frac{1}{n-1} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_i}.
 \end{eqnarray}
 Finally, the sensitivity with respect to $X_i$ is 
 \begin{eqnarray}
 S_i = \frac{\tilde{U}_i - \tilde{E}(Y)}{\tilde{V}(Y)}.
 \end{eqnarray}
 
+The initial $A$ sampling requires $n$ function evaluations, 
+which allows to compute the expectation and the variance. 
+From there, each sensitivity indice $S_i$ requires $n$ function evaluations. 
+All the first order sensitivity indices can therefore be 
+approximated with $n+pn$ function evaluations.
+
+The same procedure can be used to estimate the higher sensitivity indices. 
+For example, in order to compute the second order sensitivity 
+indice $S_{i,j}$, we use the sampling 
+\begin{eqnarray}
+C_{i,j} = 
+\left(
+\begin{array}{cccccccc}
+x_1^{B,1} & x_2^{B,1} & \ldots & x_i^{A,1} & \ldots & x_j^{A,1} & \ldots & x_p^{B,1} \\
+x_1^{B,2} & x_2^{B,2} & \ldots & x_i^{A,2} & \ldots & x_j^{A,1} & \ldots & x_p^{B,2} \\
+\vdots    & \vdots    &        & \vdots    &        & \vdots    &        & \vdots \\
+x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_j^{A,1} & \ldots & x_p^{B,n} \\
+\end{array}
+\right).
+\end{eqnarray}
+We now perform the experiments given in $C_i$:
+\begin{eqnarray}
+y_k^{C_{i,j}}= f (x_1^{C_{i,j},k} , x_2^{C_{i,j},k} , \ldots , x_p^{C_{i,j},k}), 
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
+The conditionnal expectation $E( E(Y|X_i,X_j)^2 )$ can then be 
+estimated by 
+\begin{eqnarray}
+\tilde{U}_{i,j}
+&=& \frac{1}{n-1} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_{i,j}}.
+\end{eqnarray}
+Finally, the sensitivity with respect to $X_i$ and $X_j$ is 
+\begin{eqnarray}
+S_{i,j} = \frac{\tilde{U}_{i,j} - \tilde{E}(Y)}{\tilde{V}(Y)} - S_i - S_j.
+\end{eqnarray}
+
+The procedure can be used to estimate the total sensitivity indices 
+$ST_i$, for $i=1,2,\ldots,p$. 
+We learnt in the section \ref{section-totalsensitivity} that 
+\begin{eqnarray}
+ST_i = 1 - \frac{V(E(Y|X_{\sim i}))}{V(Y)}.
+\end{eqnarray}
+We then have to approximate
+\begin{eqnarray}
+V_{\sim i} 
+&=& V(E(Y|X_{\sim i}))\\
+&=& E(E(Y|X_{\sim i})^2) - E(E(Y|X_{\sim i}))^2\\
+&=& E(E(Y|X_{\sim i})^2) - E(Y)^2.
+\end{eqnarray}
+Therefore, we have to compute 
+\begin{eqnarray}
+U_{\sim i} = E(E(Y|X_{\sim i})^2).
+\end{eqnarray}
+In this case, we let blabla............
 TODO
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
