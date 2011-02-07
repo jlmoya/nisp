@@ -1593,9 +1593,217 @@ The previous script produces the following output.
    ST3: 0.2436837
 \end{lstlisting}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{A straightforward approach}
+
+In this section, we present a straightforward approach for the 
+computation of the first order sensitivity indices. 
+As we are going to see, this method requires a too large 
+number of function evaluations.
+This section then motivate the need for more elaborate 
+algorithms which are going to be presented in the remaining sections.
+
+Let us compute the sensitivity indice associated with a uniform random 
+variable $X_i$, for $i=1,2,\ldots,p$. 
+The analysis is based on the decomposition of the input variables 
+of the function $f$ 
+\begin{eqnarray}
+f(X) = f(X_i,X_{\sim i}),
+\end{eqnarray}
+where the indices $\sim i$ are all the integers different from $i$. 
+By the equation \ref{eq-sde-varvi1-1}, we have 
+\begin{eqnarray}
+V_i &=& V(E(Y|X_i)).
+\end{eqnarray}
+
+We could employ a straightforward method to estimate the previous 
+variance, based on two nested loops.
+Indeed, we can set the variable $X_i$ to a particular 
+value, say $\hat{X}_j$. 
+From there, we can create a sampling for the remaining parameters 
+$X_{\sim i}$, based on $n$ Monte-Carlo simulations, where 
+$n$ is a relatively large integer, say $n=1000$. 
+This leads to the experiments 
+\begin{eqnarray}
+{y_k}_{|X_i=\hat{X}_j} = f(x_1^k,x_2^k,\ldots,\hat{X}_i,\ldots,x_p^k),
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
+Once done, we have a set of values $\{y_k|X_i=\hat{X}_k\}_{k=1,2,\ldots,n}$ and can 
+compute the associated expectation 
+\begin{eqnarray}
+\tilde{E}(Y|X_i=\hat{X}_j) = \frac{1}{n} \sum_{k=1,2,\ldots,n} {y_k}_{|X_i=\hat{X}_j}.
+\end{eqnarray}
+We can repeat this experiment $m$ times, so that we now 
+have the set of expectations $\tilde{E}(Y|X_i=\hat{X}_j)$ for $j=1,2,\ldots,m$.
+We can then compute the expectation and the variance of this random variable, with 
+\begin{eqnarray}
+\tilde{E}(Y) 
+&=& \frac{1}{m} \sum_{j=1,2,\ldots,n} \tilde{E}(Y|X_i=\hat{X}_j) \\
+\tilde{V_i} 
+&=& \frac{1}{m-1} \sum_{j=1,2,\ldots,m} (\tilde{E}(Y|X_i=\hat{X}_j) - \tilde{E}(Y))^2.
+\end{eqnarray}
+
+This method requires a total of $n\cdot m$ evaluations of $f$, which is 
+too large to be manageable in practice.
+For example, if $n=$1 000 and $m=$1 000, the previous method requires 
+1 000 000 function evaluations. 
+Given the accuracy of Monte-Carlo experiments, the result would be 
+unusable in practical cases.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{The Sobol method for sensitivity analysis}
+
+In this section, we present a method by Sobol \cite{Sobol1993} to estimate the 
+sensitivity indices, using Monte-Carlo experiments. 
+
+Let us compute the sensitivity indice associated with a uniform random 
+variable $X_i$, for $i=1,2,\ldots,p$. 
+The analysis is based on the decomposition of the input variables 
+of the function $f$ 
+\begin{eqnarray}
+f(X) = f(X_i,X_{\sim i}),
+\end{eqnarray}
+where the indices $\sim i$ are all the integers different from $i$. 
+By the equation \ref{eq-sde-varvi1-1}, we have 
+\begin{eqnarray}
+V_i &=& V(E(Y|X_i)).
+\end{eqnarray}
+
+By the definition of a variance, 
+\begin{eqnarray}
+V_i 
+&=& E( E(Y|X_i)^2 ) - E(E(Y|X_i))^2. \label{eq-sobmeth1}
+\end{eqnarray}
+We can begin by computing the expression $E(E(Y|X_i))^2$. 
+By the definition of the conditionnal expectation, 
+\begin{eqnarray}
+E(Y|X_i) &=& \int f(X_i,X_{\sim i}) dX_{\sim i}, 
+\end{eqnarray}
+so that 
+\begin{eqnarray}
+E(E(Y|X_i)) 
+&=& \int \left( \int f(X_i,X_{\sim i}) dX_{\sim i} \right) dX_i \\
+&=& \int f(X) dX \\
+&=& E(Y).
+\end{eqnarray}
+Hence, 
+\begin{eqnarray}
+V_i 
+&=& E( E(Y|X_i)^2 ) - E(Y)^2.
+\end{eqnarray}
+
+On the other hand, 
+\begin{eqnarray}
+E( E(Y|X_i)^2 )
+&=& E\left( \left( \int f(X_i,X_{\sim i}) dX_{\sim i} \right)^2 \right)\\
+&=& \int \left( \int f(X_i,X_{\sim i}) dX_{\sim i} \right)^2 dX_i  \label{eq-monster1} \\
+&=& \int \int \int f(X_i,X_{\sim i}) f(X_i,Z_{\sim i}) dX_{\sim i} dZ_{\sim i} dX_i.  \label{eq-monster2}
+\end{eqnarray}
+We plug the previous equation into \ref{eq-sobmeth1} and 
+get
+\begin{eqnarray}
+V_i 
+&=& \int \int \int f(X_i,X_{\sim i}) f(X_i,Z_{\sim i}) dX_{\sim i} dZ_{\sim i} dX_i. - E(Y)^2. \label{eq-sobmeth2}
+\end{eqnarray}
+
+\begin{remark}
+Although the two previous computations seem monstruous at first, 
+they are simply derived from the basic following result. 
+Assume that $g$ is a smooth integrable function of one variable $x\in[0,1]$. 
+Then, we have the following elementary result:
+\begin{eqnarray}
+\left(\int g(x) dx\right)^2
+&=& \left(\int g(x) dx\right) \left(\int g(x) dx\right) \\
+&=& \left(\int g(x) dx\right) \left(\int g(y) dy\right) \\
+&=&  \left(\int \left(\int g(x) dx\right) g(y) dy\right) \\
+&=&  \int \int g(x)  g(y) dx dy.
+\end{eqnarray}
+Hence, the move from the equation \ref{eq-monster1} to \ref{eq-monster2} is just 
+the application of the previous result applied to the function $g(X_{\sim i})=f(X_i,Z_{\sim i})$, 
+i.e. considering the variables $X_{\sim i}$.
+\end{remark}
+
+In \cite{Saltelli2002280}, Saltelli notices that the equation 
+\ref{eq-monster2} is the expected value of the function $F$ of 
+$2p-1$ variables:
+\begin{eqnarray}
+F(X_i,X_{\sim i},Z_{\sim i})= f(X_i,X_{\sim i}) f(X_i,Z_{\sim i}).
+\end{eqnarray}
+Hence, the integral \ref{eq-monster2} can be evaluated using a single 
+Monte-Carlo loop. 
+
+The following method is due to Sobol, Homma and Saltelli. 
+It is based on the use of two sampling $A$ and $B$, 
+made of $n$ experiments:
+\begin{eqnarray}
+A = 
+\left(
+\begin{array}{cccc}
+x_1^{A,1} & x_2^{A,1} & \ldots & x_p^{A,1} \\
+x_1^{A,2} & x_2^{A,2} & \ldots & x_p^{A,2} \\
+\vdots & \vdots &  & \vdots \\
+x_1^{A,n} & x_2^{A,n} & \ldots & x_p^{A,n} \\
+\end{array}
+\right), \qquad
+B = 
+\left(
+\begin{array}{cccc}
+x_1^{B,1} & x_2^{B,1} & \ldots & x_p^{B,1} \\
+x_1^{B,2} & x_2^{B,2} & \ldots & x_p^{B,2} \\
+\vdots & \vdots &  & \vdots \\
+x_1^{B,n} & x_2^{B,n} & \ldots & x_p^{B,n} \\
+\end{array}
+\right).
+\end{eqnarray}
+The sampling can, for example, a Monte-Carlo sampling. 
+
+The first step of the algorithm is to perform the experiments 
+given in the matrix $A$ to estimate the expectation and 
+variances of $Y$. 
+We perform the experiments and store the result in the 
+column vector $y^A$:
+\begin{eqnarray}
+y_k^A = f (x_1^{A,k} , x_2^{A,k} , \ldots , x_p^{A,k}), 
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
+We can then estimate the expectation of $Y$ by 
+\begin{eqnarray}
+\tilde{E}(Y) = \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^A,
+\end{eqnarray}
+and the variance of $Y$ by 
+\begin{eqnarray}
+\tilde{V}(Y) = \frac{1}{n-1} \sum_{k=1,2,\ldots,n} (y_k^A - \tilde{E}(Y))^2.
+\end{eqnarray}
+
+In order to estimate the first order sensitivity index $S_1$, 
+we create a sampling $C_1$ by using the first column of $A$ and the 
+remaining columns of $B$:
+\begin{eqnarray}
+C_1 = 
+\left(
+\begin{array}{cccc}
+x_1^{A,1} & x_2^{B,1} & \ldots & x_p^{B,1} \\
+x_1^{A,2} & x_2^{B,2} & \ldots & x_p^{B,2} \\
+\vdots & \vdots &  & \vdots \\
+x_1^{A,n} & x_2^{B,n} & \ldots & x_p^{B,n} \\
+\end{array}
+\right).
+\end{eqnarray}
+We now perform the experiments given in $C_1$:
+\begin{eqnarray}
+y_k^{C_1}= f (x_1^{C_1,k} , x_2^{C_1,k} , \ldots , x_p^{C_1,k}), 
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
+The conditionnal expectation $E( E(Y|X_i)^2 )$ can then be 
+estimated by 
+\begin{eqnarray}
+\tilde{U}_i
+&=& \frac{1}{n-1} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_1}.
+\end{eqnarray}
+Finally, the sensitivity with respect to $X_i$ is 
+\begin{eqnarray}
+S_i = \frac{\tilde{U}_i - \tilde{E}(Y)}{\tilde{V}(Y)}.
+\end{eqnarray}
 
 TODO
 
@@ -1757,4 +1965,25 @@ The previous script produces the figure \ref{fig-ishigami-outputhisto}.
 \label{fig-ishigami-outputhisto}
 \end{figure}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Notes and references}
+
+More details on this topic can be found in the papers of Homma and 
+Saltelli \cite{HommaSaltelli1996} or in the work of Sobol \cite{Sobol1993}.
+
+The thesis by Jacques \cite{JacquesThese2005} presents an overview 
+of sensitivity analysis. 
+Some of the results presented here are extracted from the short introduction 
+by Jacques \cite{JacquesIntro2005}.
+
+The book by Saltelli, Tanrantola, Compolongo 
+and Ratto \cite{SaltelliTarantola2004} presnts a description 
+of a few selected techniques for sensitivity analysis. 
+Their presentation is based on the Simlab software, a 
+free development framework for sensitivity analysis and 
+uncertainty analysis. 
+The licence of Simlab is free for non-commercial purposes. 
+
+The first figure of this chapter is taken from the slides 
+by Antoniadis \cite{Antoniadis2005}.
 
