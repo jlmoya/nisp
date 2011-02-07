@@ -32,24 +32,27 @@ function s = sensitivityindex(ya,yc)
   s= C(1,2)/ (st_deviation(ya) * st_deviation(yc))
 endfunction
 
-// 3 random variable uniform in [-pi,pi]
+function exact = ishigami_saexact ( a , b )
+    // Exact results for the Ishigami function
+    exact.expectation = a/2;
+    exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
+    // Sensitivity indices.
+    exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
+    exact.S2 = (a^2/8)/exact.var;
+    exact.S3 = 0;
+    exact.S12 = 0;
+    exact.S23 = 0;
+    exact.S13 = b^2*%pi^8/2*(1/9-1/25)/exact.var;
+    exact.S123 = 0;
+    exact.ST1 = exact.S1 + exact.S12 + exact.S13 + exact.S123;
+    exact.ST2 = exact.S2 + exact.S12 + exact.S23 + exact.S123;
+    exact.ST3 = exact.S3 + exact.S13 + exact.S23 + exact.S123;
+endfunction
+
+// Exact results
 a=7.;
 b=0.1;
-// Expectation
-exact.expectation = a/2;
-// Variance
-exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
-// First order sensitivity indices.
-exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
-exact.S2 = (a^2/8)/exact.var;
-exact.S3 = 0;
-exact.S12 = 0;
-exact.S23 = 0;
-exact.S13 = b^2*%pi^8/2*(1/9-1/25)/exact.var;
-exact.S123 = 0;
-exact.ST1 = exact.S1 + exact.S12 + exact.S13 + exact.S123;
-exact.ST2 = exact.S2 + exact.S12 + exact.S23 + exact.S123;
-exact.ST3 = exact.S3 + exact.S13 + exact.S23 + exact.S123;
+exact = ishigami_saexact ( a , b );
 
 // Create the uncertain parameters
 rvu1 = randvar_new("Uniforme",-%pi,%pi);

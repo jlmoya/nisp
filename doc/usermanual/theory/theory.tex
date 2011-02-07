@@ -1298,11 +1298,11 @@ By the equation \ref{eq-soboldecompfi}, we have
 f_1(X_1) 
 &=& - f_0 + \int_0^1 \int_0^1 f(x)dx_{\sim 1} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 f(x) dx_2 dx_3 \\
-&=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(x_1) + a \sin^2(x_2) + b x_3^4 \sin(x_1) \right) dx_2 dx_3\\
-&=& - \frac{a}{2} + \sin(x_1)  + a E(\sin^2(X_2)) + b E(x_3^4)\sin(x_1)\\
-&=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + bE(X_3^4)\sin(x_1)\\
-&=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + b\frac{\pi^4}{5} \sin(x_1)\\
-&=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right).
+&=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(X_1) + a \sin^2(x_2) + b x_3^4 \sin(X_1) \right) dx_2 dx_3\\
+&=& - \frac{a}{2} + \sin(X_1)  + a E(\sin^2(X_2)) + b E(x_3^4)\sin(X_1)\\
+&=& - \frac{a}{2} + \sin(X_1)  + a \frac{1}{2} + bE(X_3^4)\sin(X_1)\\
+&=& - \frac{a}{2} + \sin(X_1)  + a \frac{1}{2} + b\frac{\pi^4}{5} \sin(X_1)\\
+&=& \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right).
 \end{eqnarray}
 
 The variance of $f_1$ is
@@ -1417,7 +1417,7 @@ Hence,
 \begin{eqnarray}
 V_{1,3} 
 &=& E(f_{1,3}(X_1,X_3)^2) \\
-&=& b^2 E(\sin^2(X_1)) E(\left( X_3^4 - \frac{\pi^4}{5} \right)^2)\\
+&=& b^2 E(\sin^2(X_1)) E\left(\left( X_3^4 - \frac{\pi^4}{5} \right)^2\right)\\
 &=& \frac{b^2}{2} E( X_3^8 + \frac{\pi^8}{25} - 2 X_3^4 \frac{\pi^4}{5})\\
 &=& \frac{b^2}{2} ( E(X_3^8) + \frac{\pi^8}{25} - 2 E(X_3^4) \frac{\pi^4}{5})\\
 &=& \frac{b^2}{2} ( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^4}{5} \frac{\pi^4}{5})\\
@@ -1425,6 +1425,21 @@ V_{1,3}
 &=& \frac{b^2}{2} ( \frac{\pi^8}{9} - \frac{\pi^8}{25}) \\
 &=& \frac{b^2 \pi^8}{2} ( \frac{1}{9} - \frac{1}{25}).
 \end{eqnarray}
+
+We have 
+\begin{eqnarray}
+f_{2,3}(X_2,X_3) 
+&=& - f_0 - f_2(X_2) - f_3(X_3) + \int_0^1 f(x) dx_{\sim 2,3} \\
+&=& - f_0 - f_2(X_2) - f_3(X_3) + \int_0^1 f(x) dx_1 \\
+&=& - \frac{a}{2} - \left(- \frac{a}{2} + a \sin^2(X_2)\right) - 0 + \\
+ && E(\sin(X_1)) + a\sin^2(x_2) + b x_3^4 E(\sin(X_1)) \\
+&=& 0.
+\end{eqnarray}
+Hence,
+\begin{eqnarray}
+V_{2,3} &=& 0.
+\end{eqnarray}
+
 
 Finally, we can compute the function $f_{1,2,3}$ and the variance $V_{1,2,3}$.
 We have 
@@ -1439,29 +1454,130 @@ Hence
 V_{1,2,3} = 0.
 \end{eqnarray}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Summary of the results}
+
+In this section, we present a summary of the results 
+for the Ishigami function
+\begin{eqnarray}
+\label{eq-ishigamimodel1}
+Y=f(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
+\end{eqnarray}
+where $X_1,X_2,X_3$ are three random variables uniform in $[-\pi,\pi]$.
+The expectation and the variance of $Y$ are 
+\begin{eqnarray}
+E(Y)  &=& \frac{a}{2} \\
+V(Y) &=& \frac{1}{2} +  \frac{a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5}
+\end{eqnarray}
+The Sobol decomposition functions are
+\begin{eqnarray}
+f_0      &=& \frac{a}{2} \\
+f_1(X_1) &=& \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) \\
+f_2(X_2) &=& - \frac{a}{2} + a \sin^2(X_2) \\
+f_3(X_3) &=&0 \\
+f_{1,2}(X_1,X_2) &=&0 \\
+f_{1,3}(X_1,X_3) &=&  b \sin(X_1) \left( X_3^4 - \frac{\pi^4}{5} \right) \\
+f_{2,3}(X_2,X_3) &=& 0\\
+f_{1,2,3}(X_1,X_2,X_3) &=&0.
+\end{eqnarray}
+The Sobol decomposition variances are
+\begin{eqnarray}
+V_1     &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2 \\
+V_2     &=& \frac{a^2}{8} \\
+V_3     &=& 0 \\
+V_{1,2} &=& 0 \\
+V_{1,3} &=& \frac{b^2 \pi^8}{2} ( \frac{1}{9} - \frac{1}{25}) \\
+V_{2,3} &=& 0 \\
+V_{1,2,3} &=& 0.
+\end{eqnarray}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Numerical results}
+
+In this section, we present numerical results associated 
+with the Ishigami function.
+
+We begin by defining the Ishigami function.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y = ishigami (x)
+  a=7.
+  b=0.1
+  s1=sin(x(:,1))
+  s2=sin(x(:,2))
+  x34 = x(:,3).^4
+  y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
+endfunction
+\end{lstlisting}
+
+In the following script, we perform a Monte-Carlo 
+sampling and compute the output of the Ishigami function. 
+Then we plot the output $Y$ against its input 
+arguments $X_1$, $X_2$ and $X_3$.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+np = 1000;
+A = grand(np,3,"def")*2*%pi - %pi;
+y = ishigami (A);
+scf();
+subplot(1,3,1);
+plot(A(:,1),y,"bo")
+xtitle("","X1","f(X1,X2,X3)");
+subplot(1,3,2);
+plot(A(:,2),y,"bo")
+xtitle("","X2","f(X1,X2,X3)");
+subplot(1,3,3);
+plot(A(:,3),y,"bo")
+xtitle("","X3","f(X1,X2,X3)");
+// Put the marks as transparent
+h.children(1).children.children.mark_background = 0;
+h.children(2).children.children.mark_background = 0;
+h.children(3).children.children.mark_background = 0;
+\end{lstlisting}
+
+The previous script produces the figure \ref{fig-ishigami-outputscatter}.
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=16cm]{theory/ishigami_outputscatter.png}
+\end{center}
+\caption{Output of the Ishigami function with respect to each input argument.}
+\label{fig-ishigami-outputscatter}
+\end{figure}
+
+The following function returns the exact expectation, 
+variance and sensitivity indices of the Ighigami function.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function exact = ishigami_saexact ( a , b )
+    // Exact results for the Ishigami function
+    exact.expectation = a/2;
+    exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
+    // Sensitivity indices.
+    exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
+    exact.S2 = (a^2/8)/exact.var;
+    exact.S3 = 0;
+    exact.S12 = 0;
+    exact.S23 = 0;
+    exact.S13 = b^2*%pi^8/2*(1/9-1/25)/exact.var;
+    exact.S123 = 0;
+    exact.ST1 = exact.S1 + exact.S12 + exact.S13 + exact.S123;
+    exact.ST2 = exact.S2 + exact.S12 + exact.S23 + exact.S123;
+    exact.ST3 = exact.S3 + exact.S13 + exact.S23 + exact.S123;
+endfunction
+\end{lstlisting}
+
 The following script allows to get the results associated 
 with the parameters $a=7$ and $b=0.1$.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 a=7.;
 b=0.1;
-exact.expectation = a/2;
-exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
-exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
-exact.S2 = (a^2/8)/exact.var;
-exact.S3 = 0;
-exact.S12 = 0;
-exact.S23 = 0;
-exact.S13 = b^2*%pi^8/2*(1/9-1/25)/exact.var;
-exact.S123 = 0;
-exact.ST1 = exact.S1 + exact.S12 + exact.S13 + exact.S123;
-exact.ST2 = exact.S2 + exact.S12 + exact.S23 + exact.S123;
-exact.ST3 = exact.S3 + exact.S13 + exact.S23 + exact.S123;
+exact = ishigami_saexact ( a , b )
 \end{lstlisting}
 The previous script produces the following output.
 \lstset{language=scilabscript}
 \begin{lstlisting}
--->exact
+-->exact = ishigami_saexact ( a , b )
  exact  =
    expectation: 3.5
    var: 13.844588
@@ -1479,33 +1595,24 @@ The previous script produces the following output.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{The Sobol method for sensitivity analysis}
+\section{The Sobol method for sensitivity analysis}
 
 TODO
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{The Ishigami function by the Sobol method}
+\section{The Ishigami function by the Sobol method}
 
 In this section, we compute the sensitivity indices of the 
 Ishigami function by the Sobol method.
 We consider three random variables uniform in $[-\pi,\pi]$.
 We use Monte-Carlo experiments to compute the sensitivity indices. 
 
-The following script allows to perform the analysis.
 
+The following function allows to compute the covariance matrix 
+of its two input arguments \scivar{x} and \scivar{y}.
 \lstset{language=scilabscript}
 \begin{lstlisting}
-function y = ishigami (x)
-  a=7.
-  b=0.1
-  s1=sin(x(:,1))
-  s2=sin(x(:,2))
-  x34 = x(:,3).^4
-  y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
-endfunction
-
 function C = nisp_cov ( x , y )
-  // Returns the empirical covariance matrix of x and y.
   x=x(:)
   y=y(:)
   n = size(x,"*")
@@ -1516,14 +1623,23 @@ function C = nisp_cov ( x , y )
   C(2,1) = C(1,2)
   C(2,2) = y'*y/(n-1)
 endfunction
+\end{lstlisting}
 
+The following function returns the sensitivity index 
+associated with the experiments \scivar{ya} and \scivar{yc}.
+\lstset{language=scilabscript}
+\begin{lstlisting}
 function s = sensitivityindex(ya,yc)
   // Returns the sensitivity index 
   // associated with experiments ya and yc.
   C = nisp_cov (ya, yc)
   s= C(1,2)/ (st_deviation(ya) * st_deviation(yc))
 endfunction
+\end{lstlisting}
 
+The following script allows to perform the analysis.
+\lstset{language=scilabscript}
+\begin{lstlisting}
 // Create the uncertain parameters
 rvu1 = randvar_new("Uniforme",-%pi,%pi);
 rvu2 = randvar_new("Uniforme",-%pi,%pi);
@@ -1548,25 +1664,55 @@ C = B;
 C(1:np,1)=A(1:np,1);
 yc = ishigami(C);
 s1 = sensitivityindex(ya,yc);
-mprintf("S1 : %f (expected = %f)\n", s1, 0.3139);
+mprintf("S1 : %f (expected = %f)\n", s1, exact.S1);
 // Compute the first order sensitivity index for X2
 C = B;
 C(1:np,2)=A(1:np,2);
 yc = ishigami(C);
 s2 = sensitivityindex(ya,yc);
-mprintf("S2 : %f (expected = %f)\n", s2, 0.4424);
+mprintf("S2 : %f (expected = %f)\n", s2, exact.S2);
 // Compute the first order sensitivity index for X3
 C = B;
 C(1:np,3)=A(1:np,3);
 yc = ishigami(C);
 s3 = sensitivityindex(ya,yc);
-mprintf("S3 : %f (expected = %f)\n", s3, 0.0);
+mprintf("S3 : %f (expected = %f)\n", s3, exact.S3);
 // Compute the first order sensitivity index for {X1,X3}
 C = A;
 C(1:np,2)=B(1:np,2);
 yc = ishigami(C);
-s13 = sensitivityindex(ya,yc);
-mprintf("S13 : %f (expected = %f)\n", s13, 0.5576);
+s13 = sensitivityindex(ya,yc)-s1-s3;
+mprintf("S13 : %f (expected = %f)\n", s13, exact.S13);
+// Compute the sensitivity index for {X2,X3}
+C = B;
+C(:,[2 3])=A(:,[2 3]);
+yc = ishigami(C);
+s23 = sensitivityindex(ya,yc)-s2-s3;
+mprintf("S23 : %f (expected = %f)\n", s23, exact.S23);
+// Compute the sensitivity index for {X1,X2,X3}
+C = B;
+C(:,[1 2 3])=A(:,[1 2 3]);
+yc = ishigami(C);
+s123 = sensitivityindex(ya,yc)-s1-s2-s3-s12-s23-s13;
+mprintf("S123 : %f (expected = %f)\n", s123, exact.S123);
+// Compute the total sensitivity index for X1
+C = A;
+C(:,1)=B(:,1);
+yc = ishigami(C);
+st1 = 1-sensitivityindex(ya,yc);
+mprintf("ST1 : %f (expected = %f)\n", st1, exact.ST1);
+// Compute the total sensitivity index for X2
+C = A;
+C(:,2)=B(:,2);
+yc = ishigami(C);
+st2 = 1-sensitivityindex(ya,yc);
+mprintf("ST2 : %f (expected = %f)\n", st2, exact.ST2);
+// Compute the total sensitivity index for X3
+C = A;
+C(:,3)=B(:,3);
+yc = ishigami(C);
+st3 = 1-sensitivityindex(ya,yc);
+mprintf("ST3 : %f (expected = %f)\n", st3, exact.ST3);
 //
 // Clean-up
 randvar_destroy(rvu1);
@@ -1579,10 +1725,16 @@ The previous script produces the following output.
 
 \lstset{language=scilabscript}
 \begin{lstlisting}
-S1 : 0.317135 (expected = 0.313900)
-S2 : 0.449154 (expected = 0.442400)
-S3 : 0.010450 (expected = 0.000000)
-S13 : 0.561985 (expected = 0.557600)
+S1 : 0.311242 (expected = 0.313905)
+S2 : 0.449588 (expected = 0.442411)
+S3 : 0.000827 (expected = 0.000000)
+S12 : -0.006056 (expected = 0.000000)
+S13 : 0.245094 (expected = 0.243684)
+S23 : -0.008243 (expected = 0.000000)
+S123 : 0.007548 (expected = 0.000000)
+ST1 : 0.557828 (expected = 0.557589)
+ST2 : 0.442837 (expected = 0.442411)
+ST3 : 0.245226 (expected = 0.243684)
 \end{lstlisting}
 
 In the following script, we create the histogram of the 
@@ -1604,4 +1756,5 @@ The previous script produces the figure \ref{fig-ishigami-outputhisto}.
 \caption{Histogram of the output of the Ishigami function.}
 \label{fig-ishigami-outputhisto}
 \end{figure}
+
 
