@@ -1893,7 +1893,7 @@ x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_p^{B,n} \\
 \end{array}
 \right).
 \end{eqnarray}
-We now perform the experiments given in $C_i$:
+We perform the experiments given in $C_i$:
 \begin{eqnarray}
 y_k^{C_i}= f (x_1^{C_i,k} , x_2^{C_i,k} , \ldots , x_p^{C_i,k}), 
 \end{eqnarray}
@@ -1901,12 +1901,14 @@ for $k=1,2,\ldots,n$.
 The conditionnal expectation $E( E(Y|X_i)^2 )$ can then be 
 estimated by 
 \begin{eqnarray}
+\label{eq-sobolsiUi}
 \tilde{U}_i
 &=& \frac{1}{n-1} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_i}.
 \end{eqnarray}
 Finally, the sensitivity with respect to $X_i$ is 
 \begin{eqnarray}
-S_i = \frac{\tilde{U}_i - \tilde{E}(Y)}{\tilde{V}(Y)}.
+\label{eq-sobolsi}
+S_i = \frac{\tilde{U}_i - \tilde{E}(Y)^2}{\tilde{V}(Y)}.
 \end{eqnarray}
 
 The initial $A$ sampling requires $n$ function evaluations, 
@@ -1929,7 +1931,7 @@ x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_j^{A,1} & \ldots & x_p^{
 \end{array}
 \right).
 \end{eqnarray}
-We now perform the experiments given in $C_i$:
+We perform the experiments given in $C_i$:
 \begin{eqnarray}
 y_k^{C_{i,j}}= f (x_1^{C_{i,j},k} , x_2^{C_{i,j},k} , \ldots , x_p^{C_{i,j},k}), 
 \end{eqnarray}
@@ -1962,8 +1964,46 @@ Therefore, we have to compute
 \begin{eqnarray}
 U_{\sim i} = E(E(Y|X_{\sim i})^2).
 \end{eqnarray}
-In this case, we let blabla............
-TODO
+We perform the experiments from the $B$ sampling and store the result in the 
+column vector $y^B$:
+\begin{eqnarray}
+y_k^B = f (x_1^{B,k} , x_2^{B,k} , \ldots , x_p^{B,k}), 
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
+Notice that the difference between the matrices $B$ and $C_i$, 
+only the column $i$ changes.
+We finally approximate $U_{\sim i}$ by
+\begin{eqnarray}
+U_{\sim i}
+&=& \frac{1}{n-1} \sum_{k=1,2,\ldots,n} y_k^B y_k^{C_i}.
+\end{eqnarray}
+
+The equation \ref{eq-sobolsiUi} for the computation of $\tilde{U}_i$ 
+is discussed in \cite{SaltelliTarantola2004}, Chapter 5. "Methods based on 
+decomposing the variance of the output", section 5.9.
+We can think of $A$ as the "sample" matrix and of $B$ as the 
+"resample" matrix. 
+The term $\tilde{U}_i$ is obtained from the product of values of $f$ computed 
+from the sample matrix times values of $f$ computed from $C_i$, i.e. 
+a matrix where all factors except $X_i$ are re-sampled. 
+\begin{itemize}
+\item If $X_i$ is an influential factor, then high values of $y_k^A$ 
+will be preferentially associated with high values of $y_k^{C_i}$.
+\item If $X_i$ is the only influential factor (all the others being 
+dummies), then the two values of $f$ will be identical.
+\item If $X_i$ is a totally non-influential factor, then high and 
+low values of $y_k^$ will be randomly associated with high and low 
+values of $y_k^{C_i}$.
+\end{itemize}
+Therefore, the estimate $\tilde{U}_i$ of the sensitivity of $X_i$ 
+must be larger for an influential factor $X_i$ than for a non-influential 
+one.
+
+TODO : the accuracy issue of the variance
+
+TODO : why using the covariance instead of the difference formula for u_i
+
+TODO : the comment of Saltelli of another formula for u_i in the case of a non-influential factor
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{The Ishigami function by the Sobol method}
