@@ -78,7 +78,7 @@ E(Y) = \int_{D_X} y f_Y(y)dy,
 \end{eqnarray}
 and an estimate of its variance
 \begin{eqnarray}
-V(Y) = \int_{D_X} (y-E(Y)) f_Y(y)dy.
+V(Y) = \int_{D_X} (y-E(Y))^2 f_Y(y)dy.
 \end{eqnarray}
 We might also be interested in the computation of the 
 probability over a threshold. 
@@ -197,13 +197,13 @@ first order sensitivity index, i.e.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Using scatter plots}
+\section{An example of affine model}
 
 In this section, we present an example of an affine model, 
 where the difference between local and global sensitivity 
 is made clearer by the use of scatter plots.
 
-Assume four independent random variables $X_i$, for $i=1,2,3,4$. 
+Consider the four independent random variables $X_i$, for $i=1,2,3,4$. 
 We assume that the variables $X_i$ are normally distributed, with 
 zero mean and $i^2$ variance.
 
@@ -218,7 +218,17 @@ is equal to one, i.e.
 \frac{\D Y}{\D X_i} = 1,
 \end{eqnarray}
 for $i=1,2,3,4$.
-This means that, locally, the inputs all have the same effect on the output.
+This means that, locally, the inputs all have the same effect on the output. 
+As we are going to see, all the input random variables do not 
+have the same effect on the variability of the output $Y$.
+
+We can immediately compute the expectation of the output $Y$. 
+Since the input random variables are independent, we have
+\begin{eqnarray}
+E(Y) = E(X_1) + E(X_2) + E(X_3) + E(X_4).
+\end{eqnarray}
+In our case, the input variables $X_i$ have zero mean, 
+so that the output random variable $Y$ also has a zero mean.
 
 Let us compute the standardized regression coefficients of this model. 
 By hypothesis, the variance of each variable is
@@ -340,40 +350,34 @@ SRC_4=0.54314 (expected=0.53333)
 SUM=1.00066 (expected=1.00000)
 \end{lstlisting}
 
-The previous script also produces the plots \ref{fig-affine-scatter1}, 
-\ref{fig-affine-scatter2}, \ref{fig-affine-scatter3} and 
-\ref{fig-affine-scatter4}.
+The previous script also produces the scatter plots for $X_1$, $X_2$, 
+$X_3$ and $X_4$. 
+The figure \ref{fig-affine-scatter4} present the 
+scatter plot for $X_4$. 
+The linearity of the function $Y=f(X)$ is obvious from these 
+scatter plots.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=10cm]{theory/affine_scatter_plot1.png}
-\end{center}
-\caption{Scatter plot for an affine model - Variable $X_1$.}
-\label{fig-affine-scatter1}
-\end{figure}
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=10cm]{theory/affine_scatter_plot2.png}
-\end{center}
-\caption{Scatter plot for an affine model - Variable $X_2$.}
-\label{fig-affine-scatter2}
-\end{figure}
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=10cm]{theory/affine_scatter_plot3.png}
-\end{center}
-\caption{Scatter plot for an affine model - Variable $X_3$.}
-\label{fig-affine-scatter3}
-\end{figure}
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=10cm]{theory/affine_scatter_plot4.png}
+\includegraphics[width=13cm]{theory/affine_scatter_plot4.png}
 \end{center}
 \caption{Scatter plot for an affine model - Variable $X_4$.}
 \label{fig-affine-scatter4}
+\end{figure}
+
+The histogram of the output $Y$ is presented in the 
+figure \ref{fig-affine-histoY}. 
+The symetric, bell-shaped curve makes it clear that the output 
+$Y$ is a normal random variable. 
+Indeed, we know from the previous analysis that the 
+mean of $Y$ is zero, and its variance is $30$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=13cm]{theory/affine_histoY.pdf}
+\end{center}
+\caption{Histogram of the output $Y$ for an affine model.}
+\label{fig-affine-histoY}
 \end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -386,13 +390,24 @@ If we set $X_i$ to a particular value, say $\hat{x}_i$ for example,
 then the variance of the output $Y$ may decrease or 
 increase, depending on the value of 
 $\hat{x}_i$, because the variable $X_i$ is not random anymore. 
-We can then measure the conditionnal variance given $X_i$, denoted 
-by $V(Y|X_i=\hat{x}_i)$.
+We can then measure the conditionnal variance given $X_i=\hat{x}_i$, 
+denoted by $V(Y|X_i=\hat{x}_i)$.
 
 Since $X_i$ is a random variable, then the conditionnal variance 
 $V(Y|X_i=\hat{x}_i)$ is a random variable. 
-We are interested in the average value of this variance, that is, 
-we are interested in $E(V(Y|X_i))$. 
+We have already emphasized that the variance $V(Y)$ can be 
+smaller or larger than $V(Y|X_i=\hat{x}_i)$. 
+The other problem is that, in most cases, we do not know where 
+the value of $X_i$ is best fixed. 
+It may sound reasonable to investigate $V(Y|X_i=\hat{x}_i)$ when 
+the random variable $X_i$ has its mean value, i.e. it may 
+be interesting to computed $V(Y|X_i=\overline{x}_i)$. 
+But other values of $X_i$ might change the variance significantly, 
+so that the result may not be interesting.
+
+It therefore sounds reasonable to average the measure $V(Y|X_i=\hat{x}_i)$ 
+over all possible values of $X_i$. 
+We are then interested in $E(V(Y|X_i))$. 
 If $X_i$ has a large weight in the variance $V(Y)$, then 
 $E(V(Y|X_i))$ is small. 
 
@@ -418,13 +433,30 @@ for $i=1,2,\ldots,p$.
 The sensitivity indice measures the part of the variance which 
 is caused by the uncertainty in $X_i$.
 
-We can compute the sensitivity indice when the function $f$ is linear. 
+In the following proposition, we compute the sensitivity indices 
+when the function $f$ is linear. 
+
+\begin{proposition}
+(\emph{First order sensitivity indice of a linear model})
 Assume that the output $Y$ depends linearily on the input $X_i$:
 \begin{eqnarray}
+\label{eq-silinearmodel}
 Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
 \end{eqnarray}
 where $\beta_i \in \RR$, for $i=0,1,2,\ldots,p$.
-Then
+Assume that the input variables $X_i$ are independent. 
+Therefore, the sensitivity index of $Y$ to the variable 
+$X_i$ is 
+\begin{eqnarray}
+\label{eq-silinear}
+S_i  = \frac{\beta_i^2 V(X_i)}{V(Y)},
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+\end{proposition}
+
+\begin{proof}
+We consider the expectation of the equation \ref{eq-silinearmodel} and 
+get:
 \begin{eqnarray}
 E(Y|X_i) = \beta_0 + \sum_{i=1,2,\ldots,i-1,i+1,\ldots,p} \beta_i E(X_i) + \beta_i X_i,
 \end{eqnarray}
@@ -436,20 +468,55 @@ V(E(Y|X_i))
 &=& \beta_i^2 V(X_i),
 \end{eqnarray}
 since the variance of a constant term is zero.
-Therefore, the sensitivity index of $Y$ to the variable 
-$X_i$ is 
-\begin{eqnarray}
-S_i  = \frac{\beta_i^2 V(X_i)}{V(Y)},
-\end{eqnarray}
-for $i=1,2,\ldots,p$.
+This immediately leads to the equation \ref{eq-silinear}.
+\end{proof}
 
 Hence, if we make the assumption that a model is affine, then the 
 empirical linear correlation coefficient can be used to estimate 
 the sensitivity indices.
 
+We now discuss various particular values of the first order sensitivity indices 
+of a general function $f$. 
+
+The following proposition allows to support the idea that, 
+if $S_i=0$, then $Y$ is uncorrelated to $X_i$ \emph{on average}. 
+
+\begin{proposition}
+Assume that the output $Y$ depends on the input $X_i$:
+\begin{eqnarray}
+Y = f(X_1,X_2,\ldots,X_p)
+\end{eqnarray}
+where the input variables $X_i$ are independent. 
+If, for some $i=1,2,\ldots,p$, the variables $Y$ and $X_i$ are 
+independent, then $S_i=0$.
+\end{proposition}
+
+\begin{proof}
+This is an immediate consequence of the definition of $S_i$. 
+Assume that $i$ is an integer in the set $\{1,2,\ldots,p\}$ and 
+assume that $Y$ and $X_i$ are independent. 
+Then the random variable $E(Y|X_i)$ does not depend on $X_i$. 
+Therefore, the conditionnal expectation $E(Y|X_i)$ is a constant. 
+Hence, its variance is zero.
+\end{proof}
+
+We emphasize that the previous result is true only \emph{on average}. 
+We also emphasize that the converse is not true, i.e. 
+the equality $S_i=0$ does not imply that $Y$ and $X_i$ are independent. 
+This is because it might happen that the variable $X_i$ interact with 
+some other variable $X_j$, with $j\neq i$. 
+In this case, the variable $X_i$ will be influential to the output $Y$ by 
+the mean of the interaction. 
+In the section \ref{section-productvariables}, we give an example of such 
+a particular case.
+
+TODO : the case $S_i=1$
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{The effect of the interactions}
+\section{The product of two variables}
+\label{section-productvariables}
 
 In this example, we consider a non-linear, non-additive model made 
 of the product of two independent random variables.
@@ -505,12 +572,12 @@ E(Y^2)
 \end{eqnarray}
 Now, we have 
 \begin{eqnarray}
-V(X_1) = E(X_1^2) - E(X_1)^2, \\
+V(X_1) = E(X_1^2) - E(X_1)^2, \qquad
 V(X_2) = E(X_2^2) - E(X_2)^2,
 \end{eqnarray}
 which leads to 
 \begin{eqnarray}
-E(X_1^2) = V(X_1) + E(X_1)^2, \\
+E(X_1^2) = V(X_1) + E(X_1)^2, \qquad
 E(X_2^2) = V(X_2) + E(X_2)^2.
 \end{eqnarray}
 Therefore,
@@ -534,24 +601,24 @@ V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
 
 The sensitivity indices can be computed from the definitions
 \begin{eqnarray}
-S_1 = \frac{V(E(Y|X_1))}{V(Y)}, \\
+S_1 = \frac{V(E(Y|X_1))}{V(Y)}, \qquad
 S_2 = \frac{V(E(Y|X_2))}{V(Y)}.
 \end{eqnarray}
 We have $E(Y|X_1) = E(X_2) X_1 = \mu_2 X_1$. Similarily, $E(Y|X_2) = \mu_1 X_2$. 
 Hence 
 \begin{eqnarray}
-S_1 = \frac{V(\mu_2 X_1)}{V(Y)}, \\
+S_1 = \frac{V(\mu_2 X_1)}{V(Y)}, \qquad
 S_2 = \frac{V( X_2)}{V(Y)}.
 \end{eqnarray}
 We get 
 \begin{eqnarray}
-S_1 = \frac{\mu_2^2 V(X_1)}{V(Y)}, \\
+S_1 = \frac{\mu_2^2 V(X_1)}{V(Y)}, \qquad
 S_2 = \frac{\mu_1^2 V(X_2)}{V(Y)}.
 \end{eqnarray}
 Finally, the first order sensitivity indices are 
 \begin{eqnarray}
-S_1 = \frac{\mu_2^2 \sigma_1^2}{V(Y)}, \\
-S_2 = \frac{\mu_1^2 \sigma_2^2}{V(Y)}.
+S_1 = \frac{\mu_2^2 \sigma_1^2}{V(Y)}, \qquad
+S_2 = \frac{\mu_1^2 \sigma_2^2}{V(Y)}.  \label{eq-products1s2}
 \end{eqnarray}
 
 Since $\sigma_1^2 \sigma_2^2 \geq 0$, we have 
@@ -582,11 +649,41 @@ on the previous example.
 We consider two normal variables, where the first variable has 
 mean 1.5 and standard deviation 0.5 while the second variable 
 has mean 3.5 and standard deviation 2.5.
+
+The following function defines the product of the $X_1$ and 
+$X_2$ variables. 
+Each column correspond to an input random variable and 
+each row correspond to a numerical experiment.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 function y = Exemple (x)
   y(:,1) = x(:,1) .* x(:,2);
 endfunction
+\end{lstlisting}
+
+The following function computes the exact sensitivity indices 
+for the product function.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
+    // Exact results for the Product function
+    exact.expectation = mu1*mu2;
+    exact.var = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
+    // Sensitivity indices.
+    exact.S1 = ( mu2^2*sigma1^2 ) / exact.var;
+    exact.S2 = ( mu1^2*sigma2^2 ) / exact.var;
+    exact.S12 = ( sigma1^2 * sigma2^2 ) / exact.var;
+    exact.ST1 = exact.S1 + exact.S12;
+    exact.ST2 = exact.S2 + exact.S12;
+endfunction
+\end{lstlisting}
+
+The following script computes the exact sensitivity indices in 
+the particular case where where the first variable has 
+mean 1.5 and standard deviation 0.5 while the second variable 
+has mean 3.5 and standard deviation 2.5.
+\lstset{language=scilabscript}
+\begin{lstlisting}
 // First variable
 // Normal
 mu1 = 1.5;
@@ -595,7 +692,72 @@ sigma1 = 0.5;
 // Normal
 mu2 = 3.5;
 sigma2 = 2.5;
+exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
+\end{lstlisting}
 
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
+ exact  =
+   expectation: 5.25
+   var: 18.6875
+   S1: 0.1638796
+   S2: 0.7525084
+   S12: 0.0836120
+   ST1: 0.2474916
+   ST2: 0.8361204
+\end{lstlisting}
+
+We can see that the sum of the two first order indices $S_1$ and 
+$S_2$ is lower than 1.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->exact.S1+exact.S2
+ ans  =
+    0.9163880  
+\end{lstlisting}
+This is because the interaction between the two variables 
+$X_1$ and $X_2$ and is measured by $S_{1,2}=0.0836120$.
+
+The scatter plots for this function is presented in the figures 
+\ref{fig-product-scatter1} and {fig-product-scatter2}. 
+These scatter plots are based on a Monte-Carlo simulation 
+with 1000 experiments. 
+It is clear that the variability of $Y$ increases with 
+the magnitude of $X_1$ or $X_2$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=12cm]{theory/product_scatter_plot1.png}
+\end{center}
+\caption{Scatter plot for the product function $X_1 \cdot X_2$ - Variable $X_1$.}
+\label{fig-product-scatter1}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=12cm]{theory/product_scatter_plot2.png}
+\end{center}
+\caption{Scatter plot for the product function $X_1 \cdot X_2$ - Variable $X_2$.}
+\label{fig-product-scatter2}
+\end{figure}
+
+The histogram of the output $Y$ is presented in the 
+figure \ref{fig-product-histoY}. 
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=12cm]{theory/product_histoY.pdf}
+\end{center}
+\caption{Histogram of $Y$ for the product function $X_1 \cdot X_2$.}
+\label{fig-product-histoY}
+\end{figure}
+
+In the following script, we perform the sensitivity analysis 
+with the NISP library.
+\lstset{language=scilabscript}
+\begin{lstlisting}
 // 1. Two stochastic (normalized) variables
 vx1 = randvar_new("Normale");
 vx2 = randvar_new("Normale");
@@ -678,6 +840,67 @@ Total sensitivity index
 
 We see that the polynomial chaos performs an exact computation.
 
+We are now considering the fact that $S_i=0$ does not imply that 
+the output $Y$ is independent of $X_i$. 
+We consider the case of the product function to show an example 
+of this.
+
+We consider the case where $\mu_2=0$. 
+If we plug the equality $\mu_2=0$ into the equations \ref{eq-products1s2}, 
+we get $S_1=0$. 
+But the equation $Y=X_1 X_2$ is clear about the fact that $Y$ is not independent 
+of $X_1$ at all!
+The following script allows to compute the sensitivity indices in such 
+a case.
+\lstset{language=scilabscript}
+\begin{lstlisting}Number of experiments : 9
+mu1 = 0.1;
+sigma1 = 0.5;
+mu2 = 0;
+sigma2 = 2.5;
+exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
+\end{lstlisting}
+The previous script produces the following output.
+\lstset{language=scilabscript}
+\begin{lstlisting}Number of experiments : 9
+-->exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
+ exact  =
+   expectation: 0
+   var: 1.625
+   S1: 0
+   S2: 0.0384615
+   S12: 0.9615385
+   ST1: 0.9615385
+   ST2: 1
+\end{lstlisting}
+We see that $S_1=0$ and $S_2$ is small. 
+There again, the effect on the output $Y$ is caused by the interaction 
+between $X_1$ and $X_2$, which is measured by $S_{1,2}=0.9615385$. 
+In other words, 96\% of the variance of the output $Y$ is caused 
+by the interaction of $X_1$ and $X_2$. 
+
+The figure \ref{fig-product-scatterzeros1} presents the scatter plot 
+of the output variable $Y$. 
+The fact that $X_2$ has a zero mean implies that, whatever 
+the value of $X_1$, the expectation value of $Y$ is zero, i.e. 
+$E(Y|X_1=\hat{x_1})=0$, for any $\hat{x_1}$. 
+As a result, the variance $V(E(Y|X_1))=0$. 
+This can be seen in the figure \ref{fig-product-scatterzeros1}. 
+The conditionnal expectation $E(Y|X_1)$ is the mean of $Y$ given 
+a value of $X_1$ and so can be computed by averaging the 
+values of $Y$ on a vertical line $X_1=\hat{x_1}$. 
+Since the values of $Y$ are symetrically dispersed under and over 
+the line $Y=0$, the expectation $E(Y|X_1)$ is zero. 
+Hence the variance of the averaged values of $Y$ is also zero.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=12cm]{theory/product_scatter_zeroS1.png}
+\end{center}
+\caption{Scatter plot for the product function $X_1 \cdot X_2$ when $S_1=0$ - Variable $X_1$.}
+\label{fig-product-scatterzeros1}
+\end{figure}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Sobol decomposition}
@@ -718,24 +941,30 @@ Consider the case $p=3$, i.e. consider the function
 Y = f(x_1,x_2,x_3),
 \end{eqnarray}
 where $x_1,x_2,x_3\in[0,1]$.
-The Sobol decomposition theorem states that there exists functions $f_1,f_2,f_3,f_{12},f_{13},f_{23}$ and 
-$f_{123}$ such that 
+The Sobol decomposition theorem states that there exists functions 
+$f_1,f_2,f_3,f_{12},f_{13},f_{23}$ and $f_{123}$ such that 
 \begin{eqnarray}
 f(x_1,x_2,x_3) 
 &=& f_1(x_1) + f_2(x_2) + f_3(x_3) + f_{12}(x_1,x_2)+ \\
 &&f_{13}(x_1,x_3) + f_{23}(x_2,x_3) + f_{123}(x_1,x_2,x_3),
 \end{eqnarray}
-such that 
+such that the integrals of $f_1$, $f_2$ and $f_3$ satisfy
 \begin{eqnarray}
 &&\int_0^1 f_1(x_1) dx_1 = 0, \qquad 
 \int_0^1 f_2(x_2) dx_2 = 0, \qquad 
-\int_0^1 f_3(x_3) dx_3 = 0, \\
+\int_0^1 f_3(x_3) dx_3 = 0,
+\end{eqnarray}
+such that the integrals of $f_{12}$, $f_{13}$ and $f_{23}$ satisfy
+\begin{eqnarray}
 &&\int_0^1 f_{12}(x_1,x_2) dx_1 = 0, \qquad 
 \int_0^1 f_{12}(x_1,x_2) dx_2 = 0, \\
 &&\int_0^1 f_{13}(x_1,x_3) dx_1 = 0, \qquad 
 \int_0^1 f_{13}(x_1,x_3) dx_3 = 0, \\
 &&\int_0^1 f_{23}(x_2,x_3) dx_2 = 0, \qquad 
-\int_0^1 f_{23}(x_2,x_3) dx_3 = 0, \\
+\int_0^1 f_{23}(x_2,x_3) dx_3 = 0, 
+\end{eqnarray}
+and such that the integrals of $f_{123}$ satisfy 
+\begin{eqnarray}
 &&\int_0^1 f_{123}(x_1,x_2,x_3) dx_1 = 0, \qquad 
 \int_0^1 f_{123}(x_1,x_2,x_3) dx_2 = 0,  \\
 &&\int_0^1 f_{123}(x_1,x_2,x_3) dx_3 = 0.
@@ -1992,7 +2221,7 @@ will be preferentially associated with high values of $y_k^{C_i}$.
 \item If $X_i$ is the only influential factor (all the others being 
 dummies), then the two values of $f$ will be identical.
 \item If $X_i$ is a totally non-influential factor, then high and 
-low values of $y_k^$ will be randomly associated with high and low 
+low values of $y_k^A$ will be randomly associated with high and low 
 values of $y_k^{C_i}$.
 \end{itemize}
 Therefore, the estimate $\tilde{U}_i$ of the sensitivity of $X_i$ 
@@ -2001,9 +2230,9 @@ one.
 
 TODO : the accuracy issue of the variance
 
-TODO : why using the covariance instead of the difference formula for u_i
+TODO : why using the covariance instead of the difference formula for $u_i$
 
-TODO : the comment of Saltelli of another formula for u_i in the case of a non-influential factor
+TODO : the comment of Saltelli of another formula for $u_i$ in the case of a non-influential factor
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{The Ishigami function by the Sobol method}

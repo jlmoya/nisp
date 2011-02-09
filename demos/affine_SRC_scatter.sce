@@ -44,6 +44,12 @@ for k=1:4
   xistr="X"+string(k);
   xtitle("Scatter plot for "+xistr,xistr,"Y");
 end
+
+// Histogram of Y
+scf();
+histplot(50,y);
+xtitle("Histogram of Y","Y","P(Y)");
+
 // Compute the sample linear correlation coefficients
 rho1 = nisp_corrcoef ( sampling(:,1) , y );
 SRC1 = rho1^2;

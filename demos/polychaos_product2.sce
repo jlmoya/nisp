@@ -29,6 +29,19 @@ function y = Exemple (x)
   // y: a np-by-1 matrix of doubles
   y(:,1) = x(:,1) .* x(:,2);
 endfunction
+
+function exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
+    // Exact results for the Product function
+    exact.expectation = mu1*mu2;
+    exact.var = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
+    // Sensitivity indices.
+    exact.S1 = ( mu2^2*sigma1^2 ) / exact.var;
+    exact.S2 = ( mu1^2*sigma2^2 ) / exact.var;
+    exact.S12 = ( sigma1^2 * sigma2^2 ) / exact.var;
+    exact.ST1 = exact.S1 + exact.S12;
+    exact.ST2 = exact.S2 + exact.S12;
+endfunction
+
 // First variable
 // Normal
 mu1 = 1.5;
@@ -39,13 +52,7 @@ mu2 = 3.5;
 sigma2 = 2.5;
 
 // Exact results
-exact.expectation = mu1*mu2;
-exact.var = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
-exact.S1 = ( mu2^2*sigma1^2 ) / exact.var;
-exact.S2 = ( mu1^2*sigma2^2 ) / exact.var;
-exact.S12 = ( sigma1^2*sigma2^2 ) / exact.var;
-exact.ST1 = exact.S1 + exact.S12;
-exact.ST2 = exact.S2 + exact.S12;
+exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 );
 
 // 1. Two stochastic (normalized) variables
 vx1 = randvar_new("Normale");

@@ -17,6 +17,20 @@ function y = Exemple (x)
   y(:,1) = x(:,1) .* x(:,2)
 endfunction
 
+
+// 
+function exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
+    // Exact results for the Product function
+    exact.expectation = mu1*mu2;
+    exact.var = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
+    // Sensitivity indices.
+    exact.S1 = ( mu2^2*sigma1^2 ) / exact.var;
+    exact.S2 = ( mu1^2*sigma2^2 ) / exact.var;
+    exact.S12 = ( sigma1^2 * sigma2^2 ) / exact.var;
+    exact.ST1 = exact.S1 + exact.S12;
+    exact.ST2 = exact.S2 + exact.S12;
+endfunction
+
 // First variable
 // Normal
 mu1 = 1.5;
@@ -25,6 +39,7 @@ sigma1 = 0.5;
 // Normal
 mu2 = 3.5;
 sigma2 = 2.5;
+exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 );
 
 // 
 // We apply the definition of the first order sensitivity 
@@ -50,11 +65,9 @@ x = [x1 x2];
 // Perform the experiments
 y = Exemple (x);
 Ey= mean(y);
-Ey_expectation= mu1*mu2;
 Vy= variance(y);
-Vy_expectation = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
-mprintf("Expectation y = %.5f (expectation = %.5f)\n", Ey, Ey_expectation);
-mprintf("Variance y = %.5f (expectation = %.5f)\n", Vy, Vy_expectation);
+mprintf("Expectation y = %.5f (expectation = %.5f)\n", Ey, exact.expectation);
+mprintf("Variance y = %.5f (expectation = %.5f)\n", Vy, exact.var);
 //
 // 2. Compute E(y|x1) for several values of x1.
 // Define a sampling for x1.
@@ -76,9 +89,8 @@ end
 //
 // Compute S1
 S1 = variance(Ey_all)/Vy;
-S1_expectation = ( mu2^2*sigma1^2 ) / Vy_expectation;
-mprintf("First order sensitivity / x1 = %.5f (expectation = %.5f)\n", S1, S1_expectation);
-re = abs(S1- S1_expectation)/S1_expectation;
+mprintf("S1 = %.5f (expectation = %.5f)\n", S1, exact.S1);
+re = abs(S1- exact.S1)/exact.S1;
 mprintf("  Relative Error = %f\n", re);
 //
 // 3. Compute E(y|x2) for several values of x2.
@@ -101,10 +113,13 @@ end
 //
 // Compute S1
 S2 = variance(Ey_all)/Vy;
-S2_expectation = ( mu1^2*sigma2^2 ) / Vy_expectation;
-mprintf("First order sensitivity / x2 = %.5f (expectation = %.5f)\n", S2, S2_expectation);
-re = abs(S2- S2_expectation)/S2_expectation;
+mprintf("S2 = %.5f (expectation = %.5f)\n", S2, exact.S2);
+re = abs(S2- exact.S2)/exact.S2;
 mprintf("  Relative Error = %f\n", re);
+
+S12 = 1 - S1 - S2;
+mprintf("S12 = %.5f (expectation = %.5f)\n", S12, exact.S12);
+
 
 t = toc();
 mprintf("Time = %f (s)\n", t);
