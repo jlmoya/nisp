@@ -28,6 +28,8 @@ NISP (not released yet)
     * Updated manual: partial fill for Sobol method of SA.
     * Updated manual: filled particular case for product.
     * Added 3 test functions and their exact SI: Sum, Product, Ishigami.
+    * Updated the tests, the demos according to the new functions.
+    * Improved robustness of the test functions.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)
