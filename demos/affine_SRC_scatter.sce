@@ -10,13 +10,14 @@
 // Compute the Standardized Regression Coefficients.
 //
 
-function y = Exemple (x)
-  // Returns the output y of an affine function.
-  // Parameters
-  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
-  // y: a np-by-1 matrix of doubles
-  y(:) = x(:,1) + x(:,2) + x(:,3) + x(:,4)
-endfunction
+// Coefficients of the affine model:
+// Y = X1 + X2 + X3 + X4
+a = [1 1 1 1 0];
+// 4 random normal variables with means 0 and standard 
+// deviations 1, 2, 3 and 4.
+mu=[0 0 0 0];
+sigma=[1 2 3 4];
+exact = nisp_sumsa ( a , mu , sigma )
 
 // Initialisation de la graine aleatoire
 nisp_initseed ( 0 );
@@ -36,7 +37,7 @@ nbshots = 5000;
 setrandvar_buildsample(srvu, "Lhs",nbshots);
 sampling = setrandvar_getsample(srvu);
 // Perform the experiments.
-y=Exemple(sampling);
+y=nisp_sum(sampling,a);
 // Scatter plots : y depending on X_i
 for k=1:4
   scf();
@@ -53,23 +54,19 @@ xtitle("Histogram of Y","Y","P(Y)");
 // Compute the sample linear correlation coefficients
 rho1 = nisp_corrcoef ( sampling(:,1) , y );
 SRC1 = rho1^2;
-SRC1expected = 1/30;
-mprintf("SRC_1=%.5f (expected=%.5f)\n",SRC1,SRC1expected);
+mprintf("SRC_1=%.5f (expected=%.5f)\n",SRC1,exact.S1);
 //
 rho2 = nisp_corrcoef ( sampling(:,2) , y );
 SRC2 = rho2^2;
-SRC2expected = 4/30;
-mprintf("SRC_2=%.5f (expected=%.5f)\n",SRC2,SRC2expected);
+mprintf("SRC_2=%.5f (expected=%.5f)\n",SRC2,exact.S2);
 //
 rho3 = nisp_corrcoef ( sampling(:,3) , y );
 SRC3 = rho3^2;
-SRC3expected = 9/30;
-mprintf("SRC_3=%.5f (expected=%.5f)\n",SRC3,SRC3expected);
+mprintf("SRC_3=%.5f (expected=%.5f)\n",SRC3,exact.S3);
 //
 rho4 = nisp_corrcoef ( sampling(:,4) , y );
 SRC4 = rho4^2;
-SRC4expected = 16/30;
-mprintf("SRC_4=%.5f (expected=%.5f)\n",SRC4,SRC4expected);
+mprintf("SRC_4=%.5f (expected=%.5f)\n",SRC4,exact.S4);
 //
 SUM = SRC1 + SRC2 + SRC3 + SRC4;
 SUMexpected = 1;

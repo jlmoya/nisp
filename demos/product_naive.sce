@@ -13,24 +13,6 @@
 
 tic();
 
-function y = Exemple (x)
-  y(:,1) = x(:,1) .* x(:,2)
-endfunction
-
-
-// 
-function exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
-    // Exact results for the Product function
-    exact.expectation = mu1*mu2;
-    exact.var = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
-    // Sensitivity indices.
-    exact.S1 = ( mu2^2*sigma1^2 ) / exact.var;
-    exact.S2 = ( mu1^2*sigma2^2 ) / exact.var;
-    exact.S12 = ( sigma1^2 * sigma2^2 ) / exact.var;
-    exact.ST1 = exact.S1 + exact.S12;
-    exact.ST2 = exact.S2 + exact.S12;
-endfunction
-
 // First variable
 // Normal
 mu1 = 1.5;
@@ -39,7 +21,7 @@ sigma1 = 0.5;
 // Normal
 mu2 = 3.5;
 sigma2 = 2.5;
-exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 );
+exact = nisp_productsa ( [mu1,mu2]' , [sigma1,sigma2]' );
 
 // 
 // We apply the definition of the first order sensitivity 
@@ -63,7 +45,7 @@ x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
 // Merge the two samplings
 x = [x1 x2];
 // Perform the experiments
-y = Exemple (x);
+y = nisp_product (x);
 Ey= mean(y);
 Vy= variance(y);
 mprintf("Expectation y = %.5f (expectation = %.5f)\n", Ey, exact.expectation);
@@ -82,7 +64,7 @@ for i = 1 : np
   // with the sampling for x2.
   x = [x1(i)*ones(np,1) x2];
   // Perform the experiments
-  y = Exemple (x);
+  y = nisp_product (x);
   // Store E(y|x1) in Ey_all(i)
   Ey_all(i) = mean(y);
 end
@@ -106,7 +88,7 @@ for i = 1 : np
   // with the sampling for x1.
   x = [x1 x2(i)*ones(np,1)];
   // Perform the experiments
-  y = Exemple (x);
+  y = nisp_product (x);
   // Store E(y|x2) in Ey_all(i)
   Ey_all(i) = mean(y);
 end

@@ -13,18 +13,10 @@
 // Shows how to use the chaos polynomial meta-model approximating the Ishigami function.
 //
 
-function y = ishigami (x)
-  // Returns the output y of the product x1 * x2.
-  // Parameters
-  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
-  // y: a np-by-1 matrix of doubles
-  a=7.
-  b=0.1
-  s1=sin(x(:,1))
-  s2=sin(x(:,2))
-  x34 = x(:,3).^4
-  y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
-endfunction
+// 3 random variable uniform in [-pi,pi]
+a=7.;
+b=0.1;
+exact = nisp_ishigamisa ( a , b );
 
 // 1. Create a group of stochastic variables
 nx = 3;
@@ -60,7 +52,7 @@ polychaos_setdegree(pc,degre);
 np = setrandvar_getsize(srvu);
 polychaos_setsizetarget(pc,np);
 inputdata = setrandvar_getsample(srvu);
-outputdata = ishigami(inputdata);
+outputdata = nisp_ishigami(inputdata,a,b);
 polychaos_settarget(pc,outputdata);
 
 // 6. Compute the coefficients by integration
@@ -73,21 +65,15 @@ x = [0.15 0.30 0.45];
 // Input of ishigami : in [-pi,pi]
 // We could directly set u = (x - 0.5) * 2. * %pi; 
 // but the following is more general:
-u(1) = randvar_getvalue ( rvu1 , rvx1 , x(1) )
-u(2) = randvar_getvalue ( rvu2 , rvx2 , x(2) )
-u(3) = randvar_getvalue ( rvu3 , rvx3 , x(3) )
+u(1,1) = randvar_getvalue ( rvu1 , rvx1 , x(1) );
+u(1,2) = randvar_getvalue ( rvu2 , rvx2 , x(2) );
+u(1,3) = randvar_getvalue ( rvu3 , rvx3 , x(3) );
 
 // A first method
-polychaos_computeoutput ( pc , x );
-yp = polychaos_getoutput ( pc ) ;
-ys = ishigami(u);
+yp = polychaos_compute ( pc , x );
+ys = nisp_ishigami(u,a,b);
 mprintf("polynome = %e, ishigami = %e\n",yp,ys);
 
-// A second method
-polychaos_setinput ( pc , x );
-polychaos_computeoutput ( pc );
-yp = polychaos_getoutput ( pc ) ;
-mprintf("polynome = %e, ishigami = %e\n",yp,ys);
 
 /////////////////////////////////////////////////////////////////
 

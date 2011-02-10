@@ -13,14 +13,6 @@
 
 tic();
 
-function y = Exemple (x)
-  // Returns the output y of the product x1 * x2.
-  // Parameters
-  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
-  // y: a np-by-1 matrix of doubles
-  y(:,1) = x(:,1) .* x(:,2)
-endfunction
-
 // First variable
 // Normal
 mu1 = 1.5;

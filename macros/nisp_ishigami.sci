@@ -10,7 +10,7 @@ function y = nisp_ishigami ( x , a , b )
   // Returns the Ishigami function.
   //
   // Calling Sequence
-  //   y = nisp_ishigami (x)
+  //   y = nisp_ishigami ( x , a , b )
   //
   // Parameters
   // a: a 1-by-1 matrix of doubles, the first parameter.
@@ -46,6 +46,26 @@ function y = nisp_ishigami ( x , a , b )
   // "Sensitivity analysis in practice", Saltelli, Tarantolla, Compolongo, Ratto, Wiley, 2004
   // "An importance quantification technique in uncertainty analysis for computer models", Ishigami, Homma, 1990, Proceedings of the ISUMA'90. First international symposium on uncertainty modelling and Analysis, University of Maryland, USA, pp. 398-403.
 
+    [lhs, rhs] = argn();
+    apifun_checkrhs ( "nisp_ishigami" , rhs , 3 : 3 )
+    apifun_checklhs ( "nisp_ishigami" , lhs , 0:1 )
+    //
+    //
+    // Check input arguments
+    //
+    // Check type
+    apifun_checktype ( "nisp_ishigami" , x ,   "x" ,  1 , "constant" )
+    apifun_checktype ( "nisp_ishigami" , a ,   "a" ,  2 , "constant" )
+    apifun_checktype ( "nisp_ishigami" , b ,   "b" ,  3 , "constant" )
+    //
+    // Check size
+    apifun_checkdims ( "nisp_ishigami" , x ,    "x" ,    1 , [size(x,"r") 3] )
+    apifun_checkscalar ( "nisp_ishigami" , a ,  "a" ,   2 )
+    apifun_checkscalar ( "nisp_ishigami" , b ,  "b" ,   3 )
+    //
+    // Check content
+    apifun_checkrange ( "nisp_ishigami" , x ,  "x" ,  1 , -%pi , %pi )
+    //
   s1=sin(x(:,1))
   s2=sin(x(:,2))
   x34 = x(:,3).^4

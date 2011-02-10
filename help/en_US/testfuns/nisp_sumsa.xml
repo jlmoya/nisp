@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   exact = nisp_sum ( x , mu , sigma )
+   exact = nisp_sumsa ( a , mu , sigma )
    
    </synopsis>
 </refsynopsisdiv>

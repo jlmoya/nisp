@@ -9,10 +9,10 @@
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
-mu=[0 0 0 0];
-sigma=[1 2 3 4];
-a = [1 1 1 1 0];
-exact = nisp_sumsa ( x , a , mu , sigma );
+mu=[0 0 0 0]';
+sigma=[1 2 3 4]';
+a = [1 1 1 1 0]';
+exact = nisp_sumsa ( a , mu , sigma );
 expected.expectation = 0;
 expected.var = 30;
 expected.S1 = 1/30;

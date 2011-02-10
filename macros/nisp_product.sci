@@ -56,6 +56,23 @@ function y = nisp_product ( x )
   // "Sensitivity analysis in practice", Saltelli, Tarantolla, Compolongo, Ratto, Wiley, 2004
   // "An importance quantification technique in uncertainty analysis for computer models", Ishigami, Homma, 1990, Proceedings of the ISUMA'90. First international symposium on uncertainty modelling and Analysis, University of Maryland, USA, pp. 398-403.
 
+    [lhs, rhs] = argn();
+    apifun_checkrhs ( "nisp_product" , rhs , 1 : 1 )
+    apifun_checklhs ( "nisp_product" , lhs , 0:1 )
+    //
+    //
+    // Check input arguments
+    //
+    // Check type
+    apifun_checktype ( "nisp_product" , x ,   "x" ,  1 , "constant" )
+    //
+    // Check size
+    apifun_checkdims ( "nisp_product" , x ,    "x" ,    1 , [size(x,"r") 2] )
+    //
+    // Check content
+    // Nothing to check
+    //
+
   y(:,1) = x(:,1) .* x(:,2)
 endfunction
 

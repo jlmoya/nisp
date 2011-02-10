@@ -11,28 +11,12 @@
 // by integration.
 //
 
-function y = ishigami (x)
-  // Returns the output y of the product x1 * x2.
-  // Parameters
-  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
-  // y: a np-by-1 matrix of doubles
-  a=7.
-  b=0.1
-  s1=sin(x(:,1))
-  s2=sin(x(:,2))
-  x34 = x(:,3).^4
-  y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
-endfunction
+
 
 // 3 random variable uniform in [-pi,pi]
 a=7.;
 b=0.1;
-// Expectation
-exact.expectation = a/2;
-// Variance
-exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
-// First order sensitivity indices.
-exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var
+exact = nisp_ishigamisa ( a , b );
 
 // 1. Create a group of stochastic variables
 nx = 3;
@@ -61,7 +45,7 @@ np = setrandvar_getsize(srvu);
 mprintf("Number of experiments = %d\n",np);
 polychaos_setsizetarget(pc,np);
 inputdata = setrandvar_getsample(srvu);
-outputdata = ishigami(inputdata);
+outputdata = nisp_ishigami(inputdata,a,b);
 polychaos_settarget(pc,outputdata);
 
 // 6. Compute the coefficients by integration
@@ -73,12 +57,14 @@ var = polychaos_getvariance(pc);
 
 mprintf("Mean        = %f (expected=%f)\n",average,exact.expectation);
 mprintf("Variance    = %f (expected=%f)\n",var,exact.var);
-mprintf("S1    = %f (expected=%f)\n",polychaos_getindexfirst (pc,1),exact.S1);
-mprintf("S2    = %f\n",polychaos_getindexfirst (pc,2));
-mprintf("S3    = %f\n",polychaos_getindexfirst (pc,3));
-mprintf("ST1    = %f\n",polychaos_getindextotal (pc,1));
-mprintf("ST2    = %f\n",polychaos_getindextotal (pc,2));
-mprintf("ST3    = %f\n",polychaos_getindextotal (pc,3));
+S = polychaos_getindexfirst (pc);
+mprintf("S1    = %f (expected=%f)\n",S(1),exact.S1);
+mprintf("S2    = %f (expected=%f)\n",S(2),exact.S2);
+mprintf("S3    = %f (expected=%f)\n",S(3),exact.S3);
+ST = polychaos_getindextotal (pc);
+mprintf("ST1    = %f (expected=%f)\n",ST(1),exact.ST1);
+mprintf("ST2    = %f (expected=%f)\n",ST(2),exact.ST2);
+mprintf("ST3    = %f (expected=%f)\n",ST(3),exact.ST3);
 
 // Consider the group {X1,X2}
 groupe = [1 3];
@@ -86,7 +72,7 @@ polychaos_setgroupempty ( pc );
 polychaos_setgroupaddvar ( pc , groupe(1) );
 polychaos_setgroupaddvar ( pc , groupe(2) );
 mprintf("Fraction of the variance of a group of variables\n");
-mprintf("    Groupe X1 et X2 =%f\n",polychaos_getgroupind(pc));
+mprintf("    Group {X1,X2} =%f\n",polychaos_getgroupind(pc));
 
 // Compute all sensitivity indices.
 // The line [1 0 1] is associated with the group {X1,X3}.

@@ -32,7 +32,7 @@ function y = nisp_sum ( x , a )
   //
   // Examples
   // x = [1 2 3 4];
-  // a = [5 6 7 8 9];
+  // a = [5 6 7 8 9]';
   // y = nisp_sum (x,a)
   // expected = 79
   //
@@ -42,6 +42,25 @@ function y = nisp_sum ( x , a )
   // Bibliography
   // "Sensitivity analysis in practice", Saltelli, Tarantolla, Compolongo, Ratto, Wiley, 2004
   // "An importance quantification technique in uncertainty analysis for computer models", Ishigami, Homma, 1990, Proceedings of the ISUMA'90. First international symposium on uncertainty modelling and Analysis, University of Maryland, USA, pp. 398-403.
+
+    [lhs, rhs] = argn();
+    apifun_checkrhs ( "nisp_sum" , rhs , 2 : 2 )
+    apifun_checklhs ( "nisp_sum" , lhs , 0:1 )
+    //
+    //
+    // Check input arguments
+    //
+    // Check type
+    apifun_checktype ( "nisp_sum" , x ,   "x" ,  1 , "constant" )
+    apifun_checktype ( "nisp_sum" , a ,   "a" ,  2 , "constant" )
+    //
+    // Check size
+    apifun_checkdims ( "nisp_sum" , x ,    "x" ,    1 , [size(x,"r") 4] )
+    apifun_checkdims ( "nisp_sum" , a ,    "a" ,    2 , [5 1] )
+    //
+    // Check content
+    // Nothing to check
+    //
 
   y(:) = a(1)*x(:,1) + a(2)*x(:,2) + a(3)*x(:,3) + a(4)*x(:,4) + a(5)
 endfunction

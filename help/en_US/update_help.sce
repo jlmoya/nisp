@@ -222,6 +222,7 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename , v
 endfunction
 //
 cwd = get_absolute_file_path("update_help.sce");
+modulename = "nisp";
 //
 // Generate the static functions help
 helpdir = fullfile(cwd,"nisp");
@@ -232,7 +233,6 @@ funmat = [
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = fullfile(cwd,"..","..","demos");
-modulename = "NISP";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 //
 // Generate the static functions help from the pseudo macros
@@ -246,22 +246,25 @@ funmat = [
   ];
 macrosdir = fullfile(cwd,"nisp");
 demosdir = fullfile(cwd,"..","..","demos");
-modulename = "NISP";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 //
 // Generate the support functions help pages
 helpdir = fullfile(cwd,"support");
 funmat = [
-  "nisp_ishigami"
-  "nisp_ishigamisa"
-  "nisp_sum"
-  "nisp_sumsa"
-  "nisp_product"
-  "nisp_productsa"
+  "nisp_buildlhs"
+  "nisp_erfcinv"
+  "nisp_lognormalpdf"
+  "nisp_lognormalcdf"
+  "nisp_lognormalinv"
+  "nisp_exppdf"
+  "nisp_expcdf"
+  "nisp_expinv"
+  "nisp_corrcoef"
+  "nisp_cov"
+  "nisp_sobolsa"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = fullfile(cwd,"..","..","demos");
-modulename = "NISP";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 
   
@@ -278,7 +281,6 @@ funmat = [
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = fullfile(cwd,"..","..","demos");
-modulename = "NISP";
 helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 
   

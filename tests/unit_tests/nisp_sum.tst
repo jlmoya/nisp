@@ -10,7 +10,7 @@
 // <-- ENGLISH IMPOSED -->
 
 x = [1 2 3 4];
-a = [5 6 7 8 9];
+a = [5 6 7 8 9]';
 y = nisp_sum (x,a);
 expected = 79;
 assert_checkequal ( y , expected );

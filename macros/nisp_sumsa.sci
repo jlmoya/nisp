@@ -5,11 +5,11 @@
 
 
 
-function exact = nisp_sumsa ( x , a , mu , sigma )
+function exact = nisp_sumsa ( a , mu , sigma )
   // Returns the sensitivity indices of the Sum function
   //
   // Calling Sequence
-  //   exact = nisp_sum ( x , mu , sigma )
+  //   exact = nisp_sumsa ( a , mu , sigma )
   //
   // Parameters
   // a: a 5-by-1 matrix of doubles
@@ -37,14 +37,14 @@ function exact = nisp_sumsa ( x , a , mu , sigma )
   // mu1,mu2,mu3,mu4 and standard variations sigma1,sigma2,sigma3,sigma4.
   //
   // Examples
-  // mu=[0 0 0 0];
-  // sigma=[1 2^2 3^2 4^2];
-  // a = [1 1 1 1 0]
+  // mu=[0 0 0 0]';
+  // sigma=[1 2 3 4]';
+  // a = [1 1 1 1 0]'
   // exact = nisp_sumsa ( x , a , mu , sigma )
   //
-  // mu=[1 2 3 4];
-  // sigma=[5 6 7 8];
-  // a = [1 2 3 4 5];
+  // mu=[1 2 3 4]';
+  // sigma=[5 6 7 8]';
+  // a = [1 2 3 4 5]';
   // exact = nisp_sumsa ( x , a , mu , sigma )
   //
   // Authors
@@ -53,6 +53,27 @@ function exact = nisp_sumsa ( x , a , mu , sigma )
   // Bibliography
   // "Sensitivity analysis in practice", Saltelli, Tarantolla, Compolongo, Ratto, Wiley, 2004
   // "An importance quantification technique in uncertainty analysis for computer models", Ishigami, Homma, 1990, Proceedings of the ISUMA'90. First international symposium on uncertainty modelling and Analysis, University of Maryland, USA, pp. 398-403.
+
+    [lhs, rhs] = argn();
+    apifun_checkrhs ( "nisp_sumsa" , rhs , 3 : 3 )
+    apifun_checklhs ( "nisp_sumsa" , lhs , 0:1 )
+    //
+    //
+    // Check input arguments
+    //
+    // Check type
+    apifun_checktype ( "nisp_sumsa" , a ,   "a" ,  1 , "constant" )
+    apifun_checktype ( "nisp_sumsa" , mu ,   "mu" ,  2 , "constant" )
+    apifun_checktype ( "nisp_sumsa" , sigma ,   "sigma" ,  3 , "constant" )
+    //
+    // Check size
+    apifun_checkdims ( "nisp_sumsa" , a ,    "a" ,    1 , [5 1] )
+    apifun_checkdims ( "nisp_sumsa" , mu ,    "mu" ,    2 , [4 1] )
+    apifun_checkdims ( "nisp_sumsa" , sigma ,    "sigma" ,    3 , [4 1] )
+    //
+    // Check content
+    apifun_checkgreq  ( "nisp_sumsa" , sigma ,    "sigma" ,    3 , 0 )
+    //
 
     exact.expectation = sum(mu)+a(5);
     exact.var = sum((a(1:4).*sigma).^2);
