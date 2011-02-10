@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from nisp_productsa.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_productsa" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>nisp_productsa</refname><refpurpose>Exact sensitivity analysis for the Product function</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   exact = nisp_productsa ( )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>mu1 :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the mean of X1</para></listitem></varlistentry>
+   <varlistentry><term>sigma1 :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the standard deviation of X1</para></listitem></varlistentry>
+   <varlistentry><term>mu2 :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the mean of X2</para></listitem></varlistentry>
+   <varlistentry><term>sigma2 :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the standard deviation of X2</para></listitem></varlistentry>
+   <varlistentry><term>exact:</term>
+      <listitem><para> a struct with the following fields: expectation, var, S1, S2, S12, ST1, ST2.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This function returns exact sensitivity indices of the Product function.
+We consider two random variables:
+* a normal random variable with mean mu1 and standard deviation sigma1.
+* a normal random variable with mean mu2 and standard deviation sigma2.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+mu1 = 1.5;
+sigma1 = 0.5;
+mu2 = 3.5;
+sigma2 = 2.5;
+exact = nisp_productsa ( mu1 , sigma1 , mu2 , sigma2 )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
+   <member>Copyright (C) 2009 - CEA - Jean-Marc Martinez</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Sensitivity analysis in practice", Saltelli, Tarantolla, Compolongo, Ratto, Wiley, 2004</para>
+   <para>"An importance quantification technique in uncertainty analysis for computer models", Ishigami, Homma, 1990, Proceedings of the ISUMA'90. First international symposium on uncertainty modelling and Analysis, University of Maryland, USA, pp. 398-403.</para>
+</refsection>
+</refentry>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from nisp_ishigami.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_ishigami" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>nisp_ishigami</refname><refpurpose>Returns the Ishigami function.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   y = nisp_ishigami (x)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>a:</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the first parameter.</para></listitem></varlistentry>
+   <varlistentry><term>b:</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the second parameter.</para></listitem></varlistentry>
+   <varlistentry><term>x:</term>
+      <listitem><para> a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.</para></listitem></varlistentry>
+   <varlistentry><term>y:</term>
+      <listitem><para> a np-by-1 matrix of doubles</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This function returns the Ishigami function.
+   </para>
+   <para>
+This function is defined by
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+Y = \sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+where X1, X2 and X3 are three uniform random in [-pi,pi].
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+a=7.;
+b=0.1;
+np = 10;
+x = grand(np,3,"def")*2*%pi - %pi;
+y = nisp_ishigami ( x , a , b )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
+   <member>Copyright (C) 2009 - CEA - Jean-Marc Martinez</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Sensitivity analysis in practice", Saltelli, Tarantolla, Compolongo, Ratto, Wiley, 2004</para>
+   <para>"An importance quantification technique in uncertainty analysis for computer models", Ishigami, Homma, 1990, Proceedings of the ISUMA'90. First international symposium on uncertainty modelling and Analysis, University of Maryland, USA, pp. 398-403.</para>
+</refsection>
+</refentry>

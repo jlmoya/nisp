@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ * 
+ * This help file was generated from nisp_sum.sci using help_from_sci().
+ * 
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_sum" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>nisp_sum</refname><refpurpose>Returns the value of the Product function</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   y = nisp_sum ( x )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>a:</term>
+      <listitem><para> a 5-by-1 matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>x:</term>
+      <listitem><para> a np-by-2 matrix of doubles, where np is the number of experiments.</para></listitem></varlistentry>
+   <varlistentry><term>y:</term>
+      <listitem><para> a np-by-1 matrix of doubles</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+This function returns the value of the Sum function.
+   </para>
+   <para>
+This function is defined by
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+Y = a_1 X_1 + a_2 X_2 + a_3 X_3 + a_4 X_4 + a_5
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+where X1, X2, X3, X4 are normal random variables with means
+mu1,mu2,mu3,mu4 and standard variations sigma1,sigma2,sigma3,sigma4.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+x = [1 2 3 4];
+a = [5 6 7 8 9];
+y = nisp_sum (x,a)
+expected = 79
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
+   </simplelist>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>"Sensitivity analysis in practice", Saltelli, Tarantolla, Compolongo, Ratto, Wiley, 2004</para>
+   <para>"An importance quantification technique in uncertainty analysis for computer models", Ishigami, Homma, 1990, Proceedings of the ISUMA'90. First international symposium on uncertainty modelling and Analysis, University of Maryland, USA, pp. 398-403.</para>
+</refsection>
+</refentry>

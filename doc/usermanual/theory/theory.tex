@@ -791,20 +791,16 @@ polychaos_setdegree(pc,degre);
 polychaos_computeexp(pc,srvx,"Integration");
 // 9. Get the sensitivity indices
 average = polychaos_getmean(pc);
-Ey_expectation= mu1*mu2;
 var = polychaos_getvariance(pc);
-Vy_expectation = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
-mprintf("Mean    = %f (expectation = %f)\n",average,Ey_expectation);
-mprintf("Variance    = %f (expectation = %f)\n",var,Vy_expectation);
+mprintf("Mean    = %f (expectation = %f)\n",average,exact.expectation);
+mprintf("Variance    = %f (expectation = %f)\n",var,exact.var);
 mprintf("First order sensitivity index\n");
 S1 = polychaos_getindexfirst(pc,1);
-S1_expectation = ( mu2^2*sigma1^2 ) / Vy_expectation;
-mprintf("    Variable X1 = %f (expectation = %f)\n",S1,S1_expectation);
+mprintf("    Variable X1 = %f (expectation = %f)\n",S1,exact.S1);
 re = abs(S1- S1_expectation)/S1_expectation;
 mprintf("        Relative Error = %f\n", re);
 S2 = polychaos_getindexfirst(pc,2);
-S2_expectation = ( mu1^2*sigma2^2 ) / Vy_expectation;
-mprintf("    Variable X2 = %f (expectation = %f)\n",S2,S2_expectation);
+mprintf("    Variable X2 = %f (expectation = %f)\n",S2,exact.S2);
 re = abs(S2- S2_expectation)/S2_expectation;
 mprintf("        Relative Error = %f\n", re);
 
