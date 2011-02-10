@@ -134,6 +134,8 @@ TODO list
  * Add the suggested map from the srvu random variable types to the 
    srvx random variable types, i.e. from the 
    uncertain variables to the stochastic basis of the chaos polynomial.
+ * Make a separate module from the sobolsa function. Add a bruteforesa function.
+ * Translate Matlab functions from http://sensitivity-analysis.jrc.ec.europa.eu/software/index.htm
 
 Acknowledgements
 ----------------
