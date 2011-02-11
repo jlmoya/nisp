@@ -20,8 +20,8 @@ function y = ishigami (x)
     x34 = x(:,3).^4
     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
-function x = myrandgen ( m , n , i )
-    x = grand(m,n,"unf",-%pi,%pi)
+function x = myrandgen ( m , i )
+    x = grand(m,1,"unf",-%pi,%pi)
 endfunction
 grand("setsd",0);
 a=7.;
@@ -91,8 +91,8 @@ assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 //
 // With additionnal arguments for randgen.
-function x = myrandgen2 ( m , n , i , xmin , xmax )
-    x = grand(m,n,"unf",xmin,xmax)
+function x = myrandgen2 ( n , i , xmin , xmax )
+    x = grand(n,1,"unf",xmin,xmax)
 endfunction
 grand("setsd",0);
 [ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , list(myrandgen2,-%pi,%pi) );

@@ -5,7 +5,7 @@
 
 
 function varargout = nisp_sobolsa ( varargin )
-    // Returns the first order sensitivity indices.
+    // Compute sensitivity indices by Sobol, Ishigami, Homma.
     //
     // Calling Sequence
     //   s = nisp_sobolsa ( func , nx )
@@ -28,7 +28,10 @@ function varargout = nisp_sobolsa ( varargin )
     //
     // Description
     // The algorithm uses the Sobol method to compute the first order 
-    // sensitivity indices;
+    // sensitivity indices.
+    //
+    // This method assumes that all the input random variables are 
+    // independent.
     //
     // The function should have header y = func ( x ) where x is a m-by-nx matrix of doubles, 
     // where m is the number of experiments to perform, nx is the number of input 
@@ -37,24 +40,36 @@ function varargout = nisp_sobolsa ( varargin )
     // It might happen that the function requires additionnal 
     // arguments to be evaluated.
     // In this case, we can use the following feature.
-    // The function func can also be a list, with header y = f ( m , n , x , a1 , a2 , ... ).
+    // The function func can also be a list, with header y = f ( x , a1 , a2 , ... ).
     // In this case the func variable should hold the list (f,a1,a2,...) and the 
     // input arguments a1, a2, will be automatically be appended at the 
     // end of the calling sequence of rg.
     //
-    // The random number generator must have header x = randgen ( m , n , i ) where 
-    // m is a 1-by-1 matrix of floating point integers, 
-    // n is a 1-by-1 matrix of floating point integers,
-    // i is a 1-by-1 matrix of floating point integers representing the index of the 
-    // input variable,
-    // and x is a m-by-n matrix of doubles. 
+    // The random number generator must have header x = randgen ( m , i ) where 
+    //   <itemizedlist>
+    // <listitem>m is a 1-by-1 matrix of floating point integers, the number of 
+    // experiments to perform</listitem>
+    // <listitem>i is a 1-by-1 matrix of floating point integers representing the index of the 
+    // input variable,</listitem>
+    // <listitem>and x is a m-by-1 matrix of doubles. </listitem>
+    //   </itemizedlist>
     // On output, x must contain random numbers sampled from the distribution 
-    // function associated with the input variable #i, for i=1,2,...,nx.
+    // function associated with the input variable #i, where i is in the set {1,2,...,nx}.
+    //
+    // Since the input random variables are independent, we can generate 
+    // the samples associated with Xi independently from the samples for 
+    // Xj, for i not equal to j.
+    // This is why the callback randgen only needs the index i of the 
+    // input random variable.
+    // If there is some dependency between the inputs (e.g. correlation), 
+    // then the randgen callback would require to generate all the samples 
+    // dependently one from the other.
+    // In this case, the current function cannot be used.
     //
     // It might happen that the random number generator requires additionnal 
     // arguments to be evaluated.
     // In this case, we can use the following feature.
-    // The function randgen can also be a list, with header u = rg ( m , n , i , a1 , a2 , ... ).
+    // The function randgen can also be a list, with header u = rg ( m , i , a1 , a2 , ... ).
     // In this case the randgen variable should hold the list (rg,a1,a2,...) and the 
     // input arguments a1, a2, will be automatically be appended at the 
     // end of the calling sequence of rg.
@@ -72,8 +87,8 @@ function varargout = nisp_sobolsa ( varargin )
     //   x34 = x(:,3).^4
     //   y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
     // endfunction
-    // function x = myrandgen ( m , n , i )
-    //   x = grand(m,n,"unf",-%pi,%pi)
+    // function x = myrandgen ( m , i )
+    //   x = grand(m,1,"unf",-%pi,%pi)
     // endfunction
     // a=7.;
     // b=0.1;
@@ -97,13 +112,13 @@ function varargout = nisp_sobolsa ( varargin )
     // scf();
     // subplot(2,2,1);
     // histplot(10,sall(:,1));
-    // xtitle("Variability of the sensitivity index for X1","X","P(X)");
+    // xtitle("Variability of the sensitivity index for X1","S1","P(S1)");
     // subplot(2,2,2);
     // histplot(10,sall(:,2));
-    // xtitle("Variability of the sensitivity index for X2","X","P(X)");
+    // xtitle("Variability of the sensitivity index for X2","S2","P(S2)");
     // subplot(2,2,3);
     // histplot(10,sall(:,3));
-    // xtitle("Variability of the sensitivity index for X3","X","P(X)");
+    // xtitle("Variability of the sensitivity index for X3","S3","P(S3)");
     //
     // // See the convergence of the sensitivity indices
     // n=10;
@@ -162,10 +177,10 @@ function varargout = nisp_sobolsa ( varargin )
         for i = 1 : nx
             if ( typeof( __sobolfo_randgen__ ) == "list" ) then
                 // List
-                Ai = __sobolfo_randgen__f ( n , 1 , i , __sobolfo_randgen__ (2:$));
+                Ai = __sobolfo_randgen__f ( n , i , __sobolfo_randgen__ (2:$));
             else
                 // Macro or compiled macro
-                Ai = __sobolfo_randgen__ ( n , 1 , i );
+                Ai = __sobolfo_randgen__ ( n , i );
             end
 
             if ( size(Ai)<>[n 1] ) then
@@ -176,8 +191,8 @@ function varargout = nisp_sobolsa ( varargin )
         end
     endfunction
 
-    function x = __nisp_sobol_rgdef__ ( m , n , i )
-        x = grand(m,n,"def")
+    function x = __nisp_sobol_rgdef__ ( m , i )
+        x = grand(m,1,"def")
     endfunction
 
     function y = getfvalue ( x , __sobolfo_func__ )

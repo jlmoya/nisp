@@ -199,6 +199,7 @@ function helpupdate ( funarray , helpdir , macrosdir , demosdir , modulename , v
     gatetxt ($+1) = "demopath = get_absolute_file_path(""" + modulename + ".dem.gateway.sce"");"
     gatetxt ($+1) = "subdemolist = ["
     flist = ls(demosdir)';
+    flist = gsort(flist,"g","i")
     for f = flist
       issce = regexp(f,"/(.*).sce/");
       isgateway = regexp(f,"/(.*).gateway.sce/");
@@ -262,6 +263,7 @@ funmat = [
   "nisp_corrcoef"
   "nisp_cov"
   "nisp_sobolsa"
+  "nisp_bruteforcesa"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = fullfile(cwd,"..","..","demos");

@@ -17,6 +17,7 @@
 // Technometrics, Vol. 21, No. 2 (May, 1979), pp. 239-245
 
 scf();
+mprintf("Plot 5 points in a 2D LHS sampling\n");
 n = 5;
 s =  2;
 sampling = nisp_buildlhs ( s , n );
@@ -29,16 +30,25 @@ end
 for i = 1 : n + 1
   plot( [0 1] , [cut(i) cut(i)] , "-" )
 end
+xtitle("Latin Hypercube Sampling: 5 points","X1","X2");
 
 scf();
+drawlater();
+mprintf("Plot 1000 points in a 2D LHS sampling\n");
 n = 1000;
 s =  2;
 sampling = nisp_buildlhs ( s , n );
 plot ( sampling(:,1) , sampling(:,2) , "bo" );
+xtitle("Latin Hypercube Sampling: 1 000 points","X1","X2");
+drawnow();
 
 scf();
+mprintf("Plot histogram of the projection of\n");
+mprintf("1000 points in 2D of LHS sampling\n");
+subplot(2,1,1);
 histplot ( 50 , sampling(:,1));
-
-scf();
+xtitle("Latin Hypercube Sampling: 1 000 points","X1","P(X1)");
+subplot(2,1,2);
 histplot ( 50 , sampling(:,2));
+xtitle("Latin Hypercube Sampling: 1 000 points","X2","P(X2)");
 

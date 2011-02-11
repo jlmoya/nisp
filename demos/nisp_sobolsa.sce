@@ -17,8 +17,8 @@ s2=sin(x(:,2))
 x34 = x(:,3).^4
 y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
-function x = myrandgen ( m , n , i )
-x = grand(m,n,"unf",-%pi,%pi)
+function x = myrandgen ( m , i )
+x = grand(m,1,"unf",-%pi,%pi)
 endfunction
 a=7.;
 b=0.1;
@@ -43,13 +43,13 @@ end
 scf();
 subplot(2,2,1);
 histplot(10,sall(:,1));
-xtitle("Variability of the sensitivity index for X1","X","P(X)");
+xtitle("Variability of the sensitivity index for X1","S1","P(S1)");
 subplot(2,2,2);
 histplot(10,sall(:,2));
-xtitle("Variability of the sensitivity index for X2","X","P(X)");
+xtitle("Variability of the sensitivity index for X2","S2","P(S2)");
 subplot(2,2,3);
 histplot(10,sall(:,3));
-xtitle("Variability of the sensitivity index for X3","X","P(X)");
+xtitle("Variability of the sensitivity index for X3","S3","P(S3)");
 halt()   // Press return to continue
  
 // See the convergence of the sensitivity indices

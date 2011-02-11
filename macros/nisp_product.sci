@@ -45,7 +45,7 @@ function y = nisp_product ( x )
   // // Merge the two samplings
   // x = [x1 x2];
   // // Perform the experiments
-  // y = nisp_product (x)
+  // y = nisp_product (x);
   // mean(y)
   // expected = mu1*mu2
   //

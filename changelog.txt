@@ -30,6 +30,7 @@ NISP (not released yet)
     * Added 3 test functions and their exact SI: Sum, Product, Ishigami.
     * Updated the tests, the demos according to the new functions.
     * Improved robustness of the test functions.
+    * Created a bruteforce Sensitivity Indices function.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>nisp_sobolsa</refname><refpurpose>Returns the first order sensitivity indices.</refpurpose>
+    <refname>nisp_sobolsa</refname><refpurpose>Compute sensitivity indices by Sobol, Ishigami, Homma.</refpurpose>
   </refnamediv>
 
 
@@ -62,7 +62,11 @@
    <title>Description</title>
    <para>
 The algorithm uses the Sobol method to compute the first order
-sensitivity indices;
+sensitivity indices.
+   </para>
+   <para>
+This method assumes that all the input random variables are
+independent.
    </para>
    <para>
 The function should have header y = func ( x ) where x is a m-by-nx matrix of doubles,
@@ -73,26 +77,39 @@ random variables, and y is a m-by-1 matrix of doubles.
 It might happen that the function requires additionnal
 arguments to be evaluated.
 In this case, we can use the following feature.
-The function func can also be a list, with header y = f ( m , n , x , a1 , a2 , ... ).
+The function func can also be a list, with header y = f ( x , a1 , a2 , ... ).
 In this case the func variable should hold the list (f,a1,a2,...) and the
 input arguments a1, a2, will be automatically be appended at the
 end of the calling sequence of rg.
    </para>
    <para>
-The random number generator must have header x = randgen ( m , n , i ) where
-m is a 1-by-1 matrix of floating point integers,
-n is a 1-by-1 matrix of floating point integers,
-i is a 1-by-1 matrix of floating point integers representing the index of the
-input variable,
-and x is a m-by-n matrix of doubles.
+The random number generator must have header x = randgen ( m , i ) where
+<itemizedlist>
+<listitem>m is a 1-by-1 matrix of floating point integers, the number of
+experiments to perform</listitem>
+<listitem>i is a 1-by-1 matrix of floating point integers representing the index of the
+input variable,</listitem>
+<listitem>and x is a m-by-1 matrix of doubles. </listitem>
+</itemizedlist>
 On output, x must contain random numbers sampled from the distribution
-function associated with the input variable #i, for i=1,2,...,nx.
+function associated with the input variable #i, where i is in the set {1,2,...,nx}.
+   </para>
+   <para>
+Since the input random variables are independent, we can generate
+the samples associated with Xi independently from the samples for
+Xj, for i not equal to j.
+This is why the callback randgen only needs the index i of the
+input random variable.
+If there is some dependency between the inputs (e.g. correlation),
+then the randgen callback would require to generate all the samples
+dependently one from the other.
+In this case, the current function cannot be used.
    </para>
    <para>
 It might happen that the random number generator requires additionnal
 arguments to be evaluated.
 In this case, we can use the following feature.
-The function randgen can also be a list, with header u = rg ( m , n , i , a1 , a2 , ... ).
+The function randgen can also be a list, with header u = rg ( m , i , a1 , a2 , ... ).
 In this case the randgen variable should hold the list (rg,a1,a2,...) and the
 input arguments a1, a2, will be automatically be appended at the
 end of the calling sequence of rg.
@@ -117,8 +134,8 @@ s2=sin(x(:,2))
 x34 = x(:,3).^4
 y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
-function x = myrandgen ( m , n , i )
-x = grand(m,n,"unf",-%pi,%pi)
+function x = myrandgen ( m , i )
+x = grand(m,1,"unf",-%pi,%pi)
 endfunction
 a=7.;
 b=0.1;
@@ -142,13 +159,13 @@ end
 scf();
 subplot(2,2,1);
 histplot(10,sall(:,1));
-xtitle("Variability of the sensitivity index for X1","X","P(X)");
+xtitle("Variability of the sensitivity index for X1","S1","P(S1)");
 subplot(2,2,2);
 histplot(10,sall(:,2));
-xtitle("Variability of the sensitivity index for X2","X","P(X)");
+xtitle("Variability of the sensitivity index for X2","S2","P(S2)");
 subplot(2,2,3);
 histplot(10,sall(:,3));
-xtitle("Variability of the sensitivity index for X3","X","P(X)");
+xtitle("Variability of the sensitivity index for X3","S3","P(S3)");
 
 // See the convergence of the sensitivity indices
 n=10;

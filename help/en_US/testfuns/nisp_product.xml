@@ -80,7 +80,7 @@ x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
 // Merge the two samplings
 x = [x1 x2];
 // Perform the experiments
-y = nisp_product (x)
+y = nisp_product (x);
 mean(y)
 expected = mu1*mu2
 

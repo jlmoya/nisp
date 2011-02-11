@@ -24,7 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   exact = nisp_productsa ( )
+   exact = nisp_productsa ( mu , sigma )
    
    </synopsis>
 </refsynopsisdiv>
@@ -32,14 +32,10 @@
 <refsection>
    <title>Parameters</title>
    <variablelist>
-   <varlistentry><term>mu1 :</term>
-      <listitem><para> a 1-by-1 matrix of doubles, the mean of X1</para></listitem></varlistentry>
-   <varlistentry><term>sigma1 :</term>
-      <listitem><para> a 1-by-1 matrix of doubles, the standard deviation of X1</para></listitem></varlistentry>
-   <varlistentry><term>mu2 :</term>
-      <listitem><para> a 1-by-1 matrix of doubles, the mean of X2</para></listitem></varlistentry>
-   <varlistentry><term>sigma2 :</term>
-      <listitem><para> a 1-by-1 matrix of doubles, the standard deviation of X2</para></listitem></varlistentry>
+   <varlistentry><term>mu :</term>
+      <listitem><para> a 2-by-1 matrix of doubles, the means of X1 and X2</para></listitem></varlistentry>
+   <varlistentry><term>sigma :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the standard deviation of X1 a,d X2</para></listitem></varlistentry>
    <varlistentry><term>exact:</term>
       <listitem><para> a struct with the following fields: expectation, var, S1, S2, S12, ST1, ST2.</para></listitem></varlistentry>
    </variablelist>
@@ -64,7 +60,7 @@ mu1 = 1.5;
 sigma1 = 0.5;
 mu2 = 3.5;
 sigma2 = 2.5;
-exact = nisp_productsa ( mu1 , sigma1 , mu2 , sigma2 )
+exact = nisp_productsa ( [mu1,mu2]' , [sigma1,sigma2]' )
 
    ]]></programlisting>
 </refsection>
