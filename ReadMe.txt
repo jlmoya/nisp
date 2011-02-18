@@ -39,6 +39,7 @@ Dependencies
 
  * This module depends on the apifun module.
  * This module depends on the assert module.
+ * This module depends on the specfun module.
 
 Features
 ========
