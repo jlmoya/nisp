@@ -84,7 +84,7 @@ polychaos_setgroupaddvar ( pc , 1 );
 polychaos_setgroupaddvar ( pc , 2 );
 computed = polychaos_getgroupinter ( pc );
 expected = 0.04687499486871491;
-assert_close ( computed , expected , %eps );
+assert_close ( computed , expected , 10*%eps );
 polychaos_destroy(pc);
 setrandvar_destroy(srv);
 randvar_destroy(rvx1);

@@ -10,7 +10,7 @@
 // <-- ENGLISH IMPOSED -->
 
 y = nisp_product ([1 2]);
-assert_checkequal ( y , 4 );
+assert_checkequal ( y , 2 );
 //
 mu1 = 1.5;
 sigma1 = 0.5;
