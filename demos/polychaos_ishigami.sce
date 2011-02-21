@@ -71,8 +71,10 @@ groupe = [1 3];
 polychaos_setgroupempty ( pc );
 polychaos_setgroupaddvar ( pc , groupe(1) );
 polychaos_setgroupaddvar ( pc , groupe(2) );
-mprintf("Fraction of the variance of a group of variables\n");
-mprintf("    Group {X1,X2} =%f\n",polychaos_getgroupind(pc));
+mprintf("Group {X1,X3}\n");
+ST13=exact.S1+exact.S3+exact.S13;
+mprintf("    ST13 =%f (expected=%f)\n",polychaos_getgroupind(pc),ST13);
+mprintf("    S13  =%f (expected=%f)\n",polychaos_getgroupinter(pc),exact.S13);
 
 // Compute all sensitivity indices.
 // The line [1 0 1] is associated with the group {X1,X3}.
