@@ -31,9 +31,12 @@ NISP (not released yet)
     * Updated the tests, the demos according to the new functions.
     * Improved robustness of the test functions.
     * Created a bruteforce Sensitivity Indices function.
-    * Disabled (pragma) the optimization for the Sobol sequence: fails to compile on some Windows.
+    * Disabled (pragma) the optimization for the Sobol sequence: failed 
+      to compile on some Windows.
     * Split the tests for polychaos.
     * Fixed ticket #237: The unit test dataset for erfcinv was wrong.
+    * Fixed ticket #249: The parameter b of a normal variable in randvar 
+      was unclear.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

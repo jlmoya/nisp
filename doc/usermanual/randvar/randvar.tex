@@ -94,8 +94,14 @@ Name & Parameter \#1 : $a$ & Parameter \#2 : $b$ & Conditions\\
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Parameters of the Log-normal distribution}
 
+A log-normal distribution is a probability distribution of a random variable 
+whose logarithm is normally distributed. 
+If $X$ is a random variable with a normal distribution, then $Y = exp(X)$ has a 
+log-normal distribution.
+
 For the "LogNormale" law, the distribution function is usually defined by the 
-expected value $\mu$ and the standard deviation $\sigma$ of the underlying Normal random variable.
+expected value $\mu$ and the standard deviation $\sigma$ of the underlying Normal 
+random variable.
 But, when we create a LogNormale \scifun{randvar}, the parameters to pass to the 
 constructor are the expected value of the LogNormal random variable $E(X)$ and 
 the standard deviation of the underlying Normale random variable $\sigma$. 
@@ -104,6 +110,8 @@ The expected value and the variance of the Log Normal law are given by
 E(X) &=& \exp\left(\mu + \frac{1}{2} \sigma^2\right)\\
 V(X) &=& \left(\exp(\sigma^2) - 1\right)\exp\left(2\mu + \sigma^2\right).
 \end{eqnarray}
+In the figure \ref{fig-randvar-distributionsdefault}, we have $\mu^\prime=E(X)$. 
+
 It is possible to invert these formulas, in the situation where the 
 given parameters are the expected value and the variance of the Log Normal random variable.
 We can invert completely the previous equations and get

@@ -26,7 +26,7 @@
     </synopsis>
   </refsection>
 
-    <refsection>
+  <refsection>
     <title>Creation/Destruction</title>
 
     <synopsis>
@@ -37,7 +37,7 @@
     </synopsis>
   </refsection>
 
-      <refsection>
+  <refsection>
     <title>Methods</title>
 
     <synopsis>
@@ -75,6 +75,25 @@
       current random variables.
     </para>
 
+    <para>
+      Here are brief informations extracted from NISP User's Manual.
+    </para>
+
+    <itemizedlist>
+      <listitem>
+        <para>
+          If $X$ is a random variable with a normal distribution, then $Y = exp(X)$ has a
+          log-normal distribution.
+        </para>
+      </listitem>
+      <listitem>
+        <para>
+          If $X$ is a random variable with a uniform distribution, then $Y = exp(X)$ has a
+          log-uniform distribution.
+        </para>
+      </listitem>
+    </itemizedlist>
+
   </refsection>
 
   <refsection>
@@ -105,10 +124,10 @@
         </listitem>
       </varlistentry>
 
-      </variablelist>
+    </variablelist>
 
 
-    </refsection>
+  </refsection>
 
   <refsection>
     <title>Creation/Destruction</title>
@@ -184,14 +203,24 @@
                 <para>
                   "Normale" with mean=a and standard deviation=b
                 </para>
+              </listitem>
+              <listitem>
                 <para>
                   "Uniforme" with min=a and max=b
                 </para>
+              </listitem>
+              <listitem>
                 <para>
-                  "LogNormale" with mean=a but with b for the standard deviation of the natural logarithm of the variable.
-                  The natural logarithm of the variable is a normal variable with mean=ln(a)-b*b/2 and with standard
-                  deviation=b
+                  "LogNormale" where a is the mean of the variable rv and b is the standard deviation of
+                  the underlying normal random variable.
+                  The underlying normal random variable has mean <literal>m = ln(a)-b^2/2</literal>
+                  and variance <literal>b^2</literal>.
+                  The log-normal random variable has mean <literal>a</literal>
+                  and variance <literal>(exp(b^2)-1)*exp(2*m+b^2)</literal>,
+                  where <literal>m</literal> is the mean of the underlying normal variable.
                 </para>
+              </listitem>
+              <listitem>
                 <para>
                   "LogUniforme" with min=a and max=b. Natural logarithm of the random variable
                   is an uniform variable between ln(a) and ln(b).
@@ -297,6 +326,7 @@
 
       randvar_destroy(rv);
 
+      scf();
       histplot(50,values)
       xtitle("Histogram of X","X","P(x)")
     </programlisting>
@@ -309,33 +339,79 @@
     </title>
 
     <para>
-      In the following session, we use the <literal>randvar_getlog</literal> function 
+      In the following session, we use the <literal>randvar_getlog</literal> function
       and print a Normal variable in the console.
     </para>
 
-        <programlisting role="example">
-        mu = 1.0;
-        sigma = 0.5;
-        rv = randvar_new("Normale" , mu , sigma);
-        randvar_getlog(rv);
-        randvar_destroy(rv);
-      </programlisting>
+    <programlisting role="example">
+      mu = 1.0;
+      sigma = 0.5;
+      rv = randvar_new("Normale" , mu , sigma);
+      randvar_getlog(rv);
+      randvar_destroy(rv);
+    </programlisting>
 
     <para>
       The previous script produces the following output.
     </para>
 
     <programlisting role="example">
-        ***********************************************
-        Nisp(RandomVariable::GetLog) for RandomVariable
-        Normale : 1 : 0.5
-        ***********************************************
-      </programlisting>
+      ***********************************************
+      Nisp(RandomVariable::GetLog) for RandomVariable
+      Normale : 1 : 0.5
+      ***********************************************
+    </programlisting>
 
-    </refsection>
+  </refsection>
 
   <refsection>
-          
+    <title>
+      Example of Log-Normal variable.
+    </title>
+
+    <para>
+      In the following example, we create a Log-Normal variable.
+      We compute the parameters from the parameters of the underlying
+      Normal variable.
+    </para>
+
+    <programlisting role="example">
+      nisp_initseed ( 0 );
+      // Define a Normal variable.
+      mu = 1.0;
+      sigma = 0.5;
+      // Define the associated Log-Normal variable.
+      a = exp(mu+0.5*sigma^2);
+      b = sigma;
+      rv = randvar_new("LogNormale" , a , b);
+      // Perform Monte-Carlo simulations
+      nbshots = 1000;
+      values = zeros(nbshots);
+      for i=1:nbshots
+      values(i) = randvar_getvalue(rv);
+      end
+      // Check the mean
+      mymean = mean (values)
+      expected = a
+      // Check the variance
+      myvariance = variance (values)
+      expected = (exp(sigma^2)-1)*exp(2*mu+sigma^2)
+      randvar_destroy(rv);
+      // Draw the histogram
+      scf();
+      histplot(50,values);
+      xtitle("Histogram of X","X","P(x)");
+      // Compare with PDF
+      x = linspace(0,10,100);
+      p = nisp_lognormalpdf ( x , mu*ones(1,100) , sigma*ones(1,100) );
+      plot ( x , p , "b-");
+      legend(["Empirical" "Theory"]);
+    </programlisting>
+
+  </refsection>
+
+  <refsection>
+
     <title>Authors</title>
     <para>
       Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
