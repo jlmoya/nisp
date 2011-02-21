@@ -120,6 +120,9 @@ end of the calling sequence of rg.
 TODO : test it on a 4 input variables test case.
    </para>
    <para>
+TODO : compute the total sensitivity indices.
+   </para>
+   <para>
 </para>
 </refsection>
 

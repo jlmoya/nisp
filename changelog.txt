@@ -33,6 +33,7 @@ NISP (not released yet)
     * Created a bruteforce Sensitivity Indices function.
     * Disabled (pragma) the optimization for the Sobol sequence: fails to compile on some Windows.
     * Split the tests for polychaos.
+    * Fixed ticket #237: The unit test dataset for erfcinv was wrong.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

@@ -20,22 +20,22 @@ halt()   // Press return to continue
  
 // This implementation is accurate, even if x is small:
 nisp_erfcinv ( 10^-20 )
-expected = 6.6015806223551425615163916324187
+expected = 6.60158062235514256
 // By contrast, the mathematically correct erfinv(1-x)
 // formula gives poor results:
 x = 10^-20
 erfinv(1-x)
-expected = 6.6015806223551425615163916324187
+expected = 6.60158062235514256
 halt()   // Press return to continue
  
 // erfcinv is ill-conditioned when x is close to 1.
 nisp_erfcinv(1-1.e-15)
-expected = 8.862269254527580136e-16
+expected = 8.855185839123727168e-16
 halt()   // Press return to continue
  
 // erfcinv is ill-conditioned when x is close to 2.
 nisp_erfcinv(2-1.e-12)
-expected = -5.04202974563905937
+expected = -5.04202109411347248
 halt()   // Press return to continue
  
 //========= E N D === O F === D E M O =========//

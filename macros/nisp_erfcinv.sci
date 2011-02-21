@@ -20,6 +20,10 @@ function y = nisp_erfcinv ( x )
   //   This function is ill-conditioned when x is close to 1 or 
   //   when x is close to 2: this might lead to inaccurate results.
   //
+  // The implementation is based on cdfnor, which suffers from 
+  // inaccuracies when x is close to 0.5:
+  // http://bugzilla.scilab.org/show_bug.cgi?id=9030
+  //
   // Examples
   // nisp_erfcinv(1.e-3)
   // expected = 2.326753765513525
@@ -32,20 +36,20 @@ function y = nisp_erfcinv ( x )
   //
   // // This implementation is accurate, even if x is small:
   // nisp_erfcinv ( 10^-20 ) 
-  // expected = 6.6015806223551425615163916324187
+  // expected = 6.60158062235514256
   // // By contrast, the mathematically correct erfinv(1-x)
   // // formula gives poor results:
   // x = 10^-20
   // erfinv(1-x)
-  // expected = 6.6015806223551425615163916324187
+  // expected = 6.60158062235514256
   //
   // // erfcinv is ill-conditioned when x is close to 1.
   // nisp_erfcinv(1-1.e-15)
-  // expected = 8.862269254527580136e-16
+  // expected = 8.855185839123727168e-16
   //
   // // erfcinv is ill-conditioned when x is close to 2.
   // nisp_erfcinv(2-1.e-12)
-  // expected = -5.04202974563905937
+  // expected = -5.04202109411347248
   //
   // Authors
   // Copyright (C) 2008-2011 - INRIA - Michael Baudin
