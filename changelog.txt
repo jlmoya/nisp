@@ -85,9 +85,16 @@ NISP (v2.2 - January 2011)
       are replaced by polychaos_compute.
       (Backward compatibility lost)
     * Forgot to commit nisp_formqua.cpp and nisp_formqua.h
-    * Updated the manual: filled the theory for the first order nonlinear sensitivity indices.
+    * Updated the manual: filled the theory for the first order nonlinear 
+      sensitivity indices.
     * Updated the manual: filled the theory for product example.
     * Forgot to commit sci_polychaos_compute.cpp
+    * Created separate directory for test functions.
+    * Created polychaos/ sub-directory for tests.
+    * Moved polychaos tests into separate directory.
+    * Disabled (pragma) the optimization for the Sobol sequence: failed  
+      to compile on some Windows.
+    * Updated unit tests: using functions from the assert module.
 
 ------------------------------------------------------------------------
 NISP (2.1)

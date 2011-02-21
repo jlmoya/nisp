@@ -71,7 +71,7 @@ mu = 0.0;
 sigma = 1.0;
 computed = mean (values);
 expected = mu;
-assert_checkalmostequal ( computed , expected , 1.e-1 );
+assert_checkalmostequal ( computed , expected , [], 1.e-1 );
 computed = variance (values);
 expected = sigma^2;
 assert_checkalmostequal ( computed , expected , 1.e-1 );

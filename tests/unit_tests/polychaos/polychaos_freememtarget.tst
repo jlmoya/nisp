@@ -8,7 +8,7 @@
 
 // Load several functions require for the test.
 path = nisp_getpath();
-testpath = fullfile(path,"tests","unit_tests");
+testpath = fullfile(path,"tests","unit_tests","polychaos");
 exec(fullfile(testpath,"createMyPolychaos.sci"));
 exec(fullfile(testpath,"cleanupMyPolychaos.sci"));
 

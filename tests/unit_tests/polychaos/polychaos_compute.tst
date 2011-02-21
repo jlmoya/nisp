@@ -9,10 +9,17 @@
 
 // Load several functions require for the test.
 path = nisp_getpath();
-testpath = fullfile(path,"tests","unit_tests");
+testpath = fullfile(path,"tests","unit_tests","polychaos");
 exec(fullfile(testpath,"createMyPolychaos.sci"));
 exec(fullfile(testpath,"cleanupMyPolychaos.sci"));
 
+
+  //
+  // Create a chaos polynomial by Quadrature for the product function.
+  //
+  function y = Exemple (x)
+    y(1) = x(1) * x(2);
+  endfunction
 
 // Test polychaos_compute ( pc , x )
 [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();

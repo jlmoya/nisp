@@ -3,48 +3,12 @@
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
-//
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
-  if expected==0.0 then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if shift < epsilon then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then bugmes();quit;end
-endfunction
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_equal ( computed , expected )
-  if computed==expected then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then bugmes();quit;end
-endfunction
 // Try setrandvar_tokens
 // At start, no randvar should exist.
 srvlist = setrandvar_tokens();
-assert_equal ( srvlist , [] );
+assert_checkequal ( srvlist , [] );
 nbsrv = setrandvar_size();
-assert_equal ( nbsrv , 0 );
+assert_checkequal ( nbsrv , 0 );
 // The simplest possible test.
 srv = setrandvar_new ( );
 setrandvar_destroy(srv);
@@ -57,13 +21,13 @@ setrandvar_destroy(srv);
 srv1 = setrandvar_new();
 srv2 = setrandvar_new();
 nbsrv = setrandvar_size();
-assert_equal ( nbsrv , 2 );
+assert_checkequal ( nbsrv , 2 );
 srvlist = setrandvar_tokens();
-assert_equal ( size(srvlist,2) , 2 );
+assert_checkequal ( size(srvlist,2) , 2 );
 setrandvar_destroy(srv1);
 setrandvar_destroy(srv2);
 nbsrv = setrandvar_size();
-assert_equal ( nbsrv , 0 );
+assert_checkequal ( nbsrv , 0 );
 // Create a set of 5 Uniform random variables
 srv1 = setrandvar_new ( 5 );
 setrandvar_destroy(srv1);
@@ -109,7 +73,7 @@ rv2 = randvar_new("Uniforme",1.0,2.5);
 setrandvar_addrandvar ( srv , rv1 );
 setrandvar_addrandvar ( srv , rv2 );
 d = setrandvar_getdimension ( srv );
-assert_equal ( d , 2 );
+assert_checkequal ( d , 2 );
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
 randvar_destroy(rv2);
@@ -120,7 +84,7 @@ rv2 = randvar_new("Uniforme",1.0,2.5);
 setrandvar_addrandvar ( srv , rv1 );
 setrandvar_addrandvar ( srv , rv2 );
 s = setrandvar_getsize ( srv );
-assert_equal ( s , 0 );
+assert_checkequal ( s , 0 );
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
 randvar_destroy(rv2);
@@ -168,7 +132,7 @@ for k = 1 : np
   for i = 1 : 2
     computed = setrandvar_getsample ( srv , k , i );
     expected = k+i;
-    assert_close ( computed , expected , %eps);
+    assert_checkalmostequal ( computed , expected , %eps);
   end
 end
 setrandvar_destroy(srv);
@@ -191,7 +155,7 @@ for k = 1 : np
   // Get the sample for experiment #k
   computed = setrandvar_getsample ( srv , k );
   expected = k + [1:2];
-  assert_close ( computed , expected , %eps);
+  assert_checkalmostequal ( computed , expected , %eps);
 end
 // Get the sampling matrix
 computed = setrandvar_getsample ( srv );
@@ -209,7 +173,7 @@ expected = [
 12 13
 13 14
 ];
-assert_close ( computed , expected , %eps);
+assert_checkalmostequal ( computed , expected , %eps);
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
 randvar_destroy(rv2);
@@ -224,7 +188,7 @@ setrandvar_setsample ( srv , "foo" , np );
 expected = [123 456];
 setrandvar_setsample ( srv , 6 , expected );
 computed = setrandvar_getsample ( srv , 6 );
-assert_close ( computed , expected , %eps);
+assert_checkalmostequal ( computed , expected , %eps);
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
 randvar_destroy(rv2);
@@ -252,7 +216,7 @@ expected = [
 ];
 setrandvar_setsample ( srv , expected );
 computed = setrandvar_getsample ( srv );
-assert_close ( computed , expected , %eps);
+assert_checkalmostequal ( computed , expected , %eps);
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
 randvar_destroy(rv2);
@@ -286,7 +250,7 @@ randvar_destroy(rv2);
 // Now create a new set, based on the file.
 srv = setrandvar_new ( TMPDIR+"/mydata.txt" );
 computed = setrandvar_getsample ( srv );
-assert_close ( computed , expected , %eps);
+assert_checkalmostequal ( computed , expected , %eps);
 setrandvar_destroy(srv);
 // Test setrandvar_buildsample with ( name , np ) and with MonteCarlo
 nisp_initseed ( 0 );
@@ -302,11 +266,11 @@ sampling = setrandvar_getsample ( srv );
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;
-assert_close ( computed , expected , 1.e-1 );
+assert_checkalmostequal ( computed , expected , 1.e-1 );
 // Check sampling of random variable #2
 computed = mean(sampling(1:np,2));
 expected = 1.75;
-assert_close ( computed , expected , 1.e-1 );
+assert_checkalmostequal ( computed , expected , 1.e-1 );
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
 randvar_destroy(rv2);
@@ -324,11 +288,11 @@ sampling = setrandvar_getsample ( srv );
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;
-assert_close ( computed , expected , 1.e-15 );
+assert_checkalmostequal ( computed , expected , 1.e-15 );
 // Check sampling of random variable #2
 computed = mean(sampling(1:np,2));
 expected = 1.75;
-assert_close ( computed , expected , 1.e-15 );
+assert_checkalmostequal ( computed , expected , 1.e-15 );
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
 randvar_destroy(rv2);
@@ -346,11 +310,11 @@ sampling = setrandvar_getsample ( srv );
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;
-assert_close ( computed , expected , 1.e-3 );
+assert_checkalmostequal ( computed , expected , 1.e-3 );
 // Check sampling of random variable #2
 computed = mean(sampling(1:np,2));
 expected = 1.75;
-assert_close ( computed , expected , 1.e-3 );
+assert_checkalmostequal ( computed , expected , 1.e-3 );
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
 randvar_destroy(rv2);
@@ -388,11 +352,11 @@ sampling = setrandvar_getsample ( srv );
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;
-assert_close ( computed , expected , 1.e-3 );
+assert_checkalmostequal ( computed , expected , 1.e-3 );
 // Check sampling of random variable #2
 computed = mean(sampling(1:np,2));
 expected = 1.75;
-assert_close ( computed , expected , 1.e-3 );
+assert_checkalmostequal ( computed , expected , 1.e-3 );
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
 randvar_destroy(rv2);
@@ -414,11 +378,11 @@ sampling = setrandvar_getsample ( srv2 );
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;
-assert_close ( computed , expected , 1.e-1 );
+assert_checkalmostequal ( computed , expected , 1.e-1 );
 // Check sampling of random variable #2
 computed = mean(sampling(1:np,2));
 expected = 1.75;
-assert_close ( computed , expected , 1.e-1 );
+assert_checkalmostequal ( computed , expected , 1.e-1 );
 setrandvar_destroy(srv2);
 setrandvar_destroy(srv);
 randvar_destroy(rv1);
