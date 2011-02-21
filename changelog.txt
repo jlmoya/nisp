@@ -39,6 +39,8 @@ NISP (not released yet)
       was unclear.
     * Improved robustness and flexibility of lognormal and exponential
       PDF, CDF and Inv.
+    * Fixed ticket #228: The output arguments of many methods of polychaos 
+      were undocumented.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)
