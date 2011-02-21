@@ -37,6 +37,8 @@ NISP (not released yet)
     * Fixed ticket #237: The unit test dataset for erfcinv was wrong.
     * Fixed ticket #249: The parameter b of a normal variable in randvar 
       was unclear.
+    * Improved robustness and flexibility of lognormal and exponential
+      PDF, CDF and Inv.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>nisp_expinv</refname><refpurpose>Computes the Exponential Quantile.</refpurpose>
+    <refname>nisp_expinv</refname><refpurpose>Computes the Exponential quantile.</refpurpose>
   </refnamediv>
 
 
@@ -24,6 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
+   x = nisp_expinv ( p )
    x = nisp_expinv ( p , lambda )
    
    </synopsis>
@@ -45,11 +46,20 @@
    <title>Description</title>
    <para>
 This function computes the Exponential Quantile.
-This function is vectorized but all the input arguments must have the same size.
+   </para>
+   <para>
+Any scalar input argument is expanded to a matrix of doubles of the same size
+as the other input arguments.
+   </para>
+   <para>
+Any optional input argument equal to the empty matrix will be set to its
+default value.
+   </para>
+   <para>
 This function might be inaccurate when p is close to 1.
    </para>
    <para>
-TODO : improve implementation (check arguments, check inf, nan, etc...)
+TODO : improve implementation (check inf, nan, etc...)
    </para>
    <para>
 </para>

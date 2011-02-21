@@ -24,6 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
+   p = nisp_expcdf ( x )
    p = nisp_expcdf ( x , lambda )
    
    </synopsis>
@@ -45,10 +46,17 @@
    <title>Description</title>
    <para>
 This function computes the Exponential CDF.
-This function is vectorized but all the input arguments must have the same size.
    </para>
    <para>
-TODO : improve implementation (check arguments, check inf, nan, etc...)
+Any scalar input argument is expanded to a matrix of doubles of the same size
+as the other input arguments.
+   </para>
+   <para>
+Any optional input argument equal to the empty matrix will be set to its
+default value.
+   </para>
+   <para>
+TODO : improve implementation (check inf, nan, etc...)
    </para>
    <para>
 </para>

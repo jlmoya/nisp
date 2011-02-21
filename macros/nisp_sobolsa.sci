@@ -33,6 +33,9 @@ function varargout = nisp_sobolsa ( varargin )
     // This method assumes that all the input random variables are 
     // independent.
     //
+    // Any optional input argument equal to the empty matrix will be set to its
+    // default value.
+    //
     // The function should have header y = func ( x ) where x is a m-by-nx matrix of doubles, 
     // where m is the number of experiments to perform, nx is the number of input 
     // random variables, and y is a m-by-1 matrix of doubles.

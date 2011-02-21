@@ -29,6 +29,9 @@ function varargout = nisp_bruteforcesa ( varargin )
     // structure of the input random variables, i.e. it can 
     // also work if the input random variables are dependent.
     //
+    // Any optional input argument equal to the empty matrix will be set to its 
+    // default value.
+    //
     // The function should have header y = func ( x ) where x is a m-by-nx matrix of doubles, 
     // where m is the number of experiments to perform, nx is the number of input 
     // random variables, and y is a m-by-1 matrix of doubles.

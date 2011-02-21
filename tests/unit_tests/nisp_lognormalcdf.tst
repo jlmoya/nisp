@@ -7,12 +7,39 @@
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
-// TODO : improve the tests
-
 x = 2;
 mu = 3;
 sigma = 4;
 computed = nisp_lognormalcdf ( x , mu , sigma );
 expected = 2.820666053156566377D-01; // From Scilab itself
+assert_checkalmostequal ( computed , expected , 10*%eps );
+//
+// Check matrix arguments
+x = [2 2 2];
+mu = [3 3 3];
+sigma = [4 4 4];
+computed = nisp_lognormalcdf ( x , mu , sigma );
+expected = 2.820666053156566377D-01*ones(1,3); // From Scilab itself
+assert_checkalmostequal ( computed , expected , 10*%eps );
+//
+// Check default sigma
+x = [2 2 2];
+mu = [3 3 3];
+computed = nisp_lognormalcdf ( x , mu );
+expected = 1.053151325275921389D-02*ones(1,3); // From Scilab itself
+assert_checkalmostequal ( computed , expected , 10*%eps );
+//
+// Check default mu
+x = [2 2 2];
+computed = nisp_lognormalcdf ( x );
+expected = 7.558914042144171397D-01*ones(1,3); // From Scilab itself
+assert_checkalmostequal ( computed , expected , 10*%eps );
+//
+// Check argument expansion
+x = [2 2 2];
+mu = 3;
+sigma = 4;
+computed = nisp_lognormalcdf ( x , mu , sigma );
+expected = 2.820666053156566377D-01*ones(1,3); // From Scilab itself
 assert_checkalmostequal ( computed , expected , 10*%eps );
 

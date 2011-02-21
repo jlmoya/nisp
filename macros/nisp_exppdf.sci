@@ -4,20 +4,26 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 
-function p = nisp_exppdf ( x , lambda )
+function p = nisp_exppdf ( varargin )
   // Computes the Exponential PDF.
   //
   // Calling Sequence
+  //   p = nisp_exppdf ( x )
   //   p = nisp_exppdf ( x , lambda )
   //
   // Parameters
   // x: a matrix of doubles
-  // lambda : a matrix of doubles
+  // lambda : a matrix of doubles (default lambda = 1). Must be positive.
   // p: a matrix of doubles, the probability
   //
   // Description
   //   This function computes the Exponential PDF.
-  // This function is vectorized but all the input arguments must have the same size.
+  //
+  //   Any scalar input argument is expanded to a matrix of doubles of the same size 
+  //   as the other input arguments.
+  //
+  // Any optional input argument equal to the empty matrix will be set to its
+  // default value.
   //
   // The exponential distribution with rate lambda has density
   //
@@ -29,7 +35,7 @@ function p = nisp_exppdf ( x , lambda )
   //
   // for x >= 0.
   // 
-  // TODO : improve implementation (check arguments, check inf, nan, etc...)
+  // TODO : improve implementation (check inf, nan, etc...)
   //
   // Examples
   // // http://en.wikipedia.org/wiki/Exponential_distribution
@@ -50,6 +56,41 @@ function p = nisp_exppdf ( x , lambda )
   // Bibliography
   // Wikipedia, Exponential distribution function, http://en.wikipedia.org/wiki/Exponential_distribution
 
+    function argin = argindefault ( rhs , vararglist , ivar , default )
+        // Returns the value of the input argument #ivar.
+        // If this argument was not provided, or was equal to the 
+        // empty matrix, returns the default value.
+        if ( rhs < ivar ) then
+            argin = default
+        else
+            if ( vararglist(ivar) <> [] ) then
+                argin = vararglist(ivar)
+            else
+                argin = default
+            end
+        end
+    endfunction
+
+    [lhs, rhs] = argn()
+    apifun_checkrhs ( "nisp_exppdf" , rhs , 1:2 )
+    apifun_checklhs ( "nisp_exppdf" , lhs , 0:1 )
+    //
+    x = varargin(1)
+    lambda = argindefault ( rhs , varargin , 2 , 1 )
+    //
+    // Check type
+    apifun_checktype ( "nisp_exppdf" , x , "x" , 1 , "constant" )
+    apifun_checktype ( "nisp_exppdf" , lambda , "lambda" , 2 , "constant" )
+    //
+    // Check size : OK
+    //
+    // Check content
+    tiny = number_properties("tiny")
+    apifun_checkgreq ( "nisp_exppdf" , lambda , "lambda" , 2 , tiny )
+    //
+    // Proceed ...
+    [ x , lambda ] = nisp_expandvar ( x , lambda )
+    //
   p = lambda.*exp(-lambda.*x)
 endfunction
 

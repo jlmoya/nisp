@@ -24,6 +24,7 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
+   p = nisp_exppdf ( x )
    p = nisp_exppdf ( x , lambda )
    
    </synopsis>
@@ -35,7 +36,7 @@
    <varlistentry><term>x:</term>
       <listitem><para> a matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>lambda :</term>
-      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles (default lambda = 1). Must be positive.</para></listitem></varlistentry>
    <varlistentry><term>p:</term>
       <listitem><para> a matrix of doubles, the probability</para></listitem></varlistentry>
    </variablelist>
@@ -45,7 +46,14 @@
    <title>Description</title>
    <para>
 This function computes the Exponential PDF.
-This function is vectorized but all the input arguments must have the same size.
+   </para>
+   <para>
+Any scalar input argument is expanded to a matrix of doubles of the same size
+as the other input arguments.
+   </para>
+   <para>
+Any optional input argument equal to the empty matrix will be set to its
+default value.
    </para>
    <para>
 The exponential distribution with rate lambda has density
@@ -61,7 +69,7 @@ f(x) = \lambda e^{- \lambda x}
 for x &gt;= 0.
    </para>
    <para>
-TODO : improve implementation (check arguments, check inf, nan, etc...)
+TODO : improve implementation (check inf, nan, etc...)
    </para>
    <para>
 </para>

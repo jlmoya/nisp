@@ -3,21 +3,30 @@
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
-function p = nisp_lognormalcdf ( x , mu , sigma )
+function p = nisp_lognormalcdf ( varargin )
   // Computes the Lognormal CDF.
   //
   // Calling Sequence
+  //   p = nisp_lognormalcdf ( x )
+  //   p = nisp_lognormalcdf ( x , mu )
   //   p = nisp_lognormalcdf ( x , mu , sigma )
   //
   // Parameters
   // x: a matrix of doubles
-  // mu: a matrix of doubles, the mean of the underlying normal variable
-  // sigma: a matrix of doubles, the variance of the underlying normal variable
+  // mu: a matrix of doubles, the mean of the underlying normal variable (default mu = 0).
+  // sigma: a matrix of doubles, the variance of the underlying normal variable (default sigma = 1).
   // p: a matrix of doubles, the probability
   //
   // Description
   //   This function computes the Lognormal Cumulated Density Function.
-  // This function is vectorized but all the input arguments must have the same size.
+  //
+  //   Any scalar input argument is expanded to a matrix of doubles of the same size 
+  //   as the other input arguments.
+  //
+  // Any optional input argument equal to the empty matrix will be set to its
+  // default value.
+  //
+  // TODO : improve implementation (check inf, nan, etc...)
   //
   // Examples
   // // See http://en.wikipedia.org/wiki/File:Lognormal_distribution_CDF.png
@@ -44,10 +53,47 @@ function p = nisp_lognormalcdf ( x , mu , sigma )
   // Wikipedia, Lognormal probability distribution function, http://en.wikipedia.org/wiki/File:Lognormal_distribution_PDF.png
   // Wikipedia, Lognormal cumulated distribution function, http://en.wikipedia.org/wiki/File:Lognormal_distribution_CDF.png
 
+    function argin = argindefault ( rhs , vararglist , ivar , default )
+        // Returns the value of the input argument #ivar.
+        // If this argument was not provided, or was equal to the 
+        // empty matrix, returns the default value.
+        if ( rhs < ivar ) then
+            argin = default
+        else
+            if ( vararglist(ivar) <> [] ) then
+                argin = vararglist(ivar)
+            else
+                argin = default
+            end
+        end
+    endfunction
+
+    [lhs, rhs] = argn()
+    apifun_checkrhs ( "nisp_lognormalcdf" , rhs , 1:3 )
+    apifun_checklhs ( "nisp_lognormalcdf" , lhs , 0:1 )
+    //
+    x = varargin(1)
+    mu = argindefault ( rhs , varargin , 2 , 0 )
+    sigma = argindefault ( rhs , varargin , 3 , 1 )
+    //
+    // Check type
+    apifun_checktype ( "nisp_lognormalcdf" , x , "x" , 1 , "constant" )
+    apifun_checktype ( "nisp_lognormalcdf" , mu , "mu" , 2 , "constant" )
+    apifun_checktype ( "nisp_lognormalcdf" , sigma , "sigma" , 3 , "constant" )
+    //
+    // Check size : OK
+    //
+    // Check content
+    tiny = number_properties("tiny")
+    apifun_checkgreq ( "nisp_lognormalcdf" , sigma , "sigma" , 3 , tiny )
+    //
+    // Proceed ...
+    [ x , mu , sigma ] = nisp_expandvar ( x , mu , sigma )
+    //
   ii = find ( x<=0 )
   p(ii) = 0
   ii = find ( x>0 )
-  c = - (log(x(ii)) - mu)/sigma/sqrt(2)
-  p(ii) = 0.5 * erfc ( c )
+  c = - (log(x(ii)) - mu(ii))./sigma(ii)/sqrt(2)
+  p(ii) = 0.5 * erfc ( c(ii) )
 endfunction
 

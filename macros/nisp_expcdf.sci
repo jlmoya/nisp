@@ -4,10 +4,11 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 
-function p = nisp_expcdf ( x , lambda )
+function p = nisp_expcdf ( varargin )
   // Computes the Exponential CDF.
   //
   // Calling Sequence
+  //   p = nisp_expcdf ( x )
   //   p = nisp_expcdf ( x , lambda )
   //
   // Parameters
@@ -17,9 +18,14 @@ function p = nisp_expcdf ( x , lambda )
   //
   // Description
   //   This function computes the Exponential CDF.
-  // This function is vectorized but all the input arguments must have the same size.
+  //
+  //   Any scalar input argument is expanded to a matrix of doubles of the same size 
+  //   as the other input arguments.
+  //
+  // Any optional input argument equal to the empty matrix will be set to its
+  // default value.
   // 
-  // TODO : improve implementation (check arguments, check inf, nan, etc...)
+  // TODO : improve implementation (check inf, nan, etc...)
   //
   // Examples
   // // http://en.wikipedia.org/wiki/Exponential_distribution
@@ -40,6 +46,41 @@ function p = nisp_expcdf ( x , lambda )
   // Bibliography
   // Wikipedia, Exponential distribution function, http://en.wikipedia.org/wiki/Exponential_distribution
 
+    function argin = argindefault ( rhs , vararglist , ivar , default )
+        // Returns the value of the input argument #ivar.
+        // If this argument was not provided, or was equal to the 
+        // empty matrix, returns the default value.
+        if ( rhs < ivar ) then
+            argin = default
+        else
+            if ( vararglist(ivar) <> [] ) then
+                argin = vararglist(ivar)
+            else
+                argin = default
+            end
+        end
+    endfunction
+
+    [lhs, rhs] = argn()
+    apifun_checkrhs ( "nisp_expcdf" , rhs , 1:2 )
+    apifun_checklhs ( "nisp_expcdf" , lhs , 0:1 )
+    //
+    x = varargin(1)
+    lambda = argindefault ( rhs , varargin , 2 , 1 )
+    //
+    // Check type
+    apifun_checktype ( "nisp_expcdf" , x , "x" , 1 , "constant" )
+    apifun_checktype ( "nisp_expcdf" , lambda , "lambda" , 2 , "constant" )
+    //
+    // Check size : OK
+    //
+    // Check content
+    tiny = number_properties("tiny")
+    apifun_checkgreq ( "nisp_expcdf" , lambda , "lambda" , 2 , tiny )
+    //
+    // Proceed ...
+    [ x , lambda ] = nisp_expandvar ( x , lambda )
+    //
   q = exp(-lambda.*x)
   p = 1-q
 endfunction
