@@ -40,8 +40,8 @@ function sampling = nisp_buildlhs ( s , n )
   // // Create a Lhs design with 1000 points in 2 dimensions.
   //   n = 1000;
   //   s =  2;
-  //   scf();
   //   sampling = nisp_buildlhs ( s , n );
+  //   scf();
   //   plot ( sampling(:,1) , sampling(:,2) , "bo" );
   //   scf();
   //   histplot ( 50 , sampling(:,1));
@@ -52,7 +52,6 @@ function sampling = nisp_buildlhs ( s , n )
   // // The first variable is normal, the second is uniform.
   // n = 1000;
   // s =  2;
-  // scf();
   // sampling = nisp_buildlhs ( s , n );
   // // First variable is normal
   // mu = 2;
@@ -61,6 +60,7 @@ function sampling = nisp_buildlhs ( s , n )
   // Q = 1-sampling(:,1);
   // sampling(:,1)=cdfnor("X",mu*ones(n,1),sigma*ones(n,1),P,Q);
   // // Second variable is uniform : do nothing
+  // scf();
   // plot ( sampling(:,1) , sampling(:,2) , "bo" );
   // scf();
   // histplot ( 50 , sampling(:,1));
@@ -73,6 +73,33 @@ function sampling = nisp_buildlhs ( s , n )
   // Bibliography
   // "A User's Guide to LHS: Sandia's Latin Hypercube Sampling Software", Gregory D. Wyss and Kelly H. Jorgensen, 1998
   // "A Comparison of Three Methods for Selecting Values of Input Variables in the Analysis of Output from a Computer Code", M. D. McKay, R. J. Beckman, W. J. Conover, Technometrics, Vol. 21, No. 2 (May, 1979), pp. 239-245
+
+    [lhs, rhs] = argn();
+    apifun_checkrhs ( "nisp_buildlhs" , rhs , 2 : 2 )
+    apifun_checklhs ( "nisp_buildlhs" , lhs , 0:1 )
+    //
+    //
+    // Check input arguments
+    //
+    // Check type
+    apifun_checktype ( "nisp_buildlhs" , s ,   "s" ,  1 , "constant" )
+    apifun_checktype ( "nisp_buildlhs" , n ,   "n" ,  2 , "constant" )
+    //
+    // Check size
+    apifun_checkscalar ( "nisp_buildlhs" , s ,    "s" ,    1 )
+    apifun_checkscalar ( "nisp_buildlhs" , n ,    "n" ,    2 )
+    //
+    // Check content
+    apifun_checkgreq ( "nisp_buildlhs" , s , "s" , 1 , 1 )
+    apifun_checkgreq ( "nisp_buildlhs" , n , "n" , 2 , 1 )
+    // Check content is integer.
+    if ( s-floor(s) <> 0 ) then
+        error(msprintf(gettext("%s: Wrong content for input argument #%d: Integer values expected.\n"),"nisp_buildlhs",1));
+    end
+    if ( n-floor(n) <> 0 ) then
+        error(msprintf(gettext("%s: Wrong content for input argument #%d: Integer values expected.\n"),"nisp_buildlhs",2));
+    end
+    //
 
   cut = linspace ( 0 , 1 , n + 1 )'
   // Fill points uniformly in each interval

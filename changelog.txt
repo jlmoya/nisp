@@ -41,6 +41,9 @@ NISP (not released yet)
       PDF, CDF and Inv.
     * Fixed ticket #228: The output arguments of many methods of polychaos 
       were undocumented.
+    * Created separated unit test directory for support functions.
+    * Created unit tests for nisp_buildlhs, nisp_corrcoef, nisp_cov.
+    * Fixed bug in nisp_corrcoef.
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)

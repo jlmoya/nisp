@@ -26,8 +26,8 @@ halt()   // Press return to continue
 // Create a Lhs design with 1000 points in 2 dimensions.
 n = 1000;
 s =  2;
-scf();
 sampling = nisp_buildlhs ( s , n );
+scf();
 plot ( sampling(:,1) , sampling(:,2) , "bo" );
 scf();
 histplot ( 50 , sampling(:,1));
@@ -39,7 +39,6 @@ halt()   // Press return to continue
 // The first variable is normal, the second is uniform.
 n = 1000;
 s =  2;
-scf();
 sampling = nisp_buildlhs ( s , n );
 // First variable is normal
 mu = 2;
@@ -48,6 +47,7 @@ P = sampling(:,1);
 Q = 1-sampling(:,1);
 sampling(:,1)=cdfnor("X",mu*ones(n,1),sigma*ones(n,1),P,Q);
 // Second variable is uniform : do nothing
+scf();
 plot ( sampling(:,1) , sampling(:,2) , "bo" );
 scf();
 histplot ( 50 , sampling(:,1));
