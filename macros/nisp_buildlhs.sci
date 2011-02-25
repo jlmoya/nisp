@@ -38,15 +38,20 @@ function sampling = nisp_buildlhs ( s , n )
   //   end
   //
   // // Create a Lhs design with 1000 points in 2 dimensions.
-  //   n = 1000;
+  //   n = 100;
   //   s =  2;
   //   sampling = nisp_buildlhs ( s , n );
   //   scf();
   //   plot ( sampling(:,1) , sampling(:,2) , "bo" );
+  //   xtitle("Latin Hypercube Sampling: 100 points","X1","X2");
   //   scf();
-  //   histplot ( 50 , sampling(:,1));
-  //   scf();
-  //   histplot ( 50 , sampling(:,2));
+  //   c = linspace(0,1,n+1);
+  //   subplot(2,1,1);
+  //   histplot ( c , sampling(:,1));
+  //   xtitle("Latin Hypercube Sampling: 100 points","X1","P(X1)");
+  //   subplot(2,1,2);
+  //   histplot ( c , sampling(:,2));
+  //   xtitle("Latin Hypercube Sampling: 100 points","X2","P(X2)");
   //
   // // Create a Lhs design with 1000 points in 2 dimensions.
   // // The first variable is normal, the second is uniform.
@@ -62,10 +67,14 @@ function sampling = nisp_buildlhs ( s , n )
   // // Second variable is uniform : do nothing
   // scf();
   // plot ( sampling(:,1) , sampling(:,2) , "bo" );
+  // xtitle("Latin Hypercube Sampling: 1000 points","X1","X2");
   // scf();
+  // subplot(2,1,1);
   // histplot ( 50 , sampling(:,1));
-  // scf();
+  // xtitle("Latin Hypercube Sampling: 1000 points","X1","P(X1)");
+  // subplot(2,1,2);
   // histplot ( 50 , sampling(:,2));
+  // xtitle("Latin Hypercube Sampling: 1000 points","X2","P(X2)");
   //
   // Authors
   // Copyright (C) 2008-2011 - INRIA - Michael Baudin

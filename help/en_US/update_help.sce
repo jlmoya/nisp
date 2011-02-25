@@ -20,7 +20,7 @@ funmat = [
   "nisp_getpath"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
-demosdir = fullfile(cwd,"..","..","demos");
+demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 //
 // Generate the static functions help from the pseudo macros
@@ -33,7 +33,7 @@ funmat = [
   "nisp_initseed"
   ];
 macrosdir = fullfile(cwd,"nisp");
-demosdir = fullfile(cwd,"..","..","demos");
+demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 //
 // Generate the support functions help pages
@@ -53,7 +53,7 @@ funmat = [
   "nisp_bruteforcesa"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
-demosdir = fullfile(cwd,"..","..","demos");
+demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 
   
@@ -69,7 +69,7 @@ funmat = [
   "nisp_productsa"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
-demosdir = fullfile(cwd,"..","..","demos");
+demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 
   
