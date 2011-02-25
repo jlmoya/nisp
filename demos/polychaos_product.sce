@@ -61,18 +61,14 @@ polychaos_computeexp(pc,srvx,"Integration");
 // 9. Get the sensitivity indices
 average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
-mprintf("Mean    = %f\n",average);
-mprintf("Variance    = %f\n",var);
-mprintf("First order sensitivity index\n");
-S1 = polychaos_getindexfirst(pc,1);
-mprintf("    Variable X1 = %f\n",S1);
-S2 = polychaos_getindexfirst(pc,2);
-mprintf("    Variable X2 = %f\n",S2);
-mprintf("Total sensitivity index\n");
-ST1 = polychaos_getindextotal(pc,1);
-mprintf("    Variable X1 = %f\n",ST1);
-ST2 = polychaos_getindextotal(pc,2);
-mprintf("    Variable X2 = %f\n",ST2);
+mprintf("Mean     = %f\n",average);
+mprintf("Variance = %f\n",var);
+S = polychaos_getindexfirst(pc);
+mprintf("S1 = %f\n",S(1));
+mprintf("S2 = %f\n",S(2));
+ST = polychaos_getindextotal(pc);
+mprintf("ST1 = %f\n",ST(1));
+mprintf("ST2 = %f\n",ST(2));
 // Clean-up
 polychaos_destroy(pc);
 randvar_destroy(vu1);

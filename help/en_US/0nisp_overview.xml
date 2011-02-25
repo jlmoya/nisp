@@ -172,93 +172,118 @@
   </refsection>
 
   <refsection>
-    <title>TODO</title>
+    <title>Example :</title>
 
-    <para><itemizedlist>
-        <listitem>
-          <para>manage other low-discrepancy sequences, such as Halton, Faure,
-          etc...</para>
-        </listitem>
-      </itemizedlist></para>
-  </refsection>
-
-  <refsection>
-    <title>Example : (TODO)</title>
-
-    <para>In the following example, we compute the polynomial chaos expansion
+    <para>
+    The following example is extracted from "Specifications scientifiques et informatiques : Chaos Polynomial", 
+    D-WP1/08/01/A, Martinez, CEA.
+    In the following example, we compute the polynomial chaos expansion
     of a very simple function, taking two input variables and returning one
-    output variable. The output result is computed by the Exemple function as
-    the product of the two inputs. The first variable is associated with a
-    Normal law, while the second is associated with a Uniform law.</para>
+    output variable. 
+    The output result is computed by the Exemple function as
+    the product of the two inputs. 
+    The first variable is associated with a
+    Normal law, while the second is associated with a Uniform law.
+    </para>
+    <para>
+    The first step is to define the function to approximate.
+    </para>
 
     <programlisting role="example">
-      //
-      // "Spécifications scientifiques et informatiques : Chaos Polynomial"
-      // D-WP1/08/01/A
-      // MARTINEZ JM. - CEA
-      //
-      function y = Exemple (x)
-        y(1) = x(1) * x(2);
-      endfunction
-      // 4.1 Représentation des paramètres incertains
-      vu1 = randvar_new("Normale",1.0,0.5);
-      vu2 = randvar_new("Uniforme",1.0,2.5);
-      srvu = setrandvar_new();
-      setrandvar_addrandvar ( srvu,vu1);
-      setrandvar_addrandvar ( srvu,vu2);
-      // Représentation des variables stochastiques
-      vx1 = randvar_new("Normale");
-      vx2 = randvar_new("Uniforme");
-      srvx = setrandvar_new();
-      setrandvar_addrandvar ( srvx,vx1);
-      setrandvar_addrandvar ( srvx,vx2);
-      ny = 1;
-      pc = polychaos_new ( srvx , ny );
-      // 4.3 Plan d'expériences numériques
-      degre = 2;
-      setrandvar_buildsample(srvx,"Quadrature",degre);
-      setrandvar_buildsample( srvu , srvx );
-      // 4.4 Réalisation du plan d'expériences numériques
-      np = setrandvar_getsize(srvx);
-      polychaos_setsizetarget(pc,np);
-      nx = polychaos_getdiminput(pc);
-      ny = polychaos_getdimoutput(pc);
-      for k=1:np
-      inputdata = setrandvar_getsample(srvu,k);
-      outputdata = Exemple(inputdata);
-      polychaos_settarget(pc,k,outputdata);
-      end
-      // 4.5 Calcul des coefficients
-      polychaos_setdegree(pc,degre);
-      polychaos_computeexp(pc,srvx,"Integration");
-      // 4.6 Edition de l'analyse de sensibilité
-      average = polychaos_getmean(pc);
-      var = polychaos_getvariance(pc);
-      mprintf("Mean    = %f\n",average);
-      mprintf("Variance    = %f\n",var);
-      mprintf("Indice de sensibilité du 1er ordre\n");
-      mprintf("    Variable X1 = %f\n",polychaos_getindexfirst(pc,1));
-      mprintf("    Variable X2 = %f\n",polychaos_getindexfirst(pc,2));
-      mprintf("Indice de sensibilite Totale\n");
-      mprintf("    Variable X1 = %f\n",polychaos_getindextotal(pc,1));
-      mprintf("    Variable X2 = %f\n",polychaos_getindextotal(pc,2));
-      // Clean-up
-      polychaos_destroy(pc);
-      randvar_destroy(vu1)
-      randvar_destroy(vu2)
-      randvar_destroy(vx1)
-      randvar_destroy(vx2)
-      setrandvar_destroy(srvu);
-      setrandvar_destroy(srvx);
+function y = Exemple (x)
+  // Returns the output y of the product x1 * x2.
+  // Parameters
+  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
+  // y: a np-by-1 matrix of doubles
+  y(:,1) = x(:,1).* x(:,2)
+endfunction
     </programlisting>
+    <programlisting role="example">
+// 1. Two stochastic (normalized) variables
+vx1 = randvar_new("Normale");
+vx2 = randvar_new("Uniforme");
+// 2. A collection of stoch. variables.
+srvx = setrandvar_new();
+setrandvar_addrandvar ( srvx,vx1);
+setrandvar_addrandvar ( srvx,vx2);
+// 3. Two uncertain parameters
+vu1 = randvar_new("Normale",1.0,0.5);
+vu2 = randvar_new("Uniforme",1.0,2.5);
+// 4. A collection of uncertain parameters
+srvu = setrandvar_new();
+setrandvar_addrandvar ( srvu,vu1);
+setrandvar_addrandvar ( srvu,vu2);
+// 5. Create the Design Of Experiments
+degre = 2;
+setrandvar_buildsample(srvx,"Quadrature",degre);
+setrandvar_buildsample( srvu , srvx );
+// 6. Create the polynomial
+ny = 1;
+pc = polychaos_new ( srvx , ny );
+np = setrandvar_getsize(srvx);
+polychaos_setsizetarget(pc,np);
+// 7. Perform the DOE
+inputdata = setrandvar_getsample(srvu);
+outputdata = Exemple(inputdata);
+polychaos_settarget(pc,outputdata);
+// 8. Compute the coefficients of the polynomial expansion
+polychaos_setdegree(pc,degre);
+polychaos_computeexp(pc,srvx,"Integration");
+// 9. Get the sensitivity indices
+average = polychaos_getmean(pc);
+var = polychaos_getvariance(pc);
+mprintf("Mean     = %f\n",average);
+mprintf("Variance = %f\n",var);
+S = polychaos_getindexfirst(pc);
+mprintf("S1 = %f\n",S(1));
+mprintf("S2 = %f\n",S(2));
+ST = polychaos_getindextotal(pc);
+mprintf("ST1 = %f\n",ST(1));
+mprintf("ST2 = %f\n",ST(2));
+// Clean-up
+polychaos_destroy(pc);
+randvar_destroy(vu1);
+randvar_destroy(vu2);
+randvar_destroy(vx1);
+randvar_destroy(vx2);
+setrandvar_destroy(srvu);
+setrandvar_destroy(srvx);
+    </programlisting>
+
+    <para>
+    There are many other demonstrations in the Demos: please 
+    open the Scilab Demonstrations and search for the NISP section.
+    </para>
+
+
+    <para>
+    The NISP User's Manual is provided in the doc directory in PDF format.
+    In the following session, we get the path of the NISP module 
+    and display the list of documents available within the doc directory.
+    </para>
+
+    <programlisting role="example">
+-->nisp_getpath()
+ ans  =
+ C:\Users\username\AppData\Roaming\Scilab\SCILAB~2.0\atoms\NISP\2.2-2   
+-->ls(fullfile(nisp_getpath(),"doc"))
+ ans  =
+!usermanual                                                !
+!readme.txt                                                !
+!OPUS_PC_Specifications_Fonctionnelles_V2-Martinez.doc     !
+!nisp_toolbox_manual.pdf                                   !
+!license.txt                                               !
+!ChaosPolynomialSpecificationsFonctionnelles-Martinez.pdf  !
+    </programlisting>
+
   </refsection>
 
   <refsection>
     <title>Authors</title>
 
-    <para>Jean-Marc Martinez, 2008-2009 (NISP library)</para>
+    <para>Jean-Marc Martinez, CEA, 2008-2009</para>
 
-    <para>Michael Baudin, 2008-2009 (interface to the NISP library)</para>
+    <para>Michael Baudin, INRIA, 2008-2011</para>
   </refsection>
 
   <refsection>
@@ -270,13 +295,26 @@
     <title>Bibliography</title>
 
     <para>
-    GNU Lesser General Public License,  http://www.gnu.org/copyleft/lesser.html
+    "NISP Toolbox Manual", Michael Baudin (INRIA), Jean-Marc Martinez (CEA), Version 0.2, January 2011
     </para>
 
     <para>
-    "Librairie NISP - Modélisation probabiliste d?incertitudes par développement en chaos polynomial",
-    JM. Martinez, CEA, RAPPORT DM2S, SFME/LGLS/RT/09-007/A
+    "Polynomes de chaos sous Scilab via la librairie NISP", Michael Baudin (INRIA), Jean-Marc Martinez (CEA), 42emes Journees de Statistique, 24 au 28 mai 2010 - Marseille, France.
     </para>
+
+    <para>
+    "The NISP module", http://wiki.scilab.org/NISP_Module, Michael Baudin (INRIA), Jean-Marc Martinez (CEA), 2011
+    </para>
+
+    <para>
+    "Librairie NISP - Modelisation probabiliste d'incertitudes par developpement en chaos polynomial",
+    JM. Martinez, CEA, RAPPORT DM2S, SFME/LGLS/RT/09-007/A.
+    </para>
+
+    <para>
+    GNU Lesser General Public License,  http://www.gnu.org/copyleft/lesser.html
+    </para>
+
   </refsection>
   <refsection>
     <title>See Also</title>

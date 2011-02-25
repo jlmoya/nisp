@@ -30,18 +30,6 @@ function y = Exemple (x)
   y(:,1) = x(:,1) .* x(:,2);
 endfunction
 
-function exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
-    // Exact results for the Product function
-    exact.expectation = mu1*mu2;
-    exact.var = mu2^2*sigma1^2 + mu1^2*sigma2^2 + sigma1^2*sigma2^2;
-    // Sensitivity indices.
-    exact.S1 = ( mu2^2*sigma1^2 ) / exact.var;
-    exact.S2 = ( mu1^2*sigma2^2 ) / exact.var;
-    exact.S12 = ( sigma1^2 * sigma2^2 ) / exact.var;
-    exact.ST1 = exact.S1 + exact.S12;
-    exact.ST2 = exact.S2 + exact.S12;
-endfunction
-
 // First variable
 // Normal
 mu1 = 1.5;
@@ -52,7 +40,7 @@ mu2 = 3.5;
 sigma2 = 2.5;
 
 // Exact results
-exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 );
+exact = nisp_productsa ( [mu1,mu2]' , [sigma1,sigma2]' );
 
 // 1. Two stochastic (normalized) variables
 vx1 = randvar_new("Normale");
@@ -88,14 +76,14 @@ polychaos_computeexp(pc,srvx,"Integration");
 // 9. Get the sensitivity indices
 average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
-mprintf("Mean     = %f (expectation = %f)\n",average,exact.expectation);
-mprintf("Variance = %f (expectation = %f)\n",var,exact.var);
+mprintf("Mean     = %f (exact = %f)\n",average,exact.expectation);
+mprintf("Variance = %f (exact = %f)\n",var,exact.var);
 S = polychaos_getindexfirst(pc);
-mprintf("S1 = %f (expectation = %f)\n",S(1),exact.S1);
-mprintf("S2 = %f (expectation = %f)\n",S(2),exact.S2);
+mprintf("S1 = %f (exact = %f)\n",S(1),exact.S1);
+mprintf("S2 = %f (exact = %f)\n",S(2),exact.S2);
 ST = polychaos_getindextotal(pc);
-mprintf("ST1 = %f (expectation = %f)\n",ST(1),exact.ST1);
-mprintf("ST2 = %f (expectation = %f)\n",ST(2),exact.ST2);
+mprintf("ST1 = %f (exact = %f)\n",ST(1),exact.ST1);
+mprintf("ST2 = %f (exact = %f)\n",ST(2),exact.ST2);
 // Clean-up
 polychaos_destroy(pc);
 randvar_destroy(vu1);
