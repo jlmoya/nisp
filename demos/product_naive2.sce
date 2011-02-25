@@ -35,7 +35,7 @@ exact = nisp_productsa ( [mu1,mu2]' , [sigma1,sigma2]' );
 // Begin with np = 10.
 // Serious computation is with np >= 1000.
 // More than this cannot be done in practice with this method.
-np = 1000;
+np = 100;
 mprintf("Number of experiments : %d\n",np+2*np^2);
 
 //
@@ -111,4 +111,10 @@ mprintf("S12 = %.5f (expectation = %.5f)\n", S12, exact.S12);
 
 t = toc();
 mprintf("Time = %f (s)\n", t);
+//
+// Load this script into the editor
+//
+filename = 'product_naive2.sce';
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );
 

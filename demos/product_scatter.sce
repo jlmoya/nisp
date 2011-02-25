@@ -33,8 +33,9 @@ x = [x1 x2];
 // Perform the experiments
 y = nisp_product (x);
 // Scatter plots : y depending on X_i
+scf();
 for k=1:2
-  scf();
+  subplot(2,1,k);
   plot(x(:,k),y,'rx');
   xistr="X"+string(k);
   xtitle("Scatter plot for "+xistr,xistr,"Y");
@@ -44,33 +45,11 @@ scf();
 histplot(50,y);
 xtitle("Histogram of Y","Y","P(Y)");
 
-//
-// Another case.
-// mu2=0 implies S1=0.
-// But Y is not independent of X1.
-mu1 = 0.1;
-sigma1 = 0.5;
-mu2 = 0;
-sigma2 = 2.5;
-exact = nisp_productsa ( [mu1,mu2]' , [sigma1,sigma2]' )
-//
-np = 1000;
 
-// Define a sampling for x1.
-u = grand(np,1,"def");
-x1 = cdfnor("X",mu1*ones(np,1),sigma1*ones(np,1),u,1-u);
-// Define a sampling for x2.
-u = grand(np,1,"def");
-x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
-// Merge the two samplings
-x = [x1 x2];
-// Perform the experiments
-y = nisp_product (x);
-// Scatter plots : y depending on X_i
-for k=1:2
-  scf();
-  plot(x(:,k),y,'rx');
-  xistr="X"+string(k);
-  xtitle("Scatter plot for "+xistr,xistr,"Y");
-end
+//
+// Load this script into the editor
+//
+filename = 'product_scatter.sce';
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );
 

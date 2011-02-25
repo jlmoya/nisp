@@ -86,4 +86,10 @@ mprintf("  Relative Error = %f\n", re);
 
 t = toc();
 mprintf("Time = %f (s)\n", t);
+//
+// Load this script into the editor
+//
+filename = 'product_hommasaltelli.sce';
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );
 

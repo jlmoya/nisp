@@ -12,11 +12,11 @@
 
 // Coefficients of the affine model:
 // Y = X1 + X2 + X3 + X4
-a = [1 1 1 1 0];
+a = [1 1 1 1 0]';
 // 4 random normal variables with means 0 and standard 
 // deviations 1, 2, 3 and 4.
-mu=[0 0 0 0];
-sigma=[1 2 3 4];
+mu=[0 0 0 0]';
+sigma=[1 2 3 4]';
 exact = nisp_sumsa ( a , mu , sigma )
 
 // Initialisation de la graine aleatoire
@@ -39,8 +39,9 @@ sampling = setrandvar_getsample(srvu);
 // Perform the experiments.
 y=nisp_sum(sampling,a);
 // Scatter plots : y depending on X_i
+scf();
 for k=1:4
-  scf();
+  subplot(2,2,k)
   plot(sampling(:,k),y,'rx');
   xistr="X"+string(k);
   xtitle("Scatter plot for "+xistr,xistr,"Y");
@@ -79,4 +80,10 @@ randvar_destroy(rvu2);
 randvar_destroy(rvu3);
 randvar_destroy(rvu4);
 setrandvar_destroy(srvu);
+//
+// Load this script into the editor
+//
+filename = 'affine_SRC_scatter.sce';
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );
 

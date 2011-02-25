@@ -1,56 +1,26 @@
-// This help file was automatically generated using helpupdate
-// PLEASE DO NOT EDIT
+// Copyright (C) 2011 - INRIA - Michael Baudin
+//
+// This file must be used under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+
 demopath = get_absolute_file_path("nisp.dem.gateway.sce");
 subdemolist = [
-"product_scatter", "product_scatter.sce"; ..
-"product_naive2", "product_naive2.sce"; ..
-"product_naive", "product_naive.sce"; ..
-"product_hommasaltelli", "product_hommasaltelli.sce"; ..
-"polychaos_product2", "polychaos_product2.sce"; ..
-"polychaos_product", "polychaos_product.sce"; ..
-"polychaos_ishigamimetamodel", "polychaos_ishigamimetamodel.sce"; ..
-"polychaos_ishigami", "polychaos_ishigami.sce"; ..
-"nisp_verboselevelset", "nisp_verboselevelset.sce"; ..
-"nisp_verboselevelget", "nisp_verboselevelget.sce"; ..
-"nisp_sumsa", "nisp_sumsa.sce"; ..
-"nisp_sum", "nisp_sum.sce"; ..
-"nisp_startup", "nisp_startup.sce"; ..
-"nisp_sobolsa", "nisp_sobolsa.sce"; ..
-"nisp_shutdown", "nisp_shutdown.sce"; ..
-"nisp_productsa", "nisp_productsa.sce"; ..
-"nisp_product", "nisp_product.sce"; ..
-"nisp_printall", "nisp_printall.sce"; ..
-"nisp_lognormalpdf", "nisp_lognormalpdf.sce"; ..
-"nisp_lognormalinv", "nisp_lognormalinv.sce"; ..
-"nisp_lognormalcdf", "nisp_lognormalcdf.sce"; ..
-"nisp_ishigamisa", "nisp_ishigamisa.sce"; ..
-"nisp_ishigami", "nisp_ishigami.sce"; ..
-"nisp_initseed", "nisp_initseed.sce"; ..
-"nisp_getpath", "nisp_getpath.sce"; ..
-"nisp_exppdf", "nisp_exppdf.sce"; ..
-"nisp_expinv", "nisp_expinv.sce"; ..
-"nisp_expcdf", "nisp_expcdf.sce"; ..
-"nisp_erfcinv", "nisp_erfcinv.sce"; ..
-"nisp_destroyall", "nisp_destroyall.sce"; ..
-"nisp_cov", "nisp_cov.sce"; ..
-"nisp_corrcoef", "nisp_corrcoef.sce"; ..
-"nisp_buildlhs", "nisp_buildlhs.sce"; ..
-"nisp_bruteforcesa", "nisp_bruteforcesa.sce"; ..
-"ishigami_hommasaltelli", "ishigami_hommasaltelli.sce"; ..
-"ishigami_decomposition", "ishigami_decomposition.sce"; ..
-"demo_setrandvar_Sobol", "demo_setrandvar_Sobol.sce"; ..
-"demo_setrandvar_quadrature", "demo_setrandvar_quadrature.sce"; ..
-"demo_setrandvar_petras", "demo_setrandvar_petras.sce"; ..
-"demo_setrandvar_mc", "demo_setrandvar_mc.sce"; ..
-"demo_setrandvar_lhsmaxmin", "demo_setrandvar_lhsmaxmin.sce"; ..
-"demo_setrandvar_lhs2", "demo_setrandvar_lhs2.sce"; ..
-"demo_setrandvar_lhs", "demo_setrandvar_lhs.sce"; ..
-"demo_setrandvar1", "demo_setrandvar1.sce"; ..
-"demo_randvar3", "demo_randvar3.sce"; ..
-"demo_randvar2", "demo_randvar2.sce"; ..
-"demo_randvar1", "demo_randvar1.sce"; ..
-"demo_build_LHS", "demo_build_LHS.sce"; ..
-"AxialStressedBeam", "AxialStressedBeam.sce"; ..
+"Randvar", "randvar/randvar.dem.gateway.sce"; ..
+"Setrandvar", "setrandvar/setrandvar.dem.gateway.sce"; ..
 "affine_SRC_scatter", "affine_SRC_scatter.sce"; ..
+"demo_build_LHS", "demo_build_LHS.sce"; ..
+"ishigami_decomposition", "ishigami_decomposition.sce"; ..
+"ishigami_hommasaltelli", "ishigami_hommasaltelli.sce"; ..
+"polychaos_ishigami", "polychaos_ishigami.sce"; ..
+"polychaos_ishigamimetamodel", "polychaos_ishigamimetamodel.sce"; ..
+"polychaos_product", "polychaos_product.sce"; ..
+"polychaos_product2", "polychaos_product2.sce"; ..
+"product_hommasaltelli", "product_hommasaltelli.sce"; ..
+"product_naive", "product_naive.sce"; ..
+"product_naive2", "product_naive2.sce"; ..
+"product_scatter", "product_scatter.sce"; ..
+"product_scatter2", "product_scatter2.sce"; ..
+"AxialStressedBeam" , "AxialStressedBeam.sce";..
 ];
 subdemolist(:,2) = demopath + subdemolist(:,2)
+

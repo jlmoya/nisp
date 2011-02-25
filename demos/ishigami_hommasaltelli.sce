@@ -143,4 +143,10 @@ setrandvar_destroy(srvu);
 
 t = toc();
 mprintf("Time = %f (s)\n", t);
+//
+// Load this script into the editor
+//
+filename = 'ishigami_hommasaltelli.sce';
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );
 

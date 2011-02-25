@@ -16,11 +16,11 @@
 // M. D. McKay, R. J. Beckman, W. J. Conover
 // Technometrics, Vol. 21, No. 2 (May, 1979), pp. 239-245
 
-scf();
 mprintf("Plot 5 points in a 2D LHS sampling\n");
 n = 5;
 s =  2;
 sampling = nisp_buildlhs ( s , n );
+scf();
 plot ( sampling(:,1) , sampling(:,2) , "bo" );
 // Add the cuts
 cut = linspace ( 0 , 1 , n + 1 );
@@ -32,12 +32,12 @@ for i = 1 : n + 1
 end
 xtitle("Latin Hypercube Sampling: 5 points","X1","X2");
 
-scf();
-drawlater();
 mprintf("Plot 1000 points in a 2D LHS sampling\n");
-n = 1000;
+n = 100;
 s =  2;
 sampling = nisp_buildlhs ( s , n );
+scf();
+drawlater();
 plot ( sampling(:,1) , sampling(:,2) , "bo" );
 xtitle("Latin Hypercube Sampling: 1 000 points","X1","X2");
 drawnow();
@@ -46,9 +46,16 @@ scf();
 mprintf("Plot histogram of the projection of\n");
 mprintf("1000 points in 2D of LHS sampling\n");
 subplot(2,1,1);
-histplot ( 50 , sampling(:,1));
-xtitle("Latin Hypercube Sampling: 1 000 points","X1","P(X1)");
+c = linspace(0,1,n+1);
+histplot ( c , sampling(:,1));
+xtitle("Latin Hypercube Sampling: 100 points","X1","P(X1)");
 subplot(2,1,2);
-histplot ( 50 , sampling(:,2));
-xtitle("Latin Hypercube Sampling: 1 000 points","X2","P(X2)");
+histplot ( c , sampling(:,2));
+xtitle("Latin Hypercube Sampling: 100 points","X2","P(X2)");
+//
+// Load this script into the editor
+//
+filename = 'demo_build_LHS.sce';
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );
 

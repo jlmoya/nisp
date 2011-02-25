@@ -29,19 +29,16 @@ my_handle.children.children.children.line_mode = "off";
 my_handle.children.children.children.mark_mode = "on";
 my_handle.children.children.children.mark_size = 2;
 my_handle.children.title.text = "Monte-Carlo Sampling";
-my_handle.children.x_label.text = "Variable #1 : Uniforme,-1.0,1.0";
-my_handle.children.y_label.text = "Variable #2 : Uniforme,-1.0,1.0";
+my_handle.children.x_label.text = "X1 : Uniform(-1,1)";
+my_handle.children.y_label.text = "X2 : Uniform(-1.0,1.0)";
 
-mprintf("Plotting variable #1\n")
 scf();
+subplot(2,1,1);
 histplot ( 50 , sampling(:,1));
-my_handle.children.title.text = "Variable #1 : Uniforme,-1.0,1.0";
-
-wnum = 100003
-mprintf("Plotting variable #2 \n" )
-scf();
+xtitle("Variable #1 : Uniforme,-1.0,1.0","X1","P(X1)");
+subplot(2,1,2);
 histplot ( 50 , sampling(:,2));
-my_handle.children.title.text = "Variable #2 : Uniforme,-1.0,1.0";
+xtitle("Variable #2 : Uniforme,-1.0,1.0","X2","P(X2)");
 
 for ivar = 1:2
   m = mean(sampling(:,ivar));

@@ -89,4 +89,10 @@ h.children(2).children.children.mark_background = 0;
 h.children(3).children.children.mark_background = 0;
 
 
+//
+// Load this script into the editor
+//
+filename = 'ishigami_decomposition.sce';
+dname = get_absolute_file_path(filename);
+editor ( dname + filename );
 
