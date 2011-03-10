@@ -4,8 +4,9 @@ changelog of the NISP Scilab Toolbox
 NISP (2.3 - March 2011)
 
 The main changes for this release are the following.
- * Performances of the examples and demos are improved, based on vectorization. 
-   This allows to perform 100 000 simulations in less than a second. 
+ * Performances of the examples and demos are improved, based on vectorization.
+   This makes us benefit from Scilab's multi-core capabilities.
+   We can perform 100 000 simulations in less than a second. 
  * The help page are clearer and better organized. 
  * New functions have been created: nisp_buildlhs, nisp_corrcoef, nisp_cov.
  * The User's Manual has been entirely updated. 
