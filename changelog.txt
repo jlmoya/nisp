@@ -2,6 +2,34 @@ changelog of the NISP Scilab Toolbox
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)
+
+The main changes for this release are the following.
+ * Performances of the examples and demos are improved, based on vectorization. 
+   This allows to perform 100 000 simulations in less than a second. 
+ * The help page are clearer and better organized. 
+ * New functions have been created: nisp_buildlhs, nisp_corrcoef, nisp_cov.
+ * The User's Manual has been entirely updated. 
+   A complete chapter is now devoted to Sensitivity Analysis, 
+   with an introduction to the theory and many examples.
+ * New test functions have been created: nisp_ishigami, nisp_ishigamisa, 
+   nisp_product, nisp_productsa, nisp_sum, nisp_sumsa. 
+   We provide both the test function and the exact expectation, variance
+   and first and total sensitivity indices.
+   This simplifies the testing of the module.
+ * New methods for sensitivity analysis were included:
+   a brute-force algorithm and the Sobol method for sensitivity 
+   indices.
+   These functions are vectorized, which improves the performance.
+ * The module now depends on the Specfun module, which simplifies 
+   the Sobol method for sensitivity analysis.
+ * The demonstrations were updated and new demos were created: 
+   the module now provides 25 demonstrations, which present the 
+   use of chaos polynomials, SRC indices, brute force and the 
+   Sobol method on 3 functions including the sum function, the 
+   product function, the Ishigami function.
+   We included a Scilab port of the AxialStressedBeam demo of Open Turns.
+
+Detailed changelog:
     * Updated manual: filled linear model.
     * Fixed ticket #252: The nisp_exppdf unit test did not pass on Linux.
     * Fixed ticket #254: The ticket_209 test does not pass on Linux.
@@ -49,6 +77,33 @@ NISP (2.3 - March 2011)
 
 ------------------------------------------------------------------------
 NISP (v2.2 - January 2011)
+
+The main changes for this release are the following.
+ * Lots of bugs have been fixed including the management 
+   of the internal indices, the use of the meta-model and 
+   the computeoutput / getoutput functions, the "SmolyakGauss" sampling.
+ * The help pages have been improved. 
+   All the functions are now correctly sorted, the output arguments are clearly 
+   documented, the size of the input and output arguments are clarified, 
+   the examples are  now correct, all the support functions are documented. 
+   The help pages are now generated with the automation tool 
+   help_from_sci, which allows a fast update of the help pages.
+ * The User's Manual is improved. The the theory for the 
+   first order nonlinear sensitivity indices are added, 
+   the theory for product example is inserted.
+ * Some functions were removed for simplification: the polychaos_computeoutput, 
+   getoutput, setinput functions are replaced by polychaos_compute, 
+   the propagate input function is removed.
+ * New functions were created: the support functions nisp_getpath, 
+   nisp_destroyall, nisp_print have been created. Probability 
+   functions, cumulated probability functions and inverse cumulated 
+   probability functions which are used in the module and are not 
+   provided by Scilab were added: nisp_exppdf, nisp_expcdf, nisp_expinv, 
+   nisp_lognormalpdf, nisp_lognormalcdf, nisp_lognormalinv.
+ * The module now depends on the apifun and assert modules, which 
+   allow to improve the robustness of the functions and simplifies the unit tests.
+
+Detailed log:
     * Fixed getgroupinter: wrong call to GetGroupIndice in the gateway. 12 Nov 2009
     * Un-commented the delete operators.
       Fixed unit tests accordingly (destroy in reverse order of the new)
