@@ -194,7 +194,7 @@
         </term>
         <listitem>
           <para>
-            Returns a 1-by-n matrix of floating point integers representing the current polychaos tokens,
+            Returns a 1-by-n matrix of doubles, positive integers, representing the current polychaos tokens,
             where n is the number of tokens.
           </para>
         </listitem>
@@ -230,7 +230,8 @@
         </term>
         <listitem>
           <para>
-            Creates a new PolynomialChaos based on given SetRandomVariable srv and number of output ny.
+            Creates a new PolynomialChaos based on given SetRandomVariable srv and number of output ny, 
+			where ny is a 1-by-1 matrix of doubles, positive integers.
           </para>
         </listitem>
       </varlistentry>
@@ -242,7 +243,7 @@
         <listitem>
           <para>
             Create a new polychaos from another polychaos and an array of integers varopt with size nopt
-            (to deal with optimisation with uncertainties)
+            (to deal with optimisation with uncertainties).
           </para>
         </listitem>
       </varlistentry>
@@ -253,7 +254,7 @@
         </term>
         <listitem>
           <para>
-            Creates a new polychaos from a data file.
+            Creates a new polychaos from a data file, where fil is a 1-by-1 matrix of strings.
           </para>
         </listitem>
       </varlistentry>
@@ -289,7 +290,7 @@
         </term>
         <listitem>
           <para>
-            Set the number of experiments to np.
+            Set the number of experiments to np, where np is a 1-by-1 matrix of doubles.
           </para>
         </listitem>
       </varlistentry>
@@ -311,7 +312,8 @@
         </term>
         <listitem>
           <para>
-            Set the output value for experiment #k and output #j, where 1 &#8804; k &#8804; np and 1 &#8804; j &#8804; ny
+            Set the output value for experiment #k and output #j, where 1 &#8804; k &#8804; np 
+			and 1 &#8804; j &#8804; ny and output is a 1-by-1 matrix of doubles.
           </para>
         </listitem>
       </varlistentry>
@@ -322,8 +324,9 @@
         </term>
         <listitem>
           <para>
-            Set the output for experiment #k to the matrix output, where 1 &#8804; k &#8804; np, where np is the number of experiments
-            and output is a matrix with size 1 x (ny), where ny is the number of output random variables.
+            Set the output for experiment #k to the matrix output, where 1 &#8804; 
+			k &#8804; np, where np is the number of experiments
+            and output is a 1-by-ny matrix of doubles, where ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -334,7 +337,7 @@
         </term>
         <listitem>
           <para>
-            Set the output matrix where output is a matrix with size (np) x (ny), where np is the number
+            Set the output matrix where output is a np-by-ny matrix of doubles, where np is the number
             of experiments and ny is the number of ouput random variables.
           </para>
         </listitem>
@@ -346,7 +349,8 @@
         </term>
         <listitem>
           <para>
-            Returns the output value for experiment #k and input random variable #j, where 1 &#8804; k &#8804; np and 1 &#8804; j &#8804; nx
+            Returns the output value for experiment #k and input random variable #j, where 1 &#8804; k &#8804; 
+			np and 1 &#8804; j &#8804; nx and output is a 1-by-1 matrix of doubles.
           </para>
         </listitem>
       </varlistentry>
@@ -358,7 +362,7 @@
         <listitem>
           <para>
             returns the output value for experiment #k and input #j, where 1 &#8804; k &#8804; np
-            where output is a 1 x (nx) matrix with nx the number of input random variables.
+            where output is a 1-by-nx matrix of doubles with nx the number of input random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -369,7 +373,7 @@
         </term>
         <listitem>
           <para>
-            Returns the output matrix as a (np) x (nx) matrix, where np is the number of experiments and
+            Returns the output np-by-nx matrix of doubles, where np is the number of experiments and
             nx is the number of input random variables.
           </para>
         </listitem>
@@ -419,7 +423,7 @@
         </term>
         <listitem>
           <para>
-            Set the degree of the polynomial.
+            Set the degree of the polynomial to no, a 1-by-1 matrix of doubles.
           </para>
         </listitem>
       </varlistentry>
@@ -441,7 +445,8 @@
         </term>
         <listitem>
           <para>
-            Set the number of output random variables to ny.
+            Set the number of output random variables to ny, a 1-by-1 matrix 
+			of doubles, positive integer.
           </para>
         </listitem>
       </varlistentry>
@@ -452,7 +457,8 @@
         </term>
         <listitem>
           <para>
-            Returns the number of output random variables.
+            Returns ny, a 1-by-1 matrix of doubles, positive integer, 
+			the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -463,7 +469,8 @@
         </term>
         <listitem>
           <para>
-            Returns the number of input random variables.
+            Returns nx, a 1-by-1 matrix of doubles, positive integer, 
+			the number of input random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -474,7 +481,8 @@
         </term>
         <listitem>
           <para>
-            Returns the dimension of the expansion.
+            Returns p, a 1-by-1 matrix of doubles, positive integer, 
+			the dimension of the expansion.
           </para>
         </listitem>
       </varlistentry>
@@ -487,10 +495,10 @@
           <para>
             Computes the coefficients of the polynomial chaos expansion
             where srv is a setrandvar token and method is
-            a string representing the computation algorithm.
+            a 1-by-1 matrix of strings representing the computation algorithm.
           </para>
           <para>
-            The list of possible values for the string method is :
+            The list of possible values for method is :
             <itemizedlist>
               <listitem>
                 <para>
@@ -600,8 +608,8 @@
           <para>
             Returns a 1-by-1 matrix of doubles, 
             the total index for the input variable #ivar and the output variable #ovar,
-            where 1&#8804; ivar &#8804; nx with nx the number of input random variables and
-            1 &#8804; ovar &#8804; ny with ny the number of output random variables.
+            where 1&#8804; ivar &#8804; nx where nx is the number of input random variables and
+            1 &#8804; ovar &#8804; ny where ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -614,8 +622,8 @@
           <para>
             Returns a 1-by-ny matrix of doubles, 
             the total index of the input variable #ivar and the output variable #ovar=1,
-            where 1 &#8804; ivar &#8804; nx with nx the number of input random variables, 
-            and ny the number of output random variables.
+            where 1 &#8804; ivar &#8804; nx where nx is the number of input random variables, 
+            and ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -627,8 +635,8 @@
         <listitem>
           <para>
             Returns a nx-by-ny matrix of doubles, 
-            all total indices, with nx the number of input random variables
-            and ny the number of output random variables.
+            all total indices, where nx is the number of input random variables
+            and ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -642,8 +650,8 @@
             Returns a 1-by-1 matrix of doubles, 
             the first index order of the input variable #ivar and the output variable #ovar,
             where 1 &#8804; ivar &#8804; nx and 1 &#8804; ovar &#8804; ny,
-            with nx the number of input random variables
-            and ny the number of output random variables.
+            with nx is the number of input random variables
+            and ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -657,7 +665,7 @@
             Returns a 1-by-ny matrix of doubles, 
             the first index order of the input variable #ivar and the output variable #ovar=1,
             where 1 &#8804; ivar &#8804; nx, with nx the number of input random variables 
-            and ny the number of output random variables.
+            and ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -670,8 +678,8 @@
           <para>
             Returns a nx-by-ny matrix of doubles, 
             all first index order indices, 
-            with nx the number of input random variables
-            and ny the number of output random variables.
+            with nx is the number of input random variables
+            and ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -684,7 +692,8 @@
           <para>
             Returns a 1-by-1 matrix of doubles, 
             the covariance of the output random variables #ovar1 and #ovar2,
-            where 1 &#8804; ovar1, ovar2 &#8804; ny, where ny is the number of output random variables.
+            where 1 &#8804; ovar1, ovar2 &#8804; ny, where ny is 
+			the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -710,7 +719,8 @@
           <para>
             Returns a 1-by-1 matrix of doubles, 
             the correlation of the output random variables #ovar1 and #ovar2,
-            where 1 &#8804; ovar1, ovar2 &#8804; ny, where ny is the number of output random variables.
+            where 1 &#8804; ovar1, ovar2 &#8804; ny, where 
+			ny is the number of output random variables.
           </para>
         </listitem>
       </varlistentry>
@@ -749,7 +759,10 @@
         </term>
         <listitem>
           <para>
-            Build an internal sampling of given type with size np. If order=0 sample is not ordered
+            Build an internal sampling of given type with size np, where 
+			type is a 1-by-1 matrix of strings, np is a 1-by-1 matrix of doubles, positive 
+			integer, and order is a 1-by-1 matrix of doubles, positive integer. 
+			If order=0 sample is not ordered, 
             else sample is ordered to prepare its using for quantile calculation.
           </para>
           <para>
@@ -783,7 +796,9 @@
           <para>
             Returns a 1-by-1 matrix of doubles, 
             the sample of experiment #k, where 1 &#8804; k &#8804; np,
-            for output variable #ovar, where 1 &#8804; ovar &#8804; ny
+            for output variable #ovar, where 1 &#8804; ovar &#8804; ny, where 
+			k is a 1-by-1 matrix of doubles, positive integer and 
+			over is a 1-by-1 matrix of doubles, positive integer.
           </para>
         </listitem>
       </varlistentry>
@@ -796,7 +811,8 @@
           <para>
             Returns a 1-by-ny matrix of doubles, 
             the sample of experiment #k, where 1 &#8804; k &#8804; np,
-            where ny is the number of output random variables.
+            where ny is the number of output random variables, and 
+			k is a 1-by-1 matrix of doubles, positive integer.
           </para>
         </listitem>
       </varlistentry>
