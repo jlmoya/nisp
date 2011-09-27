@@ -1,0 +1,189 @@
+% Copyright (C) 2010 - Consortium Scilab - Digiteo - Michael Baudin
+% Copyright (C) 2010 - Jean-Marc Martinez - CEA
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+
+\subsection{Compléments}
+
+  \begin{frame}
+    \frametitle{Compléments}
+    \begin{itemize}
+    \item Windows, Linux et Mac
+  \includegraphics[width=5mm]{logos/windows-logo.png}
+  \includegraphics[width=5mm]{logos/linux-logo.png}
+  \includegraphics[width=5mm]{logos/logo_MAC.png}
+    \end{itemize}
+    \begin{itemize}
+    \item Tests unitaires
+    \item Aide en ligne
+    \item Cas de démonstration
+    \item ATOMS: téléchargement d'un module NISP binaire
+    \end{itemize}
+
+\begin{columns}[t]
+    \begin{column}[t]{1\textwidth}
+    \begin{exampleblock}{Scilab script}
+
+\begin{tiny}
+\begin{tabular}{l}
+-->\textcolor{blue}{atomsInstall} ( \textcolor{red}{"NISP"} , \%t )\\
+\end{tabular}
+\end{tiny}
+    \end{exampleblock}
+    \end{column}
+  \end{columns}
+
+  \end{frame}
+
+\note{
+\begin{itemize}
+\item on va maintenant voir quelques fonctionnalités qui facilitent la vie de l'utilisateur
+\item le module fonctionne sous Windows et Linux (Windows : natif, pas de Cygwin) et aussi Mac
+\end{itemize}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+%% Conclusion ----------------------------
+
+
+    \section{Conclusion}
+  \begin{frame}
+    \frametitle{Conclusion}
+    \begin{itemize}
+    \item Enseignements : Master, Ecoles
+    \item Diffusion
+    \item Extension du module
+    \item Rédaction d'un manuel utilisateur
+    \end{itemize}
+  \end{frame}
+
+\note{
+\begin{itemize}
+\item Enseignement:
+  \begin{itemize}
+  \item INSTN, Master Modélisation et Simulation, Option Traitement des incertitudes, 
+  J.-M. Martinez, Automne 2009, Séance de TP du 10 Décembre réalisée avec Scilab, 5 étudiants
+  \item Université Paris 13, Master Mathématiques Appliquées et Calcul Scientifique, 
+  Modélisation des incertitudes, F. Mangeant, J.-M. Martinez, projet avec Scilab note, 
+  6 étudiants
+  \item Projet Ecole Centrale Paris, 4 étudiants en projet pendant 2 semaines ont réalisé un travail
+  autour du cas Couplex. Travail encadré par Florian De Vuyst.
+  \end{itemize}
+\end{itemize}
+}
+
+\note{
+\begin{itemize}
+\item Présentations:
+  \begin{itemize}
+  \item 4ème Journée Incertéo, 17 septembre 2009, Grand Salon au Chateau du CNRS à Gif sur Yvette
+  \item Workshop Opus \#3, 25 Octobre 2009, Méthodes spectrales et polynômes de chaos
+  \item 42èmes Journées de Statistique, organisées par la Société Française de Statistique à Marseille, du 24 au 28 mai 2010, papier accepté
+  \end{itemize}
+\item Extension du module
+\item Rédaction d'un manuel utilisateur
+\end{itemize}
+}
+
+
+% Remerciements
+
+  \begin{frame}
+    \frametitle{Remerciements}
+    \begin{itemize}
+    \item Allan Cornet
+    \end{itemize}
+  \end{frame}
+
+\note{
+\begin{itemize}
+\item l'équipe Scilab : 20 personnes
+\item je tiens à remercier en particulier Allan Cornet
+\item responsable plus spécifiquement de la version Windows de Scilab et de plusieurs modules, 
+\item qui connait très bien les entrailles de Scilab...
+\item et qui m'a aidé à réaliser cette module
+\end{itemize}
+}
+
+
+
+
+%% The END
+
+  \begin{frame}
+    \frametitle{Merci de votre attention}
+    Merci de votre attention
+  \end{frame}
+
+\note{
+\begin{itemize}
+\item Merci de votre attention
+\end{itemize}
+}
+
+
+
+
+  \begin{frame}
+    \frametitle{Scilab System}
+    \begin{itemize}
+    \item Développé par Consortium Scilab - Digitéo
+    \item Licence CeCILL (Open Source)
+    \item Windows (9X/2000/XP/Vista), GNU/Linux
+    \item Manuels Utilisateurs Anglais, Français en ligne
+    \item Extensible : Toolbox
+    \item Fonctionnalités de calcul numérique
+    \end{itemize}
+  \begin{center}
+  \includegraphics[height=20mm]{imagesScilab/logoScilab.pdf}
+  \end{center}
+  \end{frame}
+
+\note{
+\begin{itemize}
+    \item Nombre de téléchargements par mois : de l'ordre de 100 000
+    \item Fonctionnalités de calcul :
+     \begin{itemize}
+     \item Algèbre linéaire
+     \item Interpolation
+     \item Equations différentielles
+     \item Optimisation, Traitement du Signal, Statistiques, etc...
+     \end{itemize}
+\end{itemize}
+}
+
+  \begin{frame}
+  \frametitle{Some Graphics}
+  \begin{center}
+  \includegraphics[height=70mm]{imagesScilab/screenshot_scilab_3.png}
+  \end{center}
+  \end{frame}
+
+\frame{\frametitle{Librairie NISP}
+\begin{itemize}
+\item	Polynômes : Hermite, Legendre, Laguerre
+\item	Intégration : Quadrature tensorisée, construction de Smolyak
+\item	Approximation : Singular Value Decomposition
+\item	Moyennes, variances, ANOVA fonctionnelle, indices de Sobol,
+		corrélations, quantiles (Wilks), génération du code source (langage C) du méta-modèle
+\item	Intégration de quelques librairies mathématiques : quadratures de Gauss, librairie de K. Petras,
+	séquences de Sobol, Singular Value Decomposition 
+\item   Licence LGPL
+\item[$\Rightarrow$] Disponible sous Scilab5.2
+\end{itemize}
+}
+

@@ -1,0 +1,312 @@
+% Copyright (C) 2010 - Consortium Scilab - Digiteo - Michael Baudin
+% Copyright (C) 2010 - Jean-Marc Martinez - CEA
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+
+
+
+
+
+%%% Le module NISP pour Scilab ----------------
+\section{Le module NISP pour Scilab}
+
+
+
+%%% Vue d'ensemble de la toolbox ----------------
+
+\subsection{Vue d'ensemble de la toolbox}
+
+
+  \begin{frame}
+    \frametitle{Objectifs}
+  \begin{itemize}
+  \item Rendre la librairie NISP accessible depuis Scilab
+  \item Enseigner le chaos polynomial avec Scilab
+  \item Répondre à l'objectif de diffusion du projet OPUS
+  \end{itemize}
+  \end{frame}
+
+\note{
+\begin{itemize}
+\item C'est le message principal.
+\item Scilab est un outil adapté pour l'enseignement supérieur.
+\item Objectif : simplifier l'utilisation dans le but d'enseigner plus de science
+et moins d'informatique
+\item simplifier ne veut pas dire retirer des fonctionnalités
+\item les fonctionnalités restent celles de la librairie
+\end{itemize}
+}
+
+\note{
+\begin{itemize}
+\item par contre :
+\item zéro compilation
+\item zéro gestion de la mémoire
+\item zéro pointeurs
+\item graphique intégré
+\item documentation intégrée
+\item démonstration intégrée
+\item on verra tout ça en détail
+\end{itemize}
+
+}
+
+
+  \begin{frame}
+    \frametitle{Fonctionnalités de la toolbox}
+
+    \begin{center}
+    \begin{tabular}{l|l|l}
+    \bf{NISP} &  \\
+    \bf{Fonctions} & \bf{Scilab} & \bf{Rôle} \\
+    \hline
+    nisp\_* & nisp\_* & configuration de la toolbox \\
+    \end{tabular}
+    \end{center}
+
+    \begin{itemize}
+    \item Exemples : \scifunction{nisp\_startup()}, \scifunction{nisp\_shutdown()}, \scifunction{nisp\_initseed(seed)}
+    \end{itemize}
+
+    \begin{center}
+    \begin{tabular}{l|l|l}
+    \bf{NISP} &  \\
+    \bf{Classe C++} & \bf{Scilab} & \bf{Rôle} \\
+    \hline
+    RandomVariable & randvar\_* & une variable aléatoire\\
+    SetRandomVariable & setrandvar\_* & une collection de var. al.\\
+    PolynomialChaos & polychaos\_* & un polynôme de chaos
+    \end{tabular}
+    \end{center}
+
+  \end{frame}
+
+
+\note{
+\begin{itemize}
+\item La toolbox propose un jeu de fonction qui reproduit les fonctionnalités 
+de la librairie NISP.
+\item dans le tableau, à gauche les fonctions de NISP, à droite les fonctions Scilab correspondantes
+\item La toolbox propose les composants suivants :
+\item Les fonctions "nisp\_*" permettent de configurer le comportement général de la toolbox.
+Elles permettent de démarrer et éteindre la toolbox, d'initialiser
+la graine du générateur de nombres aléatoires.
+
+\item les fonctions "randvar\_*" sont les fonctions Scilab qui correspondent à la classe 
+RandomVariable 
+\item "randvar" permet de gérer une variable aléatoire.
+Exemple : variable uniforme. Génerer des valeurs aléatoires selon cette loi.
+
+\end{itemize}
+}
+
+\note{
+\begin{itemize}
+\item "setrandvar\_*" sont les fonction Scilab qui correspondent à la 
+classe SetRandomVariable
+\item permet de gérer une collection de variables aléatoires 
+et de construire un plan d'expériences. 
+Par exemple, plan type Monte-Carlo.
+\item "polychaos" : gérer un polynôme de chaos.
+\item on verra pour chaque classe les fonctions proposées et une démonstration
+\end{itemize}
+}
+
+
+
+\note{
+\begin{itemize}
+\item C'est la fin de l'introduction.
+\item On va voir maintenant comment on peut utiliser le module NISP dans une application: le cas Ishigami.
+\end{itemize}
+}
+
+%%% Le cas Ishigami ----------------
+
+    \subsection{Le cas Ishigami}
+
+  \begin{frame}[containsverbatim]
+    \frametitle{La fonction Ishigami}
+
+\begin{eqnarray}
+Y = f(X_1,X_2,X_3) = \sin(X_1) + 7 \sin(X_2)^2 + 0.1 \sin(X_1) X_3^4
+\end{eqnarray}
+
+\begin{columns}[t]
+% Column #1
+    \begin{column}[t]{0.5\textwidth}
+    \begin{exampleblock}{Scilab script}
+
+\begin{tiny}
+\begin{tabular}{l}
+\textcolor{blue}{function} y = ishigami (x)\\
+\hspace{0.1cm}  a=7. \\
+\hspace{0.1cm}  b=0.1 \\
+\hspace{0.1cm}  s1=\textcolor{blue}{sin}(x(1)) \\
+\hspace{0.1cm}  s2=\textcolor{blue}{sin}(x(2)) \\
+\hspace{0.1cm}  y(1) = s1 + a*s2**2 + b*s1*x(3)**4 \\
+\textcolor{blue}{endfunction} \\
+\textcolor{darkgreen}{// Création des variables} \\
+srvx = \textcolor{blue}{setrandvar\_new} ( 3 ); \\
+rvu1 = \textcolor{blue}{randvar\_new} ( \textcolor{red}{"Uniforme"} , -\%pi , \%pi ); \\
+rvu2 = \textcolor{blue}{randvar\_new} ( \textcolor{red}{"Uniforme"} , -\%pi , \%pi ); \\
+rvu3 = \textcolor{blue}{randvar\_new} ( \textcolor{red}{"Uniforme"} , -\%pi , \%pi ); \\
+...\\
+\end{tabular}
+\end{tiny}
+
+    \end{exampleblock}
+    \end{column}
+% Column #2
+    \begin{column}[t]{0.5\textwidth}
+    \begin{exampleblock}{Scilab script}
+
+\begin{tiny}
+\begin{tabular}{l}
+...\\
+\textcolor{darkgreen}{// Création du plan d'expériences} \\
+srvu = \textcolor{blue}{setrandvar\_new} (); \\
+\textcolor{blue}{setrandvar\_addrandvar} ( srvu , rvu1 ); \\
+\textcolor{blue}{setrandvar\_addrandvar} ( srvu , rvu2 ); \\
+\textcolor{blue}{setrandvar\_addrandvar} ( srvu , rvu3 ); \\
+degre = 9;  \\
+\textcolor{blue}{setrandvar\_buildsample} ( srvx , \textcolor{red}{"Petras"} , degre ); \\
+\textcolor{blue}{setrandvar\_buildsample} ( srvu , srvx ); \\
+...\\
+\end{tabular}
+\end{tiny}
+
+    \end{exampleblock}
+    \end{column}
+
+
+  \end{columns}
+
+  \end{frame}
+
+
+\note{
+\begin{itemize}
+\item Dans cette section, nous utilisons le module Scilab pour 
+réaliser l'analyse de sensibilité du cas test de Ishigami défini par le modèle suivant :
+\item où $(X_1,X_2,X_3)$ sont des variables aléatoires uniformes dans $[-\pi,\pi]$.
+\item Nous allons approcher le modèle par un développement en chaos polynomial 
+issu de la tensorisation de 3 polynômes de Legendre.
+\item La fonction \scifunction{Ishigami} suivante implémente la fonction $f$ en Scilab.
+\item La classe \scifunction{randvar} permet de gérer des variables aléatoires, spécifiées
+par leur loi de distribution et leurs paramètres. 
+\item La classe \scifunction{setrandvar} permet de gérer une collection de variables 
+aléatoires. 
+\item Nous commençons par définir la collection de variables stochastiques
+\scivar{srvx}, formée de trois variables uniformes dans l'intervalle $[0,1]$.
+\item Puis, nous définissons les paramètres \scivar{rvu1}, \scivar{rvu2} et \scivar{rvu3}, 
+uniformes dans l'intervalle $[-\pi,\pi]$.
+\end{itemize}
+}
+
+
+
+\note{
+\begin{itemize}
+\item Dans le script suivant, nous définissons la collection de variables 
+aléatoires incertaines \scivar{srvu}, 
+\item puis, nous ajoutons les variables aléatoires incertaines dans la collection.
+\item Sur la base de la collection de variables stochastiques \scivar{srvx},
+\item nous construisons par le script suivant un plan d'expériences. 
+\item Ce plan est construit sur la base de la méthode d'intégration 
+utilisant la librairie de Petras \cite{Petras}, d'où le nom de l'option.
+\item Puis, par des transformations probabilistes, le plan d'expériences 
+construit sur les variables stochastiques est transformé en
+plan d'expériences sur les paramètres incertains.
+\end{itemize}
+}
+
+
+  \begin{frame}[containsverbatim]
+    \frametitle{La fonction Ishigami - suite}
+
+
+\begin{columns}[t]
+% Column #1
+    \begin{column}[t]{0.5\textwidth}
+    \begin{exampleblock}{Scilab script}
+
+\begin{tiny}
+\begin{tabular}{l}
+...\\
+pc = \textcolor{blue}{polychaos\_new} ( srvx , 1 ); \\
+\textcolor{blue}{polychaos\_setdegree} ( pc , degre); \\
+np = \textcolor{blue}{setrandvar\_getsize} ( srvu ); \\
+\textcolor{blue}{polychaos\_setsizetarget} ( pc , np ); \\
+\textcolor{violet}{for} k=1:np \\
+\hspace{0.1cm}  inputdata = \textcolor{blue}{setrandvar\_getsample} ( srvu , k ); \\
+\hspace{0.1cm}  outputdata = \textcolor{blue}{ishigami} ( inputdata ); \\
+\hspace{0.1cm}  \textcolor{blue}{polychaos\_settarget} ( pc , k , outputdata ); \\
+\textcolor{violet}{end} \\
+\textcolor{blue}{polychaos\_computeexp} ( pc , srvx , \textcolor{red}{"Integration"} ); \\
+...\\
+\end{tabular}
+\end{tiny}
+
+    \end{exampleblock}
+    \end{column}
+% Column #2
+    \begin{column}[t]{0.5\textwidth}
+    \begin{exampleblock}{Scilab script}
+
+\begin{tiny}
+\begin{tabular}{l}
+...\\
+-->average = \textcolor{blue}{polychaos\_getmean}(pc) \\
+ average  = 3.5   \\
+-->var = \textcolor{blue}{polychaos\_getvariance}(pc) \\
+ var  = 13.842473   \\
+-->s = \textcolor{blue}{polychaos\_getindexfirst}(pc)'; \\
+-->\textcolor{blue}{disp}(\textcolor{red}{"Indice du 1er ordre :"}); disp(s) \\
+\hspace{0.1cm} Indice du 1er ordre :    \\
+\hspace{0.1cm}    0.3139532    0.4423253    8.086D-31   \\
+-->s = \textcolor{blue}{polychaos\_getindextotal}(pc)'; \\
+-->\textcolor{blue}{disp}(\textcolor{red}{"Indice Totaux :"}); \textcolor{blue}{disp}(s) \\
+\hspace{0.1cm} Indice Totaux :    \\
+\hspace{0.1cm}    0.5576747    0.4423255    0.2437215   \\
+\end{tabular}
+\end{tiny}
+
+    \end{exampleblock}
+    \end{column}
+
+
+  \end{columns}
+
+  \end{frame}
+
+
+\note{
+\begin{itemize}
+\item La classe "polychaos" permet de gérer un polynôme de chaos.
+\item Dans le script suivant, on crée le polynôme \scivar{pc} en lui 
+transmettant la collection de variables stochastiques \scivar{srvx}
+(ce qui définit la base du développement) et le nombre de paramètres de sortie.
+\item Nous pouvons désormais connaître le nombre d'expériences à réaliser
+et nous le stockons dans la variable \scivar{np}. 
+\item Ici, \scivar{np}=751, valeur transmise au polynôme de chaos, dans le script 
+suivant.
+\item Dans le script suivant nous réalisons les simulations spécifiées par \scivar{srvu}.
+\item Puis, nous calculons les coefficients du polynôme de chaos par intégration.
+
+\end{itemize}
+}
+
+\note{
+\begin{itemize}
+\item Nous pouvons maintenant éditer moyenne et variance.
+\item La session suivante permet d'afficher les indices de sensibilité 
+du premier ordre ainsi que les indices de sensibilité 
+totaux.
+
+\end{itemize}
+}
+

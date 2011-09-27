@@ -1,9 +1,10 @@
 changelog of the NISP Scilab Toolbox
 
-------------------------------------------------------------------------
-NISP (2.4 - March 2011)
+NISP (not released yet)
  * Improved description of size of input and output arguments of 
    polychaos methods.
+ * Added sources of the LaTeX files presented at 
+   Journees de Statistiques de Marseille.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)

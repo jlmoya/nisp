@@ -1,0 +1,39 @@
+% Copyright (C) 2010 - Consortium Scilab - Digiteo - Michael Baudin
+% Copyright (C) 2010 - Jean-Marc Martinez - CEA
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+\frame{\frametitle{Contexte (1/2)}
+\begin{itemize}
+\item	Simulation numérique : prise en compte d'incertitudes à différents
+	niveaux : paramètres des modèles, conditions initiales/limites, résolution numérique
+\item	Représentation générique $Y=f(X_1,X_2,\ldots,X_d)$
+	\begin{itemize}
+	\item	$f$ : fonction déterministe (boîte noire)
+	\item	$X_i$ : incertitudes, variables aléatoires de lois connues
+	\item	$Y$ : calculées, variables aléatoires
+	\end{itemize}
+\item	Objectifs
+	\begin{itemize}
+	\item	estimer une grandeur d'intérêt sur $Y$ : moyenne, variance
+		probabilité de dépassement d'un seuil, quantile
+	\item	analyse de sensibilité : déterminer les $X_i$ les plus influents sur $Y$
+	\end{itemize}
+\end{itemize}
+}
+
+\frame{\frametitle{Contexte (2/2)}
+\begin{itemize}
+\item	Développement de méthodes visant à réduire le nombre d'appels au code numérique
+	en général coûteux en temps de calcul
+	\begin{itemize}
+	\item	\underline{méthodes statistiques} par tirages Monte Carlo, réduction de variance
+	\item	remplacer le code numérique par un modèle simplifié : \underline{méta-modèle} par polynômes, réseaux de neurones, stochastique via
+		les processus gaussiens (krigeage)
+	\item	approches fonctionnelles par \underline{polynômes de chaos} permettant de construire le méta-modèle sur une base de polynômes
+		orthogonaux particulièrement adaptés aux analyses de sensibilité par décomposition de la variance
+	\end{itemize}
+\end{itemize}
+}

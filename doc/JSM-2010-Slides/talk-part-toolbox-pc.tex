@@ -1,0 +1,193 @@
+% Copyright (C) 2010 - Consortium Scilab - Digiteo - Michael Baudin
+% Copyright (C) 2010 - Jean-Marc Martinez - CEA
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+\section{Polynômes de Chaos}
+\frame{\frametitle{Polynômes de Chaos - Introduction}
+\begin{itemize}
+\item	\textcolor{red}{Chaos Polynomial} introduit par Wiener (1938), popularisé par Ghanem (1999) : toute variable aléatoire
+	de moyenne et variance finies, s'exprime par un développement en série :
+\textcolor{blue}{
+$$
+X(\bxi) = \sum_{\alpha}  x_{\alpha} \Psi_{\alpha}(\bxi)
+$$
+}
+\item	Variables aléatoire gaussiennes indépendantes $\xi_{i=1,2,\ldots}$
+	centrées réduites et $x_{\alpha}$ coefficients du développement
+\item	Polynômes $\Psi_{\alpha}(\bxi)$ obtenus
+	par tensorisation de polynômes de Hermite $H_{\alpha_i}(\xi_i)$ de degré $\alpha_i$ :
+\textcolor{blue}{
+$$
+\Psi_{\alpha}(\bxi) = \prod_{i} H_{\alpha_i}(\bxi_i)
+$$
+}
+\end{itemize}
+}
+
+
+\frame{\frametitle{Polynômes de Chaos Généralisés}
+\begin{itemize}
+\item	Extension aux \textcolor{red}{Polynômes de Chaos Généralisés} : Xiu, Karniadakis (2000)
+\item	Tensorisation de polynômes orthogonaux différents : Hermite (densité gaussienne), Legendre
+	(densité uniforme) , Laguerre (densité exponentielle), ...
+\item	Ensemble de variables aléatoires \textcolor{blue}{$\{ \bxi_1,\bxi_2,\ldots \}$} indépendantes
+	et polynômes orthogonaux \textcolor{blue}{$\varphi^i_{\alpha_i}$} associés aux densités des $\xi_i$
+	de degré $\alpha_i$
+\item	Développement en polynômes de chaos généralisé :
+\textcolor{blue}{
+\begin{eqnarray*}
+X(\bxi)			= \sum_{\alpha} x_{\alpha} \Psi_{\alpha}(\bxi) \texttt{ \textcolor{black}{où} }
+\Psi_{\alpha}(\bxi)	= \prod_{i} \varphi_{\alpha_i}^i (\xi_i)
+\end{eqnarray*}
+}
+\end{itemize}
+}
+
+\frame{\frametitle{Exemple}
+\begin{itemize}
+\item	Tensorisation d'un polynôme de Hermite ($\bxi_1$ gaussienne) et de Legendre ($\bxi_2$ uniforme)
+\textcolor{blue}{
+\begin{eqnarray*}
+X(\bxi_1,\bxi_2) & = & x_{00} + x_{10} H_1(\bxi_1) + x_{01}L_1(\bxi_2) \\
+	& + & x_{20} H_2(\bxi_1) + x_{02}L_2(\bxi_2) + x_{11} H_1(\bxi_1)L_1(\bxi_2) \\
+	& + & \ldots
+\end{eqnarray*}
+}
+\end{itemize}
+}
+
+\frame{\frametitle{Polynômes de Chaos - Formalisation}
+\begin{itemize}
+\item	Ensemble des variables aléatoires $X(\bxi)$ de moyennes et variance finies
+	est un espace de Hilbert munit du produit scalaire : \textcolor{blue}{$<X,Y> = \mathbb{E}(XY)$}
+	\begin{itemize}
+	\item	écart-type est la norme de la variable centrée et la covariance le produit scalaire des
+		variables centrées
+	\end{itemize}
+\item	Les polynômes \textcolor{blue}{$\Psi_{\alpha}$} sont orthogonaux
+\item	Normalisation  \textcolor{blue}{$<\Psi_{\alpha}, \Psi_{\beta}> = \delta_{\alpha \beta}$}
+\item[$\Rightarrow$] base hilbertienne du développement des variables en chaos polynomial
+\end{itemize}
+}
+
+\frame{\frametitle{Polynômes de Chaos - Propriétés}
+\begin{itemize}
+\item	Coefficients du développement obtenus par projection à partir du produit scalaire
+\textcolor{blue}{
+\begin{eqnarray*}
+x_{\alpha} = <X, \Psi_{\alpha}>
+\end{eqnarray*}
+}
+\item	Les grandeurs d'intérêt telles que moyenne, variance, ou covariance sont
+	définies explicitement à partir des coefficients du chaos polynomial.
+\textcolor{blue}{
+\begin{eqnarray*}
+\mathbb{E}(X)		& = & x_0,	\quad			
+\mathbb{V}(X)		 =  \sum_{\alpha > 0} x_{\alpha}^2,	\quad
+\textbf{Cov}(X,Y)	 = \sum_{\alpha > 0} x_{\alpha} y_{\alpha}
+\end{eqnarray*}
+}
+\end{itemize}
+}
+
+\frame{\frametitle{Polynômes de chaos et analyse de sensibilité (1/2)}
+\begin{itemize}
+\item	Modèle \textcolor{blue}{$Y=f(X_1(\xi_1),X_2(\xi_2),\ldots)$}
+\item	Indices de Sobol : part de variance de $Y$ expliquée par la variable $X_i$
+	via le rapport de corrélation  : généralisation du coefficient
+	de corrélation linéaire aux liaisons fonctionnelles non linéaires
+\textcolor{blue}{
+$$
+S_i = \frac{V[\mathbb{E}(Y|X_i)]}{V(Y)}
+$$}
+\end{itemize}
+}
+
+\frame{\frametitle{Polynômes de chaos et analyse de sensibilité (2/2)}
+\begin{itemize}
+\item	Pour un groupe de variables $X_u \subseteq X$
+\textcolor{blue}{
+$$
+S_u = \frac{V[\mathbb{E}(Y|X_u)]}{V(Y)}
+$$}
+\item	Seconde propriété : si $Y$ est développé en chaos polynomial, les indices de Sobol $S_u$ sont
+	obtenus explicitement à partir des coefficients $y_{\alpha}$ du chaos polynomial (décomposition
+	de Hoeffding, décomposition fonctionnelle de la variance).
+\textcolor{blue}{
+$$
+S_u = \frac{V[\mathbb{E}(Y|\bxi_u)]}{V(Y)}
+$$}
+\end{itemize}
+}
+
+\frame{\frametitle{Calcul des coefficients (1/2)}
+\begin{itemize}
+\item	Projection $\rightarrow$ Intégration numérique
+\textcolor{blue}{
+\begin{eqnarray*}
+y_{\alpha}   & = & <Y,\Psi_{\alpha}> = \mathbb{E}(Y \Psi_{\alpha}) \simeq  \sum_{i=1}^n \omega_i y(\bxi_i) \Psi_{\alpha}(\bxi_i)
+\end{eqnarray*}
+}
+
+\item	Monte Carlo, Quasi Monte Carlo
+\item	Quadratures de Gauss, formules 1D tensorisées, construction de Smolyak (Sparse Grid) pour réduire le nombre
+	d'appels au code
+\end{itemize}
+}
+
+\frame{\frametitle{Calcul des coefficients (2/2)}
+\begin{itemize}
+\item	Approximation $\rightarrow$ moindres carrés
+
+\textcolor{blue}{
+\begin{eqnarray*}
+\arg \min_{y_{\alpha}} \sum_{i=1}^n [y(\bxi_i)-\sum_{\alpha} y_{\alpha} \Psi_{\alpha}(\bxi_i) ]^2
+\end{eqnarray*}
+}
+\item	méthode de sélection de modèles : les $\Psi_{\alpha}$ sont vus comme des régresseurs, sélection \textit{optimale} d'un sous
+	ensemble de régresseurs (méthodes LARS, LASSO, ...)
+\end{itemize}
+}
+
+\section{Librairie NISP}
+\frame{\frametitle{Méthodologie NISP : Non Intrusive Spectral Projection}
+%%\textcolor{red}{INPUT} : Modéles probabilistes des paramètres incertains : \textcolor{blue}{$X_i,i=1,\ldots,nx$}
+\unitlength=1cm
+\begin{figure}[h]
+\begin{center}
+\begin{picture}(14,1.75)
+\put(-0.75,0){\framebox(2,2){\shortstack{\small Variables \\ \small stochastiques \\ \textcolor{blue}{$\bxi$}}}}
+\put(1.75,0){\framebox(3.25,2){\shortstack{\small Paramètres incertains \\ \textcolor{blue}{$X=X(\bxi)$} \\ \textcolor{blue}{$X=\sum_{\alpha} x_{\alpha} \Psi_{\alpha}(\bxi)$}}}}
+\put(5.5,0){\framebox(2.0,2){\shortstack{\small Solveur \\ \small numérique \\ \textcolor{blue}{$Y=f(X)$}}}}
+\put(8.0,0){\framebox(3.5,2){\shortstack{\small Développement \\ \small spectral \\ \textcolor{blue}{$Y=\sum_{\alpha} y_{\alpha} \Psi_{\alpha}(\bxi)$}}}}
+
+\put(1.25,1){\vector(1,0){0.5}}
+\put(5.0,1){\vector(1,0){0.5}}
+\put(7.5,1){\vector(1,0){0.5}}
+\end{picture}
+\end{center}
+\end{figure}
+\begin{enumerate}
+\item	\small Choix d'un groupe de variables stochastiques \textcolor{blue}{$\boldsymbol{\xi}_i,i=1,\ldots,nx$}
+\item	Plan d'expériences \underline{\textit{stochastiques}} en spécifiant
+	niveau/taille
+	\begin{itemize}
+	\item	MC, LHS, QMC, Quadrature/Smolyak \textcolor{blue}{$\bxi^k,k=1,\ldots,np$}
+	\end{itemize}
+\item	Génération du plan d'expériences \underline{\textit{physiques}}
+	\textcolor{blue}{$\bxi^k \rightarrow \textbf{x}^k=X(\bxi^k)$}
+\item	Réalisation du plan
+	\textcolor{blue}{$\textbf{x}^k \rightarrow \textbf{y}^k=f(\textbf{x}^k)$}
+\item	Choix d'un degré (compatible niveau/taille) du chaos polynomial et calcul des coefficients
+	par intégration ou approximation
+\begin{center}\fbox{\textcolor{blue}{$Y(\bxi)=\sum_{\alpha} y_{\alpha} \Psi_{\alpha}(\bxi)$}}\end{center}
+\end{enumerate}
+%%\textcolor{red}{OUTPUT} : moyennes, (co)variances, indices de sensibilité, décomposition de la variance
+%%	(fonctionnelle ordonnée), méta-modèle $\rightarrow$ histogramme, CDF empirique, quantiles (Wilks),
+%%	code source en C (autoportant).
+}
+
+

@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="1127.1025"
+   height="201.10321"
+   id="svg2"
+   sodipodi:version="0.32"
+   inkscape:version="0.46"
+   sodipodi:docname="methodologie_NISP.svg"
+   inkscape:output_extension="org.inkscape.output.svg.inkscape"
+   inkscape:export-filename="D:\Baudin\ProjetScilabNisp\svn-opus\trunk\doc\Documents\Talks\JourneeIncerteo.17.09.2009.MB\design-toolbox.png"
+   inkscape:export-xdpi="423"
+   inkscape:export-ydpi="423"
+   version="1.0">
+  <defs
+     id="defs4">
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="Arrow1Lend"
+       style="overflow:visible">
+      <path
+         id="path3314"
+         d="M 0,0 L 5,-5 L -12.5,0 L 5,5 L 0,0 z"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;marker-start:none"
+         transform="matrix(-0.8,0,0,-0.8,-10,0)" />
+    </marker>
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       id="perspective10" />
+    <inkscape:perspective
+       id="perspective2484"
+       inkscape:persp3d-origin="372.04724 : 350.78739 : 1"
+       inkscape:vp_z="744.09448 : 526.18109 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_x="0 : 526.18109 : 1"
+       sodipodi:type="inkscape:persp3d" />
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="0.49497475"
+     inkscape:cx="511.78309"
+     inkscape:cy="-34.458761"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     inkscape:window-width="1412"
+     inkscape:window-height="949"
+     inkscape:window-x="1883"
+     inkscape:window-y="25" />
+  <metadata
+     id="metadata7">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-103.78495,-154.83026)">
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.5438596;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Lend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 341.30652,255.38187 L 391.99137,255.38187"
+       id="path2536" />
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.5438596;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Lend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 609.66895,255.38187 L 660.35379,255.38187"
+       id="path4092" />
+    <g
+       id="g2622"
+       transform="translate(-44.446759,0)">
+      <rect
+         y="155.31271"
+         x="988.14661"
+         height="200.13831"
+         width="286.7052"
+         id="rect2475"
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.96491224;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+      <g
+         transform="translate(-154.01604,-43.077161)"
+         id="g2514">
+        <text
+           xml:space="preserve"
+           style="font-size:30.87719154px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+           x="1177.3546"
+           y="247.13737"
+           id="text2477"><tspan
+             sodipodi:role="line"
+             x="1177.3546"
+             y="247.13737"
+             id="tspan2483">Développement</tspan><tspan
+             sodipodi:role="line"
+             x="1177.3546"
+             y="285.73386"
+             id="tspan2490">spectral</tspan><tspan
+             sodipodi:role="line"
+             x="1177.3546"
+             y="338.63773"
+             id="tspan2492">Y=<tspan
+   style="font-size:48px"
+   id="tspan2495">Σ</tspan>y Ψ (ξ)</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-size:22px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+           x="1222.8041"
+           y="372.00381"
+           id="text2501"><tspan
+             sodipodi:role="line"
+             id="tspan2503"
+             x="1222.8041"
+             y="372.00381"
+             style="font-size:32px">k</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-size:22px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+           x="1258.0898"
+           y="362.15839"
+           id="text2506"><tspan
+             sodipodi:role="line"
+             id="tspan2508"
+             x="1258.0898"
+             y="362.15839"
+             style="font-size:32px">k</tspan></text>
+        <text
+           xml:space="preserve"
+           style="font-size:22px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+           x="1289.8502"
+           y="362.15839"
+           id="text2510"><tspan
+             sodipodi:role="line"
+             id="tspan2512"
+             x="1289.8502"
+             y="362.15839"
+             style="font-size:32px">k</tspan></text>
+      </g>
+    </g>
+    <path
+       style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.5438596;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#Arrow1Lend);stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       d="M 878.03137,255.38187 L 928.71617,255.38187"
+       id="path2563" />
+    <g
+       id="g2615"
+       transform="translate(-23.909771,-4.5986633)">
+      <text
+         id="text2505"
+         y="229.37473"
+         x="720.67365"
+         style="font-size:30.87719154px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="229.37473"
+           x="720.67365"
+           id="tspan2507"
+           sodipodi:role="line">Solveur</tspan><tspan
+           id="tspan2471"
+           y="267.97122"
+           x="720.67365"
+           sodipodi:role="line">numérique</tspan><tspan
+           id="tspan2473"
+           y="306.56772"
+           x="720.67365"
+           sodipodi:role="line">Y=f(X)</tspan></text>
+      <rect
+         y="159.91138"
+         x="699.24725"
+         height="200.13831"
+         width="187.71022"
+         id="rect2580"
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.96491224;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    </g>
+    <g
+       id="g2608"
+       transform="translate(3.7025028,-4.5986633)">
+      <text
+         id="text2492"
+         y="229.24657"
+         x="496.5849"
+         style="font-size:30.87719154px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           y="229.24657"
+           x="496.5849"
+           id="tspan2494"
+           sodipodi:role="line"
+           style="text-align:center;text-anchor:middle">Paramètre</tspan><tspan
+           y="267.84305"
+           x="496.5849"
+           sodipodi:role="line"
+           id="tspan2459"
+           style="text-align:center;text-anchor:middle">incertain</tspan><tspan
+           y="306.43954"
+           x="496.5849"
+           sodipodi:role="line"
+           id="tspan2461"
+           style="text-align:center;text-anchor:middle">X=X(ξ)</tspan></text>
+      <rect
+         y="159.91138"
+         x="403.27255"
+         height="200.13831"
+         width="187.71022"
+         id="rect2587"
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.96491224;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    </g>
+    <g
+       id="g2601"
+       transform="translate(3.3668919e-6,5.5028534)">
+      <text
+         id="text2514"
+         y="219.08475"
+         x="215.46851"
+         style="font-size:30.87719154px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+         xml:space="preserve"><tspan
+           style="text-align:center;text-anchor:middle"
+           y="219.08475"
+           x="215.46851"
+           id="tspan2516"
+           sodipodi:role="line">Variable</tspan><tspan
+           style="text-align:center;text-anchor:middle"
+           y="257.68124"
+           x="215.46851"
+           sodipodi:role="line"
+           id="tspan2437">stochastique</tspan><tspan
+           style="text-align:center;text-anchor:middle"
+           id="tspan2457"
+           y="296.27774"
+           x="215.46851"
+           sodipodi:role="line">ξ</tspan></text>
+      <rect
+         y="149.80986"
+         x="104.2674"
+         height="200.13831"
+         width="222.05544"
+         id="rect2594"
+         style="fill:none;fill-opacity:1;stroke:#000000;stroke-width:0.96491224;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+% Copyright (C) 2010 - Consortium Scilab - Digiteo - Michael Baudin
+% Copyright (C) 2010 - Jean-Marc Martinez - CEA
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+\documentclass[11pt]{article}
+%
+%
+% Retirez le caractere "%" au debut de la ligne ci--dessous si votre
+% editeur de texte utilise des caracteres accentues
+\usepackage[latin1]{inputenc}
+%
+% Retirez le caractere "%" au debut des lignes ci--dessous si vous
+% utiisez les symboles et macros de l'AMS
+\usepackage{amsmath}
+\usepackage{amsfonts}
+%
+%
+\usepackage{url}
+\usepackage[pdftex,bookmarks=true,bookmarksnumbered=true,breaklinks=true,
+hypertexnames=false,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage[pdftex]{graphicx}
+%
+\newcommand{\bxi}{{\bf \xi}}
+%
+\setlength{\textwidth}{16cm}
+\setlength{\textheight}{21cm}
+\setlength{\hoffset}{-1.4cm}
+%
+\setlength{\parskip}{0mm}
+%
+%
+%
+% Scilab macros
+\newcommand{\scifunction}[1]{\textit{#1}}
+\newcommand{\scivar}[1]{\textit{#1}}
+% To highlight source code
+\usepackage{listings}
+\lstdefinelanguage{scilabscript}%
+  {morekeywords={atomsLoad, atomsInstall},%
+   alsoletter=\%,% chmod
+   sensitive,%
+   morecomment=[l]//,%
+   morestring=[b]",%
+   morestring=[m]'%
+   numbers=none,%
+   basicstyle=\small\ttfamily ,%
+   keywordstyle=\bfseries,%
+   commentstyle=\bfseries,%
+   showspaces=false,%
+   stringstyle=\bfseries
+  }[keywords,comments,strings]%
+
+\begin{document}
+%
+\begin{center}
+{\Large
+	{\sc
+		 Polynômes de chaos sous Scilab via la librairie NISP\\
+	}
+}
+\medskip
+
+{\it
+\begin{tabular}{lll}
+  Michael Baudin		&	Jean-Marc Martinez		\\
+  Consortium Scilab, Digitéo	& 	CEA DEN/DANS/DM2S		\\
+  michael.baudin@scilab.org	&	jean-marc.martinez@cea.fr
+\end{tabular}
+}
+\end{center}
+
+\medskip
+%\setlength{\parskip}{0mm}
+\input{resume}
+\medskip
+\input{abstract}
+\medskip
+\noindent \textbf{Mots clés} : Statistique mathématique, Enseignement de la statistique, Traitement des incertitudes.
+
+\input{pc}
+\input{nisp}
+\input{casishigami}
+\setlength{\parskip}{0mm}
+\input{conclusion}
+
+\setlength{\parskip}{0mm}
+\bibliographystyle{unsrt}
+\setlength{\parskip}{0mm}
+\bibliography{NispScilab}
+
+\end{document}
+
