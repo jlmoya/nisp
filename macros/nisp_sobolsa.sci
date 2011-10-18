@@ -36,25 +36,42 @@ function varargout = nisp_sobolsa ( varargin )
     // Any optional input argument equal to the empty matrix will be set to its
     // default value.
     //
-    // The function should have header y = func ( x ) where x is a m-by-nx matrix of doubles, 
+    // The function must have the header 
+	//
+	// <screen>
+	// y = func ( x ) 
+	// </screen>
+	//
+	// where x is a m-by-nx matrix of doubles, 
     // where m is the number of experiments to perform, nx is the number of input 
     // random variables, and y is a m-by-1 matrix of doubles.
     //
     // It might happen that the function requires additionnal 
     // arguments to be evaluated.
     // In this case, we can use the following feature.
-    // The function func can also be a list, with header y = f ( x , a1 , a2 , ... ).
-    // In this case the func variable should hold the list (f,a1,a2,...) and the 
-    // input arguments a1, a2, will be automatically be appended at the 
-    // end of the calling sequence of rg.
+    // The function func can also be the list (f,a1,a2,...), 
+	// where f is the function with header:
+	//
+	// <screen>
+	// y = f ( x , a1 , a2 , ... )
+	// </screen>
+	// 
+    // and the input arguments a1, a2, ... are automatically appended at the 
+    // end of the calling sequence of f.
     //
-    // The random number generator must have header x = randgen ( m , i ) where 
+    // The random number generator must have the header 
+	//
+	// <screen>
+	// x = randgen ( m , i )
+	// </screen>
+	//
+	// where 
     //   <itemizedlist>
-    // <listitem>m is a 1-by-1 matrix of floating point integers, the number of 
-    // experiments to perform</listitem>
-    // <listitem>i is a 1-by-1 matrix of floating point integers representing the index of the 
-    // input variable,</listitem>
-    // <listitem>and x is a m-by-1 matrix of doubles. </listitem>
+    // <listitem><para>m is a 1-by-1 matrix of floating point integers, the number of 
+    // experiments to perform</para></listitem>
+    // <listitem><para>i is a 1-by-1 matrix of floating point integers representing the index of the 
+    // input variable,</para></listitem>
+    // <listitem><para>x is a m-by-1 matrix of doubles. </para></listitem>
     //   </itemizedlist>
     // On output, x must contain random numbers sampled from the distribution 
     // function associated with the input variable #i, where i is in the set {1,2,...,nx}.
@@ -72,12 +89,17 @@ function varargout = nisp_sobolsa ( varargin )
     // It might happen that the random number generator requires additionnal 
     // arguments to be evaluated.
     // In this case, we can use the following feature.
-    // The function randgen can also be a list, with header u = rg ( m , i , a1 , a2 , ... ).
-    // In this case the randgen variable should hold the list (rg,a1,a2,...) and the 
-    // input arguments a1, a2, will be automatically be appended at the 
+    // The function randgen can also be the list (rg,a1,a2,...), 
+	// where rg is a function with header :
+	// 
+	// <screen>
+	// u = rg ( m , i , a1 , a2 , ... )
+	// </screen>
+	// 
+    // and the input arguments a1, a2, ... are automatically appended at the 
     // end of the calling sequence of rg.
-    // 
-    // TODO : test it on a 4 input variables test case.
+	//
+	// On output, the sensitivity indices are forced to be in the range [0,1].
     //
     // Examples
     // // Compute the first order sensitivity indices of the ishigami function.
@@ -95,11 +117,7 @@ function varargout = nisp_sobolsa ( varargin )
     // endfunction
     // a=7.;
     // b=0.1;
-    // exact.expectation = a/2;
-    // exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
-    // exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
-    // exact.S2 = (a^2/8)/exact.var;
-    // exact.S3 = 0;
+    // exact = nisp_ishigamisa ( a , b )
     // n = 1000;
     // nx = 3;
     // [ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , myrandgen , n );
@@ -169,6 +187,8 @@ function varargout = nisp_sobolsa ( varargin )
         // Returns the sensitivity index associated with experiments ya and yc.
         C = nisp_cov (ya, yc)
         s= C(1,2)/ (st_deviation(ya) * st_deviation(yc))
+		s = max(s,0.)
+		s = min(s,1.)
     endfunction
 
     function A = getsampling ( n , nx , __sobolfo_randgen__ )

@@ -5,6 +5,8 @@ NISP (not released yet)
    polychaos methods.
  * Added sources of the LaTeX files presented at 
    Journees de Statistiques de Marseille.
+ * Updated nisp_sobolsa: forced sensitivity indices to be in [0,1].
+ * Clarified help page of nisp_sobolsa.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)
