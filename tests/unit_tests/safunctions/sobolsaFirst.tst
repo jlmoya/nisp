@@ -27,22 +27,21 @@ grand("setsd",0);
 a=7.;
 b=0.1;
 exact = nisp_ishigamisa ( a , b );
+SE(1) = exact.S1;
+SE(2) = exact.S2;
+SE(3) = exact.S3;
 //
 //
 n = 100000;
 nx = 3;
 [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n );
-assert_checkalmostequal ( s(1), exact.S1 , 1.e-1 );
-assert_checkalmostequal ( s(2), exact.S2 , 1.e-2 );
-assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
+assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 400000 );
 //
 // With default n
 grand("setsd",0);
 [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen );
-assert_checkalmostequal ( s(1), exact.S1 , 1.e-1 );
-assert_checkalmostequal ( s(2), exact.S2 , 1.e-2 );
-assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
+assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 //
 // With default randgen
@@ -58,9 +57,7 @@ function y = ishigami3 ( x )
     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
 [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami3 , nx );
-assert_checkalmostequal ( s(1), exact.S1 , 1.e-1 );
-assert_checkalmostequal ( s(2), exact.S2 , 1.e-2 );
-assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
+assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 //
 // With additionnal arguments for f.
@@ -74,9 +71,7 @@ a=7.;
 b=0.1;
 grand("setsd",0);
 [ s , nbevalf ] = nisp_sobolsaFirst ( list(ishigami2,a,b) , nx , myrandgen );
-assert_checkalmostequal ( s(1), exact.S1 , 1.e-1 );
-assert_checkalmostequal ( s(2), exact.S2 , 1.e-2 );
-assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
+assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 //
 // With additionnal arguments for randgen.
@@ -85,8 +80,31 @@ function x = myrandgen2 ( n , i , xmin , xmax )
 endfunction
 grand("setsd",0);
 [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , list(myrandgen2,-%pi,%pi) );
-assert_checkalmostequal ( s(1), exact.S1 , 1.e-1 );
-assert_checkalmostequal ( s(2), exact.S2 , 1.e-2 );
-assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
+assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
+
+//
+// Do not set into [0,1] range 
+grand("setsd",0);
+s = nisp_sobolsaFirst ( ishigami , nx , myrandgen, [], %f );
+assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
+// This is the check: if inrange is true, s(3) is zero
+assert_checktrue ( s(3) < 0 ); 
+
+//
+// Set into [0,1] range 
+grand("setsd",0);
+s = nisp_sobolsaFirst ( ishigami , nx , myrandgen);
+assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
+// This is the check: if inrange is true, s(3) is zero
+assert_checkequal ( s(3) , 0 );
+ 
+//
+// Get confidence interval
+grand("setsd",0);
+[ s , nbevalf, smin, smax ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen, [], [], 0.95 );
+assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
+assert_checkequal ( nbevalf , 40000 );
+assert_checkalmostequal ( smin, [0.2873819  0.4287371  0.]', 1.e-1 , 1.e-2 );
+assert_checkalmostequal ( smax, [0.3229305  0.4601909  0.0114629]', 1.e-1 , 1.e-2 );
 

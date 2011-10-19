@@ -103,6 +103,8 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // 
     // and the input arguments a1, a2, ... are automatically appended at the 
     // end of the calling sequence of rg.
+	//
+	// The confidence interval is 
     //
     // Examples
     // // Compute the first order sensitivity indices of the ishigami function.
@@ -172,6 +174,9 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //
     // Authors
     //   Michael Baudin - 2011 - DIGITEO
+	//
+	// Bibliography
+	// GdR Ondes & Mascot Num, "Analyse de sensibilite globale par decomposition de la variance", jean-marc.martinez@cea.fr, 13 janvier 2011, Institut Henri Poincar
 
     // Load Internals lib
     path = nisp_getpath (  )
