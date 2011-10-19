@@ -49,6 +49,15 @@ funmat = [
   "nisp_expinv"
   "nisp_corrcoef"
   "nisp_cov"
+  ];
+macrosdir = fullfile(cwd,"..","..","macros");
+demosdir = [];
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+
+//
+// Generate the SA functions help pages
+helpdir = fullfile(cwd,"support");
+funmat = [
   "nisp_sobolsa"
   "nisp_bruteforcesa"
   ];
