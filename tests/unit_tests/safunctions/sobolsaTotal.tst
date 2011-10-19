@@ -29,12 +29,10 @@ b=0.1;
 exact = nisp_ishigamisa ( a , b );
 //
 // Get total sensitivity indices.
+nx = 3;
 grand("setsd",0);
 [ st , nbevalf ] = nisp_sobolsaTotal ( ishigami , nx , myrandgen );
-assert_checkalmostequal ( s(1), exact.S1 , 1.e-1 );
-assert_checkalmostequal ( s(2), exact.S2 , 1.e-2 );
-assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
-assert_checkequal ( nbevalf , 70000 );
 assert_checkalmostequal ( st(1), exact.ST1 , 1.e-2 );
 assert_checkalmostequal ( st(2), exact.ST2 , 1.e-2 );
 assert_checkalmostequal ( st(3), exact.ST3 , [] , 1.e-2 );
+assert_checkequal ( nbevalf , 40000 );

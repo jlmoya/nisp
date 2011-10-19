@@ -29,9 +29,10 @@ b=0.1;
 exact = nisp_ishigamisa ( a , b );
 //
 // Get all sensitivity indices.
+nx = 3;
 grand("setsd",0);
 [ si , nbevalf , mi ] = nisp_sobolsaAll ( ishigami , nx , myrandgen );
-assert_checkequal ( nbevalf , 100000 );
+assert_checkequal ( nbevalf , 70000 );
 miexpected = [
 1,0,0;
 0,1,0;   
