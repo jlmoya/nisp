@@ -133,13 +133,13 @@ function varargout = nisp_sobolsa ( varargin )
     // scf();
     // subplot(2,2,1);
     // histplot(10,sall(:,1));
-    // xtitle("Variability of the sensitivity index for X1","S1","P(S1)");
+    // xtitle("Variability of the sensitivity index for X1","S1","Frequency");
     // subplot(2,2,2);
     // histplot(10,sall(:,2));
-    // xtitle("Variability of the sensitivity index for X2","S2","P(S2)");
+    // xtitle("Variability of the sensitivity index for X2","S2","Frequency");
     // subplot(2,2,3);
     // histplot(10,sall(:,3));
-    // xtitle("Variability of the sensitivity index for X3","S3","P(S3)");
+    // xtitle("Variability of the sensitivity index for X3","S3","Frequency");
     //
     // // See the convergence of the sensitivity indices
     // n=10;
@@ -229,106 +229,6 @@ function varargout = nisp_sobolsa ( varargin )
         end
     endfunction
 
-    function argin = argindefault ( rhs , vararglist , ivar , default )
-        // Returns the value of the input argument #ivar.
-        // If this argument was not provided, or was equal to the 
-        // empty matrix, returns the default value.
-        if ( rhs < ivar ) then
-            argin = default
-        else
-            if ( vararglist(ivar) <> [] ) then
-                argin = vararglist(ivar)
-            else
-                argin = default
-            end
-        end
-    endfunction
-
-    // Copyright (C) 2010 - DIGITEO - Michael Baudin
-    //
-    // This file must be used under the terms of the CeCILL.
-    // This source file is licensed as described in the file COPYING, which
-    // you should have received as part of this distribution.  The terms
-    // are also available at
-    // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
-
-    function tf = number_ismember ( a , s )
-        // Array elements that are members of set.
-        //
-        // Calling Sequence
-        // tf = number_ismember ( a , s )
-        //
-        // Parameters
-        // a : a ma-by-na matrix
-        // s : a 1-by-ns matrix
-        // tf : a ma-by-na matrix of booleans, tf(i,j) is %t if there is an entry in s matching a(i,j).
-        //
-        // Description
-        // Search in a the entries which are in s.
-        // 
-        // Uses vectorized statements, based on the Kronecker product. 
-        // The intermediate memory required is ma*na*ns.
-        // 
-        // Examples
-        // a = (1:5)'
-        // s = [0 2 4 6 8 10 12 14 16 18 20]
-        // tf = number_ismember ( a , s )
-        // expected = [%f %t %f %t %f]'
-        //
-        // // An example with a matrix
-        // a = [
-        // 7 35 14 86 76   
-        // 15 51 24 96 49   
-        // 35 40 46 35 93   
-        // 85 34 74 82 22
-        // ];
-        // s = [51 74 22 15 86] 
-        // tf = number_ismember(a, s)
-        //
-        // Authors
-        // Copyright (C) 2010 - DIGITEO - Michael Baudin
-
-        [lhs, rhs] = argn()
-        apifun_checkrhs ( "number_ismember" , rhs , 2:2 )
-        apifun_checklhs ( "number_ismember" , lhs , 0:1 )
-        //
-        // Check type
-        apifun_checktype ( "number_ismember" , a , "a" , 1 , "constant" )
-        apifun_checktype ( "number_ismember" , s , "s" , 2 , "constant" )
-        //
-        // Check size
-        // a can have any shape
-        if ( s==[] ) then
-            tf=(ones(a)==zeros(a))
-            return
-        else
-            apifun_checkvecrow ( "number_ismember" , s , "s" , 2 , size(s,"*") )
-        end
-        //
-        // Check content
-        // Nothing to do.
-        //
-        // Proceed...
-        if ( a==[] ) then
-            tf=[]
-            return
-        end
-        //
-        // Convert a into a column vector
-        ma = size(a,"r")
-        na = size(a,"c")
-        a=a(:)
-        //
-        ns = size(s,"c")
-        sp = s .*. ones(na*ma,1)
-        ap = a .*. ones(1,ns)
-        tf = or(ap==sp,"c")
-        //
-        // Convert tf into the same shape as a
-        tf=matrix(tf,ma,na)
-    endfunction
-
-
 
     [lhs, rhs] = argn();
     apifun_checkrhs ( "nisp_sobolsa" , rhs , 2 : 4 )
@@ -336,8 +236,8 @@ function varargout = nisp_sobolsa ( varargin )
     //
     __sobolfo_func__ = varargin(1)
     nx = varargin(2)
-    __sobolfo_randgen__ = argindefault ( rhs , varargin , 3 , __nisp_sobol_rgdef__ )
-    n = argindefault ( rhs , varargin , 4 , 10000 )
+    __sobolfo_randgen__ = apifun_argindefault ( varargin , 3 , __nisp_sobol_rgdef__ )
+    n = apifun_argindefault ( varargin , 4 , 10000 )
     //
     // Check input arguments
     //
@@ -440,7 +340,7 @@ function varargout = nisp_sobolsa ( varargin )
                 ivar = find(mi(i,:)==1);
                 // The sensitivity index si(i) must be subtracted 
                 // from si(k) is all variables in ivar are in kvar.
-                tf = number_ismember ( ivar , kvar );
+                tf = specfun_ismember ( ivar , kvar );
                 if ( and(tf) ) then
                     si(k) = si(k) - si(i);
                 end

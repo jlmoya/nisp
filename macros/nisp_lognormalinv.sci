@@ -47,28 +47,13 @@ function x = nisp_lognormalinv ( varargin )
   // Wikipedia, Lognormal probability distribution function, http://en.wikipedia.org/wiki/File:Lognormal_distribution_PDF.png
   // Wikipedia, Lognormal cumulated distribution function, http://en.wikipedia.org/wiki/File:Lognormal_distribution_CDF.png
 
-    function argin = argindefault ( rhs , vararglist , ivar , default )
-        // Returns the value of the input argument #ivar.
-        // If this argument was not provided, or was equal to the 
-        // empty matrix, returns the default value.
-        if ( rhs < ivar ) then
-            argin = default
-        else
-            if ( vararglist(ivar) <> [] ) then
-                argin = vararglist(ivar)
-            else
-                argin = default
-            end
-        end
-    endfunction
-
     [lhs, rhs] = argn()
     apifun_checkrhs ( "nisp_lognormalinv" , rhs , 1:3 )
     apifun_checklhs ( "nisp_lognormalinv" , lhs , 0:1 )
     //
     p = varargin(1)
-    mu = argindefault ( rhs , varargin , 2 , 0 )
-    sigma = argindefault ( rhs , varargin , 3 , 1 )
+    mu = apifun_argindefault ( varargin , 2 , 0 )
+    sigma = apifun_argindefault ( varargin , 3 , 1 )
     //
     // Check type
     apifun_checktype ( "nisp_lognormalinv" , p , "p" , 1 , "constant" )

@@ -181,29 +181,14 @@ function varargout = nisp_bruteforcesa ( varargin )
         end
     endfunction
 
-    function argin = argindefault ( rhs , vararglist , ivar , default )
-        // Returns the value of the input argument #ivar.
-        // If this argument was not provided, or was equal to the 
-        // empty matrix, returns the default value.
-        if ( rhs < ivar ) then
-            argin = default
-        else
-            if ( vararglist(ivar) <> [] ) then
-                argin = vararglist(ivar)
-            else
-                argin = default
-            end
-        end
-    endfunction
-
     [lhs, rhs] = argn();
     apifun_checkrhs ( "nisp_bruteforcesa" , rhs , 2 : 4 )
     apifun_checklhs ( "nisp_bruteforcesa" , lhs , [0 1 2] )
     //
     __brute_func__ = varargin(1)
     nx = varargin(2)
-    __brute_randgen__ = argindefault ( rhs , varargin , 3 , __nisp_sobol_rgdef__ )
-    n = argindefault ( rhs , varargin , 4 , 10000 )
+    __brute_randgen__ = apifun_argindefault ( varargin , 3 , __nisp_sobol_rgdef__ )
+    n = apifun_argindefault ( varargin , 4 , 10000 )
     //
     // Check input arguments
     //

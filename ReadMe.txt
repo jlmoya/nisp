@@ -52,9 +52,9 @@ Use cases are presented in the demos directory.
 Dependencies
 ------------
 
- * This module depends on the apifun module.
+ * This module depends on the apifun module (>=0.2).
  * This module depends on the assert module.
- * This module depends on the specfun module.
+ * This module depends on the specfun module (>=0.4).
 
 Features
 ========
@@ -112,8 +112,8 @@ Test functions:
 Authors
 =======
 
- * Jean-Marc Martinez - CEA
- * Michael Baudin - INRIA
+ * Copyright (C) 2008-2011 - Jean-Marc Martinez - CEA
+ * Copyright (C) 2008-2011 - INRIA - Michael Baudin
 
 Forge
 -----
@@ -140,6 +140,7 @@ TODO list
  * remove the constructor pc = polychaos_new ( srv , ny ) and replace it by 
    pc = polychaos_new ( vartype , ny ), where vartype is a matrix of flints 
    containing the type of each variable.
+   No: strings are clearer.
  * Remove these functions for index management :
   void GetMean(double * mean);
   void GetVariance( double * var );

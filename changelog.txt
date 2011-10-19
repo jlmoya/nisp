@@ -7,6 +7,9 @@ NISP (not released yet)
    Journees de Statistiques de Marseille.
  * Updated nisp_sobolsa: forced sensitivity indices to be in [0,1].
  * Clarified help page of nisp_sobolsa.
+ * Created help section for sensitivity analysis.
+ * Used apifun_argindefault.
+ * Used specfun_ismember.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)

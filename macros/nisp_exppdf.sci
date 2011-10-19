@@ -56,27 +56,12 @@ function p = nisp_exppdf ( varargin )
   // Bibliography
   // Wikipedia, Exponential distribution function, http://en.wikipedia.org/wiki/Exponential_distribution
 
-    function argin = argindefault ( rhs , vararglist , ivar , default )
-        // Returns the value of the input argument #ivar.
-        // If this argument was not provided, or was equal to the 
-        // empty matrix, returns the default value.
-        if ( rhs < ivar ) then
-            argin = default
-        else
-            if ( vararglist(ivar) <> [] ) then
-                argin = vararglist(ivar)
-            else
-                argin = default
-            end
-        end
-    endfunction
-
     [lhs, rhs] = argn()
     apifun_checkrhs ( "nisp_exppdf" , rhs , 1:2 )
     apifun_checklhs ( "nisp_exppdf" , lhs , 0:1 )
     //
     x = varargin(1)
-    lambda = argindefault ( rhs , varargin , 2 , 1 )
+    lambda = apifun_argindefault ( varargin , 2 , 1 )
     //
     // Check type
     apifun_checktype ( "nisp_exppdf" , x , "x" , 1 , "constant" )
