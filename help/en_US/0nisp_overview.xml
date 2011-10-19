@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
- * Ajouter ici d'éventuels commentaires sur le fichier XML
+ * 
+ * Copyright (C) 2008-2011 - INRIA - Michael Baudin
+ * 
+ * This file must be used under the terms of the GNU Lesser General Public License license :
+ * http://www.gnu.org/copyleft/lesser.html
+ * 
 -->
 <refentry version="5.0-subset Scilab" 
 	xml:id="nisp_overview" 
@@ -16,7 +21,7 @@
   </info>
 
   <refnamediv>
-    <refname>overview</refname>
+    <refname>Overview</refname>
 
     <refpurpose>An overview of the NISP toolbox.</refpurpose>
   </refnamediv>
