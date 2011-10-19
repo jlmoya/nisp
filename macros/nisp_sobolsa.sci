@@ -200,6 +200,7 @@ function varargout = nisp_sobolsa ( varargin )
         for i = 1 : nx
             if ( typeof( __sobolfo_randgen__ ) == "list" ) then
                 // List
+
                 Ai = __sobolfo_randgen__f ( n , i , __sobolfo_randgen__ (2:$));
             else
                 // Macro or compiled macro
@@ -229,6 +230,7 @@ function varargout = nisp_sobolsa ( varargin )
         end
     endfunction
 
+    warnobsolete("nisp_sobolsaFirst", "2.5")
 
     [lhs, rhs] = argn();
     apifun_checkrhs ( "nisp_sobolsa" , rhs , 2 : 4 )

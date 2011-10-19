@@ -10,6 +10,14 @@ NISP (not released yet)
  * Created help section for sensitivity analysis.
  * Used apifun_argindefault.
  * Used specfun_ismember.
+ * Created nisp_sobolsaFirst.
+   Created nisp_sobolsaTotal.
+   Created nisp_sobolsaAll.
+   This lets the user compute the total S.A. indices, 
+   without computing the first order indices.
+   This lets the user compute the partial S.A. indices, 
+   without computing the first order and total indices.
+   Tagged nisp_sobolsa as obsolete: will be removed in 2.5.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)

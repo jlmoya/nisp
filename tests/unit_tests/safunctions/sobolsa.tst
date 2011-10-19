@@ -26,18 +26,7 @@ endfunction
 grand("setsd",0);
 a=7.;
 b=0.1;
-exact.expectation = a/2;
-exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
-exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
-exact.S2 = (a^2/8)/exact.var;
-exact.S3 = 0;
-exact.S12 = 0;
-exact.S23 = 0;
-exact.S13 = b^2*%pi^8/2*(1/9-1/25)/exact.var;
-exact.S123 = 0;
-exact.ST1 = exact.S1 + exact.S12 + exact.S13 + exact.S123;
-exact.ST2 = exact.S2 + exact.S12 + exact.S23 + exact.S123;
-exact.ST3 = exact.S3 + exact.S13 + exact.S23 + exact.S123;
+exact = nisp_ishigamisa ( a , b );
 //
 //
 n = 100000;

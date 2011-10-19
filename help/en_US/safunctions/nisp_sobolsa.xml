@@ -189,13 +189,13 @@ end
 scf();
 subplot(2,2,1);
 histplot(10,sall(:,1));
-xtitle("Variability of the sensitivity index for X1","S1","P(S1)");
+xtitle("Variability of the sensitivity index for X1","S1","Frequency");
 subplot(2,2,2);
 histplot(10,sall(:,2));
-xtitle("Variability of the sensitivity index for X2","S2","P(S2)");
+xtitle("Variability of the sensitivity index for X2","S2","Frequency");
 subplot(2,2,3);
 histplot(10,sall(:,3));
-xtitle("Variability of the sensitivity index for X3","S3","P(S3)");
+xtitle("Variability of the sensitivity index for X3","S3","Frequency");
 
 // See the convergence of the sensitivity indices
 n=10;
