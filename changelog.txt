@@ -18,6 +18,8 @@ NISP (not released yet)
    This lets the user compute the partial S.A. indices, 
    without computing the total indices.
    Tagged nisp_sobolsa as obsolete: will be removed in 2.5.
+ * Fixed launching of randvar demos (bug 523).
+ * Added the confidence interval for first S.A. indices from Sobol.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)
