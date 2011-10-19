@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from nisp_sobolsaTotal.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_sobolsaTotal" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+
+  <refnamediv>
+    <refname>nisp_sobolsaTotal</refname><refpurpose>Compute sensitivity indices by Sobol, Ishigami, Homma.</refpurpose>
+  </refnamediv>
+
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   st = nisp_sobolsaTotal ( func , nx )
+   st = nisp_sobolsaTotal ( func , nx , randgen )
+   st = nisp_sobolsaTotal ( func , nx , randgen , n )
+   [ st , nbevalf ] = nisp_sobolsaTotal ( ... )
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>func :</term>
+      <listitem><para> a function or a list, the name of the function to be evaluated.</para></listitem></varlistentry>
+   <varlistentry><term>nx :</term>
+      <listitem><para> a 1-by-1 matrix of floating point integers, the number of inputs of the function.</para></listitem></varlistentry>
+   <varlistentry><term>randgen :</term>
+      <listitem><para> a function or a list, the random number generator. (default = uniform random variables)</para></listitem></varlistentry>
+   <varlistentry><term>n :</term>
+      <listitem><para> a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index</para></listitem></varlistentry>
+   <varlistentry><term>st :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the total sensitivity indices</para></listitem></varlistentry>
+   <varlistentry><term>nbevalf :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the actual number of function evaluations.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+The algorithm uses the Sobol method to compute the total
+sensitivity indices.
+   </para>
+   <para>
+This method assumes that all the input random variables are
+independent.
+   </para>
+   <para>
+On output, the sensitivity indices are forced to be in the range [0,1].
+   </para>
+   <para>
+Any optional input argument equal to the empty matrix will be set to its
+default value.
+   </para>
+   <para>
+See the nisp_sobolFirst function for the management of
+<literal>func</literal> and <literal>randgen</literal>.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Compute the total sensitivity indices of the ishigami function.
+// Three random variables uniform in [-pi,pi].
+function y = ishigami (x)
+a=7.
+b=0.1
+s1=sin(x(:,1))
+s2=sin(x(:,2))
+x34 = x(:,3).^4
+y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
+endfunction
+function x = myrandgen ( m , i )
+x = grand(m,1,"unf",-%pi,%pi)
+endfunction
+a=7.;
+b=0.1;
+exact = nisp_ishigamisa ( a , b )
+n = 1000;
+nx = 3;
+[ st , nbevalf ] = nisp_sobolsaTotal ( ishigami , nx , myrandgen )
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin - 2011 - DIGITEO</member>
+   </simplelist>
+</refsection>
+</refentry>

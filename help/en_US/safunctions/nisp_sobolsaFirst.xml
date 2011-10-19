@@ -2,11 +2,11 @@
 
 <!--
  *
- * This help file was generated from nisp_sobolsa.sci using help_from_sci().
+ * This help file was generated from nisp_sobolsaFirst.sci using help_from_sci().
  *
  -->
 
-<refentry version="5.0-subset Scilab" xml:id="nisp_sobolsa" xml:lang="en"
+<refentry version="5.0-subset Scilab" xml:id="nisp_sobolsaFirst" xml:lang="en"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>nisp_sobolsa</refname><refpurpose>Compute sensitivity indices by Sobol, Ishigami, Homma.</refpurpose>
+    <refname>nisp_sobolsaFirst</refname><refpurpose>Compute sensitivity indices by Sobol, Ishigami, Homma.</refpurpose>
   </refnamediv>
 
 
@@ -24,12 +24,10 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   s = nisp_sobolsa ( func , nx )
-   s = nisp_sobolsa ( func , nx , randgen )
-   s = nisp_sobolsa ( func , nx , randgen , n )
-   [ s , nbevalf ] = nisp_sobolsa ( ... )
-   [ s , nbevalf , st ] = nisp_sobolsa ( ... )
-   [ s , nbevalf , st , mi , si ] = nisp_sobolsa ( ... )
+   s = nisp_sobolsaFirst ( func , nx )
+   s = nisp_sobolsaFirst ( func , nx , randgen )
+   s = nisp_sobolsaFirst ( func , nx , randgen , n )
+   [ s , nbevalf ] = nisp_sobolsaFirst ( ... )
    
    </synopsis>
 </refsynopsisdiv>
@@ -49,12 +47,6 @@
       <listitem><para> a nx-by-1 matrix of doubles, the first order sensitivity indices</para></listitem></varlistentry>
    <varlistentry><term>nbevalf :</term>
       <listitem><para> a nx-by-1 matrix of doubles, the actual number of function evaluations.</para></listitem></varlistentry>
-   <varlistentry><term>st :</term>
-      <listitem><para> a nx-by-1 matrix of doubles, the total sensitivity indices</para></listitem></varlistentry>
-   <varlistentry><term>mi :</term>
-      <listitem><para> a m-by-nx matrix of doubles, the multi-indices of the variables in si, where m=2^nx - 1. Each row in mi represents a group of variables. We have mi(k,i) = 1 if Xi is in the group of variables and 0 if not.</para></listitem></varlistentry>
-   <varlistentry><term>si :</term>
-      <listitem><para> a m-by-1 matrix of doubles, the partial sensitivity indices.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -67,6 +59,9 @@ sensitivity indices.
    <para>
 This method assumes that all the input random variables are
 independent.
+   </para>
+   <para>
+On output, the sensitivity indices are forced to be in the range [0,1].
    </para>
    <para>
 Any optional input argument equal to the empty matrix will be set to its
@@ -149,9 +144,6 @@ and the input arguments a1, a2, ... are automatically appended at the
 end of the calling sequence of rg.
    </para>
    <para>
-On output, the sensitivity indices are forced to be in the range [0,1].
-   </para>
-   <para>
 </para>
 </refsection>
 
@@ -176,14 +168,11 @@ b=0.1;
 exact = nisp_ishigamisa ( a , b )
 n = 1000;
 nx = 3;
-[ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , myrandgen , n );
-mprintf("S1 : %f (expected = %f)\n", s(1), exact.S1);
-mprintf("S2 : %f (expected = %f)\n", s(2), exact.S2);
-mprintf("S3 : %f (expected = %f)\n", s(3), exact.S3);
+[ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n )
 
 // See the variability of the sensitivity indices.
 for k = 1 : 100
-[ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , myrandgen , 1000 );
+[ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , 1000 );
 sall(k,:) = s';
 end
 scf();
@@ -202,7 +191,7 @@ n=10;
 stacksize("max");
 for k = 1 : 100
 tic();
-[ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , myrandgen , n );
+[ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n );
 sc(k,:) = s';
 t = toc();
 mprintf("Run #%d, n=%d, t=%.2f (s)\n",k,n,t);
@@ -225,16 +214,6 @@ plot(1:k,abs(sc(1:k,3)-exact.S3),"g*-");
 xtitle("Convergence of the sensitivity indices","Number of simulations","|S-exact|");
 legend(["S1","S2","S3"]);
 h.children(1).log_flags="lnn";
-
-// Compute the total sensivity indices.
-[ s , nbevalf , st ] = nisp_sobolsa ( ishigami , nx , myrandgen )
-
-// Compute all the sensivity indices.
-[ s , nbevalf , st , mi , si ] = nisp_sobolsa ( ishigami , nx , myrandgen )
-// The ANOVA decomposition can be seen more easily in
-[mi si]
-// The sum of si is 1.
-sum(si) // expected = 1.
 
    ]]></programlisting>
 </refsection>

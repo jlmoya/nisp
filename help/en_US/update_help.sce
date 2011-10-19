@@ -58,7 +58,6 @@ helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 // Generate the SA functions help pages
 helpdir = fullfile(cwd,"safunctions");
 funmat = [
-  "nisp_sobolsa"
   "nisp_sobolsaFirst"
   "nisp_sobolsaTotal"
   "nisp_sobolsaAll"
