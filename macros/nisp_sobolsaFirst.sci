@@ -36,7 +36,22 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // This method assumes that all the input random variables are 
     // independent.
     //
-    // On output, the sensitivity indices are forced to be in the range [0,1].
+    // On output, if <literal>inrange</literal> is true, then 
+	// the sensitivity indices are forced to be in the range [0,1]. 
+	// If not, the sensitivity indices is a random variable which 
+	// varies under and above the exact value. 
+	// For example, if the exact value is zero, then it may happen that 
+	// the estimate is negative. 
+	// The <literal>inrange</literal> option manages this situation.
+	//
+	// The confidence interval c is so that 
+    // 
+    // <screen>
+    // P(smin <= s <= smax) = c
+    // </screen>
+	//
+	// This is done by the Fisher transformation of the sensitivity 
+	// indices, as published by Martinez, 2005 (see below).
     //
     // Any optional input argument equal to the empty matrix will be set to its
     // default value.
@@ -103,8 +118,6 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // 
     // and the input arguments a1, a2, ... are automatically appended at the 
     // end of the calling sequence of rg.
-	//
-	// The confidence interval is 
     //
     // Examples
     // // Compute the first order sensitivity indices of the ishigami function.
@@ -126,6 +139,20 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // n = 1000;
     // nx = 3;
     // [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n )
+	//
+	// // See the confidence interval.
+    // [ s , nbevalf, smin, smax ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n )
+	//
+	// // Configure inrange
+	// grand("setsd",0);
+	// // s(3) is zero
+    // s = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , %t )
+	// // s(3) is negative
+    // s = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , %f )
+	//
+	// // Configure the confidence level
+    // [s, nbevalf, smin, smax] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , [] , 0.95 )
+    // [s, nbevalf, smin, smax] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , [] , 0.99 )
     //
     // // See the variability of the sensitivity indices.
     // for k = 1 : 100
@@ -176,7 +203,8 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //   Michael Baudin - 2011 - DIGITEO
 	//
 	// Bibliography
-	// GdR Ondes & Mascot Num, "Analyse de sensibilite globale par decomposition de la variance", jean-marc.martinez@cea.fr, 13 janvier 2011, Institut Henri Poincar
+	// GdR Ondes & Mascot Num, "Analyse de sensibilite globale par decomposition de la variance", jean-marc.martinez@cea.fr, 13 janvier 2011, Institut Henri Poincare
+	// "Contribution à l'analyse de sensibilité et à l'analyse discriminante généralisée", 2005, Julien Jacques, Thèse
 
     // Load Internals lib
     path = nisp_getpath (  )
