@@ -48,18 +48,11 @@ See in the help provided in the help/en_US directory of the
 toolbox for more information about its use.
 Use cases are presented in the demos directory.
 
-
-Dependencies
-------------
-
- * This module depends on the apifun module (>=0.2).
- * This module depends on the assert module.
- * This module depends on the specfun module (>=0.4).
-
 Features
-========
+--------
 
 Main Features:
+
  * randvar: 
    * Manage various types of random variables
    * uniform, normal, exponential, log-normal
@@ -70,12 +63,13 @@ Main Features:
      on Smolyak Cubature points.
  * polychaos: 
    * Manage polynomial chaos expansion and get specific outputs
-   * mean, variance, sensitivity indices, quantiles, Wilks quantiles, *
+   * mean, variance, sensitivity indices, quantiles, Wilks quantiles, 
      correlation, etc...
    * Generate a stand-alone C source code which computes the output of 
      the polynomial chaos expansion.
 
 Configuration Functions:
+
  * nisp_destroyall : Destroy all current objects.
  * nisp_getpath : Returns the path to the current module.
  * nisp_initseed : Sets the seed of the uniform random number generator.
@@ -86,10 +80,12 @@ Configuration Functions:
  * nisp_verboselevelset : Sets the current verbose level.
 
 Sensitivity Analysis Functions:
+
  * nisp_bruteforcesa : Compute sensitivity indices by brute force.
  * nisp_sobolsa : Compute sensitivity indices by Sobol, Ishigami, Homma.
 
 Support functions:
+
  * nisp_buildlhs : Creates a LHS design
  * nisp_corrcoef : Returns the linear correlation coefficient of x and y.
  * nisp_cov : Returns the empirical covariance matrix of x and y.
@@ -102,12 +98,20 @@ Support functions:
  * nisp_lognormalpdf : Computes the Lognormal PDF.
    
 Test functions:
+
  * nisp_ishigami : Returns the Ishigami function.
  * nisp_ishigamisa : Exact sensitivity analysis for the Ishigami function
- * nisp_product : Returns the value of the Product function
+ * nisp_product : Returns the value of the product function
  * nisp_productsa : Exact sensitivity analysis for the Product function
- * nisp_sum : Returns the value of the Product function
+ * nisp_sum : Returns the value of the sum function
  * nisp_sumsa : Returns the sensitivity indices of the Sum function
+
+Dependencies
+------------
+
+ * This module depends on the apifun module (>=0.2).
+ * This module depends on the assert module.
+ * This module depends on the specfun module (>=0.4).
 
 Authors
 =======

@@ -6,7 +6,7 @@
 
 
 function y = nisp_product ( x )
-  // Returns the value of the Product function
+  // Returns the value of the product function
   //
   // Calling Sequence
   //   y = nisp_product ( x )
