@@ -96,7 +96,7 @@ function p = nisp_lognormalpdf ( varargin )
   ii = find ( x<=0 )
   p(ii) = 0
   ii = find ( x>0 )
-  c = (log(x(ii)) - mu(ii))/sigma(ii)
+  c = (log(x(ii)) - mu(ii)) ./sigma(ii)
   p(ii) = exp ( -0.5 .* c.^2 ) ./ ( sigma(ii) .* x(ii) * sqrt(2*%pi) )
 endfunction
 
