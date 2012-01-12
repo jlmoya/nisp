@@ -1,4 +1,5 @@
 // Copyright (C) 2011 - INRIA - Michael Baudin
+// Copyright (C) 2011 - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html

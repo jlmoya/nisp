@@ -20,6 +20,10 @@ NISP (not released yet)
    Tagged nisp_sobolsa as obsolete: will be removed in 2.5.
  * Fixed launching of randvar demos (bug 523).
  * Added the confidence interval for first S.A. indices from Sobol.
+ * Fixed bug in nisp_lognormalpdf.sci.
+   This produced errors in the example of "randvar": 
+   the plot of the lognormal density did not match the plot 
+   of the histogram of log-normal variables.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)
