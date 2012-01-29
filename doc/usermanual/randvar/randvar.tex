@@ -398,9 +398,9 @@ end
 mymean = mean (values);
 mysigma = st_deviation(values);
 myvariance = variance (values);
-mprintf("Mean is : %f (expected = %f)\n", mymean, mu);
-mprintf("Standard deviation is : %f (expected = %f)\n", mysigma, sigma);
-mprintf("Variance is : %f (expected = %f)\n", myvariance, sigma^2);
+mprintf("Mean : %f (expected = %f)\n", mymean, mu);
+mprintf("Std. dev. : %f (expected = %f)\n", mysigma, sigma);
+mprintf("Variance : %f (expected = %f)\n", myvariance, sigma^2);
 randvar_destroy(rv);
 histplot(50,values)
 xtitle("Histogram of X","X","P(x)")
