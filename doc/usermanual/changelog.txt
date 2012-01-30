@@ -1,0 +1,14 @@
+changelog of the NISP Toolbox Manual
+
+NISP (not released yet)
+ * Fixed typos in Section 7.1 Sensitivity analysis
+ * Fixed overfull hbox in many places
+
+NISP (v0.2)
+ * TODO
+ * Michael Baudin, January 2011
+
+NISP (v0.1)
+ * TODO
+ * Michael Baudin, July 2009
+

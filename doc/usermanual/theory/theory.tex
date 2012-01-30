@@ -44,7 +44,7 @@ variability in the output $\bY$,
 \item the input variables $X_i$ which are not significant,
 \item a sub-space of the input variables where the variability
 is maximum,
-\item if input variables interacts.
+\item if input variables interact.
 \end{itemize}
 
 Consider the mapping presented in figure \ref{fig-sa-globallocal}.
@@ -81,7 +81,11 @@ and an estimate of its variance
 V(Y) = \int_{D_X} (y-E(Y))^2 f_Y(y)dy.
 \end{eqnarray}
 We might also be interested in the computation of the 
-probability over a threshold. 
+probability that $Y$ become greater than a threshold $t$, i.e. 
+we might consider
+\begin{eqnarray}
+F(t) = P(Y\geq t).
+\end{eqnarray}
 
 In sensitivity analysis, we focus on the relative importance 
 of the input variable $X_i$ on the uncertainty of $\bY$.
@@ -821,7 +825,8 @@ setrandvar_destroy(srvx);
 
 The previous script produces the following output.
 \lstset{language=scilabscript}
-\begin{lstlisting}Number of experiments : 9
+\begin{lstlisting}
+Number of experiments : 9
 Mean    = 5.250000 (expectation = 5.250000)
 Variance    = 18.687500 (expectation = 18.687500)
 First order sensitivity index
@@ -849,7 +854,7 @@ of $X_1$ at all!
 The following script allows to compute the sensitivity indices in such 
 a case.
 \lstset{language=scilabscript}
-\begin{lstlisting}Number of experiments : 9
+\begin{lstlisting}
 mu1 = 0.1;
 sigma1 = 0.5;
 mu2 = 0;
@@ -858,7 +863,7 @@ exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
 \end{lstlisting}
 The previous script produces the following output.
 \lstset{language=scilabscript}
-\begin{lstlisting}Number of experiments : 9
+\begin{lstlisting}
 -->exact = product_saexact ( mu1 , sigma1 , mu2 , sigma2 )
  exact  =
    expectation: 0
