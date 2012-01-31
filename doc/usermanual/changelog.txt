@@ -3,6 +3,8 @@ changelog of the NISP Toolbox Manual
 NISP (not released yet)
  * Fixed typos in Section 7.1 Sensitivity analysis
  * Fixed overfull hbox in many places
+ * Separated "Nisp toolbox manual" and 
+   "Introduction to sensitivity analysis with NISP"
 
 NISP (v0.2)
  * TODO

@@ -5,11 +5,6 @@
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
-\chapter{An introduction to sensitivity analysis}
-
-In this chapter, we (extremely) briefly present the theory which is used 
-in the library. 
-This section is a tutorial introduction to the NISP module.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -115,7 +110,13 @@ Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
 \end{eqnarray}
 where $\beta_i$ are real parameters, for $i=1,2,\ldots,p$.
 
-The expectation of the random variable $Y$ is 
+Since the variables $X_i$ are independent, the expectation of the 
+sum of variables is the sum of the expectations. 
+Hence, 
+\begin{eqnarray}
+E(Y) = E(\beta_0) + \sum_{i=1,2,\ldots,p} E(\beta_i X_i).
+\end{eqnarray}
+Therefore, the expectation of the random variable $Y$ is 
 \begin{eqnarray}
 E(Y) = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i E(X_i).
 \end{eqnarray}
@@ -124,9 +125,11 @@ sum of variables is the sum of the variances.
 Hence, 
 \begin{eqnarray}
 V(Y) 
-&=& V(\beta_0) + \sum_{i=1,2,\ldots,p} V(\beta_i X_i),
+&=& V(\beta_0) + \sum_{i=1,2,\ldots,p} V(\beta_i X_i).
 \end{eqnarray}
-which leads to the equality
+But $V(\beta_0)=0$ and, for each $i=1,2,\ldots,p$, 
+we have $V(\beta_i X_i)=\beta_i^2 V(X_i)$. 
+This leads to the equality
 \begin{eqnarray}
 V(Y) 
 &=& \sum_{i=1,2,\ldots,p} \beta_i^2 V(X_i).
@@ -170,8 +173,8 @@ In the particular case of the affine model \ref{eq-YlinearXindep}, we
 have 
 \begin{eqnarray}
 Cov(Y,X_i) 
-&=& Cov(\beta_0,X_i) + \beta_1 Cov(X_1,X_i)+ \beta_2 Cov(X_2,X_i) + \ldots + \\
-&& \beta_i Cov(X_i,X_i) + \ldots + \beta_p Cov(X_p,X_i).\\
+&=& Cov(\beta_0,X_i) + \beta_1 Cov(X_1,X_i)+ \beta_2 Cov(X_2,X_i) + \ldots  \\
+&& + \beta_i Cov(X_i,X_i) + \ldots + \beta_p Cov(X_p,X_i).\\
 \end{eqnarray}
 Since the random variables $X_i$ are independent, we have $Cov(X_j,X_i) = 0$, 
 for any $j \neq i$. 
@@ -208,13 +211,23 @@ where the difference between local and global sensitivity
 is made clearer by the use of scatter plots.
 
 Consider the four independent random variables $X_i$, for $i=1,2,3,4$. 
-We assume that the variables $X_i$ are normally distributed, with 
-zero mean and $i^2$ variance.
+For any $i$, we assume that the variable $X_i$ is normally distributed, with 
+zero mean and $i^2$ variance, i.e.
+\begin{eqnarray}
+E(X_i)=0
+\end{eqnarray}
+and
+\begin{eqnarray}
+V(X_1) = 1, \qquad V(X_2) = 4, \\
+V(X_3) = 9, \qquad V(X_4) = 16.
+\end{eqnarray}
 
 Let us consider the affine model
 \begin{eqnarray}
 Y = X_1 + X_2 + X_3 + X_4.
 \end{eqnarray}
+Since $Y$ is the sum of normal random variables, we 
+know that $Y$ is also a normal random variable. 
 
 Notice that the derivative of $Y$ with respect to any of its input 
 is equal to one, i.e.
@@ -232,14 +245,12 @@ Since the input random variables are independent, we have
 E(Y) = E(X_1) + E(X_2) + E(X_3) + E(X_4).
 \end{eqnarray}
 In our case, the input variables $X_i$ have zero mean, 
-so that the output random variable $Y$ also has a zero mean.
+so that the output random variable $Y$ also has a zero mean:
+\begin{eqnarray}
+E(Y)=0.
+\end{eqnarray}
 
 Let us compute the standardized regression coefficients of this model. 
-By hypothesis, the variance of each variable is
-\begin{eqnarray}
-V(X_1) = 1, \qquad V(X_2) = 4, \\
-V(X_3) = 9, \qquad V(X_4) = 16.
-\end{eqnarray}
 Since the variables are independent, the variance of the output $Y$ is 
 \begin{eqnarray}
 V(Y) = V(X_1) + V(X_2) + V(X_3) + V(X_4) = 30.
@@ -285,7 +296,7 @@ function r = lincorrcoef ( x , y )
     r = (x-mx)'*(y-my) / sx / sy
 endfunction
 
-// Initialisation de la graine aleatoire
+// Initialize the seed of the RNG
 nisp_initseed ( 0 );
 
 // Create the random variables.
@@ -298,6 +309,7 @@ setrandvar_addrandvar ( srvu, rvu1);
 setrandvar_addrandvar ( srvu, rvu2);
 setrandvar_addrandvar ( srvu, rvu3);
 setrandvar_addrandvar ( srvu, rvu4);
+
 // Create a sampling by a Latin Hypercube Sampling with size 5000.
 nbshots = 5000;
 setrandvar_buildsample(srvu, "Lhs",nbshots);
@@ -365,7 +377,7 @@ scatter plots.
 \begin{center}
 \includegraphics[width=13cm]{theory/affine_scatter_plot4.png}
 \end{center}
-\caption{Scatter plot for an affine model - Variable $X_4$.}
+\caption{Scatter plot of the affine model $Y=X_1+X_2+X_3+X_4$ vs the variable $X_4$.}
 \label{fig-affine-scatter4}
 \end{figure}
 
@@ -373,16 +385,109 @@ The histogram of the output $Y$ is presented in the
 figure \ref{fig-affine-histoY}. 
 The symetric, bell-shaped curve makes it clear that the output 
 $Y$ is a normal random variable. 
-Indeed, we know from the previous analysis that the 
-mean of $Y$ is zero, and its variance is $30$.
+Indeed, we know from the previous analysis that 
+the output variable $Y$ is normal, with zero mean and 
+a variance equal to $30$.
 
 \begin{figure}[htbp]
 \begin{center}
 \includegraphics[width=13cm]{theory/affine_histoY.pdf}
 \end{center}
-\caption{Histogram of the output $Y$ for an affine model.}
+\caption{Histogram of the output $Y=X_1+X_2+X_3+X_4$.}
 \label{fig-affine-histoY}
 \end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Total expectation and variance}
+
+In this section, we present the law of total expectation 
+and the law of total variance.
+
+\begin{definition}
+\label{def-condistdiscr}
+(\emph{Conditional distribution of discrete random variables})
+Assume that $X$ and $Y$ are two discrete random variables. 
+Then $P(Y|X)$ is the probability distribution function of 
+the variable $Y|X$ if 
+\begin{eqnarray}
+P(Y=y_i|X=x_i)=\frac{P(X=x_i,Y=y_i)}{P(X=x_i)}.
+\end{eqnarray}
+\end{definition}
+
+\begin{definition}
+\label{def-condistcont}
+(\emph{Conditional distribution of continuous random variables})
+Assume that $X$ and $Y$ are two continuous random variables. 
+Assume that $f_X$ is the probability density function of $X$ and 
+that $f_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
+Then $f_{Y|X}$ is the probability density function of 
+the variable $Y|X$ if 
+\begin{eqnarray}
+f_{Y|X}(Y|X=x)=\frac{f_{X,Y}(x,y)}{f_X(x)}.
+\end{eqnarray}
+\end{definition}
+
+\begin{definition}
+\label{def-conexpdiscr}
+(\emph{Conditional expectation of discrete random variables})
+Assume that $X$ and $Y$ are two discrete random variables. 
+Then $E(Y|X)$, the expectation of 
+the variable $Y|X$, is 
+\begin{eqnarray}
+E(Y|X=x_i)=\sum_i y_i P(Y|X=x_i).
+\end{eqnarray}
+\end{definition}
+
+By the definition \ref{def-condistdiscr}, the expectation 
+of $Y|X$ is 
+\begin{eqnarray}
+E(Y|X=x_i)= \frac{\sum_i y_i P(X=x_i,Y=y_i)}{P(X=x_i)}.
+\end{eqnarray}
+
+\begin{definition}
+\label{def-conexpcontin}
+(\emph{Conditional expectation of continous random variables})
+Assume that $X$ and $Y$ are two continuous random variables. 
+Then $E(Y|X)$, the expectation of 
+the variable $Y|X$, is 
+\begin{eqnarray}
+E(Y|X=x)=\int y f_{Y|X}(Y|X=x) dy.
+\end{eqnarray}
+\end{definition}
+
+By the definition \ref{def-condistcont}, the expectation 
+of $Y|X$ is 
+\begin{eqnarray}
+E(Y|X=x)= \frac{\int y f_{X,Y}(x,y) dy}{f_X(x)}.
+\end{eqnarray}
+
+
+\begin{proposition}
+(\emph{Law of total expectation})
+Assume that $X$ and $Y$ are two discrete or continuous random variables. 
+Therefore, 
+\begin{eqnarray}
+E(Y) = E(E(Y|X)).
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+TODO
+\end{proof}
+
+\begin{proposition}
+(\emph{Law of total variance})
+Assume that $X$ and $Y$ are two discrete or continuous random variables. 
+Therefore, 
+\begin{eqnarray}
+V(Y) = E(V(Y|X)) + V(E(Y|X)).
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+TODO
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -393,7 +498,7 @@ $i=1,2,\ldots,p$.
 If we set $X_i$ to a particular value, say $\hat{x}_i$ for example, 
 then the variance of the output $Y$ may decrease or 
 increase, depending on the value of 
-$\hat{x}_i$, because the variable $X_i$ is not random anymore. 
+$\hat{x}_i$ : the variable $X_i$ is not random anymore. 
 We can then measure the conditionnal variance given $X_i=\hat{x}_i$, 
 denoted by $V(Y|X_i=\hat{x}_i)$.
 
