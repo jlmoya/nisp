@@ -516,6 +516,7 @@ E(Y|X=x)= \frac{\int y f_{X,Y}(x,y) dy}{f_X(x)}.
 \end{eqnarray}
 
 \begin{proposition}
+\label{prop-lawtotexp}
 (\emph{Law of total expectation})
 Assume that $X$ and $Y$ are two jointly distributed 
 discrete or continuous random variables. 
@@ -580,18 +581,108 @@ E(E(Y|X))
 which concludes the proof.
 \end{proof}
 
+Similarily to the expectation of $Y|X=x$, we can define the variance, 
+as in the following definition. 
+
+\begin{definition}
+\label{def-convardiscr}
+(\emph{Conditional variance of a discrete random variable})
+Assume that $X$ and $Y$ are two jointly distributed discrete random variables. 
+Then $V(Y|X=x_i)$, the variance of 
+the random variable $Y|X=x_i$, is 
+\begin{eqnarray}
+\label{eq-convardiscr1}
+V(Y|X=x_i)=E\left[ \left\{ (Y|X=x_i) - E(Y|X=x_i)\right\}^2 \right].
+\end{eqnarray}
+\end{definition}
+
+The same definition can be done for continuous variables.
+
+\begin{definition}
+\label{def-convarcont}
+(\emph{Conditional variance of a continuous random variable})
+Assume that $X$ and $Y$ are two jointly distributed continuous random variables. 
+Then $V(Y|X=x)$, the variance of 
+the random variable $Y|X$, is 
+\begin{eqnarray}
+\label{eq-convarcont}
+V(Y|X=x)=E\left[ \left\{ (Y|X=x) - E(Y|X=x)\right\}^2 \right].
+\end{eqnarray}
+\end{definition}
+
+We know that, for a given random variable $Y$, we have
+\begin{eqnarray}
+\label{eq-varexpprop1}
+V(Y)=E(Y^2) - E(Y)^2.
+\end{eqnarray}
+Similarily, the same property can be derived for the conditional 
+variance.
+First, for two jointly distributed discrete random variables $X$ and $Y$, 
+we have
+\begin{eqnarray}
+\label{eq-varexpprop2}
+V(Y|X=x_i)=E(Y^2|X=x_i) - E(Y|X=x_i)^2.
+\end{eqnarray}
+Second, for two jointly distributed continuous random variables $X$ and $Y$, 
+we have
+\begin{eqnarray}
+\label{eq-varexpprop3}
+V(Y|X=x)=E(Y^2|X=x) - E(Y|X=x)^2.
+\end{eqnarray}
+
 \begin{proposition}
+\label{prop-lawtotvar}
 (\emph{Law of total variance})
 Assume that $X$ and $Y$ are two jointly distributed 
 discrete or continuous random variables. 
 Therefore, 
 \begin{eqnarray}
+\label{prop-lawtotvar1}
 V(Y) = E(V(Y|X)) + V(E(Y|X)).
 \end{eqnarray}
 \end{proposition}
 
 \begin{proof}
-TODO
+First, we compute simplified expressions of $E(V(Y|X))$ and 
+$V(E(Y|X))$. 
+Then, we sum the two expressions and show that we get $V(Y)$.
+We derive the proof for two jointly distributed continuous 
+random variables: the proof can then be directly derived for 
+discrete random variables.
+
+From the equation \ref{eq-varexpprop3}, we have:
+\begin{eqnarray}
+\label{prop-lawtotvar2}
+E(V(Y|X)) = E(E(Y^2|X)) - E(E(Y|X)^2).
+\end{eqnarray}
+The law of total expectation \ref{prop-lawtotexp} 
+applied to the variable $Y^2$ implies that $E(E(Y^2|X)) = E(Y^2)$. 
+Therefore, 
+\begin{eqnarray}
+\label{prop-lawtotvar3}
+E(V(Y|X)) = E(Y^2) - E(E(Y|X)^2).
+\end{eqnarray}
+By the definition of the variance of $E(Y|X)$, we have 
+\begin{eqnarray}
+\label{prop-lawtotvar4}
+V(E(Y|X)) = E(E(Y|X)^2) - E(E(Y|X))^2.
+\end{eqnarray}
+The law of total expectation \ref{prop-lawtotexp} 
+applied to the variable $Y$ implies 
+\begin{eqnarray}
+\label{prop-lawtotvar5}
+V(E(Y|X)) = E(E(Y|X)^2) - E(Y)^2.
+\end{eqnarray}
+We sum the two equations \ref{prop-lawtotvar3} and 
+\ref{prop-lawtotvar5} and get
+\begin{eqnarray}
+\label{prop-lawtotvar6}
+E(V(Y|X)) + V(E(Y|X)) 
+&=& E(Y^2) - E(E(Y|X)^2) + E(E(Y|X)^2) - E(Y)^2 \\
+&=& E(Y^2) - E(Y)^2 \\
+&=& V(Y),
+\end{eqnarray}
+which concludes the proof.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
