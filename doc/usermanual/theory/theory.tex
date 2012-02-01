@@ -406,79 +406,184 @@ and the law of total variance.
 
 \begin{definition}
 \label{def-condistdiscr}
-(\emph{Conditional distribution of discrete random variables})
-Assume that $X$ and $Y$ are two discrete random variables. 
-Then $P(Y|X)$ is the probability distribution function of 
-the variable $Y|X$ if 
+(\emph{Conditional probability of a discrete random variable})
+Assume that $X$ and $Y$ are jointly distributed discrete random variables. 
+We consider the event $X=x_i$ and make the assumption that 
+$P(X=x_i)>0$. 
+Then the probability that $Y=y_j$ given that 
+$X=x_i$ is $P(Y=y_j|X=x_i)$ is 
 \begin{eqnarray}
-P(Y=y_i|X=x_i)=\frac{P(X=x_i,Y=y_i)}{P(X=x_i)}.
+\label{eq-condistdiscr1}
+P(Y=y_j|X=x_i)=\frac{P(X=x_i,Y=y_j)}{P(X=x_i)}.
 \end{eqnarray}
 \end{definition}
-
-\begin{definition}
-\label{def-condistcont}
-(\emph{Conditional distribution of continuous random variables})
-Assume that $X$ and $Y$ are two continuous random variables. 
-Assume that $f_X$ is the probability density function of $X$ and 
-that $f_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
-Then $f_{Y|X}$ is the probability density function of 
-the variable $Y|X$ if 
-\begin{eqnarray}
-f_{Y|X}(Y|X=x)=\frac{f_{X,Y}(x,y)}{f_X(x)}.
-\end{eqnarray}
-\end{definition}
-
-\begin{definition}
-\label{def-conexpdiscr}
-(\emph{Conditional expectation of discrete random variables})
-Assume that $X$ and $Y$ are two discrete random variables. 
-Then $E(Y|X)$, the expectation of 
-the variable $Y|X$, is 
-\begin{eqnarray}
-E(Y|X=x_i)=\sum_i y_i P(Y|X=x_i).
-\end{eqnarray}
-\end{definition}
-
-By the definition \ref{def-condistdiscr}, the expectation 
-of $Y|X$ is 
-\begin{eqnarray}
-E(Y|X=x_i)= \frac{\sum_i y_i P(X=x_i,Y=y_i)}{P(X=x_i)}.
-\end{eqnarray}
-
-\begin{definition}
-\label{def-conexpcontin}
-(\emph{Conditional expectation of continous random variables})
-Assume that $X$ and $Y$ are two continuous random variables. 
-Then $E(Y|X)$, the expectation of 
-the variable $Y|X$, is 
-\begin{eqnarray}
-E(Y|X=x)=\int y f_{Y|X}(Y|X=x) dy.
-\end{eqnarray}
-\end{definition}
-
-By the definition \ref{def-condistcont}, the expectation 
-of $Y|X$ is 
-\begin{eqnarray}
-E(Y|X=x)= \frac{\int y f_{X,Y}(x,y) dy}{f_X(x)}.
-\end{eqnarray}
-
 
 \begin{proposition}
-(\emph{Law of total expectation})
-Assume that $X$ and $Y$ are two discrete or continuous random variables. 
-Therefore, 
+\label{def-condistdiscrprobfun}
+(\emph{Conditional distribution of a discrete random variable})
+Assume that $X$ and $Y$ are jointly distributed discrete random variables. 
+We assume that $P(X=x_i)>0$ for any event $X=x_i$. 
+For any event $X=x_i$, the function 
 \begin{eqnarray}
-E(Y) = E(E(Y|X)).
+f_{Y|X}(Y=y_j|X=x_i) = P(Y=y_j|X=x_i)
+\end{eqnarray}
+is the probability distribution function of the random variable 
+$Y|X=x_i$
+\end{proposition}
+
+\begin{proof}
+The proof is similar to the proof of \ref{def-condistdiscrprobfun}.
+Obviously, the function $f_{Y|X}$ is positive. 
+Therefore, all we have to prove is that $f_{Y|X}$ 
+sums to one. 
+We have
+\begin{eqnarray}
+\sum_j P(Y=y_j|X=x_i) 
+&=& \sum_j \frac{P(X=x_i,Y=y_j)}{P(X=x_i)} \\
+&=& \frac{\sum_j P(X=x_i,Y=y_j)}{P(X=x_i)} \\
+&=& \frac{P(X=x_i)}{P(X=x_i)}  \\
+&=& 1,
+\end{eqnarray}
+which concludes the proof.
+\end{proof}
+
+\begin{proposition}
+\label{def-condistcont}
+(\emph{Conditional distribution of a continuous random variable})
+Assume that $X$ and $Y$ are two jointly distributed 
+continuous random variables. 
+Assume that $f_X$ is the probability density function of $X$ and 
+that $f_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
+For any event $X=x$ such that $f_X(x)>0$, 
+then $f_{Y|X}$ is the probability density function of 
+the variable $Y|X$ if 
+\begin{eqnarray}
+\label{eq-condistcont1}
+f_{Y|X}(Y=y|X=x)=\frac{f_{X,Y}(x,y)}{f_X(x)}.
 \end{eqnarray}
 \end{proposition}
 
 \begin{proof}
-TODO
+Obviously, the function $f_{Y|X}$ is positive. 
+Therefore, all we have to prove is that $f_{Y|X}$ 
+integrates to one. 
+We have
+\begin{eqnarray}
+\int f_{Y|X}(Y=y|X=x) dy 
+&=& \int \frac{f_{X,Y}(x,y)}{f_X(x)} dy \\
+&=& \frac{\int f_{X,Y}(x,y) dy}{f_X(x)} \\
+&=& \frac{f_X(x)}{f_X(x)}  \\
+&=& 1,
+\end{eqnarray}
+which concludes the proof.
+\end{proof}
+
+\begin{definition}
+\label{def-conexpdiscr}
+(\emph{Conditional expectation of a discrete random variable})
+Assume that $X$ and $Y$ are two jointly distributed discrete random variables. 
+Then $E(Y|X=x_i)$, the expectation of 
+the random variable $Y|X=x_i$, is 
+\begin{eqnarray}
+\label{eq-conexpdiscr1}
+E(Y|X=x_i)=\sum_j y_j P(Y=y_j|X=x_i).
+\end{eqnarray}
+\end{definition}
+
+A straightforward consequence of the 
+definition \ref{def-condistdiscr} is that the expectation 
+of $Y|X=x_i$ is 
+\begin{eqnarray}
+E(Y|X=x_i)= \frac{\sum_j y_j P(X=x_i,Y=y_i)}{P(X=x_i)}.
+\end{eqnarray}
+
+\begin{definition}
+\label{def-conexpcontin}
+(\emph{Conditional expectation of a continous random variable})
+Assume that $X$ and $Y$ are two continuous random variables. 
+Then $E(Y|X=x)$, the expectation of 
+the random variable $Y|X=x$, is 
+\begin{eqnarray}
+\label{eq-conexpcontin1}
+E(Y|X=x)=\int y f_{Y|X}(Y|X=x) dy.
+\end{eqnarray}
+\end{definition}
+
+A straightforward consequence of the definition \ref{def-condistcont}
+is that the expectation of $Y|X=x$ is 
+\begin{eqnarray}
+E(Y|X=x)= \frac{\int y f_{X,Y}(x,y) dy}{f_X(x)}.
+\end{eqnarray}
+
+\begin{proposition}
+(\emph{Law of total expectation})
+Assume that $X$ and $Y$ are two jointly distributed 
+discrete or continuous random variables. 
+Therefore, 
+\begin{eqnarray}
+E(E(Y|X)) = E(Y).
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+We begin by proving the proposition in the discrete case.
+By definition of the expectation of the random variable $E(Y|X=x_i)$, 
+we have 
+\begin{eqnarray}
+E(E(Y|X)) 
+&=& \sum_i E(Y|X=x_i) P(X=x_i)
+\end{eqnarray}
+We now plug the equation \ref{eq-conexpdiscr1} and get
+\begin{eqnarray}
+E(E(Y|X)) 
+&=& \sum_i \left( \sum_j y_j P(Y=y_j|X=x_i) \right) P(X=x_i)
+\end{eqnarray}
+We now plug the definition \ref{eq-condistdiscr1} 
+of the conditional probability $P(Y=y_j|X=x_i)$ 
+and get
+\begin{eqnarray}
+E(E(Y|X)) 
+&=& \sum_i \sum_j y_j \frac{P(Y=y_j,X=x_i)}{P(X=x_i)} P(X=x_i) \\
+&=& \sum_i \sum_j y_j P(Y=y_j,X=x_i) \\
+&=& \sum_j y_j \sum_i P(Y=y_j,X=x_i) \\
+&=& \sum_j y_j P(Y=y_j).
+\end{eqnarray}
+The right hand side is equal to $E(Y)$, which concludes the first 
+part of the proof.
+
+We now prove the proposition in the continuous case.
+By definition of the expectation of the random variable $E(Y|X=x)$, 
+we have 
+\begin{eqnarray}
+E(E(Y|X)) 
+&=& \int E(Y|X=x) f_X(x) dx
+\end{eqnarray}
+We plug the equation \ref{eq-conexpcontin1} into the previous 
+equality and get
+\begin{eqnarray}
+E(E(Y|X)) 
+&=& \int \left( \int y f_{Y|X}(Y=x,X=x) dy \right) f_X(x) dx
+\end{eqnarray}
+We now introduce the definition of the probability 
+density function $f_{Y|X}(Y=x,X=x)$ by plugging 
+the equation \ref{eq-condistcont1} into the 
+previous equality.
+Hence, 
+\begin{eqnarray}
+E(E(Y|X)) 
+&=& \int \left( \int y \frac{f_{X,Y}(x,y)}{f_X(x)} dy \right) f_X(x) dx \\
+&=& \int \int y f_{X,Y}(x,y) dx dy \\
+&=& \int y \left( \int f_{X,Y}(x,y) dx \right) dy \\
+&=& \int y f_Y(y) dy \\
+&=& E(Y),
+\end{eqnarray}
+which concludes the proof.
 \end{proof}
 
 \begin{proposition}
 (\emph{Law of total variance})
-Assume that $X$ and $Y$ are two discrete or continuous random variables. 
+Assume that $X$ and $Y$ are two jointly distributed 
+discrete or continuous random variables. 
 Therefore, 
 \begin{eqnarray}
 V(Y) = E(V(Y|X)) + V(E(Y|X)).
