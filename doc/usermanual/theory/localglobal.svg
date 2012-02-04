@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <!-- Created with Inkscape (http://www.inkscape.org/) -->
+
 <svg
    xmlns:dc="http://purl.org/dc/elements/1.1/"
    xmlns:cc="http://creativecommons.org/ns#"
@@ -12,7 +13,7 @@
    height="264.45477"
    id="svg2403"
    sodipodi:version="0.32"
-   inkscape:version="0.46"
+   inkscape:version="0.48.2 r9819"
    version="1.0"
    sodipodi:docname="localglobal.svg"
    inkscape:output_extension="org.inkscape.output.svg.inkscape">
@@ -48,14 +49,15 @@
      inkscape:pageshadow="2"
      inkscape:zoom="0.49497475"
      inkscape:cx="390.6063"
-     inkscape:cy="468.78229"
+     inkscape:cy="64.721275"
      inkscape:document-units="px"
      inkscape:current-layer="layer1"
      showgrid="false"
      inkscape:window-width="640"
      inkscape:window-height="669"
-     inkscape:window-x="184"
-     inkscape:window-y="184" />
+     inkscape:window-x="324"
+     inkscape:window-y="2"
+     inkscape:window-maximized="0" />
   <metadata
      id="metadata2408">
     <rdf:RDF>
@@ -89,14 +91,14 @@
        sodipodi:nodetypes="czc" />
     <text
        xml:space="preserve"
-       style="font-size:52.88833618px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;font-family:Bitstream Vera Sans"
+       style="font-size:52.88833618px;font-style:normal;font-weight:normal;fill:#000000;fill-opacity:1;stroke:none;font-family:Bitstream Vera Sans"
        x="382.8385"
        y="456.87042"
        id="text4136"><tspan
          sodipodi:role="line"
          id="tspan4138"
          x="382.8385"
-         y="456.87042">f</tspan></text>
+         y="456.87042">g</tspan></text>
     <path
        sodipodi:type="arc"
        style="opacity:1;fill:#000000;fill-opacity:1;stroke:#000000;stroke-width:1;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1"
@@ -105,7 +107,7 @@
        sodipodi:cy="99.629005"
        sodipodi:rx="4.3609252"
        sodipodi:ry="4.3609252"
-       d="M 98.31904,99.629005 A 4.3609252,4.3609252 0 1 1 89.597189,99.629005 A 4.3609252,4.3609252 0 1 1 98.31904,99.629005 z"
+       d="m 98.31904,99.629005 c 0,2.408475 -1.952453,4.360925 -4.360925,4.360925 -2.408473,0 -4.360926,-1.95245 -4.360926,-4.360925 0,-2.408472 1.952453,-4.360925 4.360926,-4.360925 2.408472,0 4.360925,1.952453 4.360925,4.360925 z"
        transform="matrix(1.3222083,0,0,1.3222083,124.41487,424.21114)" />
     <path
        sodipodi:type="arc"
@@ -115,7 +117,7 @@
        sodipodi:cy="99.629005"
        sodipodi:rx="4.3609252"
        sodipodi:ry="4.3609252"
-       d="M 98.31904,99.629005 A 4.3609252,4.3609252 0 1 1 89.597189,99.629005 A 4.3609252,4.3609252 0 1 1 98.31904,99.629005 z"
+       d="m 98.31904,99.629005 c 0,2.408475 -1.952453,4.360925 -4.360925,4.360925 -2.408473,0 -4.360926,-1.95245 -4.360926,-4.360925 0,-2.408472 1.952453,-4.360925 4.360926,-4.360925 2.408472,0 4.360925,1.952453 4.360925,4.360925 z"
        transform="matrix(1.3222083,0,0,1.3222083,425.82207,388.04234)" />
     <text
        xml:space="preserve"

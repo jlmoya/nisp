@@ -15,10 +15,10 @@ the difference between global and local analysis.
 
 Consider the model
 \begin{eqnarray}
-\bY = f(\bX),
+\bY = g(\bX),
 \end{eqnarray}
 where $\bX\in D_X\subset \RR^p$ is the input and $\bY\in D_Y\subset\RR^m$ is the output of the model.
-The mapping $f$ is presented in figure \ref{fig-sa-globallocal}.
+The mapping $g$ is presented in figure \ref{fig-sa-globallocal}.
 
 \begin{figure}[htbp]
 \begin{center}
@@ -43,8 +43,8 @@ is maximum,
 \end{itemize}
 
 Consider the mapping presented in figure \ref{fig-sa-globallocal}.
-The $f$ mapping transforms the domain $D_X$ into the domain $D_Y$.
-If $f$ is sufficiently smooth, small perturbations of $X$ 
+The $g$ mapping transforms the domain $D_X$ into the domain $D_Y$.
+If $g$ is sufficiently smooth, small perturbations of $X$ 
 generate small perturbations of $Y$. 
 The local sensitivity analysis focuses on the behaviour of the mapping in the 
 neighbourhood of a particular point $X\in D_X$ toward a particular 
@@ -106,7 +106,7 @@ Let us consider the random variable $Y$ as an affine function of the
 variables $X_i$:
 \begin{eqnarray}
 \label{eq-YlinearXindep}
-Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
+Y = g(X) = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
 \end{eqnarray}
 where $\beta_i$ are real parameters, for $i=1,2,\ldots,p$.
 
@@ -224,7 +224,7 @@ V(X_3) = 9, \qquad V(X_4) = 16.
 
 Let us consider the affine model
 \begin{eqnarray}
-Y = X_1 + X_2 + X_3 + X_4.
+Y = g(X) = X_1 + X_2 + X_3 + X_4.
 \end{eqnarray}
 Since $Y$ is the sum of normal random variables, we 
 know that $Y$ is also a normal random variable. 
@@ -370,7 +370,7 @@ The previous script also produces the scatter plots for $X_1$, $X_2$,
 $X_3$ and $X_4$. 
 The figure \ref{fig-affine-scatter4} present the 
 scatter plot for $X_4$. 
-The linearity of the function $Y=f(X)$ is obvious from these 
+The linearity of the function $Y=g(X)$ is obvious from these 
 scatter plots.
 
 \begin{figure}[htbp]
@@ -399,11 +399,11 @@ a variance equal to $30$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Total expectation and variance}
-\label{section-totalexpvar}
+\section{Conditional probability}
+\label{section-condproba}
 
-In this section, we present the law of total expectation 
-and the law of total variance.
+In this section, we present the conditional probability distribution 
+of two jointly distributed random variables. 
 
 \begin{definition}
 \label{def-condistdiscr}
@@ -482,6 +482,15 @@ We have
 which concludes the proof.
 \end{proof}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Conditional expectation}
+\label{section-condexp}
+
+In this section, we present the conditional expectation 
+of two jointly distribution random variables.
+We also present the law of total expectation.
+
 \begin{definition}
 \label{def-conexpdiscr}
 (\emph{Conditional expectation of a discrete random variable})
@@ -515,7 +524,7 @@ the expectation of the random variable $Y|X=x$ is denoted by
 $E(Y|X=x)$ and is defined by the equation 
 \begin{eqnarray}
 \label{eq-conexpcontin1}
-E(Y|X=x)=\int y f_{Y|X}(Y|X=x) dy.
+E(Y|X=x)=\int y f_{Y|X=x}(y) dy.
 \end{eqnarray}
 \end{definition}
 
@@ -583,10 +592,10 @@ We plug the equation \ref{eq-conexpcontin1} into the previous
 equality and get
 \begin{eqnarray}
 E(E(Y|X)) 
-&=& \int \left( \int y f_{Y|X}(Y=x,X=x) dy \right) f_X(x) dx
+&=& \int \left( \int y f_{Y|X=x}(y) dy \right) f_X(x) dx
 \end{eqnarray}
 We now introduce the definition of the probability 
-density function $f_{Y|X}(Y=x,X=x)$ by plugging 
+density function $f_{Y|X=x}(y)$ by plugging 
 the equation \ref{eq-condistcont1} into the 
 previous equality.
 Hence, 
@@ -600,6 +609,14 @@ E(E(Y|X))
 \end{eqnarray}
 which concludes the proof.
 \end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Conditional variance}
+\label{section-condvar}
+
+In this section, we define the conditional variance of two jointly 
+distribution random variables and present the law of total variance.
 
 Similarily to the expectation of the discrete random variable $Y|X=x_i$, 
 we can define the variance, as in the following definition. 
@@ -776,7 +793,7 @@ which concludes the proof.
 
 \section{Sensitivity analysis for nonlinear models}
 
-Let us focus on one particular input $X_i$ of the model $f$, with 
+Let us focus on one particular input $X_i$ of the model $g$, with 
 $i=1,2,\ldots,p$. 
 If we set $X_i$ to a particular value, say $\hat{x}_i$ for example, 
 then the variance of the output $Y$ may decrease or 
@@ -826,7 +843,7 @@ The sensitivity indice measures the part of the variance which
 is caused by the uncertainty in $X_i$.
 
 In the following proposition, we compute the sensitivity indices 
-when the function $f$ is linear. 
+when the function $g$ is linear. 
 
 \begin{proposition}
 (\emph{First order sensitivity indice of a linear model})
@@ -870,7 +887,7 @@ From there, the equation \ref{eq-silinear} directly leads to the
 sensitivity indices .
 
 We now discuss various particular values of the first order sensitivity indices 
-of a general function $f$. 
+of a general function $g$. 
 
 The following proposition allows to support the idea that, 
 if $S_i=0$, then $Y$ is uncorrelated to $X_i$ \emph{on average}. 
@@ -878,7 +895,7 @@ if $S_i=0$, then $Y$ is uncorrelated to $X_i$ \emph{on average}.
 \begin{proposition}
 Assume that the output $Y$ depends on the input $X_i$:
 \begin{eqnarray}
-Y = f(X_1,X_2,\ldots,X_p)
+Y = g(X_1,X_2,\ldots,X_p)
 \end{eqnarray}
 where the input variables $X_i$ are independent. 
 If, for some $i=1,2,\ldots,p$, the variables $Y$ and $X_i$ are 
@@ -928,22 +945,23 @@ and $\sigma_2^2$.
 Let us compute the expectation of the random variable $Y$.
 The expectation of $Y$ is 
 \begin{eqnarray}
-E(Y) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} X_1 X_2 F(X_1,X_2) dx_1 dx_2,
+E(Y) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 f_{X_1,X_2}(x_1,x_2) dx_1 dx_2,
 \end{eqnarray}
-where $F(x_1,x_2)$ is the joint probability distribution function 
+where $f_{X_1,X_2}$ is the joint probability distribution function 
 of the variables $X_1$ and $X_2$. 
 Since $X_1$ and $X_2$ are independent variables, we 
 have
 \begin{eqnarray}
-F(x_1,x_2) = F_1(X_1) F_2(X_2),
+f_{X_1,X_2}(x_1,x_2) = f_{X_1}(x_1) f_{X_2}(x_2),
 \end{eqnarray}
-where $F_1$ is the probability distribution function of $X_1$ and 
-$F_2$ is the probability distribution function of $X_2$.
+where $f_{X_1}$ is the probability distribution function of $X_1$ and 
+$f_{X_2}$ is the probability distribution function of $X_2$.
 Then, we have 
 \begin{eqnarray}
 E(Y) 
-&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} X_1 X_2 F_1(X_1) F_2(X_2) dx_1 dx_2 \\
-&=& \left( \int_{-\infty}^{\infty}  X_1 F_1(X_1) dx_1 \right)  \left( \int_{-\infty}^{\infty} X_2  F_2(X_2) dx_2 \right). \\
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 f_{X_1}(x_1) f_{X_2}(x_2) dx_1 dx_2 \\
+&=& \left( \int_{-\infty}^{\infty} x_1 f_{X_1}(x_1) dx_1 \right)  
+    \left( \int_{-\infty}^{\infty} x_2 f_{X_2}(x_2) dx_2 \right). \\
 &=& E(X_1) E(X_2).
 \end{eqnarray}
 Therefore, 
@@ -959,9 +977,10 @@ V(Y) = E(Y^2)-E(Y)^2.
 The expectation $E(Y^2)$ is 
 \begin{eqnarray}
 E(Y^2) 
-&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (X_1 X_2)^2 F(x_1,x_2) dx_1 dx_2 \\
-&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (X_1 X_2)^2 F_1(X_1) F_2(X_2) dx_1 dx_2 \\
-&=& \left( \int_{-\infty}^{\infty}  X_1^2 F_1(X_1) dx_1 \right)  \left( \int_{-\infty}^{\infty} X_2^2  F_2(X_2) dx_2 \right), \\
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 X_2)^2 f_{X_1,X_2}(x_1,x_2) dx_1 dx_2 \\
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 X_2)^2 f_{X_1}(x_1) f_{X_2}(x_2) dx_1 dx_2 \\
+&=& \left( \int_{-\infty}^{\infty} x_1^2 f_{X_1}(x_1) dx_1 \right)  
+    \left( \int_{-\infty}^{\infty} x_2^2 f_{X_2}(x_2) dx_2 \right), \\
 &=& E(X_1^2) E(X_2^2).
 \end{eqnarray}
 Now, we have 
@@ -1017,7 +1036,8 @@ S_2 = \frac{\mu_1^2 \sigma_2^2}{V(Y)}.  \label{eq-products1s2}
 
 Since $\sigma_1^2 \sigma_2^2 \geq 0$, we have 
 \begin{eqnarray}
-\mu_2^2 \sigma_1^2 + \mu_1^2 \sigma_2^2 \leq V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
+\mu_2^2 \sigma_1^2 + \mu_1^2 \sigma_2^2 \leq V(Y) 
+= \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
 \end{eqnarray}
 We divide the previous inequality by $V(Y)$, and 
 get 
@@ -1298,28 +1318,29 @@ Hence the variance of the averaged values of $Y$ is also zero.
 \label{section-soboldecomp}
 
 Sobol \cite{Sobol1993} introduced the sensitivity index based on $V(E(Y|X_i))$ by 
-decomposing the function $f$ as a sum of function with an increasing number of 
+decomposing the function $g$ as a sum of function with an increasing number of 
 parameters. 
 
 \begin{proposition}
+\label{prop-fundecomp}
 (\emph{Sobol decomposition})
-Consider the function $f$ 
+Consider the function $g$ 
 \begin{eqnarray}
-Y = f(x_1,x_2,\ldots,x_p),
-\label{eq-sde-f}
+Y = g(x_1,x_2,\ldots,x_p),
+\label{eq-sde-g}
 \end{eqnarray}
 where $x_1,\ldots,x_p\in[0,1]$.
-If $f$ can be integrated in $[0,1]^p$, then there is a unique 
+If $g$ can be integrated in $[0,1]^p$, then there is a unique 
 decomposition 
 \begin{eqnarray}
 \label{eq-soboldecomp}
-Y = f_0 + \sum_{i=1,2,\ldots,p} f_i(x_i) + \sum_{1\leq i < j \leq p} f_{i,j}(x_i,x_j) + \ldots + 
-f_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
+Y = g_0 + \sum_{i=1,2,\ldots,p} g_i(x_i) + \sum_{1\leq i < j \leq p} g_{i,j}(x_i,x_j) + \ldots + 
+g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
 \end{eqnarray}
-where $f_0$ is a constant and the function of the decomposition satisfy the equalities 
+where $g_0$ is a constant and the function of the decomposition satisfy the equalities 
 \begin{eqnarray}
 \label{eq-sobolmeanzero}
-\int_0^1 f_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s})dx_{i_k} = 0,
+\int_0^1 g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s})dx_{i_k} = 0,
 \end{eqnarray}
 for any $k=1,2,\ldots,s$ and any indices $\{i_1,\ldots,i_s\}\subset \{1,\ldots,p\}$.
 \end{proposition}
@@ -1329,68 +1350,100 @@ for any $k=1,2,\ldots,s$ and any indices $\{i_1,\ldots,i_s\}\subset \{1,\ldots,p
 \emph{(Sobol decomposition)}
 Consider the case $p=3$, i.e. consider the function
 \begin{eqnarray}
-Y = f(x_1,x_2,x_3),
+Y = g(x_1,x_2,x_3),
 \end{eqnarray}
 where $x_1,x_2,x_3\in[0,1]$.
-The Sobol decomposition theorem states that there exists one constant $f_0$ and 
-seven functions $f_1,f_2,f_3,f_{12},f_{13},f_{23}$ and $f_{123}$ such that 
+The Sobol decomposition theorem states that there exists one constant $g_0$ and 
+seven functions $g_1,g_2,g_3,g_{12},g_{13},g_{23}$ and $g_{123}$ such that 
 \begin{eqnarray}
-f(x_1,x_2,x_3) 
-&=& f_0 + f_1(x_1) + f_2(x_2) + f_3(x_3) + f_{12}(x_1,x_2)+ \\
-&&f_{13}(x_1,x_3) + f_{23}(x_2,x_3) + f_{123}(x_1,x_2,x_3).
+g(x_1,x_2,x_3) 
+&=& g_0 + g_1(x_1) + g_2(x_2) + g_3(x_3) + g_{12}(x_1,x_2)+ \\
+&&g_{13}(x_1,x_3) + g_{23}(x_2,x_3) + g_{123}(x_1,x_2,x_3).
 \end{eqnarray}
-More precisely, the constant $f_0$ is such that 
+More precisely, the constant $g_0$ is such that 
 \begin{eqnarray}
-f_0 = \int_0^1 f(x) dx = 0,
+g_0 = \int_0^1 g(x) dx = 0,
 \end{eqnarray}
-the functions $f_1$, $f_2$ and $f_3$ satisfy
+the functions $g_1$, $g_2$ and $g_3$ satisfy
 \begin{eqnarray}
-&&\int_0^1 f_1(x_1) dx_1 = 0, \qquad 
-\int_0^1 f_2(x_2) dx_2 = 0, \qquad 
-\int_0^1 f_3(x_3) dx_3 = 0,
+&&\int_0^1 g_1(x_1) dx_1 = 0, \qquad 
+\int_0^1 g_2(x_2) dx_2 = 0, \qquad 
+\int_0^1 g_3(x_3) dx_3 = 0,
 \end{eqnarray}
-and the functions $f_{12}$, $f_{13}$ and $f_{23}$ satisfy
+and the functions $g_{12}$, $g_{13}$ and $g_{23}$ satisfy
 \begin{eqnarray}
-&&\int_0^1 f_{12}(x_1,x_2) dx_1 = 0, \qquad 
-\int_0^1 f_{12}(x_1,x_2) dx_2 = 0, \\
-&&\int_0^1 f_{13}(x_1,x_3) dx_1 = 0, \qquad 
-\int_0^1 f_{13}(x_1,x_3) dx_3 = 0, \\
-&&\int_0^1 f_{23}(x_2,x_3) dx_2 = 0, \qquad 
-\int_0^1 f_{23}(x_2,x_3) dx_3 = 0, 
+&&\int_0^1 g_{12}(x_1,x_2) dx_1 = 0, \qquad 
+\int_0^1 g_{12}(x_1,x_2) dx_2 = 0, \\
+&&\int_0^1 g_{13}(x_1,x_3) dx_1 = 0, \qquad 
+\int_0^1 g_{13}(x_1,x_3) dx_3 = 0, \\
+&&\int_0^1 g_{23}(x_2,x_3) dx_2 = 0, \qquad 
+\int_0^1 g_{23}(x_2,x_3) dx_3 = 0, 
 \end{eqnarray}
-and the function $f_{123}$ satisfies 
+and the function $g_{123}$ satisfies 
 \begin{eqnarray}
-&&\int_0^1 f_{123}(x_1,x_2,x_3) dx_1 = 0, \qquad 
-\int_0^1 f_{123}(x_1,x_2,x_3) dx_2 = 0,  \\
-&&\int_0^1 f_{123}(x_1,x_2,x_3) dx_3 = 0.
+&&\int_0^1 g_{123}(x_1,x_2,x_3) dx_1 = 0, \qquad 
+\int_0^1 g_{123}(x_1,x_2,x_3) dx_2 = 0,  \\
+&&\int_0^1 g_{123}(x_1,x_2,x_3) dx_3 = 0.
 \end{eqnarray}
 \end{example}
 
 
 The equalities \ref{eq-sobolmeanzero} mean that the integral of each function with 
 respect to one of its variables is zero.
-The immediate consequence of this is that the decomposition functions are orthogonal, 
-i.e.
+The immediate consequence of this is that the decomposition functions are orthogonal.
+
+\begin{proposition}
+\label{prop-fundecomporth}
+(\emph{Orthogonality of the decomposition})
+The functions of the decomposition of the proposition \ref{prop-fundecomporth} are 
+orthogonal, i.e. 
 \begin{eqnarray}
 \label{eq-sobolortho}
-\int_0^1 f_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) f_{j_1,\ldots,j_s}(x_{j_1},\ldots,x_{j_s})dx_1 \ldots dx_p = 0,
+\int_0^1 g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) g_{j_1,\ldots,j_s}(x_{j_1},\ldots,x_{j_s})dx_1 \ldots dx_p = 0,
 \end{eqnarray}
 if $(i_1,\ldots,i_s) \neq (j_1,\ldots,j_s)$. 
+\end{proposition}
 
-This because if the two set of indices $(i_1,\ldots,i_s)$ and $(j_1,\ldots,j_s)$, this means 
-that there is at least one index $k$ which appears in one index and not in the other. 
-By the equality \ref{eq-sobolmeanzero}, this implies that if we integrate with respect 
-to $x_k$, then the integral is zero.
-Since the integral in \ref{eq-sobolortho} is for all the variables, since implies that 
-all the integral is zero. 
+\begin{proof}
+Consider the two set of indices $(i_1,\ldots,i_s)$ and $(j_1,\ldots,j_s)$.
+Since the integration is done for all variables $x_1$, $x_2$, ..., to $x_p$, 
+therefore is at least one index $k$ which appears in the first set of indices, 
+or in the other. 
+By the equality \ref{eq-sobolmeanzero}, this implies that the integral is zero.
+\end{proof}
 
-We are now going to explicitely compute the decomposition functions $f_0$, $f_i$, $f_{i,j}$, etc... 
+We are now going to explicitely compute the decomposition functions $g_0$, $g_i$, $g_{i,j}$, etc... 
 by integration the decomposition, using the orthogonality to simplify the results. 
+
+\begin{proposition}
+\label{prop-fundecompconstr}
+(\emph{Construction of the decomposition})
+The functions of the decomposition of the proposition \ref{prop-fundecomporth} 
+satisfy the equations
+\begin{eqnarray}
+g_0 &=& \int_0^1 g(x)dx \label{eq-soboldecompf0} \\
+g_i(x_i) &=& - g_0 + \int_0^1 g(x)dx_{\sim i} \label{eq-soboldecompfi} \\
+g_{i,j}(x_i,x_j) &=&- g_0 - g_i(x_i) - g_j(x_j) + \int_0^1 g(x)dx_{\sim i,j}, \label{eq-soboldecompfij} \\
+g_{i,j,k}(x_i,x_j,x_k) 
+&=&- g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k) - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) \\
+ && - g_{j,k}(x_j,x_k) + \int_0^1 g(x)dx_{\sim i,j,k}, \label{eq-soboldecompfijk}
+\end{eqnarray}
+and
+\begin{eqnarray}
+\label{eq-soboldecompffinal}
+g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
+&=& g(x) - g_0 - \sum_{i=1,2,\ldots,p} g_i(x_i) - \ldots \\
+&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} g_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables, we get
 \begin{eqnarray}
-\int_0^1 f(x)dx = f_0.
+\int_0^1 g(x)dx = g_0,
 \end{eqnarray}
+which implies the equation \ref{eq-soboldecompf0}.
 Let us denote by $x_{\sim i}$ the vector $x$ without its i-th component, i.e. 
 \begin{eqnarray}
 x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
@@ -1398,92 +1451,87 @@ x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$, we get
 \begin{eqnarray}
-\int_0^1 f(x)dx_{\sim i} = f_0 + f_i(x_i).
+\int_0^1 g(x)dx_{\sim i} = g_0 + g_i(x_i),
 \end{eqnarray}
+which implies the equation \ref{eq-soboldecompfi}.
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$, we get
 \begin{eqnarray}
-\int_0^1 f(x)dx_{\sim i,j} = f_0 + f_i(x_i) + f_j(x_j) + f_{i,j}(x_i,x_j).
+\int_0^1 g(x)dx_{\sim i,j} = g_0 + g_i(x_i) + g_j(x_j) + g_{i,j}(x_i,x_j),
 \end{eqnarray}
+which implies the equation \ref{eq-soboldecompfij}.
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$ and $k$, we get
 \begin{eqnarray}
-\int_0^1 f(x)dx_{\sim i,j,k} 
-&=& f_0 + f_i(x_i) + f_j(x_j) + f_k(x_k) + \\
-& & f_{i,j}(x_i,x_j) + f_{i,k}(x_i,x_k) + f_{j,k}(x_j,x_k) + f_{i,j,k}(x_i,x_j,x_k).
+\int_0^1 g(x)dx_{\sim i,j,k} 
+&=& g_0 + g_i(x_i) + g_j(x_j) + g_k(x_k) + \\
+& & g_{i,j}(x_i,x_j) + g_{i,k}(x_i,x_k) + g_{j,k}(x_j,x_k) + g_{i,j,k}(x_i,x_j,x_k),
 \end{eqnarray}
+which implies the equation \ref{eq-soboldecompfijk}.
+The last equation \ref{eq-soboldecompffinal} is so that 
+the equality \ref{eq-soboldecomp} is satisfied.
+\end{proof}
 
-The previous computations allows to get the decomposition functions.
-\begin{eqnarray}
-f_0 &=& \int_0^1 f(x)dx \label{eq-soboldecompf0} \\
-f_i(x_i) &=& - f_0 + \int_0^1 f(x)dx_{\sim i} \label{eq-soboldecompfi} \\
-f_{i,j}(x_i,x_j) &=&- f_0 - f_i(x_i) - f_j(x_j) + \int_0^1 f(x)dx_{\sim i,j}, \label{eq-soboldecompfij} \\
-f_{i,j,k}(x_i,x_j,x_k) 
-&=&- f_0 - f_i(x_i) - f_j(x_j) - f_k(x_k) - f_{i,j}(x_i,x_j)- f_{i,k}(x_i,x_k) \\
- && - f_{j,k}(x_j,x_k) + \int_0^1 f(x)dx_{\sim i,j,k}, \label{eq-soboldecompfijk}
-\end{eqnarray}
-until the last term 
-\begin{eqnarray}
-f_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
-&=& f(x) - f_0 - \sum_{i=1,2,\ldots,p} f_i(x_i) - \ldots \\
-&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} f_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
-\end{eqnarray}
-The last term is obviously so that the equality \ref{eq-soboldecomp} is satisfied.
-
-We have considered a function where the variables are in $[0,1]^p$. 
-In fact, when we consider the more general model $Y=f(X_1,\ldots,X_p)$ where 
-the random variables $X_i$ are independent and uniform in $[0,1]^p$, 
-the decomposition \ref{eq-soboldecomp} is still valid.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Decomposition of the expectation}
 \label{section-soboldecompexp}
 
-We can consider the decomposition \ref{eq-soboldecomp} in terms of expectation 
-and variance. 
+In this section, we present the decomposition of the expectation in 
+terms of the conditional expectations. 
+
+We consider the random variable $Y=g(X_1,\ldots,X_p)$ where 
+the random variables $X_i$ are independent and uniform in $[0,1]^p$. 
+Hence, the decomposition \ref{eq-soboldecomp} is still valid and can 
+be used to decompose the expectation $E(Y)$.
 
 If we compute the expectation of $Y$ by the expression \ref{eq-soboldecomp}
 we get 
 \begin{eqnarray}
-E(Y) &=& f_0,
+E(Y) &=& g_0,
 \label{section-sde-exp}
 \end{eqnarray}
 which is an obvious consequence of the zero integral property \ref{eq-sobolmeanzero}.
 
-We can compute the first order decomposition functions $f_i$, by computing 
-the conditional expectation with respect to $X_i$. 
+We can compute the first order decomposition functions $g_i$, by computing 
+the conditional expectation given $X_i=x_i$. 
+The conditional expectation given $X_i=x_i$ is 
+\begin{eqnarray}
+E(Y|X_i=x_i) &=& \int_0^1 g(x)dx_{\sim i},
+\end{eqnarray}
+for all $i=1,2,\ldots,p$.
 Indeed, the equation \ref{eq-soboldecomp} implies 
 \begin{eqnarray}
-E(Y|X_i=x_i) = f_0 + f_i(x_i),
+E(Y|X_i=x_i) = g_0 + g_i(x_i),
 \end{eqnarray}
 for any $i=1,2,\ldots,p$. 
 We now plug the equation \ref{section-sde-exp} into the previous equality, and 
 get
 \begin{eqnarray}
-f_i(x_i) &=& E(Y|X_i=x_i) - E(Y).
+g_i(x_i) &=& E(Y|X_i=x_i) - E(Y).
 \label{section-sde-expi}
 \end{eqnarray}
 
-Similarily, we can compute the first order decomposition functions $f_{i,j}$, by computing 
+Similarily, we can compute the first order decomposition functions $g_{i,j}$, by computing 
 the conditional expectation with respect to $X_i$ and $X_j$.
 Indeed, since the conditional expectation with respect to $X_i$ is 
 \begin{eqnarray}
-E(Y|X_i,X_j) &=& \int_0^1 f(x)dx_{\sim i,j},
+E(Y|X_i,X_j) &=& \int_0^1 g(x)dx_{\sim i,j},
 \end{eqnarray}
 for all $i=1,2,\ldots,p$, the equation \ref{eq-soboldecompfij} can be written as 
 \begin{eqnarray}
-f_{i,j}(x_i,x_j) 
-&=&- f_0 - f_i(x_i) - f_j(x_j) + E(Y|X_i,X_j),\\
+g_{i,j}(x_i,x_j) 
+&=&- g_0 - g_i(x_i) - g_j(x_j) + E(Y|X_i,X_j),\\
 &=& E(Y|X_i,X_j) - E(Y) - E(Y|X_i) - E(Y|X_j).
 \label{section-sde-expij}
 \end{eqnarray}
 
 Similarily, the equation \ref{eq-soboldecompfijk} leads to
 \begin{eqnarray}
-f_{i,j,k}(x_i,x_j,x_k) 
-&=&- f_0 - f_i(x_i) - f_j(x_j) - f_k(x_k) - f_{i,j}(x_i,x_j)- f_{i,k}(x_i,x_k) \\
- && - f_{j,k}(x_j,x_k) + E(Y|X_i,X_j,X_k). \\
+g_{i,j,k}(x_i,x_j,x_k) 
+&=&- g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k) - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) \\
+ && - g_{j,k}(x_j,x_k) + E(Y|X_i,X_j,X_k). \\
 &=& E(Y|X_i,X_j,X_k) - E(Y) - E(Y|X_i) - E(Y|X_j) - E(Y|X_k)   \\
  && - E(Y|X_i,X_j) - E(Y|X_i,X_k) - E(Y|X_j,X_k). 
 \label{section-sde-expijk}
@@ -1494,7 +1542,7 @@ f_{i,j,k}(x_i,x_j,x_k)
 \section{Decomposition of the variance}
 \label{section-decompvariance}
 
-The variance of the function \ref{eq-sde-f} can be decomposed into
+The variance of the function \ref{eq-sde-g} can be decomposed into
 \begin{eqnarray}
 V(Y)=\sum_{i=1}^p V_i + \sum_{1\leq i < j\leq p} V_{ij} + \ldots + V_{1,2,\ldots,p},
 \label{section-sde-vary}
@@ -1519,16 +1567,16 @@ It can be proved that the terms of the variance decomposition \ref{section-sde-v
 are the variances of the functions defined by \ref{section-sde-exp}, \ref{section-sde-expi}, 
 \ref{section-sde-expij},  \ref{section-sde-expijk}, i.e.
 \begin{eqnarray}
-V_{i_1,i_2,\ldots,i_s} = V(f_{i_1,i_2,\ldots,i_s}(X_{i_1},X_{i_2},\ldots,X_{i_s})),
+V_{i_1,i_2,\ldots,i_s} = V(g_{i_1,i_2,\ldots,i_s}(X_{i_1},X_{i_2},\ldots,X_{i_s})),
 \end{eqnarray}
 for all indices $\{i_1,i_2,\ldots,i_p\}\in\{1,2,\ldots,p\}$.
 We can expand the previous equality to make it more explicit.
 \begin{eqnarray}
-V_i &=& V(f_i(X_i)), \label{eq-sde-varvi1-2} \\
-V_{ij} &=& V(f_{i,j}(X_i,X_j)), \\
-V_{ijk} &=& V(f_{i,j,k}(X_i,X_j,k)), \\
+V_i &=& V(g_i(X_i)), \label{eq-sde-varvi1-2} \\
+V_{ij} &=& V(g_{i,j}(X_i,X_j)), \\
+V_{ijk} &=& V(g_{i,j,k}(X_i,X_j,k)), \\
 \ldots&&\\
-V_{1,2,\ldots,p} &=& V(f_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)).
+V_{1,2,\ldots,p} &=& V(g_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)).
 \label{eq-sde-varv12p-2}
 \end{eqnarray}
 
@@ -1560,7 +1608,7 @@ of the inputs $X_i$, $X_j$ and $X_k$, which is not taken into account
 neither by the effect of the variables alone, nor by the interactions of 
 two variables.
 
-Consider a function $f$ with three inputs, i.e. $p=3$. 
+Consider a function $g$ with three inputs, i.e. $p=3$. 
 There are three sensitivity indices of order 1, i.e. $S_1$, $S_2$ and $S_3$, 
 three sensitivity indices of order 2, i.e. $S_{12}$, $S_{13}$ and $S_{23}$, 
 and one sensitivity index of order 3, i.e. $S_{123}$.
@@ -1712,13 +1760,13 @@ ST_i  = 1 - \frac{V(E(Y|X_{\sim i}))}{V(Y)}.
 In this section, we consider the model 
 \begin{eqnarray}
 \label{eq-ishigamimodel}
-Y=f(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
+Y=g(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
 \end{eqnarray}
 where $X_1,X_2,X_3$ are three random variables uniform in $[-\pi,\pi]$.
 This implies that the distribution function of the variable $X_i$, 
-$f_i$, satisfies the equation 
+$g_i$, satisfies the equation 
 \begin{eqnarray}
-f_i(X_i) = \frac{1}{2\pi},
+g_i(X_i) = \frac{1}{2\pi},
 \end{eqnarray}
 for $i=1,2,3$.
 
@@ -1821,7 +1869,7 @@ get the equation \ref{eq-sin4}.
 
 By assumption, the three random variables $X_1$, $X_2$ and $X_3$ are independent, so that the 
 joint distribution function is the product of the three distribution functions 
-$f_i$, i.e.
+$g_i$, i.e.
 \begin{eqnarray}
 g_{1,2,3}(x_1,x_2,x_3) = g_1(x_1) g_2(x_2) g_3(x_3).
 \end{eqnarray}
@@ -1974,24 +2022,24 @@ V(Y)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Sobol decomposition}
 
-In this section, we perform the Sobol decompotion of the function $f$, as presented 
+In this section, we perform the Sobol decompotion of the function $g$, as presented 
 in the section \ref{section-soboldecomp}.
 
 By the equation \ref{section-sde-exp}, we have
 \begin{eqnarray}
-f_0 
+g_0 
 &=& E(Y) \\
 &=&\frac{a}{2}.
 \end{eqnarray}
 
-We are first interested in the first order decomposition functions $f_1$, 
-$f_2$ and $f_3$ and their associated variances $V_1$, $V_2$ and $V_3$.
+We are first interested in the first order decomposition functions $g_1$, 
+$g_2$ and $g_3$ and their associated variances $V_1$, $V_2$ and $V_3$.
 
 By the equation \ref{eq-soboldecompfi}, we have 
 \begin{eqnarray}
-f_1(X_1) 
-&=& - f_0 + \int_0^1 \int_0^1 f(x)dx_{\sim 1} \\
-&=& - \frac{a}{2} + \int_0^1 \int_0^1 f(x) dx_2 dx_3 \\
+g_1(X_1) 
+&=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{\sim 1} \\
+&=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_2 dx_3 \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(X_1) + a \sin^2(x_2) + b x_3^4 \sin(X_1) \right) dx_2 dx_3\\
 &=& - \frac{a}{2} + \sin(X_1)  + a E(\sin^2(X_2)) + b E(x_3^4)\sin(X_1)\\
 &=& - \frac{a}{2} + \sin(X_1)  + a \frac{1}{2} + bE(X_3^4)\sin(X_1)\\
@@ -1999,19 +2047,19 @@ f_1(X_1)
 &=& \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right).
 \end{eqnarray}
 
-The variance of $f_1$ is
+The variance of $g_1$ is
 \begin{eqnarray}
 V_1 
-&=& V(f_1(X_1)) \\
-&=& E(f_1(X_1)^2) - E(f_1(X_1))^2.
+&=& V(g_1(X_1)) \\
+&=& E(g_1(X_1)^2) - E(g_1(X_1))^2.
 \end{eqnarray}
 But the equality \ref{eq-sobolmeanzero} states that the integral 
-of any function $f_i$ with respect to its arguments is zero.
-Hence $E(f_1(X_1))=0$.
+of any function $g_i$ with respect to its arguments is zero.
+Hence $E(g_1(X_1))=0$.
 This implies 
 \begin{eqnarray}
 V_1 
-&=& E(f_1(X_1)^2) \\
+&=& E(g_1(X_1)^2) \\
 &=& E\left( \left(\sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \right)^2\right) \\
 &=& E(\sin^2(x_1)) \left(1 + b\frac{\pi^4}{5} \right)\\
 &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2.
@@ -2019,9 +2067,9 @@ V_1
 
 Similarily, we have 
 \begin{eqnarray}
-f_2(X_2) 
-&=& - f_0 + \int_0^1 \int_0^1 f(x)dx_{\sim 2} \\
-&=& - \frac{a}{2} + \int_0^1 \int_0^1 f(x) dx_1 dx_3 \\
+g_2(X_2) 
+&=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{\sim 2} \\
+&=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_3 \\
 &=& - \frac{a}{2} + E(\sin(X_1)) + a \sin^2(X_2) + b E(X_3^4)E(\sin(X_1)) \\
 &=& - \frac{a}{2} + a \sin^2(X_2).
 \end{eqnarray}
@@ -2029,7 +2077,7 @@ f_2(X_2)
 Hence,
 \begin{eqnarray}
 V_2 
-&=& E(f_2(X_2)^2) \\
+&=& E(g_2(X_2)^2) \\
 &=& E((- \frac{a}{2} + a \sin^2(X_2))^2) \\
 &=& E(\frac{a^2}{4} + a^2 \sin^4(X_2) - a^2 \sin^2(X_2)) \\
 &=& \frac{a^2}{4} + a^2 E( \sin^4(X_2) ) - a^2 E(\sin^2(X_2)) \\
@@ -2039,9 +2087,9 @@ V_2
 
 Similarily, we have 
 \begin{eqnarray}
-f_3(X_3) 
-&=& - f_0 + \int_0^1 \int_0^1 f(x)dx_{\sim 3} \\
-&=& - \frac{a}{2} + \int_0^1 \int_0^1 f(x) dx_1 dx_2 \\
+g_3(X_3) 
+&=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{\sim 3} \\
+&=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_2 \\
 &=& - \frac{a}{2} + E(\sin(X_1)) + a E(\sin^2(X_2)) + b X_3 E(\sin(X_1)) \\
 &=& - \frac{a}{2} + \frac{a}{2} \\
 &=&0.
@@ -2050,7 +2098,7 @@ f_3(X_3)
 Hence, 
 \begin{eqnarray}
 V_3 
-&=& E(f_3(X_3)^2) \\
+&=& E(g_3(X_3)^2) \\
 &=& 0.
 \end{eqnarray}
 
@@ -2062,14 +2110,14 @@ can be explained by the effect of $X_3$ alone is zero.
 It does not imply that the variable $X_3$ has no effect: $X_3$ as an effect, 
 when we consider its interaction with $X_1$, because of the $b\sin(X_1)$ term.
 
-We are now interested in the second order decomposition functions $f_{1,2}$, 
-$f_{1,3}$ and $f_{2,3}$.
+We are now interested in the second order decomposition functions $g_{1,2}$, 
+$g_{1,3}$ and $g_{2,3}$.
 
 We have 
 \begin{eqnarray}
-f_{1,2}(X_1,X_2) 
-&=& - f_0 - f_1(X_1) - f_2(X_2) + \int_0^1 f(x)dx_{\sim 1,2} \\
-&=& - f_0 - f_1(X_1) - f_2(X_2) + \int_0^1  f(x) dx_3 \\
+g_{1,2}(X_1,X_2) 
+&=& - g_0 - g_1(X_1) - g_2(X_2) + \int_0^1 g(x)dx_{\sim 1,2} \\
+&=& - g_0 - g_1(X_1) - g_2(X_2) + \int_0^1  g(x) dx_3 \\
 &=& - \frac{a}{2} - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) + \frac{a}{2} - a \sin^2(X_2) + \\
 && \sin(X_1) + a\sin^2(X_2) + bE(X_3^4)\sin(X_1) \\
 &=&  - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) - a \sin^2(X_2) + \\
@@ -2079,7 +2127,7 @@ f_{1,2}(X_1,X_2)
 Hence, 
 \begin{eqnarray}
 V_{1,2} 
-&=& V(f_{1,2}(X_1,X_2)) \\
+&=& V(g_{1,2}(X_1,X_2)) \\
 &=& 0.
 \end{eqnarray}
 
@@ -2089,9 +2137,9 @@ is no interaction between the variables $X_1$ and $X_2$.
 
 We have 
 \begin{eqnarray}
-f_{1,3}(X_1,X_3) 
-&=& - f_0 - f_1(X_1) - f_3(X_3) + \int_0^1 f(x) dx_{\sim 1,3} \\
-&=& - f_0 - f_1(X_1) - f_3(X_3) + \int_0^1 f(x) dx_2 \\
+g_{1,3}(X_1,X_3) 
+&=& - g_0 - g_1(X_1) - g_3(X_3) + \int_0^1 g(x) dx_{\sim 1,3} \\
+&=& - g_0 - g_1(X_1) - g_3(X_3) + \int_0^1 g(x) dx_2 \\
 &=& - \frac{a}{2} - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) + \\
 && \sin(X_1) + aE(\sin^2(X_2)) + b X_3^4 \sin(X_1) \\
 &=& - \frac{a}{2} - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) + 
@@ -2103,14 +2151,14 @@ f_{1,3}(X_1,X_3)
 Hence, 
 \begin{eqnarray}
 V_{1,3} 
-&=& V(f_{1,3}(X_1,X_3)) \\
-&=& E(f_{1,3}(X_1,X_3)^2) - E(f_{1,3}(X_1,X_3))^2
+&=& V(g_{1,3}(X_1,X_3)) \\
+&=& E(g_{1,3}(X_1,X_3)^2) - E(g_{1,3}(X_1,X_3))^2
 \end{eqnarray}
-The equality \ref{eq-sobolmeanzero} implies that $E(f_{1,3}(X_1,X_3))=0$. 
+The equality \ref{eq-sobolmeanzero} implies that $E(g_{1,3}(X_1,X_3))=0$. 
 Hence, 
 \begin{eqnarray}
 V_{1,3} 
-&=& E(f_{1,3}(X_1,X_3)^2) \\
+&=& E(g_{1,3}(X_1,X_3)^2) \\
 &=& b^2 E(\sin^2(X_1)) E\left(\left( X_3^4 - \frac{\pi^4}{5} \right)^2\right)\\
 &=& \frac{b^2}{2} E( X_3^8 + \frac{\pi^8}{25} - 2 X_3^4 \frac{\pi^4}{5})\\
 &=& \frac{b^2}{2} ( E(X_3^8) + \frac{\pi^8}{25} - 2 E(X_3^4) \frac{\pi^4}{5})\\
@@ -2122,9 +2170,9 @@ V_{1,3}
 
 We have 
 \begin{eqnarray}
-f_{2,3}(X_2,X_3) 
-&=& - f_0 - f_2(X_2) - f_3(X_3) + \int_0^1 f(x) dx_{\sim 2,3} \\
-&=& - f_0 - f_2(X_2) - f_3(X_3) + \int_0^1 f(x) dx_1 \\
+g_{2,3}(X_2,X_3) 
+&=& - g_0 - g_2(X_2) - g_3(X_3) + \int_0^1 g(x) dx_{\sim 2,3} \\
+&=& - g_0 - g_2(X_2) - g_3(X_3) + \int_0^1 g(x) dx_1 \\
 &=& - \frac{a}{2} - \left(- \frac{a}{2} + a \sin^2(X_2)\right) - 0 + \\
  && E(\sin(X_1)) + a\sin^2(x_2) + b x_3^4 E(\sin(X_1)) \\
 &=& 0.
@@ -2135,12 +2183,12 @@ V_{2,3} &=& 0.
 \end{eqnarray}
 
 
-Finally, we can compute the function $f_{1,2,3}$ and the variance $V_{1,2,3}$.
+Finally, we can compute the function $g_{1,2,3}$ and the variance $V_{1,2,3}$.
 We have 
 \begin{eqnarray}
-f_{1,2,3}(X_1,X_2,X_3) 
-&=& - f_0 - f_1(X_1) - f_2(X_2) - f_3(X_3) - f_{1,2}(X_1,X_2)  \\
-&&  - f_{1,3}(X_1,X_3) - f_{2,3}(X_2,X_3) + f(X_1,X_2,X_3) \\
+g_{1,2,3}(X_1,X_2,X_3) 
+&=& - g_0 - g_1(X_1) - g_2(X_2) - g_3(X_3) - g_{1,2}(X_1,X_2)  \\
+&&  - g_{1,3}(X_1,X_3) - g_{2,3}(X_2,X_3) + g(X_1,X_2,X_3) \\
 &=&0.
 \end{eqnarray}
 Hence 
@@ -2155,7 +2203,7 @@ In this section, we present a summary of the results
 for the Ishigami function
 \begin{eqnarray}
 \label{eq-ishigamimodel1}
-Y=f(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
+Y=g(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
 \end{eqnarray}
 where $X_1,X_2,X_3$ are three random variables uniform in $[-\pi,\pi]$.
 The expectation and the variance of $Y$ are 
@@ -2165,14 +2213,14 @@ V(Y) &=& \frac{1}{2} +  \frac{a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5
 \end{eqnarray}
 The Sobol decomposition functions are
 \begin{eqnarray}
-f_0      &=& \frac{a}{2} \\
-f_1(X_1) &=& \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) \\
-f_2(X_2) &=& - \frac{a}{2} + a \sin^2(X_2) \\
-f_3(X_3) &=&0 \\
-f_{1,2}(X_1,X_2) &=&0 \\
-f_{1,3}(X_1,X_3) &=&  b \sin(X_1) \left( X_3^4 - \frac{\pi^4}{5} \right) \\
-f_{2,3}(X_2,X_3) &=& 0\\
-f_{1,2,3}(X_1,X_2,X_3) &=&0.
+g_0      &=& \frac{a}{2} \\
+g_1(X_1) &=& \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) \\
+g_2(X_2) &=& - \frac{a}{2} + a \sin^2(X_2) \\
+g_3(X_3) &=&0 \\
+g_{1,2}(X_1,X_2) &=&0 \\
+g_{1,3}(X_1,X_3) &=&  b \sin(X_1) \left( X_3^4 - \frac{\pi^4}{5} \right) \\
+g_{2,3}(X_2,X_3) &=& 0\\
+g_{1,2,3}(X_1,X_2,X_3) &=&0.
 \end{eqnarray}
 The Sobol decomposition variances are
 \begin{eqnarray}
@@ -2216,13 +2264,13 @@ y = ishigami (A);
 scf();
 subplot(1,3,1);
 plot(A(:,1),y,"bo")
-xtitle("","X1","f(X1,X2,X3)");
+xtitle("","X1","g(X1,X2,X3)");
 subplot(1,3,2);
 plot(A(:,2),y,"bo")
-xtitle("","X2","f(X1,X2,X3)");
+xtitle("","X2","g(X1,X2,X3)");
 subplot(1,3,3);
 plot(A(:,3),y,"bo")
-xtitle("","X3","f(X1,X2,X3)");
+xtitle("","X3","g(X1,X2,X3)");
 // Put the marks as transparent
 h.children(1).children.children.mark_background = 0;
 h.children(2).children.children.mark_background = 0;
@@ -2300,9 +2348,9 @@ algorithms which are going to be presented in the remaining sections.
 Let us compute the sensitivity indice associated with a uniform random 
 variable $X_i$, for $i=1,2,\ldots,p$. 
 The analysis is based on the decomposition of the input variables 
-of the function $f$ 
+of the function $g$ 
 \begin{eqnarray}
-f(X) = f(X_i,X_{\sim i}),
+g(X) = g(X_i,X_{\sim i}),
 \end{eqnarray}
 where the indices $\sim i$ are all the integers different from $i$. 
 By the equation \ref{eq-sde-varvi1-1}, we have 
@@ -2319,7 +2367,7 @@ $X_{\sim i}$, based on $n$ Monte-Carlo simulations, where
 $n$ is a relatively large integer, say $n=1000$. 
 This leads to the experiments 
 \begin{eqnarray}
-{y_k}_{|X_i=\hat{X}_j} = f(x_1^k,x_2^k,\ldots,\hat{X}_i,\ldots,x_p^k),
+{y_k}_{|X_i=\hat{X}_j} = g(x_1^k,x_2^k,\ldots,\hat{X}_i,\ldots,x_p^k),
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 Once done, we have a set of values $\{y_k|X_i=\hat{X}_k\}_{k=1,2,\ldots,n}$ and can 
@@ -2337,7 +2385,7 @@ We can then compute the expectation and the variance of this random variable, wi
 &=& \frac{1}{m-1} \sum_{j=1,2,\ldots,m} (\tilde{E}(Y|X_i=\hat{X}_j) - \tilde{E}(Y))^2.
 \end{eqnarray}
 
-This method requires a total of $n\cdot m$ evaluations of $f$, which is 
+This method requires a total of $n\cdot m$ evaluations of $g$, which is 
 too large to be manageable in practice.
 For example, if $n=$1 000 and $m=$1 000, the previous method requires 
 1 000 000 function evaluations. 
@@ -2353,9 +2401,9 @@ sensitivity indices, using Monte-Carlo experiments.
 Let us compute the sensitivity indice associated with a uniform random 
 variable $X_i$, for $i=1,2,\ldots,p$. 
 The analysis is based on the decomposition of the input variables 
-of the function $f$ 
+of the function $g$ 
 \begin{eqnarray}
-f(X) = f(X_i,X_{\sim i}),
+g(X) = g(X_i,X_{\sim i}),
 \end{eqnarray}
 where the indices $\sim i$ are all the integers different from $i$. 
 By the equation \ref{eq-sde-varvi1-1}, we have 
@@ -2371,13 +2419,13 @@ V_i
 We can begin by computing the expression $E(E(Y|X_i))^2$. 
 By the definition of the conditionnal expectation, 
 \begin{eqnarray}
-E(Y|X_i) &=& \int f(X_i,X_{\sim i}) dX_{\sim i}, 
+E(Y|X_i) &=& \int g(X_i,X_{\sim i}) dX_{\sim i}, 
 \end{eqnarray}
 so that 
 \begin{eqnarray}
 E(E(Y|X_i)) 
-&=& \int \left( \int f(X_i,X_{\sim i}) dX_{\sim i} \right) dX_i \\
-&=& \int f(X) dX \\
+&=& \int \left( \int g(X_i,X_{\sim i}) dX_{\sim i} \right) dX_i \\
+&=& \int g(X) dX \\
 &=& E(Y).
 \end{eqnarray}
 Hence, 
@@ -2389,15 +2437,15 @@ V_i
 On the other hand, 
 \begin{eqnarray}
 E( E(Y|X_i)^2 )
-&=& E\left( \left( \int f(X_i,X_{\sim i}) dX_{\sim i} \right)^2 \right)\\
-&=& \int \left( \int f(X_i,X_{\sim i}) dX_{\sim i} \right)^2 dX_i  \label{eq-monster1} \\
-&=& \int \int \int f(X_i,X_{\sim i}) f(X_i,Z_{\sim i}) dX_{\sim i} dZ_{\sim i} dX_i.  \label{eq-monster2}
+&=& E\left( \left( \int g(X_i,X_{\sim i}) dX_{\sim i} \right)^2 \right)\\
+&=& \int \left( \int g(X_i,X_{\sim i}) dX_{\sim i} \right)^2 dX_i  \label{eq-monster1} \\
+&=& \int \int \int g(X_i,X_{\sim i}) g(X_i,Z_{\sim i}) dX_{\sim i} dZ_{\sim i} dX_i.  \label{eq-monster2}
 \end{eqnarray}
 We plug the previous equation into \ref{eq-sobmeth1} and 
 get
 \begin{eqnarray}
 V_i 
-&=& \int \int \int f(X_i,X_{\sim i}) f(X_i,Z_{\sim i}) dX_{\sim i} dZ_{\sim i} dX_i. - E(Y)^2. \label{eq-sobmeth2}
+&=& \int \int \int g(X_i,X_{\sim i}) g(X_i,Z_{\sim i}) dX_{\sim i} dZ_{\sim i} dX_i. - E(Y)^2. \label{eq-sobmeth2}
 \end{eqnarray}
 
 \begin{remark}
@@ -2413,7 +2461,7 @@ Then, we have the following elementary result:
 &=&  \int \int g(x)  g(y) dx dy.
 \end{eqnarray}
 Hence, the move from the equation \ref{eq-monster1} to \ref{eq-monster2} is just 
-the application of the previous result applied to the function $g(X_{\sim i})=f(X_i,Z_{\sim i})$, 
+the application of the previous result applied to the function $g(X_{\sim i})=g(X_i,Z_{\sim i})$, 
 i.e. considering the variables $X_{\sim i}$.
 \end{remark}
 
@@ -2421,7 +2469,7 @@ In \cite{Saltelli2002280}, Saltelli notices that the equation
 \ref{eq-monster2} is the expected value of the function $F$ of 
 $2p-1$ variables:
 \begin{eqnarray}
-F(X_i,X_{\sim i},Z_{\sim i})= f(X_i,X_{\sim i}) f(X_i,Z_{\sim i}).
+F(X_i,X_{\sim i},Z_{\sim i})= g(X_i,X_{\sim i}) g(X_i,Z_{\sim i}).
 \end{eqnarray}
 Hence, the integral \ref{eq-monster2} can be evaluated using a single 
 Monte-Carlo loop. 
@@ -2457,7 +2505,7 @@ variances of $Y$.
 We perform the experiments and store the result in the 
 column vector $y^A$:
 \begin{eqnarray}
-y_k^A = f (x_1^{A,k} , x_2^{A,k} , \ldots , x_p^{A,k}), 
+y_k^A = g (x_1^{A,k} , x_2^{A,k} , \ldots , x_p^{A,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 We can then estimate the expectation of $Y$ by 
@@ -2485,7 +2533,7 @@ x_1^{A,n} & x_2^{B,n} & \ldots & x_p^{B,n} \\
 \end{eqnarray}
 We now perform the experiments given in $C_1$:
 \begin{eqnarray}
-y_k^{C_1}= f (x_1^{C_1,k} , x_2^{C_1,k} , \ldots , x_p^{C_1,k}), 
+y_k^{C_1}= g (x_1^{C_1,k} , x_2^{C_1,k} , \ldots , x_p^{C_1,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 The conditionnal expectation $E( E(Y|X_1)^2 )$ can then be 
@@ -2516,7 +2564,7 @@ x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_p^{B,n} \\
 \end{eqnarray}
 We perform the experiments given in $C_i$:
 \begin{eqnarray}
-y_k^{C_i}= f (x_1^{C_i,k} , x_2^{C_i,k} , \ldots , x_p^{C_i,k}), 
+y_k^{C_i}= g (x_1^{C_i,k} , x_2^{C_i,k} , \ldots , x_p^{C_i,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 The conditionnal expectation $E( E(Y|X_i)^2 )$ can then be 
@@ -2554,7 +2602,7 @@ x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_j^{A,1} & \ldots & x_p^{
 \end{eqnarray}
 We perform the experiments given in $C_i$:
 \begin{eqnarray}
-y_k^{C_{i,j}}= f (x_1^{C_{i,j},k} , x_2^{C_{i,j},k} , \ldots , x_p^{C_{i,j},k}), 
+y_k^{C_{i,j}}= g (x_1^{C_{i,j},k} , x_2^{C_{i,j},k} , \ldots , x_p^{C_{i,j},k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 The conditionnal expectation $E( E(Y|X_i,X_j)^2 )$ can then be 
@@ -2588,7 +2636,7 @@ U_{\sim i} = E(E(Y|X_{\sim i})^2).
 We perform the experiments from the $B$ sampling and store the result in the 
 column vector $y^B$:
 \begin{eqnarray}
-y_k^B = f (x_1^{B,k} , x_2^{B,k} , \ldots , x_p^{B,k}), 
+y_k^B = g (x_1^{B,k} , x_2^{B,k} , \ldots , x_p^{B,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 Notice that the difference between the matrices $B$ and $C_i$, 
@@ -2604,14 +2652,14 @@ is discussed in \cite{SaltelliTarantola2004}, Chapter 5. "Methods based on
 decomposing the variance of the output", section 5.9.
 We can think of $A$ as the "sample" matrix and of $B$ as the 
 "resample" matrix. 
-The term $\tilde{U}_i$ is obtained from the product of values of $f$ computed 
-from the sample matrix times values of $f$ computed from $C_i$, i.e. 
+The term $\tilde{U}_i$ is obtained from the product of values of $g$ computed 
+from the sample matrix times values of $g$ computed from $C_i$, i.e. 
 a matrix where all factors except $X_i$ are re-sampled. 
 \begin{itemize}
 \item If $X_i$ is an influential factor, then high values of $y_k^A$ 
 will be preferentially associated with high values of $y_k^{C_i}$.
 \item If $X_i$ is the only influential factor (all the others being 
-dummies), then the two values of $f$ will be identical.
+dummies), then the two values of $g$ will be identical.
 \item If $X_i$ is a totally non-influential factor, then high and 
 low values of $y_k^A$ will be randomly associated with high and low 
 values of $y_k^{C_i}$.
@@ -2790,8 +2838,8 @@ The previous script produces the figure \ref{fig-ishigami-outputhisto}.
 More details on this topic can be found in the papers of Homma and 
 Saltelli \cite{HommaSaltelli1996} or in the work of Sobol \cite{Sobol1993}.
 
-In the section \ref{section-totalexpvar}, we presente the law of total expectation 
-and total variance. 
+In the section \ref{section-condexp}, we presented the law of total expectation 
+and, in the section \ref{section-condvar}, we presented the law of total variance. 
 These results are presented, for example, by Rice in \cite{Rice1995}, more 
 precisely in section 3.5 "Conditional distribution" and 
 section 4.4 "Conditional expectation and prediction".
