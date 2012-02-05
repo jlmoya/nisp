@@ -8,10 +8,21 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Sensitivity analysis}
+\section{Introduction}
 
+In this section, we present the global sensitivity analysis and emphasize the 
+difference with the local analysis.
+Then we present the standardized regression coefficient of an affine model and 
+analyse the link with the linear correlation coefficient.
+Finally, we present an example of affine model, where the difference between 
+local and global analysis is clear.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Sensitivity analysis}
 In this section, we present the sensitivity analysis and emphasize 
 the difference between global and local analysis.
+
 
 Consider the model
 \begin{eqnarray}
@@ -95,7 +106,7 @@ of sensitivity analysis.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Standardized regression coefficients of affine models}
+\subsection{Standardized regression coefficients of affine models}
 
 In this section, we present the standardized regression coefficients of 
 an affine model. 
@@ -153,7 +164,7 @@ SRC_1 + SRC_2 + \ldots + SRC_p = 1.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Link with linear correlation coefficients}
+\subsection{Link with linear correlation coefficients}
 
 In this section, we present the link between the linear 
 correlation coefficients of an affine model, and the 
@@ -204,7 +215,7 @@ first order sensitivity index, i.e.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{An example of affine model}
+\subsection{An example of affine model}
 
 In this section, we present an example of an affine model, 
 where the difference between local and global sensitivity 
@@ -399,7 +410,16 @@ a variance equal to $30$.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Conditional probability}
+\section{Conditional expectation and variance}
+\label{section-condexpvar}
+
+In this section, we present the conditional probability distribution 
+of two jointly distributed random variables. 
+We present the conditional expectation and the law of total expectation, 
+and present the conditional variance and the law of total variance.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Conditional probability}
 \label{section-condproba}
 
 In this section, we present the conditional probability distribution 
@@ -484,7 +504,7 @@ which concludes the proof.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Conditional expectation}
+\subsection{Conditional expectation}
 \label{section-condexp}
 
 In this section, we present the conditional expectation 
@@ -612,7 +632,7 @@ which concludes the proof.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Conditional variance}
+\subsection{Conditional variance}
 \label{section-condvar}
 
 In this section, we define the conditional variance of two jointly 
@@ -791,7 +811,22 @@ which concludes the proof.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Sensitivity analysis for nonlinear models}
+\section{Function decomposition}
+
+In this section, we present Sobol's variance decomposition 
+of a function. 
+We present the first order sensitivity indices of a nonlinear model and 
+show that these indices correspond to the standardized regression coefficients (SRC). 
+Then we apply this analysis to a particular function (the product of two inputs) and show 
+that we sometimes must take into account for the interaction between the variables, 
+a property which cannot be measured by the first order indices. 
+We present the Sobol decomposition of a function, and analyze its consequences 
+on the decomposition of the expectation and the variance. 
+Then we consider higher order sensitivity indices and, finally, total sensitivity indices.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Sensitivity analysis for nonlinear models}
 
 Let us focus on one particular input $X_i$ of the model $g$, with 
 $i=1,2,\ldots,p$. 
@@ -926,7 +961,7 @@ TODO : the case $S_i=1$
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{The product of two variables}
+\subsection{The product of two variables}
 \label{section-productvariables}
 
 In this example, we consider a non-linear, non-additive model made 
@@ -934,14 +969,32 @@ of the product of two independent random variables.
 The goal of this example is to show that, in some cases, we 
 have to consider the interations between the variables.
 
+
+\begin{proposition}
+(\emph{Expectation and variance of the product of two independent variables})
+\label{prop-productvar}
 Consider the function 
 \begin{eqnarray}
-Y = X_1 X_2,
+\label{prop-productvar1}
+Y = g(X) = X_1 X_2,
 \end{eqnarray}
 where $X_1$ and $X_2$ are two independent normal random variables 
 with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
 and $\sigma_2^2$. 
+Therefore, the expectation of $Y$ is 
+\begin{eqnarray}
+\label{prop-productvar2}
+E(Y) 
+&=& \mu_1 \mu_2,
+\end{eqnarray}
+and the variance is 
+\begin{eqnarray}
+\label{prop-productvar3}
+V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
+\end{eqnarray}
+\end{proposition}
 
+\begin{proof}
 Let us compute the expectation of the random variable $Y$.
 The expectation of $Y$ is 
 \begin{eqnarray}
@@ -962,13 +1015,9 @@ E(Y)
 &=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 f_{X_1}(x_1) f_{X_2}(x_2) dx_1 dx_2 \\
 &=& \left( \int_{-\infty}^{\infty} x_1 f_{X_1}(x_1) dx_1 \right)  
     \left( \int_{-\infty}^{\infty} x_2 f_{X_2}(x_2) dx_2 \right). \\
-&=& E(X_1) E(X_2).
+&=& E(X_1) E(X_2),
 \end{eqnarray}
-Therefore, 
-\begin{eqnarray}
-E(Y) 
-&=& \mu_1 \mu_2.
-\end{eqnarray}
+which implies the equation \ref{prop-productvar2}.
 
 The variance of $Y$ is 
 \begin{eqnarray}
@@ -977,8 +1026,8 @@ V(Y) = E(Y^2)-E(Y)^2.
 The expectation $E(Y^2)$ is 
 \begin{eqnarray}
 E(Y^2) 
-&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 X_2)^2 f_{X_1,X_2}(x_1,x_2) dx_1 dx_2 \\
-&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 X_2)^2 f_{X_1}(x_1) f_{X_2}(x_2) dx_1 dx_2 \\
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 x_2)^2 f_{X_1,X_2}(x_1,x_2) dx_1 dx_2 \\
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 x_2)^2 f_{X_1}(x_1) f_{X_2}(x_2) dx_1 dx_2 \\
 &=& \left( \int_{-\infty}^{\infty} x_1^2 f_{X_1}(x_1) dx_1 \right)  
     \left( \int_{-\infty}^{\infty} x_2^2 f_{X_2}(x_2) dx_2 \right), \\
 &=& E(X_1^2) E(X_2^2).
@@ -1007,11 +1056,30 @@ We can expand the previous equality and get
 \begin{eqnarray}
 V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2 + \mu_1^2 \mu_2^2 - (\mu_1 \mu_2)^2.
 \end{eqnarray}
-The last two terms of the previous equality can be simplified, so that we get
-\begin{eqnarray}
-V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
-\end{eqnarray}
+The last two terms of the previous equality can be simplified, 
+so that we finally get \ref{prop-productvar3}.
+\end{proof}
 
+\begin{proposition}
+(\emph{Sensitivity indices of the product of two independent variables})
+\label{prop-productsens}
+Consider the function 
+\begin{eqnarray}
+\label{eq-productsens1}
+Y = g(X) = X_1 X_2,
+\end{eqnarray}
+where $X_1$ and $X_2$ are two independent normal random variables 
+with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
+and $\sigma_2^2$. 
+Therefore, the first order sensitivity indices are 
+\begin{eqnarray}
+\label{eq-productsens2}
+S_1 = \frac{\mu_2^2 \sigma_1^2}{V(Y)}, \qquad
+S_2 = \frac{\mu_1^2 \sigma_2^2}{V(Y)}.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
 The sensitivity indices can be computed from the definitions
 \begin{eqnarray}
 S_1 = \frac{V(E(Y|X_1))}{V(Y)}, \qquad
@@ -1026,13 +1094,10 @@ S_2 = \frac{V( X_2)}{V(Y)}.
 We get 
 \begin{eqnarray}
 S_1 = \frac{\mu_2^2 V(X_1)}{V(Y)}, \qquad
-S_2 = \frac{\mu_1^2 V(X_2)}{V(Y)}.
+S_2 = \frac{\mu_1^2 V(X_2)}{V(Y)}, 
 \end{eqnarray}
-Finally, the first order sensitivity indices are 
-\begin{eqnarray}
-S_1 = \frac{\mu_2^2 \sigma_1^2}{V(Y)}, \qquad
-S_2 = \frac{\mu_1^2 \sigma_2^2}{V(Y)}.  \label{eq-products1s2}
-\end{eqnarray}
+which directly leads to \ref{eq-productsens2} and concludes the proof.
+\end{proof}
 
 Since $\sigma_1^2 \sigma_2^2 \geq 0$, we have 
 \begin{eqnarray}
@@ -1257,7 +1322,7 @@ We consider the case of the product function to show an example
 of this.
 
 We consider the case where $\mu_2=0$. 
-If we plug the equality $\mu_2=0$ into the equations \ref{eq-products1s2}, 
+If we plug the equality $\mu_2=0$ into the equations \ref{eq-productsens2}, 
 we get $S_1=0$. 
 But the equation $Y=X_1 X_2$ is clear about the fact that $Y$ is not independent 
 of $X_1$ at all!
@@ -1294,12 +1359,12 @@ The figure \ref{fig-product-scatterzeros1} presents the scatter plot
 of the output variable $Y$. 
 The fact that $X_2$ has a zero mean implies that, whatever 
 the value of $X_1$, the expectation value of $Y$ is zero, i.e. 
-$E(Y|X_1=\hat{x_1})=0$, for any $\hat{x_1}$. 
+$E(Y|X_1=\hat{x}_1)=0$, for any $\hat{x}_1$. 
 As a result, the variance $V(E(Y|X_1))=0$. 
 This can be seen in the figure \ref{fig-product-scatterzeros1}. 
 The conditionnal expectation $E(Y|X_1)$ is the mean of $Y$ given 
 a value of $X_1$ and so can be computed by averaging the 
-values of $Y$ on a vertical line $X_1=\hat{x_1}$. 
+values of $Y$ on a vertical line $X_1=\hat{x}_1$. 
 Since the values of $Y$ are symetrically dispersed under and over 
 the line $Y=0$, the expectation $E(Y|X_1)$ is zero. 
 Hence the variance of the averaged values of $Y$ is also zero.
@@ -1314,7 +1379,7 @@ Hence the variance of the averaged values of $Y$ is also zero.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Sobol decomposition}
+\subsection{Sobol decomposition}
 \label{section-soboldecomp}
 
 Sobol \cite{Sobol1993} introduced the sensitivity index based on $V(E(Y|X_i))$ by 
@@ -1475,7 +1540,7 @@ the equality \ref{eq-soboldecomp} is satisfied.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Decomposition of the expectation}
+\subsection{Decomposition of the expectation}
 \label{section-soboldecompexp}
 
 In this section, we present the decomposition of the expectation in 
@@ -1539,7 +1604,7 @@ g_{i,j,k}(x_i,x_j,x_k)
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Decomposition of the variance}
+\subsection{Decomposition of the variance}
 \label{section-decompvariance}
 
 The variance of the function \ref{eq-sde-g} can be decomposed into
@@ -1582,7 +1647,7 @@ V_{1,2,\ldots,p} &=& V(g_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)).
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Higher order sensitivity indices}
+\subsection{Higher order sensitivity indices}
 
 The previous decomposition of the variance can be used in order 
 to compute sensitivity indices beyond the first order indices.
@@ -1685,7 +1750,7 @@ S_i  = 1 - \frac{E(V(Y|X_i))}{V(Y)}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Total sensitivity indices}
+\subsection{Total sensitivity indices}
 \label{section-totalsensitivity}
 
 In this section, we present the total sensitivity indices. 
@@ -2336,14 +2401,23 @@ The previous script produces the following output.
 \end{lstlisting}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{A straightforward approach}
+\section{Estimating the sensitivity indices}
+
+In this section we present methods to estimate sensitivity indices. 
+We present a straightforward (or brute-force) method, and then analyse the 
+method of Sobol, Homma and Saltelli. 
+In the last section, we present results with the Sobol method for 
+the Ishigami test function.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{A straightforward approach}
 
 In this section, we present a straightforward approach for the 
 computation of the first order sensitivity indices. 
-As we are going to see, this method requires a too large 
+As we are going to see, this method requires a large 
 number of function evaluations.
 This section then motivate the need for more elaborate 
-algorithms which are going to be presented in the remaining sections.
+algorithms which will be presented in the remaining sections.
 
 Let us compute the sensitivity indice associated with a uniform random 
 variable $X_i$, for $i=1,2,\ldots,p$. 
@@ -2361,28 +2435,28 @@ V_i &=& V(E(Y|X_i)).
 We could employ a straightforward method to estimate the previous 
 variance, based on two nested loops.
 Indeed, we can set the variable $X_i$ to a particular 
-value, say $\hat{X}_j$. 
+value, say $\hat{x}_j$. 
 From there, we can create a sampling for the remaining parameters 
 $X_{\sim i}$, based on $n$ Monte-Carlo simulations, where 
 $n$ is a relatively large integer, say $n=1000$. 
 This leads to the experiments 
 \begin{eqnarray}
-{y_k}_{|X_i=\hat{X}_j} = g(x_1^k,x_2^k,\ldots,\hat{X}_i,\ldots,x_p^k),
+{y_k}_{|X_i=\hat{x}_j} = g(x_1^k,x_2^k,\ldots,\hat{X}_i,\ldots,x_p^k),
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 Once done, we have a set of values $\{y_k|X_i=\hat{X}_k\}_{k=1,2,\ldots,n}$ and can 
 compute the associated expectation 
 \begin{eqnarray}
-\tilde{E}(Y|X_i=\hat{X}_j) = \frac{1}{n} \sum_{k=1,2,\ldots,n} {y_k}_{|X_i=\hat{X}_j}.
+\tilde{E}(Y|X_i=\hat{x}_j) = \frac{1}{n} \sum_{k=1,2,\ldots,n} {y_k}_{|X_i=\hat{x}_j}.
 \end{eqnarray}
 We can repeat this experiment $m$ times, so that we now 
-have the set of expectations $\tilde{E}(Y|X_i=\hat{X}_j)$ for $j=1,2,\ldots,m$.
+have the set of expectations $\tilde{E}(Y|X_i=\hat{x}_j)$ for $j=1,2,\ldots,m$.
 We can then compute the expectation and the variance of this random variable, with 
 \begin{eqnarray}
 \tilde{E}(Y) 
-&=& \frac{1}{m} \sum_{j=1,2,\ldots,n} \tilde{E}(Y|X_i=\hat{X}_j) \\
+&=& \frac{1}{m} \sum_{j=1,2,\ldots,n} \tilde{E}(Y|X_i=\hat{x}_j) \\
 \tilde{V_i} 
-&=& \frac{1}{m-1} \sum_{j=1,2,\ldots,m} (\tilde{E}(Y|X_i=\hat{X}_j) - \tilde{E}(Y))^2.
+&=& \frac{1}{m-1} \sum_{j=1,2,\ldots,m} (\tilde{E}(Y|X_i=\hat{x}_j) - \tilde{E}(Y))^2.
 \end{eqnarray}
 
 This method requires a total of $n\cdot m$ evaluations of $g$, which is 
@@ -2393,7 +2467,7 @@ Given the accuracy of Monte-Carlo experiments, the result would be
 unusable in practical cases.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{The Sobol method for sensitivity analysis}
+\subsection{The Sobol method for sensitivity analysis}
 
 In this section, we present a method by Sobol \cite{Sobol1993} to estimate the 
 sensitivity indices, using Monte-Carlo experiments. 
@@ -2675,7 +2749,7 @@ TODO : why using the covariance instead of the difference formula for $u_i$
 TODO : the comment of Saltelli of another formula for $u_i$ in the case of a non-influential factor
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{The Ishigami function by the Sobol method}
+\subsection{The Ishigami function by the Sobol method}
 
 In this section, we compute the sensitivity indices of the 
 Ishigami function by the Sobol method.

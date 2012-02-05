@@ -5,6 +5,10 @@ NISP (not released yet)
  * Fixed overfull hbox in many places
  * Separated "Nisp toolbox manual" and 
    "Introduction to sensitivity analysis with NISP"
+ * "Introduction to sensitivity analysis with NISP":
+   Added sections on conditional expectation and variance
+ * "Introduction to sensitivity analysis with NISP":
+   Organized the sections.
 
 NISP (v0.2)
  * TODO
