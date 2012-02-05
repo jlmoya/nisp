@@ -1,6 +1,6 @@
-Documentation : The Non Intrusive Spectral Projection (NISP) module manual.
-Copyright (C) 2008-2011 - INRIA - Michael Baudin
-Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
+Documentation : 
+The Non Intrusive Spectral Projection (NISP) module manual.
+Introduction to sensitivity analysis with NISP.
 
 Abstract
 --------
@@ -33,8 +33,9 @@ We present the configuration functions and the randvar, setrandvar and polychaos
 Authors
 -------
 
-Copyright (C) 2008-2011 - INRIA - Michael Baudin
-Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
+ * Copyright (C) 2008-2011 - INRIA - Michael Baudin
+ * Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
+ * Copyright (C) 2012 - Michael Baudin
 
 Licence
 -------
@@ -44,3 +45,7 @@ This document is released under the terms of the Creative Commons Attribution-Sh
 
 http://creativecommons.org/licenses/by-sa/3.0/
 
+TODO
+----
+ * Add Sobol' decomposition of the product function.
+ 
