@@ -12,6 +12,9 @@ NISP (not released yet)
    g is the model function.
  * "Introduction to sensitivity analysis with NISP":
    Organized the sections.
+ * "Introduction to sensitivity analysis with NISP":
+   Clarified that SRC=Corr(Y,Xi)^2 for an affine model.
+
 
 NISP (v0.2)
  * TODO

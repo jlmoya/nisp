@@ -177,7 +177,7 @@ equation \ref{eq-SRCsum}, which concludes the proof.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Link with linear correlation coefficients}
+\subsection{Linear correlation coefficient and SRC indices}
 
 In this section, we present the link between the linear 
 correlation coefficients of an affine model, and the 
@@ -186,21 +186,53 @@ standardized regression coefficients.
 Assume that the random variables $X_i$ are independent, with 
 mean $E(X_i)$ and finite variances $V(X_i)$, for $i=1,2,\ldots,p$.
 Let us consider the random variable $Y$, which depends linearily on the 
-variables $X_i$ by the relationship \ref{eq-YlinearXindep}.
+variables $X_i$ by the relationship \ref{eq-YlinearXindep}. 
+We are interested in the correlation coefficient $Corr(X_i,Y)$.
 
-The linear correlation coefficient between $Y$ and $X_i$ is 
+\begin{definition}
+\label{prop-corrcoef}
+(\emph{Linear correlation coefficient})
+Let us consider two jointly distributed random variables $X$ and $Y$. 
+The linear correlation coefficient is 
 \begin{eqnarray}
-\rho_{Y,X_i} = \frac{Cov(Y,X_i)}{\sqrt{V(Y)} \sqrt{V(X_i)}},
+\label{eq-corrcoef}
+Corr(Y,X) = \frac{Cov(Y,X)}{\sqrt{V(X)}\sqrt{V(Y)}}.
+\end{eqnarray}
+\end{definition}
+
+\begin{proposition}
+\label{prop-sicorr}
+(\emph{Linear correlation coefficient and SRC indices})
+Assume that the output $Y$ is an affine model:
+\begin{eqnarray}
+\label{prop-sicorr1}
+Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
+\end{eqnarray}
+where $\beta_i \in \RR$, for $i=0,1,2,\ldots,p$.
+Assume that the input variables $X_i$ are independent. 
+Therefore 
+\begin{eqnarray}
+\label{prop-sicorr2}
+Corr(Y,X_i)^2 = SRC_i,
 \end{eqnarray}
 for $i=1,2,\ldots,p$.
-In the particular case of the affine model \ref{eq-YlinearXindep}, we 
+\end{proposition}
+
+\begin{proof}
+By definition, the linear correlation coefficient between $Y$ and $X_i$ is 
+\begin{eqnarray}
+Corr(Y,X_i) = \frac{Cov(Y,X_i)}{\sqrt{V(Y)} \sqrt{V(X_i)}},
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+In the particular case of the affine model \ref{prop-sicorr1}, we 
 have 
 \begin{eqnarray}
 Cov(Y,X_i) 
 &=& Cov(\beta_0,X_i) + \beta_1 Cov(X_1,X_i)+ \beta_2 Cov(X_2,X_i) + \ldots  \\
 && + \beta_i Cov(X_i,X_i) + \ldots + \beta_p Cov(X_p,X_i).\\
 \end{eqnarray}
-Since the random variables $X_i$ are independent, we have $Cov(X_j,X_i) = 0$, 
+Obviously, we have $Cov(\beta_0,X_i)=0$ since $\beta_0$ is a constant. 
+Moreover, the random variables $X_i$ are independent, which implies that $Cov(X_j,X_i) = 0$, 
 for any $j \neq i$. 
 Therefore, 
 \begin{eqnarray}
@@ -210,21 +242,18 @@ Cov(Y,X_i)
 \end{eqnarray}
 Hence, the correlation coefficient can be simplified into
 \begin{eqnarray}
-\rho_{Y,X_i} 
+Corr(Y,X_i) 
 &=& \frac{\beta_i V(X_i)}{\sqrt{V(Y)} \sqrt{V(X_i)}} \\
 &=& \frac{\beta_i \sqrt{V(X_i)}}{\sqrt{V(Y)}}.
 \end{eqnarray}
 We square the previous equality and get
 \begin{eqnarray}
-\rho_{Y,X_i}^2
+Corr(Y,X_i)^2
 &=& \frac{\beta_i^2 V(X_i)}{V(Y)}.
 \end{eqnarray}
-Therefore, the square of the linear correlation coefficient is equal to the 
-first order sensitivity index, i.e. 
-\begin{eqnarray}
-\rho_{Y,X_i}^2 &=& SRC_i.
-\end{eqnarray}
-
+In the previous equality, we recognize the SRC coefficient, 
+which concludes the proof.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -891,56 +920,8 @@ for $i=1,2,\ldots,p$.
 \end{definition}
 
 The sensitivity indice measures the part of the variance which 
-is caused by the uncertainty in $X_i$.
-
-In the following proposition, we compute the sensitivity indices 
-when the function $g$ is linear. 
-
-\begin{proposition}
-(\emph{First order sensitivity indice of an affine model})
-Assume that the output $Y$ depends linearily on the input $X_i$:
-\begin{eqnarray}
-\label{eq-silinearmodel}
-Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
-\end{eqnarray}
-where $\beta_i \in \RR$, for $i=0,1,2,\ldots,p$.
-Assume that the input variables $X_i$ are independent. 
-Therefore, the sensitivity index of $Y$ to the variable 
-$X_i$ is 
-\begin{eqnarray}
-\label{eq-silinear}
-S_i  = \frac{\beta_i^2 V(X_i)}{V(Y)},
-\end{eqnarray}
-for $i=1,2,\ldots,p$.
-\end{proposition}
-
-\begin{proof}
-We consider the expectation of the equation \ref{eq-silinearmodel} and 
-get:
-\begin{eqnarray}
-E(Y|X_i) = \beta_0 + \sum_{i=1,2,\ldots,i-1,i+1,\ldots,p} \beta_i E(X_i) + \beta_i X_i,
-\end{eqnarray}
-since the expection of a sum is the sum of expectations.
-Then,
-\begin{eqnarray}
-V(E(Y|X_i)) 
-&=& V(\beta_i X_i) \\
-&=& \beta_i^2 V(X_i),
-\end{eqnarray}
-since the variance of a constant term is zero.
-This immediately leads to the equation \ref{eq-silinear}.
-\end{proof}
-
-We recognize in the equation \ref{eq-silinear} 
-the Standardized Regression Coefficients of an affine model, 
-as defined by the equation \ref{eq-SRC}.
-Hence, for an affine model, the first order sensitivity indices 
-and the SRC coefficients are equal.
-In practice, if the model is affine, then the 
-empirical linear correlation coefficient can be used to estimate 
-the coefficients $\beta_i$. 
-From there, the equation \ref{eq-silinear} directly leads to the 
-sensitivity indices.
+is caused by the uncertainty in $X_i$. 
+When this uncertainty is large, then $S_i$ is large.
 
 We now discuss various particular values of the first order sensitivity indices 
 of a general function $g$. 
@@ -1448,6 +1429,76 @@ Hence the variance of the averaged values of $Y$ is also zero.
 \caption{Scatter plot for the product function $X_1 \cdot X_2$ when $S_1=0$ - Variable $X_1$.}
 \label{fig-product-scatterzeros1}
 \end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Sensitivity indices of affine models}
+\label{section-affinemodels}
+
+In this section, we compute the sensitivity indices of affine models.
+
+In the following proposition, we compute the sensitivity indices 
+when the function $g$ is linear. 
+
+\begin{proposition}
+(\emph{First order sensitivity indice of an affine model})
+Assume that the output $Y$ depends linearily on the input $X_i$:
+\begin{eqnarray}
+\label{eq-silinearmodel}
+Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
+\end{eqnarray}
+where $\beta_i \in \RR$, for $i=0,1,2,\ldots,p$ and 
+the inputs $X_i$ are independent random variables with finite variance. 
+Therefore, the sensitivity index of $Y$ to the variable 
+$X_i$ is 
+\begin{eqnarray}
+\label{eq-silinear}
+S_i  = \frac{\beta_i^2 V(X_i)}{V(Y)},
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+\end{proposition}
+
+\begin{proof}
+We consider the expectation of the equation \ref{eq-silinearmodel} and 
+get:
+\begin{eqnarray}
+E(Y|X_i) = \beta_0 + \sum_{i=1,2,\ldots,i-1,i+1,\ldots,p} \beta_i E(X_i) + \beta_i X_i,
+\end{eqnarray}
+since the expection of a sum is the sum of expectations.
+Then,
+\begin{eqnarray}
+V(E(Y|X_i)) 
+&=& V(\beta_i X_i) \\
+&=& \beta_i^2 V(X_i),
+\end{eqnarray}
+since the variance of a constant term is zero.
+This immediately leads to the equation \ref{eq-silinear}.
+\end{proof}
+
+We recognize in the equation \ref{eq-silinear} 
+the Standardized Regression Coefficients of an affine model, 
+as defined by the equation \ref{eq-SRC}.
+Hence, for an affine model, the first order sensitivity indices 
+and the SRC coefficients are equal. 
+From the proposition \ref{prop-sicorr}, we can also deduce that 
+the first order sensitivity indice is equal to the square of the 
+correlation coefficient $Corr(Y,X_i)^2$.
+
+\begin{proposition}
+(\emph{First order sensitivity indice of an affine model})
+Assume that the output $Y$ depends linearily on the input $X_i$:
+\begin{eqnarray}
+Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
+\end{eqnarray}
+where $\beta_i \in \RR$, for $i=0,1,2,\ldots,p$ and 
+the input $X_i$ are independent random variables with finite variance. 
+Therefore, 
+\begin{eqnarray}
+S_i  = SRC_i = Corr(Y,X_i)^2,
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+\end{proposition}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
