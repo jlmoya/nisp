@@ -131,6 +131,30 @@ Therefore, the expectation of the random variable $Y$ is
 \begin{eqnarray}
 E(Y) = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i E(X_i).
 \end{eqnarray}
+As we are going to see, we can derive a similar equality for the variance. 
+
+\begin{definition}
+(\emph{Standardized Regression Coefficient})
+\label{def-SRC}
+The standardized regression coefficient is 
+\begin{eqnarray}
+\label{eq-SRC}
+SRC_i = \frac{\beta_i^2 V(X_i)}{V(Y)},
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+\end{definition}
+
+\begin{proposition}
+(\emph{Sum of SRC})
+\label{prop-SRCsum}
+For an affine model $g$, the sum of the standardized regression coefficients is one:
+\begin{eqnarray}
+\label{eq-SRCsum}
+SRC_1 + SRC_2 + \ldots + SRC_p = 1.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
 Since the variables $X_i$ are independent, the variance of the 
 sum of variables is the sum of the variances. 
 Hence, 
@@ -147,22 +171,9 @@ V(Y)
 \end{eqnarray}
 Hence, each term $\beta_i^2 V(X_i)$ is the part of the 
 total variance $V(Y)$ which is caused by the variable $X_i$.
-
-\begin{definition}
-(\emph{Standardized Regression Coefficient})
-\label{def-SRC}
-The standardized regression coefficient is 
-\begin{eqnarray}
-\label{eq-SRC}
-SRC_i = \frac{\beta_i^2 V(X_i)}{V(Y)},
-\end{eqnarray}
-for $i=1,2,\ldots,p$.
-\end{definition}
-
-Hence, the sum of the standardized regression coefficients is one:
-\begin{eqnarray}
-SRC_1 + SRC_2 + \ldots + SRC_p = 1.
-\end{eqnarray}
+We divide the previous equality by $V(Y)$ and get the 
+equation \ref{eq-SRCsum}, which concludes the proof.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -886,7 +897,7 @@ In the following proposition, we compute the sensitivity indices
 when the function $g$ is linear. 
 
 \begin{proposition}
-(\emph{First order sensitivity indice of a linear model})
+(\emph{First order sensitivity indice of an affine model})
 Assume that the output $Y$ depends linearily on the input $X_i$:
 \begin{eqnarray}
 \label{eq-silinearmodel}
@@ -938,6 +949,7 @@ The following proposition allows to support the idea that,
 if $S_i=0$, then $Y$ is uncorrelated to $X_i$ \emph{on average}. 
 
 \begin{proposition}
+(\emph{First order sensitivity indice equal to 0})
 Assume that the output $Y$ depends on the input $X_i$:
 \begin{eqnarray}
 Y = g(X_1,X_2,\ldots,X_p)
@@ -946,14 +958,9 @@ where the input variables $X_i$ are independent jointly distributed
 random variables. 
 If, for some $i=1,2,\ldots,p$, the variables $Y$ and $X_i$ are 
 independent, then $S_i=0$.
-If, for some $i=1,2,\ldots,p$, the output variable $Y$ does depend only 
-on $X_i$, then $S_i=1$.
 \end{proposition}
 
 \begin{proof}
-In the first part of the proof, we prove that if, 
-for some $i=1,2,\ldots,p$, the variables $Y$ and $X_i$ are 
-independent, then $S_i=0$.
 This is an immediate consequence of the definition of $S_i$. 
 Assume that $i$ is an integer in the set $\{1,2,\ldots,p\}$ and 
 assume that $Y$ and $X_i$ are independent. 
@@ -961,15 +968,6 @@ Then the random variable $E(Y|X_i)$ does not depend on $X_i$.
 Therefore, the conditionnal expectation $E(Y|X_i)$ is a constant. 
 Hence, its variance $V(E(Y|X_i))$ is zero, which implies that 
 $S_i=0$.
-
-In the second part of the proof, we prove that if, 
-for some $i=1,2,\ldots,p$, the output variable $Y$ does depend only 
-on $X_i$, then $S_i=1$.
-Obvously, if the output variable $Y$ does depend only 
-on $X_i$, therefore we can write $Y=g(X_i)$. 
-Therefore, $E(Y|X_i) = g(X_i)$ which implies $V(Y)=V(E(Y|X_i))$.
-The definition of the first order sensitivity indices 
-\ref{eq-firstoindices} concludes the proof.
 \end{proof}
 
 We emphasize that the previous result is true only \emph{on average}. 
@@ -979,9 +977,60 @@ This is because it might happen that the variable $X_i$ interact with
 some other variable $X_j$, with $j\neq i$. 
 In this case, the variable $X_i$ will be influential to the output $Y$ by 
 the mean of the interaction. 
-In the section \ref{section-productvariables}, we give an example of such 
-a particular case.
+In the section \ref{section-productvariables}, we present a counter-example.
 
+\begin{proposition}
+\label{prop-unitfosi}
+(\emph{First order sensitivity indice equal to 1})
+Assume that the output $Y$ depends on the input $X_i$:
+\begin{eqnarray}
+Y = g(X_1,X_2,\ldots,X_p)
+\end{eqnarray}
+where the input variables $X_i$ are independent jointly distributed 
+random variables. 
+For some $i=1,2,\ldots,p$, the output variable $Y$ does depend only 
+on $X_i$ if and only if $S_i=1$. 
+\end{proposition}
+
+\begin{proof}
+We first prove that if, 
+for some $i=1,2,\ldots,p$, the output variable $Y$ does depend only 
+on $X_i$, then $S_i=1$.
+Obvously, if the output variable $Y$ does depend only 
+on $X_i$, therefore we can write $Y=g(X_i)$. 
+Therefore, $E(Y|X_i) = g(X_i)$ which implies $V(Y)=V(E(Y|X_i))$.
+The definition of the first order sensitivity indices 
+\ref{eq-firstoindices} concludes the first part of the proof.
+
+Secondly, we prove that, if $S_i=1$, therefore $Y$ does depend only 
+on $X_i$. 
+By the definition of first order sensitivity indices \ref{eq-firstoindices}, 
+the equality $S_i=1$ implies 
+\begin{eqnarray}
+\label{eq-unitfosi1}
+V(Y) =V(E(Y|X_i)).
+\end{eqnarray}
+Now the law of total variance \ref{prop-lawtotvar} implies
+\begin{eqnarray}
+\label{eq-unitfosi2}
+V(Y) = E(V(Y|X_i)) + V(E(Y|X_i)).
+\end{eqnarray}
+We plug the equation \ref{eq-unitfosi1} into \ref{eq-unitfosi2} and get
+\begin{eqnarray}
+\label{eq-unitfosi3}
+E(V(Y|X_i)) = 0
+\end{eqnarray}
+By definition, we have $V(Y|X_i=\hat{x}_i)\geq 0$. 
+Therefore, the equation \ref{eq-unitfosi3} implies 
+\begin{eqnarray}
+\label{eq-unitfosi4}
+V(Y|X_i=\hat{x}_i) = 0.
+\end{eqnarray}
+The previous equation states that, once $X_i$ is given, the variance 
+of $Y$ is zero. 
+This implies that $Y$ depends only on $X_i$, which 
+concludes the proof.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1342,10 +1391,9 @@ We see that the polynomial chaos performs an exact computation.
 
 We are now considering the fact that $S_i=0$ does not imply that 
 the output $Y$ is independent of $X_i$. 
-We consider the case of the product function to show an example 
-of this.
+We consider the case of the product function to show a counter-example.
 
-We consider the case where $\mu_2=0$. 
+Consider the case where $\mu_2=0$. 
 If we plug the equality $\mu_2=0$ into the equations \ref{eq-productsens2}, 
 we get $S_1=0$. 
 But the equation $Y=X_1 X_2$ is clear about the fact that $Y$ is not independent 
@@ -1541,7 +1589,7 @@ The immediate consequence of this is that the decomposition functions are orthog
 \begin{proposition}
 \label{prop-fundecomporth}
 (\emph{Orthogonality of the decomposition})
-The functions of the decomposition of the proposition \ref{prop-fundecomporth} are 
+The functions of the decomposition of the proposition \ref{prop-fundecomp} are 
 orthogonal, i.e. 
 \begin{eqnarray}
 \label{eq-sobolortho}
@@ -1564,7 +1612,7 @@ by integration the decomposition, using the orthogonality to simplify the result
 \begin{proposition}
 \label{prop-fundecompconstr}
 (\emph{Construction of the decomposition})
-The functions of the decomposition of the proposition \ref{prop-fundecomporth} 
+The functions of the decomposition of the proposition \ref{prop-fundecomp} 
 satisfy the equations
 \begin{eqnarray}
 g_0 &=& \int_0^1 g(x)dx \label{eq-soboldecompf0} \\
@@ -1765,27 +1813,10 @@ The total number of sensitivity indices is $2^p-1$.
 \end{proposition}
 
 \begin{proof}
-We can count the number of sensitivity indices of a general model with 
-$p$ input random variables. 
-There are obviously $p$ sensitivity indices of order one. 
-This corresponds to computing the list of subsets made of 1 index 
-in the set $\{1,2,\ldots,p\}$, which implies that that the number of 
-first order indices is $\choosefun{p}{1}=p$. 
-The number of second order indices corresponds to computing the list of 
-subsets made of 2 indices in the set $\{1,2,\ldots,p\}$, which implies that that the number of 
-second order indices is $\choosefun{p}{2}$. 
-Similarily, the number of third order indices is $\choosefun{p}{3}$. 
-In the end, the number of $p$ order sensitivity indices is $\choosefun{p}{p}$.
-Hence, the total number of sensitivity indices is 
-\begin{eqnarray}
-\choosefun{p}{1} + \choosefun{p}{2} + \ldots + \choosefun{p}{p}.
-\end{eqnarray}
-On the other hand, we know that 
-\begin{eqnarray}
-\choosefun{p}{0} + \choosefun{p}{1} + \choosefun{p}{2} + \ldots + \choosefun{p}{p} = 2^p.
-\end{eqnarray}
-Since $\choosefun{p}{0}=1$, we can conclude that the total number 
-of sensitivity indices is $2^p-1$ .
+By the proposition \ref{prop-nfundecomp}, we know that there are 
+$2^p$ functions in the decomposition. 
+Obviously, the constant function $g_0$ has no associated sensitivity 
+indice, which concludes the proof.
 \end{proof}
 
 The equation \ref{section-sde-vary} states that the sum of the partial variances $V_i$, $V_{i,j}$, 

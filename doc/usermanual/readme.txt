@@ -47,5 +47,9 @@ http://creativecommons.org/licenses/by-sa/3.0/
 
 TODO
 ----
- * Add Sobol' decomposition of the product function.
+ * Add Sobol' decomposition of the product function X1 * X2.
+ * Add Dirichlet decomposition of the product function X1 * X2.
+ * Prove that SRC=rho^2 for an affine model.
+ * Prove that E(Y|Xi) is the function Y=h(Xi)
+   which minimizes int (Y-h(xi))pX dx
  
