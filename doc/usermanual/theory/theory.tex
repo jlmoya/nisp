@@ -672,6 +672,7 @@ E(E(Y|X))
 which concludes the proof.
 \end{proof}
 
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Conditional variance}
@@ -1508,7 +1509,8 @@ for $i=1,2,\ldots,p$.
 Sobol' \cite{Sobol1993} introduced the sensitivity index based on $V(E(Y|X_i))$ by 
 decomposing the function $g$ as a sum of function with an increasing number of 
 parameters. 
-This decomposition is also called "ANOVA decomposition" in some papers.
+This decomposition is also called "ANOVA decomposition" or Hoeffding decomposition 
+in other documents (see \ref{section-notes} for more details on this topic).
 
 \begin{proposition}
 \label{prop-fundecomp}
@@ -1531,8 +1533,19 @@ where $g_0$ is a constant and the function of the decomposition satisfy the equa
 \label{eq-sobolmeanzero}
 \int_0^1 g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s})dx_{i_k} = 0,
 \end{eqnarray}
-for any $k=1,2,\ldots,s$ and any indices $\{i_1,\ldots,i_s\}\subset \{1,\ldots,p\}$.
+for any $k=1,2,\ldots,s$ and any indices $i_1,i_2,\ldots,i_s$ in the set $\{1,\ldots,p\}$.
 \end{proposition}
+
+The equation \ref{eq-soboldecomp} can be written in the 
+more compact, but more abstract, equation
+\begin{eqnarray}
+\label{eq-soboldecompcomp}
+Y = \sum_{\bu\subset \{1,2,\ldots,p\}} g_u(\bx_\bu).
+\end{eqnarray}
+In the previous equation, the vector $\bu$ denotes a set of indices $(i_1,i_2,\ldots,i_s)$, 
+where $i_1,i_2,\ldots,i_s$ are indices in the set $\{1,\ldots,p\}$. 
+Hence, the vector $\bx_\bu=(x_{i_1},x_{i_2},\ldots,x_{i_s})$ is made of the 
+components of $\bx=(x_1,x_2,\ldots,x_p)$ which indices are in the set $\bu$.
 
 \begin{example}
 \emph{(Sobol' decomposition for $p=2$)}
@@ -1549,7 +1562,7 @@ g(x_1,x_2)
 \end{eqnarray}
 More precisely, the constant $g_0$ is such that 
 \begin{eqnarray}
-g_0 = \int_0^1 g(x) dx_1 d_x2 = 0,
+g_0 = \int_0^1 g(x) dx_1 dx_2 = 0,
 \end{eqnarray}
 the functions $g_1$, $g_2$ satisfy
 \begin{eqnarray}
@@ -1580,7 +1593,7 @@ g(x_1,x_2,x_3)
 \end{eqnarray}
 More precisely, the constant $g_0$ is such that 
 \begin{eqnarray}
-g_0 = \int_0^1 g(x) dx_1 d_x2 dx_3 = 0,
+g_0 = \int_0^1 g(x) dx_1 dx_2 dx_3 = 0,
 \end{eqnarray}
 the functions $g_1$, $g_2$ and $g_3$ satisfy
 \begin{eqnarray}
@@ -1649,16 +1662,68 @@ orthogonal, i.e.
 if $(i_1,\ldots,i_s) \neq (j_1,\ldots,j_s)$. 
 \end{proposition}
 
+The equation \ref{eq-sobolortho} can be written in a more 
+compact way.
+For any $\bu$ and $\bv$, two subsets of $\{1,2,\ldots,p\}$, we have 
+\begin{eqnarray}
+\label{eq-sobolorthocompact}
+\int_0^1 g_\bu(\bx_\bu) g_\bv(\bx_\bv)d\bx = 0,
+\end{eqnarray}
+if $\bu \neq \bv$. 
+
 \begin{proof}
-Consider the two set of indices $(i_1,\ldots,i_s)$ and $(j_1,\ldots,j_s)$.
+Consider the two set of indices $\bu=(i_1,\ldots,i_s)$ and $\bv=(j_1,\ldots,j_s)$.
 Since the integration is done for all variables $x_1$, $x_2$, ..., to $x_p$, 
-therefore is at least one index $k$ which appears in the first set of indices, 
-or in the other. 
+therefore is at least one index $k$ which appears in $\bu$, 
+or in $\bv$. 
 By the equality \ref{eq-sobolmeanzero}, this implies that the integral is zero.
 \end{proof}
 
+\begin{proposition}
+\label{prop-fundecl2}
+(\emph{Decomposition of the $L_2$ norm})
+The functions of the decomposition of the proposition \ref{prop-fundecomp} are 
+so that, 
+\begin{eqnarray}
+\label{eq-fundecl21}
+\int_{[0,1]^p} f(\bx)^2 d\bx = 
+\sum_{\bu\subset\{1,2,\ldots,p\}} \int_{[0,1]^p} f_\bu^2(\bx)d\bx.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+The equation \ref{eq-soboldecompcomp} implies 
+\begin{eqnarray}
+\label{eq-fundecl22}
+\int_{[0,1]^p} f(\bx)^2 d\bx 
+&=&  \int_{[0,1]^p} \left(\sum_{\bu\subset\{1,2,\ldots,p\}} f_\bu(\bx)\right)^2 d\bx  .
+\end{eqnarray}
+We can expand the square in the previous equality and get
+\begin{eqnarray}
+\int_{[0,1]^p} f(\bx)^2 d\bx 
+&=&  \int_{[0,1]^p} \left( \sum_{\bu\subset\{1,2,\ldots,p\}} f_\bu^2(\bx)d\bx \right. \nonumber \\
+  && + \left. \sum_{\bu,\bv\subset\{1,2,\ldots,p\}, \bu\neq \bv} 2 f_\bu(\bx) f_\bv(\bx) \right) d\bx .
+\end{eqnarray}
+We now switch the sum and the integral and get 
+\begin{eqnarray}
+\int_{[0,1]^p} f(\bx)^2 d\bx 
+&=&  \sum_{\bu\subset\{1,2,\ldots,p\}} \int_{[0,1]^p} f_\bu^2(\bx)d\bx  \nonumber \\
+  && + \sum_{\bu,\bv\subset\{1,2,\ldots,p\}, \bu\neq \bv} 
+            2 \int_{[0,1]^p} f_\bu(\bx) f_\bv(\bx)d\bx .
+\label{eq-fundecl23}
+\end{eqnarray}
+By the proposition \ref{prop-fundecomporth}, the integral 
+$$
+\int_{[0,1]^p} f_\bu(\bx) f_\bv(\bx)d\bx
+$$
+are zero for any $\bu\neq \bv$. 
+Therefore, the second expression in the equation \ref{eq-fundecl23} is zero, 
+which concludes the proof.
+\end{proof}
+
+
 We are now going to explicitely compute the decomposition functions $g_0$, $g_i$, $g_{i,j}$, etc... 
-by integration the decomposition, using the orthogonality to simplify the results. 
+by integrating the decomposition, using the orthogonality to simplify the results. 
 
 \begin{proposition}
 \label{prop-fundecompconstr}
@@ -1666,18 +1731,18 @@ by integration the decomposition, using the orthogonality to simplify the result
 The functions of the decomposition of the proposition \ref{prop-fundecomp} 
 satisfy the equations
 \begin{eqnarray}
-g_0 &=& \int_0^1 g(x)dx \label{eq-soboldecompf0} \\
-g_i(x_i) &=& - g_0 + \int_0^1 g(x)dx_{\sim i} \label{eq-soboldecompfi} \\
-g_{i,j}(x_i,x_j) &=&- g_0 - g_i(x_i) - g_j(x_j) + \int_0^1 g(x)dx_{\sim i,j}, \label{eq-soboldecompfij} \\
+g_0 &=& \int_0^1 g(\bx)d\bx \label{eq-soboldecompf0} \\
+g_i(x_i) &=& \int_0^1 g(\bx)d\bx_{\sim i} - g_0 \label{eq-soboldecompfi} \\
+g_{i,j}(x_i,x_j) &=& \int_0^1 g(\bx)d\bx_{\sim i,j} - g_0 - g_i(x_i) - g_j(x_j), \label{eq-soboldecompfij} \\
 g_{i,j,k}(x_i,x_j,x_k) 
-&=&- g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k) - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) \\
- && - g_{j,k}(x_j,x_k) + \int_0^1 g(x)dx_{\sim i,j,k}, \label{eq-soboldecompfijk}
+&=&\int_0^1 g(\bx)d\bx_{\sim i,j,k} - g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k)  \\
+ && - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) - g_{j,k}(x_j,x_k), \label{eq-soboldecompfijk}
 \end{eqnarray}
 and
 \begin{eqnarray}
 \label{eq-soboldecompffinal}
 g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
-&=& g(x) - g_0 - \sum_{i=1,2,\ldots,p} g_i(x_i) - \ldots \\
+&=& g(\bx) - g_0 - \sum_{i=1,2,\ldots,p} g_i(x_i) - \ldots \\
 && -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} g_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
 \end{eqnarray}
 \end{proposition}
@@ -1686,7 +1751,7 @@ g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p)
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables, we get
 \begin{eqnarray}
-\int_0^1 g(x)dx = g_0,
+\int_0^1 g(\bx)d\bx = g_0,
 \end{eqnarray}
 which implies the equation \ref{eq-soboldecompf0}.
 Let us denote by $x_{\sim i}$ the vector $x$ without its i-th component, i.e. 
@@ -1696,19 +1761,19 @@ x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$, we get
 \begin{eqnarray}
-\int_0^1 g(x)dx_{\sim i} = g_0 + g_i(x_i),
+\int_0^1 g(\bx)d\bx_{\sim i} = g_0 + g_i(x_i),
 \end{eqnarray}
 which implies the equation \ref{eq-soboldecompfi}.
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$, we get
 \begin{eqnarray}
-\int_0^1 g(x)dx_{\sim i,j} = g_0 + g_i(x_i) + g_j(x_j) + g_{i,j}(x_i,x_j),
+\int_0^1 g(\bx)d\bx_{\sim i,j} = g_0 + g_i(x_i) + g_j(x_j) + g_{i,j}(x_i,x_j),
 \end{eqnarray}
 which implies the equation \ref{eq-soboldecompfij}.
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$ and $k$, we get
 \begin{eqnarray}
-\int_0^1 g(x)dx_{\sim i,j,k} 
+\int_0^1 g(\bx)d\bx_{\sim i,j,k} 
 &=& g_0 + g_i(x_i) + g_j(x_j) + g_k(x_k) + \\
 & & g_{i,j}(x_i,x_j) + g_{i,k}(x_i,x_k) + g_{j,k}(x_j,x_k) + g_{i,j,k}(x_i,x_j,x_k),
 \end{eqnarray}
@@ -1716,7 +1781,6 @@ which implies the equation \ref{eq-soboldecompfijk}.
 The last equation \ref{eq-soboldecompffinal} is so that 
 the equality \ref{eq-soboldecomp} is satisfied.
 \end{proof}
-
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1735,7 +1799,7 @@ If we compute the expectation of $Y$ by the expression \ref{eq-soboldecomp}
 we get 
 \begin{eqnarray}
 E(Y) &=& g_0,
-\label{section-sde-exp}
+\label{eq-sde-exp}
 \end{eqnarray}
 which is an obvious consequence of the zero integral property \ref{eq-sobolmeanzero}.
 
@@ -1751,11 +1815,11 @@ Indeed, the equation \ref{eq-soboldecomp} implies
 E(Y|X_i=x_i) = g_0 + g_i(x_i),
 \end{eqnarray}
 for any $i=1,2,\ldots,p$. 
-We now plug the equation \ref{section-sde-exp} into the previous equality, and 
+We now plug the equation \ref{eq-sde-exp} into the previous equality, and 
 get
 \begin{eqnarray}
 g_i(x_i) &=& E(Y|X_i=x_i) - E(Y).
-\label{section-sde-expi}
+\label{eq-sde-expi}
 \end{eqnarray}
 
 Similarily, we can compute the first order decomposition functions $g_{i,j}$, by computing 
@@ -1769,7 +1833,7 @@ for all $i=1,2,\ldots,p$, the equation \ref{eq-soboldecompfij} can be written as
 g_{i,j}(x_i,x_j) 
 &=&- g_0 - g_i(x_i) - g_j(x_j) + E(Y|X_i,X_j),\\
 &=& E(Y|X_i,X_j) - E(Y) - E(Y|X_i) - E(Y|X_j).
-\label{section-sde-expij}
+\label{eq-sde-expij}
 \end{eqnarray}
 
 Similarily, the equation \ref{eq-soboldecompfijk} leads to
@@ -1779,8 +1843,92 @@ g_{i,j,k}(x_i,x_j,x_k)
  && - g_{j,k}(x_j,x_k) + E(Y|X_i,X_j,X_k). \\
 &=& E(Y|X_i,X_j,X_k) - E(Y) - E(Y|X_i) - E(Y|X_j) - E(Y|X_k)   \\
  && - E(Y|X_i,X_j) - E(Y|X_i,X_k) - E(Y|X_j,X_k). 
-\label{section-sde-expijk}
+\label{eq-sde-expijk}
 \end{eqnarray}
+
+As an example, we compute the ANOVA decomposition of the 
+function defined in the proposition \ref{prop-productvar}. 
+
+The goal of this example is to show that the ANOVA decomposition can be 
+done in cases where the input random variables are independent, but 
+are not uniform in $[0,1]$. 
+Hence, the hypotheses of the proposition \ref{prop-fundecomp} are only 
+partly satisfied. 
+In fact, the only hypothesis which matters is the fact that the variables 
+must be independent.
+
+\begin{proposition}
+(\emph{ANOVA decomposition of the product of two independent variables})
+\label{prop-productANOVA}
+Consider the function 
+\begin{eqnarray}
+\label{eq-productANOVA1}
+Y = g(X) = X_1 X_2,
+\end{eqnarray}
+where $X_1$ and $X_2$ are two independent normal random variables 
+with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
+and $\sigma_2^2$. 
+Therefore, the ANOVA decomposition of $g$ is 
+\begin{eqnarray}
+g_0 &=& \mu_1 \mu_2, \label{eq-productANOVA2} \\
+g_1(x_1) &=& x_1 \mu_2 - \mu_1 \mu_2, \label{eq-productANOVA3} \\
+g_2(x_2) &=& x_2 \mu_1 - \mu_1 \mu_2, \label{eq-productANOVA4} \\
+g_{1,2}(x_1,x_2) &=& x_1 x_2 - x_1 \mu_2  - x_2 \mu_1  + \mu_1 \mu_2 \label{eq-productANOVA5}
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+We have 
+\begin{eqnarray}
+g_0 &=& E(Y) 
+\end{eqnarray}
+from the proposition \ref{prop-fundecomp}. 
+This directly leads to the equation \ref{eq-productANOVA2}.
+
+We now compute the functions $g_1(x_1)$ and $g_2(x_2)$. 
+By definition, of the conditional variance, and from the independency of the 
+random variables $X_i$, we have 
+\begin{eqnarray}
+E(Y|X_1=x_1) 
+&=& \int g(x_1,x_2) f_{X_2} (x_2) dx_2 \\
+&=& \int x_1 x_2 f_{X_2} (x_2) dx_2 \\
+&=& x_1  \int x_2 f_{X_2} (x_2) dx_2 \\
+&=& x_1 E(X_2) \\
+&=& x_1 \mu_2.
+\end{eqnarray}
+From the equation \ref{eq-sde-expi}, we have
+\begin{eqnarray}
+g_1(x_1) 
+&=& E(Y|X_1=x_1) - E(Y), 
+\end{eqnarray}
+which implies the equation \ref{eq-productANOVA3}.
+On the other hand, we have 
+\begin{eqnarray}
+E(Y|X_2=x_2) 
+&=& \int g(x_1,x_2) f_{X_1} (x_1) dx_1 \\
+&=& \int x_1 x_2 f_{X_1} (x_1) dx_1 \\
+&=& x_2  \int x_2 f_{X_1} (x_1) dx_1 \\
+&=& x_2 E(X_1) \\
+&=& x_2 \mu_1.
+\end{eqnarray}
+Therefore, 
+\begin{eqnarray}
+g_2(x_2) 
+&=& E(Y|X_2=x_2) - E(Y), 
+\end{eqnarray}
+which implies the equation \ref{eq-productANOVA4}.
+Finally, 
+\begin{eqnarray}
+E(Y|X_1=x_1,X_2=x_2) = x_1 x_2. 
+\end{eqnarray}
+The function $g_{1,2}$ is therefore defined by 
+\begin{eqnarray}
+g_{1,2}(x_1,x_2) 
+&=& E(Y|X_1=x_1,X_2=x_2) - g_1(x_1) - g_2(x_2) - g_0 \\
+&=& x_1 x_2 - (x_1 \mu_2 - \mu_1 \mu_2) - (x_2 \mu_1 - \mu_1 \mu_2) - \mu_1 \mu_2, 
+\end{eqnarray}
+which implies the equation \ref{eq-productANOVA5}.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1809,8 +1957,8 @@ $V_{1,2,\ldots,p}$ is the difference between $V(Y)$ and all the variances associ
 lower orders.
 
 It can be proved that the terms of the variance decomposition \ref{section-sde-vary} 
-are the variances of the functions defined by \ref{section-sde-exp}, \ref{section-sde-expi}, 
-\ref{section-sde-expij},  \ref{section-sde-expijk}, i.e.
+are the variances of the functions defined by \ref{eq-sde-exp}, \ref{eq-sde-expi}, 
+\ref{eq-sde-expij},  \ref{eq-sde-expijk}, i.e.
 \begin{eqnarray}
 V_{i_1,i_2,\ldots,i_s} = V(g_{i_1,i_2,\ldots,i_s}(X_{i_1},X_{i_2},\ldots,X_{i_s})),
 \end{eqnarray}
@@ -1824,6 +1972,9 @@ V_{ijk} &=& V(g_{i,j,k}(X_i,X_j,k)), \\
 V_{1,2,\ldots,p} &=& V(g_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)).
 \label{eq-sde-varv12p-2}
 \end{eqnarray}
+
+
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -2281,7 +2432,7 @@ which leads to the equation \ref{eq-ishigami-variance} and concludes the proof.
 In this section, we perform the Sobol' decompotion of the function $g$, as presented 
 in the section \ref{section-soboldecomp}.
 
-By the equation \ref{section-sde-exp}, we have
+By the equation \ref{eq-sde-exp}, we have
 \begin{eqnarray}
 g_0 
 &=& E(Y) \\
@@ -2618,43 +2769,63 @@ of the function $g$
 g(X) = g(X_i,X_{\sim i}),
 \end{eqnarray}
 where the indices $\sim i$ are all the integers different from $i$. 
-By the equation \ref{eq-sde-varvi1-1}, we have 
-\begin{eqnarray}
-V_i &=& V(E(Y|X_i)).
-\end{eqnarray}
 
+In order to estimate the first order sensitivity indices, 
+we must estimate  
+$$
+V(E(Y|X_i)).
+$$
 We could employ a straightforward method to estimate the previous 
-variance, based on two nested loops.
-Indeed, we can set the variable $X_i$ to a particular 
-value, say $\hat{x}_j$. 
-From there, we can create a sampling for the remaining parameters 
+variance, based on two nested loops. 
+
+For the outer loop, we consider $m$ samplings, where 
+$m$ is a relatively large integer, say $m=1000$. 
+First, we sample $m$ outcomes $\hat{x}_j$ of the random variable $X_i$, 
+for $j=1,2,\ldots,m$. 
+
+Secondly, we can create a sampling for the remaining parameters 
 $X_{\sim i}$, based on $n$ Monte-Carlo simulations, where 
 $n$ is a relatively large integer, say $n=1000$. 
 This leads to the experiments 
 \begin{eqnarray}
-{y_k}_{|X_i=\hat{x}_j} = g(x_1^k,x_2^k,\ldots,\hat{X}_i,\ldots,x_p^k),
+{y_k}_{|X_i=\hat{x}_j} = g(x_1^k,x_2^k,\ldots,\hat{x}_j,\ldots,x_p^k),
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
-Once done, we have a set of values $\{y_k|X_i=\hat{X}_k\}_{k=1,2,\ldots,n}$ and can 
-compute the associated expectation 
+
+Once done, we have a set of values $\{y_k|X_i=\hat{x}_j\}_{k=1,2,\ldots,n}$ and can 
+estimate the  expectation $E(Y|X_i)$ with 
 \begin{eqnarray}
 \tilde{E}(Y|X_i=\hat{x}_j) = \frac{1}{n} \sum_{k=1,2,\ldots,n} {y_k}_{|X_i=\hat{x}_j}.
 \end{eqnarray}
+and we estimate the variance $V(Y|X_i)$ with
+\begin{eqnarray}
+\tilde{V}(Y|X_i=\hat{x}_j) = \frac{1}{n-1} \sum_{k=1,2,\ldots,n} \left({y_k}_{|X_i=\hat{x}_j} - E(Y)\right)^2.
+\end{eqnarray}
 We can repeat this experiment $m$ times, so that we now 
-have the set of expectations $\tilde{E}(Y|X_i=\hat{x}_j)$ for $j=1,2,\ldots,m$.
-We can then compute the expectation and the variance of this random variable, with 
+have the set of expectations $\tilde{E}(Y|X_i=\hat{x}_j)$ for $j=1,2,\ldots,m$, 
+for $m$ different samples $\hat{x}_j$ of the random variable $X_i$.
+We can then estimate the expectation and the variance of this random variable, with 
 \begin{eqnarray}
 \tilde{E}(Y) 
-&=& \frac{1}{m} \sum_{j=1,2,\ldots,n} \tilde{E}(Y|X_i=\hat{x}_j) \\
-\tilde{V_i} 
-&=& \frac{1}{m-1} \sum_{j=1,2,\ldots,m} (\tilde{E}(Y|X_i=\hat{x}_j) - \tilde{E}(Y))^2.
+&=& \frac{1}{m} \sum_{j=1,2,\ldots,m} \tilde{E}(Y|X_i=\hat{x}_j), \\
+\tilde{V} (E(Y|X_i))
+&=& \frac{1}{m-1} \sum_{j=1,2,\ldots,m} (\tilde{E}(Y|X_i=\hat{x}_j) - \tilde{E}(Y))^2, \\
+\tilde{E} (V(Y|X_i))
+&=& \frac{1}{m} \sum_{j=1,2,\ldots,m} \tilde{V}(Y|X_i=\hat{x}_j), \\
+\tilde{V}(Y) &=& \tilde{V} (E(Y|X_i)) + \tilde{E} (V(Y|X_i)).
 \end{eqnarray}
 
-This method requires a total of $n\cdot m$ evaluations of $g$, which is 
+Finally, we estimate the first order sensitivity indices with 
+\begin{eqnarray}
+\tilde{S}_i 
+&=& \frac{\tilde{V} (E(Y|X_i))}{\tilde{V}(Y)}.
+\end{eqnarray}
+
+This method requires a total of $n\cdot m$ evaluations of $g$, which might be  
 too large to be manageable in practice.
 For example, if $n=$1 000 and $m=$1 000, the previous method requires 
 1 000 000 function evaluations. 
-Given the accuracy of Monte-Carlo experiments, the result would be 
+Given the accuracy of Monte-Carlo experiments, the result may be 
 unusable in practical cases.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2671,50 +2842,37 @@ of the function $g$
 g(X) = g(X_i,X_{\sim i}),
 \end{eqnarray}
 where the indices $\sim i$ are all the integers different from $i$. 
-By the equation \ref{eq-sde-varvi1-1}, we have 
-\begin{eqnarray}
-V_i &=& V(E(Y|X_i)).
-\end{eqnarray}
 
-By the definition of a variance, 
+By the definition of the variance of $E(Y|X_i)$, we have  
 \begin{eqnarray}
-V_i 
+V (E(Y|X_i)) 
 &=& E( E(Y|X_i)^2 ) - E(E(Y|X_i))^2. \label{eq-sobmeth1}
 \end{eqnarray}
-We can begin by computing the expression $E(E(Y|X_i))^2$. 
-By the definition of the conditionnal expectation, 
+By the law of total expectation \ref{prop-lawtotexp}, 
+we have $E(E(Y|X_i)) = E(Y)$, which implies 
 \begin{eqnarray}
-E(Y|X_i) &=& \int g(X_i,X_{\sim i}) dX_{\sim i}, 
-\end{eqnarray}
-so that 
-\begin{eqnarray}
-E(E(Y|X_i)) 
-&=& \int \left( \int g(X_i,X_{\sim i}) dX_{\sim i} \right) dX_i \\
-&=& \int g(X) dX \\
-&=& E(Y).
-\end{eqnarray}
-Hence, 
-\begin{eqnarray}
-V_i 
-&=& E( E(Y|X_i)^2 ) - E(Y)^2.
+V (E(Y|X_i)) 
+&=& E( E(Y|X_i)^2 ) - E(Y)^2. \label{eq-sobmethX}
 \end{eqnarray}
 
 On the other hand, 
 \begin{eqnarray}
 E( E(Y|X_i)^2 )
-&=& E\left( \left( \int g(X_i,X_{\sim i}) dX_{\sim i} \right)^2 \right)\\
-&=& \int \left( \int g(X_i,X_{\sim i}) dX_{\sim i} \right)^2 dX_i  \label{eq-monster1} \\
-&=& \int \int \int g(X_i,X_{\sim i}) g(X_i,Z_{\sim i}) dX_{\sim i} dZ_{\sim i} dX_i.  \label{eq-monster2}
+&=& E\left( \left( \int g(\bx_i,\bx_{\sim i}) d\bx_{\sim i} \right)^2 \right)\\
+&=& \int \left( \int g(\bx_i,\bx_{\sim i}) d\bx_{\sim i} \right)^2 d\bx_i  \label{eq-monster1} \\
+&=& \int \left( \int g(\bx_i,\bx_{\sim i}) d\bx_{\sim i} \right) \left( \int g(\bx_i,\bx_{\sim i}) d\bx_{\sim i} \right) d\bx_i \\
+&=& \int \left( \int g(\bx_i,\bx_{\sim i}) d\bx_{\sim i} \right) \left( \int g(\bx_i,\bz_{\sim i}) d\bz_{\sim i} \right) d\bx_i \\
+&=& \int \int \int g(\bx_i,\bx_{\sim i}) g(\bx_i,\bz_{\sim i}) d\bx_{\sim i} d\bz_{\sim i} d\bx_i.  \label{eq-monster2}
 \end{eqnarray}
 We plug the previous equation into \ref{eq-sobmeth1} and 
 get
 \begin{eqnarray}
-V_i 
-&=& \int \int \int g(X_i,X_{\sim i}) g(X_i,Z_{\sim i}) dX_{\sim i} dZ_{\sim i} dX_i. - E(Y)^2. \label{eq-sobmeth2}
+V (E(Y|X_i)) 
+&=& \int \int \int g(\bx_i,\bx_{\sim i}) g(\bx_i,\bz_{\sim i}) d\bx_{\sim i} d\bz_{\sim i} d\bx_i - E(Y)^2. \label{eq-sobmeth2}
 \end{eqnarray}
 
 \begin{remark}
-Although the two previous computations seem monstruous at first, 
+Although the two previous computations seem difficult at first, 
 they are simply derived from the basic following result. 
 Assume that $g$ is a smooth integrable function of one variable $x\in[0,1]$. 
 Then, we have the following elementary result:
@@ -2725,9 +2883,6 @@ Then, we have the following elementary result:
 &=&  \left(\int \left(\int g(x) dx\right) g(y) dy\right) \\
 &=&  \int \int g(x)  g(y) dx dy.
 \end{eqnarray}
-Hence, the move from the equation \ref{eq-monster1} to \ref{eq-monster2} is just 
-the application of the previous result applied to the function $g(X_{\sim i})=g(X_i,Z_{\sim i})$, 
-i.e. considering the variables $X_{\sim i}$.
 \end{remark}
 
 In \cite{Saltelli2002280}, Saltelli notices that the equation 
@@ -2737,10 +2892,8 @@ $2p-1$ variables:
 F(X_i,X_{\sim i},Z_{\sim i})= g(X_i,X_{\sim i}) g(X_i,Z_{\sim i}).
 \end{eqnarray}
 Hence, the integral \ref{eq-monster2} can be evaluated using a single 
-Monte-Carlo loop. 
-
-The following method is due to Sobol', Homma and Saltelli. 
-It is based on the use of two sampling $A$ and $B$, 
+Monte-Carlo loop with the method of Sobol', Homma and Saltelli. 
+This method is based on the use of two sampling $A$ and $B$, 
 made of $n$ experiments:
 \begin{eqnarray}
 A = 
@@ -2762,13 +2915,12 @@ x_1^{B,n} & x_2^{B,n} & \ldots & x_p^{B,n} \\
 \end{array}
 \right).
 \end{eqnarray}
-The sampling can, for example, a Monte-Carlo sampling. 
+The sampling can, for example, be based on a Monte-Carlo sampling. 
 
-The first step of the algorithm is to perform the experiments 
+We the first step of the algorithm, we perform the experiments 
 given in the matrix $A$ to estimate the expectation and 
 variances of $Y$. 
-We perform the experiments and store the result in the 
-column vector $y^A$:
+Then, we store the result in the column vector $y^A$:
 \begin{eqnarray}
 y_k^A = g (x_1^{A,k} , x_2^{A,k} , \ldots , x_p^{A,k}), 
 \end{eqnarray}
@@ -3099,6 +3251,7 @@ The previous script produces the figure \ref{fig-ishigami-outputhisto}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Notes and references}
+\label{section-notes}
 
 More details on this topic can be found in the papers of Homma and 
 Saltelli \cite{HommaSaltelli1996} or in the work of Sobol' \cite{Sobol1993}.
@@ -3110,6 +3263,10 @@ the sensitivity indices and presents an efficient method to estimate them.
 This functional decomposition was used in 1948 by Hoeffding \cite{Hoeffding1948} 
 (see \cite{AsymptoticStatisticsVanDerVaart1998}, for example) 
 and this is why this decomposition is sometimes called "Hoeffding decomposition".
+
+In the section \ref{section-soboldecomp}, we presented the Sobol' 
+functional decomposition. 
+Holtz2010
 
 In the section \ref{section-condexp}, we presented the law of total expectation 
 and, in the section \ref{section-condvar}, we presented the law of total variance. 
