@@ -1,8 +1,10 @@
 changelog of the NISP Toolbox Manual
 
-NISP (not released yet)
- * Fixed typos in Section 7.1 Sensitivity analysis
- * Fixed overfull hbox in many places
+"Introduction to sensitivity analysis with NISP" (not released yet)
+ * Clarified the link between the expectation and the decomposition.
+ * Clarified the decomposition of the variance.
+
+"Introduction to sensitivity analysis with NISP" (v0.3)
  * Separated "Nisp toolbox manual" and 
    "Introduction to sensitivity analysis with NISP"
  * "Introduction to sensitivity analysis with NISP":
@@ -14,6 +16,10 @@ NISP (not released yet)
    Organized the sections.
  * "Introduction to sensitivity analysis with NISP":
    Clarified that SRC=Corr(Y,Xi)^2 for an affine model.
+
+NISP (not released yet)
+ * Fixed typos in Section 7.1 Sensitivity analysis
+ * Fixed overfull hbox in many places
 
 
 NISP (v0.2)

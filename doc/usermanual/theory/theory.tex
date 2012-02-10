@@ -1,3 +1,4 @@
+% Copyright (C) 2012 - Michael Baudin
 % Copyright (C) 2008-2010 - INRIA - Michael Baudin
 % Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 %
@@ -339,7 +340,8 @@ endfunction
 
 function r = lincorrcoef ( x , y )
     // Returns the linear correlation coefficient of x and y.
-    // The variables are expected to be column matrices with the same size.
+    // The variables are expected to be column 
+    // matrices with the same size.
     x = x(:)
     y = y(:)
     mx = mean(x)
@@ -1512,10 +1514,32 @@ parameters.
 This decomposition is also called "ANOVA decomposition" or Hoeffding decomposition 
 in other documents (see \ref{section-notes} for more details on this topic).
 
+Before going to the main proposition of this section, we have 
+to introduce the $\bx_{\sim i}$ expression, which denotes all the 
+components of $\bx$ which indices are different from $i$. 
+Hence, if $\bx\in[0,1]^p$, then 
+\begin{eqnarray}
+\bx_{\sim i} = (x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
+\end{eqnarray}
+Consider the function $g$ defined by the equation 
+\begin{eqnarray}
+Y = g(x_1,x_2,\ldots,x_p),
+\end{eqnarray}
+where $x_1,\ldots,x_p\in[0,1]$.
+With this notation, we can write 
+\begin{eqnarray}
+g(\bx) = g(x_i,\bx_{\sim i}),
+\end{eqnarray}
+where $\bx=(x_1,x_2,\ldots,x_p)$.
+Similarily, the indices $\sim i,j$ are all the indices which are different 
+from $i$ and $j$.
+
+We now turn to the main result of this section.
+
 \begin{proposition}
 \label{prop-fundecomp}
 (\emph{Sobol' decomposition})
-Consider the function $g$ 
+Consider the function $g$ defined by the equation
 \begin{eqnarray}
 Y = g(x_1,x_2,\ldots,x_p),
 \label{eq-sde-g}
@@ -1528,24 +1552,87 @@ decomposition
 Y = g_0 + \sum_{i=1,2,\ldots,p} g_i(x_i) + \sum_{1\leq i < j \leq p} g_{i,j}(x_i,x_j) + \ldots + 
 g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
 \end{eqnarray}
-where $g_0$ is a constant and the function of the decomposition satisfy the equalities 
+where $g_0$ is a constant and the functions of the decomposition satisfy the equalities 
 \begin{eqnarray}
 \label{eq-sobolmeanzero}
 \int_0^1 g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s})dx_{i_k} = 0,
 \end{eqnarray}
-for any $k=1,2,\ldots,s$ and any indices $i_1,i_2,\ldots,i_s$ in the set $\{1,\ldots,p\}$.
+for any $k=1,2,\ldots,s$ and any indices $1\leq i_1< i_2< \ldots< i_s\leq p$ and 
+$s=1,2,\ldots,p$.
 \end{proposition}
 
 The equation \ref{eq-soboldecomp} can be written in the 
-more compact, but more abstract, equation
+more compact, but more abstract, equation:
 \begin{eqnarray}
 \label{eq-soboldecompcomp}
-Y = \sum_{\bu\subset \{1,2,\ldots,p\}} g_u(\bx_\bu).
+Y = \sum_{\bu\subseteq \emptyset \cup \{1,2,\ldots,p\}} g_u(\bx_\bu).
 \end{eqnarray}
 In the previous equation, the vector $\bu$ denotes a set of indices $(i_1,i_2,\ldots,i_s)$, 
-where $i_1,i_2,\ldots,i_s$ are indices in the set $\{1,\ldots,p\}$. 
+where $1\leq i_1< i_2< \ldots< i_s\leq p$. 
 Hence, the vector $\bx_\bu=(x_{i_1},x_{i_2},\ldots,x_{i_s})$ is made of the 
-components of $\bx=(x_1,x_2,\ldots,x_p)$ which indices are in the set $\bu$.
+components of $\bx=(x_1,x_2,\ldots,x_p)$ which indices are in the set $\bu$. 
+Moreover, we define the function $g_\emptyset=g_0$, so that 
+the equations \ref{eq-soboldecompcomp} and \ref{eq-soboldecomp} matches. 
+
+\begin{proof}
+We are going to prove that the functions of the decomposition 
+of the proposition \ref{prop-fundecomp} satisfy the equations
+\begin{eqnarray}
+g_0 &=& \int_{[0,1]^p} g(\bx)d\bx \label{eq-soboldecompf0} \\
+g_i(x_i) &=& \int_{[0,1]^{p-1}} g(\bx)d\bx_{\sim i} - g_0 \label{eq-soboldecompfi} \\
+g_{i,j}(x_i,x_j) &=& \int_{[0,1]^{p-2}} g(\bx)d\bx_{\sim i,j} - g_0 - g_i(x_i) - g_j(x_j), \label{eq-soboldecompfij} \\
+g_{i,j,k}(x_i,x_j,x_k) 
+&=&\int_{[0,1]^{p-3}} g(\bx)d\bx_{\sim i,j,k} - g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k)  \\
+ && - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) - g_{j,k}(x_j,x_k), \label{eq-soboldecompfijk}
+\end{eqnarray}
+and
+\begin{eqnarray}
+\label{eq-soboldecompffinal}
+g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
+&=& g(\bx) - g_0 - \sum_{i=1,2,\ldots,p} g_i(x_i) - \ldots \\
+&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} g_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
+\end{eqnarray}
+
+If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables, we get
+\begin{eqnarray}
+\int_{[0,1]^p} g(\bx)d\bx = g_0,
+\end{eqnarray}
+because all the other integrals are zero, because of the equation \ref{eq-sobolmeanzero} 
+and because we integrate with respect to all variables. 
+The previous equation implies the equation \ref{eq-soboldecompf0}.
+Furthermore, we notice that the equation \ref{eq-soboldecompf0} uniquely 
+defines the constant $g_0$, which proves the unicity of $g_0$.
+
+If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables except $i$, we get
+\begin{eqnarray}
+\int_{[0,1]^{p-1}} g(\bx)d\bx_{\sim i} = g_0 + g_i(x_i),
+\end{eqnarray}
+because all the other integrals are zero, because of the equation \ref{eq-sobolmeanzero} 
+and because we integrate with respect to all variables except $x_i$. 
+The previous equation implies the equation \ref{eq-soboldecompfi}.
+As before, the equation \ref{eq-soboldecompfi} uniquely defines the 
+functions $g_i$, which proves the unicity of $g_i$.
+
+If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables except $i$ and $j$, we get
+\begin{eqnarray}
+\int_{[0,1]^{p-2}} g(\bx)d\bx_{\sim i,j} = g_0 + g_i(x_i) + g_j(x_j) + g_{i,j}(x_i,x_j),
+\end{eqnarray}
+which implies the equation \ref{eq-soboldecompfij}.
+
+If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables except $i$ and $j$ and $k$, we get
+\begin{eqnarray}
+\int_{[0,1]^{p-3}} g(\bx)d\bx_{\sim i,j,k} 
+&=& g_0 + g_i(x_i) + g_j(x_j) + g_k(x_k) + \\
+& & g_{i,j}(x_i,x_j) + g_{i,k}(x_i,x_k) + g_{j,k}(x_j,x_k) + g_{i,j,k}(x_i,x_j,x_k),
+\end{eqnarray}
+which implies the equation \ref{eq-soboldecompfijk}.
+The last equation \ref{eq-soboldecompffinal} is so that 
+the equality \ref{eq-soboldecomp} is satisfied. 
+\end{proof}
 
 \begin{example}
 \emph{(Sobol' decomposition for $p=2$)}
@@ -1672,22 +1759,29 @@ For any $\bu$ and $\bv$, two subsets of $\{1,2,\ldots,p\}$, we have
 if $\bu \neq \bv$. 
 
 \begin{proof}
-Consider the two set of indices $\bu=(i_1,\ldots,i_s)$ and $\bv=(j_1,\ldots,j_s)$.
+Consider the two set of indices $\bu=(i_1,\ldots,i_s)$ and $\bv=(j_1,\ldots,j_s)$, 
+where $1\leq i_1 < i_2 < \ldots <i_s \leq p$ and 
+$1\leq j_1 < j_2 < \ldots <j_s \leq p$.
 Since the integration is done for all variables $x_1$, $x_2$, ..., to $x_p$, 
 therefore is at least one index $k$ which appears in $\bu$, 
 or in $\bv$. 
 By the equality \ref{eq-sobolmeanzero}, this implies that the integral is zero.
 \end{proof}
 
+An interesting consequence of the orthogonality of the 
+functions $g_\bu$ is that the $L_2$ norm of the function 
+$g$ can be easily computed from the $L_2$ norm of the 
+functions $g_\bu$.
+
 \begin{proposition}
 \label{prop-fundecl2}
 (\emph{Decomposition of the $L_2$ norm})
 The functions of the decomposition of the proposition \ref{prop-fundecomp} are 
-so that, 
+so that 
 \begin{eqnarray}
 \label{eq-fundecl21}
-\int_{[0,1]^p} f(\bx)^2 d\bx = 
-\sum_{\bu\subset\{1,2,\ldots,p\}} \int_{[0,1]^p} f_\bu^2(\bx)d\bx.
+\int_{[0,1]^p} g(\bx)^2 d\bx = 
+\sum_{\bu\subseteq\emptyset \cup \{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
 \end{eqnarray}
 \end{proposition}
 
@@ -1695,156 +1789,201 @@ so that,
 The equation \ref{eq-soboldecompcomp} implies 
 \begin{eqnarray}
 \label{eq-fundecl22}
-\int_{[0,1]^p} f(\bx)^2 d\bx 
-&=&  \int_{[0,1]^p} \left(\sum_{\bu\subset\{1,2,\ldots,p\}} f_\bu(\bx)\right)^2 d\bx  .
+\int_{[0,1]^p} g(\bx)^2 d\bx 
+&=&  \int_{[0,1]^p} \left(\sum_{\bu\subseteq\emptyset \cup \{1,2,\ldots,p\}} g_\bu(\bx)\right)^2 d\bx  .
 \end{eqnarray}
 We can expand the square in the previous equality and get
 \begin{eqnarray}
-\int_{[0,1]^p} f(\bx)^2 d\bx 
-&=&  \int_{[0,1]^p} \left( \sum_{\bu\subset\{1,2,\ldots,p\}} f_\bu^2(\bx)d\bx \right. \nonumber \\
-  && + \left. \sum_{\bu,\bv\subset\{1,2,\ldots,p\}, \bu\neq \bv} 2 f_\bu(\bx) f_\bv(\bx) \right) d\bx .
+\int_{[0,1]^p} g(\bx)^2 d\bx 
+&=&  \int_{[0,1]^p} \left( \sum_{\bu\subseteq\emptyset \cup \{1,2,\ldots,p\}} g_\bu(\bx)^2d\bx \right. \nonumber \\
+  && + \left. \sum_{\bu,\bv\subseteq\emptyset \cup \{1,2,\ldots,p\}, \bu\neq \bv} 2 g_\bu(\bx) g_\bv(\bx) \right) d\bx .
 \end{eqnarray}
 We now switch the sum and the integral and get 
 \begin{eqnarray}
-\int_{[0,1]^p} f(\bx)^2 d\bx 
-&=&  \sum_{\bu\subset\{1,2,\ldots,p\}} \int_{[0,1]^p} f_\bu^2(\bx)d\bx  \nonumber \\
-  && + \sum_{\bu,\bv\subset\{1,2,\ldots,p\}, \bu\neq \bv} 
-            2 \int_{[0,1]^p} f_\bu(\bx) f_\bv(\bx)d\bx .
+\int_{[0,1]^p} g(\bx)^2 d\bx 
+&=&  \sum_{\bu\subseteq\emptyset \cup \{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx)^2d\bx  \nonumber \\
+  && + \sum_{\bu,\bv\subseteq\emptyset \cup \{1,2,\ldots,p\}, \bu\neq \bv} 
+            2 \int_{[0,1]^p} g_\bu(\bx) g_\bv(\bx)d\bx .
 \label{eq-fundecl23}
 \end{eqnarray}
 By the proposition \ref{prop-fundecomporth}, the integral 
 $$
-\int_{[0,1]^p} f_\bu(\bx) f_\bv(\bx)d\bx
+\int_{[0,1]^p} g_\bu(\bx) g_\bv(\bx)d\bx
 $$
 are zero for any $\bu\neq \bv$. 
 Therefore, the second expression in the equation \ref{eq-fundecl23} is zero, 
 which concludes the proof.
 \end{proof}
 
+\begin{proposition}
+\label{prop-fundecsqintegr}
+(\emph{Square integrability of $g_\bu$})
+If $g$ is square integrable, therefore  
+for any $\bu\subseteq \{1,2,\ldots,p\}$, the function $g_\bu$ 
+of the decomposition of the proposition \ref{prop-fundecomp} is 
+also square integrable.
+\end{proposition}
+
+\begin{proof}
+Let us assume that 
+$$
+\int_{[0,1]^p} g(\bx)^2 d\bx 
+$$
+is finite. 
+Therefore, the equality \ref{eq-fundecl21} implies that 
+$$
+\int_{[0,1]^p} g_\bu(\bx)^2 d\bx 
+$$
+is finite, which concludes the proof.
+\end{proof}
+
 
 We are now going to explicitely compute the decomposition functions $g_0$, $g_i$, $g_{i,j}$, etc... 
 by integrating the decomposition, using the orthogonality to simplify the results. 
 
-\begin{proposition}
-\label{prop-fundecompconstr}
-(\emph{Construction of the decomposition})
-The functions of the decomposition of the proposition \ref{prop-fundecomp} 
-satisfy the equations
-\begin{eqnarray}
-g_0 &=& \int_0^1 g(\bx)d\bx \label{eq-soboldecompf0} \\
-g_i(x_i) &=& \int_0^1 g(\bx)d\bx_{\sim i} - g_0 \label{eq-soboldecompfi} \\
-g_{i,j}(x_i,x_j) &=& \int_0^1 g(\bx)d\bx_{\sim i,j} - g_0 - g_i(x_i) - g_j(x_j), \label{eq-soboldecompfij} \\
-g_{i,j,k}(x_i,x_j,x_k) 
-&=&\int_0^1 g(\bx)d\bx_{\sim i,j,k} - g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k)  \\
- && - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) - g_{j,k}(x_j,x_k), \label{eq-soboldecompfijk}
-\end{eqnarray}
-and
-\begin{eqnarray}
-\label{eq-soboldecompffinal}
-g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
-&=& g(\bx) - g_0 - \sum_{i=1,2,\ldots,p} g_i(x_i) - \ldots \\
-&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} g_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
-\end{eqnarray}
-\end{proposition}
-
-\begin{proof}
-If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
-variables, we get
-\begin{eqnarray}
-\int_0^1 g(\bx)d\bx = g_0,
-\end{eqnarray}
-which implies the equation \ref{eq-soboldecompf0}.
-Let us denote by $x_{\sim i}$ the vector $x$ without its i-th component, i.e. 
-\begin{eqnarray}
-x_{\sim i}=(x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
-\end{eqnarray}
-If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
-variables except $i$, we get
-\begin{eqnarray}
-\int_0^1 g(\bx)d\bx_{\sim i} = g_0 + g_i(x_i),
-\end{eqnarray}
-which implies the equation \ref{eq-soboldecompfi}.
-If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
-variables except $i$ and $j$, we get
-\begin{eqnarray}
-\int_0^1 g(\bx)d\bx_{\sim i,j} = g_0 + g_i(x_i) + g_j(x_j) + g_{i,j}(x_i,x_j),
-\end{eqnarray}
-which implies the equation \ref{eq-soboldecompfij}.
-If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
-variables except $i$ and $j$ and $k$, we get
-\begin{eqnarray}
-\int_0^1 g(\bx)d\bx_{\sim i,j,k} 
-&=& g_0 + g_i(x_i) + g_j(x_j) + g_k(x_k) + \\
-& & g_{i,j}(x_i,x_j) + g_{i,k}(x_i,x_k) + g_{j,k}(x_j,x_k) + g_{i,j,k}(x_i,x_j,x_k),
-\end{eqnarray}
-which implies the equation \ref{eq-soboldecompfijk}.
-The last equation \ref{eq-soboldecompffinal} is so that 
-the equality \ref{eq-soboldecomp} is satisfied.
-\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Decomposition of the expectation}
+\subsection{Decomposition and the conditional expectation}
 \label{section-soboldecompexp}
 
-In this section, we present the decomposition of the expectation in 
-terms of the conditional expectations. 
+In this section, we present the link between the decomposition of the 
+function and the conditional expectations. 
 
-We consider the random variable $Y=g(X_1,\ldots,X_p)$ where 
-the random variables $X_i$ are independent and uniform in $[0,1]^p$. 
-Hence, the decomposition \ref{eq-soboldecomp} is still valid and can 
-be used to decompose the expectation $E(Y)$.
+In order to make this link, we now have to introduce that the variables 
+$x_1,x_2,\ldots,x_p$ are the outcomes of random variables.
 
-If we compute the expectation of $Y$ by the expression \ref{eq-soboldecomp}
-we get 
+\begin{proposition}
+\label{prop-fundecexp}
+(\emph{Decomposition and the conditional expectation})
+Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
+Moreover, assume that they are independent and uniform in $[0,1]^p$.
+Moreover, consider the function $g$ defined by 
 \begin{eqnarray}
-E(Y) &=& g_0,
-\label{eq-sde-exp}
+\label{prop-fundecexp1}
+Y=g(X_1,\ldots,X_p)
 \end{eqnarray}
-which is an obvious consequence of the zero integral property \ref{eq-sobolmeanzero}.
+where $g$ is integrable in $[0,1]^p$.
+Therefore, the functions defined by 
+\begin{eqnarray}
+g_0 & = & E(Y), \label{prop-fundecexp2} \\
+g_i(x_i)&=& E(Y|X_i=x_i) - E(Y), \label{prop-fundecexp2bis} \\
+g_{i,j}(x_i,x_j) &=& E(Y|X_i=x_i,X_j=x_j) - E(Y) \nonumber \\
+    && - E(Y|X_i=x_i) - E(Y|X_j=x_j), \label{prop-fundecexp3} \\
+g_{i,j,k}(x_i,x_j,x_k) &=& E(Y|X_i=x_i,X_j=x_j,X_k=x_k) \nonumber \\
+    && - E(Y) - E(Y|X_i=x_i) - E(Y|X_j=x_j) - E(Y|X_k=x_k) \nonumber  \\
+    && - E(Y|X_i=x_i,X_j=x_j) - E(Y|X_i=x_i,X_k=x_k) \nonumber  \\
+    && - E(Y|X_j=x_j,X_k=x_k), \label{prop-fundecexp4} \\
+\end{eqnarray}
+for any $i,j,k=1,2,\ldots,p$, or, more generally, 
+\begin{eqnarray}
+g_\bu(\bx_\bu) 
+&=& E(Y|X_\bu=\bx_\bu) 
+       - \sum_{\bv\subset \bu} E(Y|X_\bv=\bx_\bv), \label{prop-fundecexp4ter}
+\end{eqnarray}
+for any $\bu\subseteq \emptyset \cup \{1,2,\ldots,p\}$, 
+satisfy the conditions of the proposition \ref{prop-fundecomp}.
+\end{proposition}
+
+
+Within this proof, we emphasize the places where the independency 
+hypothesis plays a role. 
+
+\begin{proof}
+The expectation of the random variable $Y$ is 
+\begin{eqnarray}
+\label{prop-fundecexp5}
+E(Y) &=& E(g(X)) \\
+     &=& \int_{[0,1]^p} g(\bx) f_X(\bx) d\bx,
+\end{eqnarray}
+where $f_X$ is the joint probability density function of the variable $X=(X_1,X_2,\ldots,X_p)$. 
+By assumption, the variables $X$ are indepedent. 
+Therefore, the joint probability density function is the product of the 
+marginal density functions. 
+Hence, 
+\begin{eqnarray}
+\label{prop-fundecexp6}
+f_X(\bx) = f_{X_1}(x_1) f_{X_2}(x_2) \ldots f_{X_p}(x_p). 
+\end{eqnarray}
+Moreover, for any $i=1,2,\ldots,p$, the variable $X_i$ is uniform in $[0,1]$. 
+Therefore, by definition of the uniform distribution function, we have 
+\begin{eqnarray}
+\label{prop-fundecexp7}
+f_{X_i}(x_i) = 1.
+\end{eqnarray}
+We plug the equations \ref{prop-fundecexp6} and \ref{prop-fundecexp7} 
+into \ref{prop-fundecexp5} and get
+\begin{eqnarray}
+\label{prop-fundecexp8}
+E(Y) &=& \int_{[0,1]^p} g(\bx) dx.
+\end{eqnarray}
+We plug \ref{eq-soboldecompf0} into the previous equation 
+and get \ref{prop-fundecexp2}.
 
 We can compute the first order decomposition functions $g_i$, by computing 
 the conditional expectation given $X_i=x_i$. 
-The conditional expectation given $X_i=x_i$ is 
+The conditional expectation of $Y$ given $X_i=x_i$ is 
 \begin{eqnarray}
-E(Y|X_i=x_i) &=& \int_0^1 g(x)dx_{\sim i},
+\label{prop-fundecexp9}
+E(Y|X_i=x_i) &=& \int_{[0,1]^{p-1}} g(x_i,\bx_{\sim i}) f_{X|X_i=x_i}(x_i,\bx_{\sim i}) dx_{\sim i}.
+\end{eqnarray}
+By definition, the conditional distribution function $f_{X|X_i=x_i}$ is 
+\begin{eqnarray}
+\label{prop-fundecexp10}
+f_{X|X_i=x_i}(x_i,\bx_{\sim i}) = \frac{f_X(x_i,\bx_{\sim i})}{f_{X_i}(x_i)}.
+\end{eqnarray}
+The indenpendency of the variables $X_i$ simplifies the previous equation. 
+Indeed, we plug the equation \ref{prop-fundecexp6} into \ref{prop-fundecexp10}, 
+and get
+\begin{eqnarray}
+\label{prop-fundecexp11}
+f_{X|X_i=x_i}(x_i,\bx_{\sim i}) = f_{X_1}(x_1) f_{X_2}(x_2) \ldots f_{X_{i-1}}(x_{i-1}) f_{X_{i+1}}(x_{i+1}) \ldots f_{X_p}(x_p). 
+\end{eqnarray}
+Since all these distribution function are equal to one, we have 
+\begin{eqnarray}
+\label{prop-fundecexp12}
+f_{X|X_i=x_i} = 1. 
+\end{eqnarray}
+Hence, the equation \ref{prop-fundecexp9} can be simplified into
+\begin{eqnarray}
+E(Y|X_i=x_i) &=& \int_{[0,1]^{p-1}} g(x_i,\bx_{\sim i})d \bx_{\sim i},
 \end{eqnarray}
 for all $i=1,2,\ldots,p$.
-Indeed, the equation \ref{eq-soboldecomp} implies 
+Therefore, the equation \ref{eq-soboldecompfi} implies 
 \begin{eqnarray}
-E(Y|X_i=x_i) = g_0 + g_i(x_i),
+g_i(x_i) = E(Y|X_i=x_i) - g_0,
 \end{eqnarray}
 for any $i=1,2,\ldots,p$. 
-We now plug the equation \ref{eq-sde-exp} into the previous equality, and 
-get
-\begin{eqnarray}
-g_i(x_i) &=& E(Y|X_i=x_i) - E(Y).
-\label{eq-sde-expi}
-\end{eqnarray}
+We now plug the equation \ref{prop-fundecexp2} into the previous equality, and 
+get \ref{prop-fundecexp2bis}.
 
 Similarily, we can compute the first order decomposition functions $g_{i,j}$, by computing 
-the conditional expectation with respect to $X_i$ and $X_j$.
-Indeed, since the conditional expectation with respect to $X_i$ is 
+the conditional expectation of $Y$ given $X_i$ and $X_j$.
+Indeed, we have 
 \begin{eqnarray}
-E(Y|X_i,X_j) &=& \int_0^1 g(x)dx_{\sim i,j},
+E(Y|X_i=x_i,X_j=x_j) &=& \int_{[0,1]^{p-2}} g(x_i,x_j,\bx_{\sim i,j})d\bx_{\sim i,j},
 \end{eqnarray}
-for all $i=1,2,\ldots,p$, the equation \ref{eq-soboldecompfij} can be written as 
+for all $i=1,2,\ldots,p$. 
+We plug the equation \ref{eq-soboldecompfij} into the previous equation, 
+which implies 
 \begin{eqnarray}
 g_{i,j}(x_i,x_j) 
-&=&- g_0 - g_i(x_i) - g_j(x_j) + E(Y|X_i,X_j),\\
-&=& E(Y|X_i,X_j) - E(Y) - E(Y|X_i) - E(Y|X_j).
-\label{eq-sde-expij}
+&=&- g_0 - g_i(x_i) - g_j(x_j) + E(Y|X_i=x_i,X_j=x_j)
 \end{eqnarray}
+which leads to the equation \ref{prop-fundecexp3}.
 
 Similarily, the equation \ref{eq-soboldecompfijk} leads to
 \begin{eqnarray}
 g_{i,j,k}(x_i,x_j,x_k) 
-&=&- g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k) - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) \\
- && - g_{j,k}(x_j,x_k) + E(Y|X_i,X_j,X_k). \\
-&=& E(Y|X_i,X_j,X_k) - E(Y) - E(Y|X_i) - E(Y|X_j) - E(Y|X_k)   \\
- && - E(Y|X_i,X_j) - E(Y|X_i,X_k) - E(Y|X_j,X_k). 
-\label{eq-sde-expijk}
+&=&- g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k) - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) \nonumber \\
+ && - g_{j,k}(x_j,x_k) + E(Y|X_i=x_i,X_j=x_j,X_k=x_k).
 \end{eqnarray}
+which leads to the equation \ref{prop-fundecexp4}. 
+
+The equality \ref{prop-fundecexp4ter} is just the straightforward 
+generalization of the previous scheme and can be derived 
+by induction on the number of indices in $\bu$.
+\end{proof}
 
 As an example, we compute the ANOVA decomposition of the 
 function defined in the proposition \ref{prop-productvar}. 
@@ -1896,7 +2035,7 @@ E(Y|X_1=x_1)
 &=& x_1 E(X_2) \\
 &=& x_1 \mu_2.
 \end{eqnarray}
-From the equation \ref{eq-sde-expi}, we have
+From the equation \ref{prop-fundecexp2bis}, we have
 \begin{eqnarray}
 g_1(x_1) 
 &=& E(Y|X_1=x_1) - E(Y), 
@@ -1935,6 +2074,110 @@ which implies the equation \ref{eq-productANOVA5}.
 \subsection{Decomposition of the variance}
 \label{section-decompvariance}
 
+In this section, we show how the variance of $Y=g(X)$ is 
+the sum of the variances of $g_\bu(X)$. 
+
+But before getting into this proposition, we prove a proposition 
+which simplifies the computation of $V(g_\bu(X))$. 
+
+\begin{proposition}
+\label{prop-fundecvargu}
+(\emph{Expectation and variance of $g_\bu$})
+Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
+Moreover, assume that they are independent and uniform in $[0,1]^p$.
+Consider the function $g$ defined by 
+\begin{eqnarray}
+\label{prop-fundecvargu0}
+Y=g(X_1,\ldots,X_p)
+\end{eqnarray}
+where $g$ is integrable in $[0,1]^p$ and 
+assume that $g_\bu$ are the functions defined in the proposition 
+\ref{prop-fundecexp}. 
+Therefore, 
+\begin{eqnarray}
+\label{eq-variancegu1}
+E(g_u(X_\bu)) = 0,
+\end{eqnarray}
+and 
+\begin{eqnarray}
+\label{eq-variancegu2}
+V(g_u(X_\bu)) = \int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx_\bu,
+\end{eqnarray}
+for any $\bu\subseteq \{1,2,\ldots,p\}$.
+\end{proposition}
+
+\begin{proof}
+First, we have 
+\begin{eqnarray}
+E( g_u(X_\bu) ) 
+&=& \int_{[0,1]^p} g_\bu(\bx_\bu) d\bx_\bu \\
+&=& 0,
+\end{eqnarray}
+because of the equation \ref{eq-sobolmeanzero}.
+
+Secondly, by definition of the variance, we have
+\begin{eqnarray}
+V(g_u(X_\bu)) 
+&=& E\left( \left( g_u(X_\bu) - E(g_u(X_\bu)) \right)^2 \right) \\
+&=& E( g_u(X_\bu)^2 ) -  E( g_u(X_\bu) )^2 \\
+&=& E( g_u(X_\bu)^2 )
+\end{eqnarray}
+because of the equation \ref{eq-variancegu1}.
+\end{proof}
+
+We now analyse the most important proposition of this article, 
+which decomposes the variance of $g$ in terms of the variance of 
+the functions $g_\bu$.
+
+\begin{proposition}
+\label{prop-fundecvarY}
+(\emph{Decomposition of the variance})
+Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
+Moreover, assume that they are independent and uniform in $[0,1]^p$.
+Consider the function $g$ defined by 
+\begin{eqnarray}
+\label{prop-fundecvarY1}
+Y=g(X_1,\ldots,X_p)
+\end{eqnarray}
+where $g$ is integrable in $[0,1]^p$ and 
+assume that $g_\bu$ are the functions defined in the proposition 
+\ref{prop-fundecexp}. 
+Therefore,
+\begin{eqnarray}
+\label{eq-fundecvarY2}
+V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\}} V(g_\bu(X_\bu)).
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+By definition of the variance, we have
+\begin{eqnarray}
+\label{eq-fundecvarY3}
+V(Y) = E(g(X)^2) - E(g(X))^2.
+\end{eqnarray}
+We have $E(g(X)) = g_0$,
+which implies 
+\begin{eqnarray}
+\label{eq-fundecvarY4}
+V(Y) 
+&=& E(g(X)^2) - g_0^2 \\
+&=& \int_{[0,1]^p} g(\bx)^2 d\bx - g_0^2.
+\end{eqnarray}
+From the proposition \ref{prop-fundecl2}, we have 
+\begin{eqnarray}
+\int_{[0,1]^p} g(\bx)^2 d\bx = g_0^2 + 
+\sum_{\bu\subseteq\{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
+\end{eqnarray}
+We plug the previous equation into \ref{eq-fundecvarY4} and get
+\begin{eqnarray}
+V(Y) 
+&=& \sum_{\bu\subseteq\{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
+\end{eqnarray}
+The equation \ref{eq-variancegu2} proves that the integral 
+in the right hand side is equal to $V(g_\bu(X_\bu))$.
+This immediately leads to the equation \ref{eq-fundecvarY2} and concludes the proof.
+\end{proof}
+
 The variance of the function \ref{eq-sde-g} can be decomposed into
 \begin{eqnarray}
 V(Y)=\sum_{i=1}^p V_i + \sum_{1\leq i < j\leq p} V_{ij} + \ldots + V_{1,2,\ldots,p},
@@ -1951,14 +2194,14 @@ V_{1,2,\ldots,p} &=& V(Y) - \sum_{i=1}^p V_i - \sum_{1\leq i,j\leq p} V_{ij}
 \label{eq-sde-varv12p-1}
 \end{eqnarray}
 
-The previous equality is straigtforward, since the equality \ref{eq-sde-varv12p-1} is 
+The previous equality is straightforward, since the equality \ref{eq-sde-varv12p-1} is 
 so that the equality \ref{section-sde-vary} must be satisfied, i.e. the term 
 $V_{1,2,\ldots,p}$ is the difference between $V(Y)$ and all the variances associated with 
 lower orders.
 
 It can be proved that the terms of the variance decomposition \ref{section-sde-vary} 
-are the variances of the functions defined by \ref{eq-sde-exp}, \ref{eq-sde-expi}, 
-\ref{eq-sde-expij},  \ref{eq-sde-expijk}, i.e.
+are the variances of the functions defined by \ref{prop-fundecexp2}, \ref{prop-fundecexp2bis}, 
+\ref{prop-fundecexp3},  \ref{prop-fundecexp4}, i.e.
 \begin{eqnarray}
 V_{i_1,i_2,\ldots,i_s} = V(g_{i_1,i_2,\ldots,i_s}(X_{i_1},X_{i_2},\ldots,X_{i_s})),
 \end{eqnarray}
@@ -2432,7 +2675,7 @@ which leads to the equation \ref{eq-ishigami-variance} and concludes the proof.
 In this section, we perform the Sobol' decompotion of the function $g$, as presented 
 in the section \ref{section-soboldecomp}.
 
-By the equation \ref{eq-sde-exp}, we have
+By the equation \ref{prop-fundecexp2}, we have
 \begin{eqnarray}
 g_0 
 &=& E(Y) \\
