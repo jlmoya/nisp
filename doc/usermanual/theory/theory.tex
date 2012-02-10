@@ -1531,8 +1531,14 @@ With this notation, we can write
 g(\bx) = g(x_i,\bx_{\sim i}),
 \end{eqnarray}
 where $\bx=(x_1,x_2,\ldots,x_p)$.
+
+Consider, for example, the case where $p=5$. 
+If, for example, we have $i=3$, then $\sim i=(1,2,4,5)$.
+
 Similarily, the indices $\sim i,j$ are all the indices which are different 
-from $i$ and $j$.
+from $i$ and $j$. 
+In the case where, for example, we have $p=5$, then 
+$\sim 1,3=(2,4,5)$.
 
 We now turn to the main result of this section.
 
@@ -1565,7 +1571,7 @@ The equation \ref{eq-soboldecomp} can be written in the
 more compact, but more abstract, equation:
 \begin{eqnarray}
 \label{eq-soboldecompcomp}
-Y = \sum_{\bu\subseteq \emptyset \cup \{1,2,\ldots,p\}} g_u(\bx_\bu).
+g(\bx) = \sum_{\bu\subseteq \emptyset \cup \{1,2,\ldots,p\}} g_\bu(\bx_\bu).
 \end{eqnarray}
 In the previous equation, the vector $\bu$ denotes a set of indices $(i_1,i_2,\ldots,i_s)$, 
 where $1\leq i_1< i_2< \ldots< i_s\leq p$. 
@@ -1594,12 +1600,30 @@ g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p)
 \end{eqnarray}
 
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
-variables, we get
+variables, we get:
 \begin{eqnarray}
-\int_{[0,1]^p} g(\bx)d\bx = g_0,
+\int_{[0,1]^p} g(\bx)d\bx 
+&=& \int_{[0,1]^p} g_0 d\bx + 
+    \sum_{i=1,2,\ldots,p} \int_{[0,1]^p} g_i(x_i) d\bx \nonumber \\
+  &&    + \sum_{1\leq i < j \leq p} \int_{[0,1]^p} g_{i,j}(x_i,x_j) d\bx + \ldots \nonumber \\
+  && + \int_{[0,1]^p} g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) d\bx.
 \end{eqnarray}
-because all the other integrals are zero, because of the equation \ref{eq-sobolmeanzero} 
-and because we integrate with respect to all variables. 
+But the equation \ref{eq-sobolmeanzero} implies 
+\begin{eqnarray}
+\int_{[0,1]^p} g_i(x_i) d\bx = 0,
+\end{eqnarray}
+for any $i=1,2,\ldots,p$.
+Similarily, the equation \ref{eq-sobolmeanzero} implies
+\begin{eqnarray}
+\int_{[0,1]^p} g_{i,j}(x_i,x_j) d\bx = 0,
+\end{eqnarray}
+for any $i,j=1,2,\ldots,p$.
+The other integrals are also zero for the same reason, so that 
+we have
+\begin{eqnarray}
+\int_{[0,1]^p} g(\bx)d\bx 
+&=& g_0,
+\end{eqnarray}
 The previous equation implies the equation \ref{eq-soboldecompf0}.
 Furthermore, we notice that the equation \ref{eq-soboldecompf0} uniquely 
 defines the constant $g_0$, which proves the unicity of $g_0$.
@@ -1607,10 +1631,32 @@ defines the constant $g_0$, which proves the unicity of $g_0$.
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$, we get
 \begin{eqnarray}
-\int_{[0,1]^{p-1}} g(\bx)d\bx_{\sim i} = g_0 + g_i(x_i),
+\int_{[0,1]^{p-1}} g(\bx)d\bx_{\sim i} 
+&=& \int_{[0,1]^{p-1}} g_0 d\bx_{\sim i} 
++ \sum_{j=1,2,\ldots,p} \int_{[0,1]^{p-1}} g_j(x_j) d\bx_{\sim i} \nonumber \\
+  &&    + \sum_{1\leq j < k \leq p} \int_{[0,1]^{p-1}} g_{j,k}(x_j,x_k) d\bx_{\sim i} + \ldots \nonumber \\
+  && + \int_{[0,1]^{p-1}} g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) d\bx_{\sim i}.
+\label{eq-soboldecompf3}
 \end{eqnarray}
-because all the other integrals are zero, because of the equation \ref{eq-sobolmeanzero} 
-and because we integrate with respect to all variables except $x_i$. 
+The equation \ref{eq-sobolmeanzero} implies 
+\begin{eqnarray}
+\int_{[0,1]^{p-1}} g_j(x_j) d\bx_{\sim i} 
+&=& 0
+\end{eqnarray}
+for any $j\neq i$. 
+Indeed, if $j\neq i$, then $d\bx_{\sim i}$ contains $dx_j$.
+Hence, 
+\begin{eqnarray}
+\sum_{j=1,2,\ldots,p} \int_{[0,1]^{p-1}} g_j(x_j) d\bx_{\sim i} 
+&=& \int_{[0,1]^{p-1}} g_i(x_i) d\bx_{\sim i} \\
+&=& g_i(x_i)
+\end{eqnarray}
+Similarily, all the remaining integrals in \ref{eq-soboldecompf3} are 
+zero. 
+Hence, we have
+\begin{eqnarray}
+\int_{[0,1]^{p-1}} g(\bx)d\bx_{\sim i} = g_0 + g_i(x_i).
+\end{eqnarray}
 The previous equation implies the equation \ref{eq-soboldecompfi}.
 As before, the equation \ref{eq-soboldecompfi} uniquely defines the 
 functions $g_i$, which proves the unicity of $g_i$.
@@ -1633,6 +1679,7 @@ which implies the equation \ref{eq-soboldecompfijk}.
 The last equation \ref{eq-soboldecompffinal} is so that 
 the equality \ref{eq-soboldecomp} is satisfied. 
 \end{proof}
+
 
 \begin{example}
 \emph{(Sobol' decomposition for $p=2$)}
@@ -1702,6 +1749,117 @@ and the function $g_{123}$ satisfies
 &&\int_0^1 g_{123}(x_1,x_2,x_3) dx_1 = 0, \qquad 
 \int_0^1 g_{123}(x_1,x_2,x_3) dx_2 = 0,  \\
 &&\int_0^1 g_{123}(x_1,x_2,x_3) dx_3 = 0.
+\end{eqnarray}
+\end{example}
+
+The following proposition is a direct consequence of the proposition \ref{prop-fundecomp}. 
+Given a set of indices $\bu$, we denote by $\overline{u}$ the set of indices 
+which are the complement of $\bu$ in $\{1,2,\ldots,p\}$. 
+In other words, we have
+\begin{eqnarray}
+\bx = (\bx_\bu,\bx_{\overline{u}}),
+\end{eqnarray}
+where $\bx\in[0,1]^p$. 
+Consider, for example, the case where $p=5$.
+If $\bu=(1,3)$, for example, then $\overline{u}=(2,4,5)$.
+
+\begin{proposition}
+\label{prop-integrgu}
+(\emph{Integrals of $g_\bu$})
+The functions $g_\bu$ defined in the proposition \ref{prop-fundecomp} 
+satisfy the equality 
+\begin{eqnarray}
+\label{eq-integrgu1}
+\int_{[0,1]^{|\overline{u}|}} g(\bx) d\bx_{\overline{u}} 
+= \sum_{\bv\subseteq \bu} g_\bv(\bx_\bv),
+\end{eqnarray}
+for any $\bu\subseteq \emptyset \cup \{1,2,\ldots,p\}$.
+\end{proposition}
+
+Although the equation \ref{eq-integrgu1} is just the generalization 
+of the equations \ref{eq-soboldecompf0} to \ref{eq-soboldecompfijk}, 
+the proof seems rather abstract, at first. 
+
+\begin{proof}
+Assume that $\bu$ is any subset of $\emptyset \cup \{1,2,\ldots,p\}$ and 
+consider another set $\bv$ of indices in $\emptyset \cup \{1,2,\ldots,p\}$.
+
+We first notice that, if $\bv\cap \overline{\bu}=\emptyset$, therefore 
+\begin{eqnarray}
+\label{eq-integrgu2}
+\int_{[0,1]^{|\overline{\bu}|}} g_\bv(\bx_\bv) d\bx_{\overline{\bu}} 
+= g_\bv(\bx_\bv).
+\end{eqnarray}
+Indeed, if there is no indice both in $\bv$ and in $\overline{\bu}$, 
+then $g_\bv(\bx_\bv)$ is just a constant. 
+Furthermore, the volume of the hypercube $[0,1]^{|\overline{\bu}|}$ is just 
+unity. 
+
+Secondly, we notice that, if $\bv\cap \overline{\bu}\neq \emptyset$, therefore 
+\begin{eqnarray}
+\label{eq-integrgu3}
+\int_{[0,1]^{|\overline{\bu}|}} g_\bv(\bx_\bv) d\bx_{\overline{\bu}} 
+= 0.
+\end{eqnarray}
+This is a direct consequence of the equality \ref{eq-sobolmeanzero}: 
+if there is an indice which is both in $\bv$ and in $\overline{\bu}$, then 
+the equation \ref{eq-sobolmeanzero} states that the integral is zero.
+
+Thirdly, we integrate the equation \ref{eq-soboldecompcomp} 
+for all indices except those in $\bu$, and get 
+\begin{eqnarray}
+\label{eq-integrgu4}
+\int_{[0,1]^{|\overline{\bu}|}} g(\bx) d\bx_{\overline{\bu}}
+&=& \int_{[0,1]^{|\overline{\bu}|}} \sum_{\bv\subseteq \emptyset \cup \{1,2,\ldots,p\}} 
+     g_\bv(\bx_\bv) d\bx_{\overline{\bu}} \\
+&=& \sum_{\bv\subseteq \emptyset \cup \{1,2,\ldots,p\}} \int_{[0,1]^{|\overline{\bu}|}} 
+     g_\bv(\bx_\bv) d\bx_{\overline{\bu}} \\
+&=& \sum_{\bv \cap \overline{\bu} = \emptyset } \int_{[0,1]^{|\overline{\bu}|}} 
+     g_\bv(\bx_\bv) d\bx_{\overline{\bu}} \nonumber \\
+    && + \sum_{\bv \cap \overline{\bu} \neq \emptyset } \int_{[0,1]^{|\overline{\bu}|}} 
+         g_\bv(\bx_\bv) d\bx_{\overline{\bu}}.
+\end{eqnarray}
+We plug the equations \ref{eq-integrgu2} and \ref{eq-integrgu3} 
+into the previous equation, and get
+\begin{eqnarray}
+\label{eq-integrgu5}
+\int_{[0,1]^{|\overline{\bu}|}} g(\bx) d\bx_{\overline{\bu}}
+&=& \sum_{\bv \cap \overline{\bu} = \emptyset } 
+     g_\bv(\bx_\bv).
+\end{eqnarray}
+Furthermore, we have $\bv \cap \overline{\bu} = \emptyset$ 
+if and only if $\bv\subseteq \bu$. 
+Indeed, if $\bv$ and the complementary of $\bu$ have not indice in common, 
+this means that all the indices in $\bv$ are also in $\bu$. 
+This leads to the equation \ref{eq-integrgu1}, 
+which concludes the proof.
+\end{proof}
+
+As we already noticed in the equations \ref{eq-soboldecompf0} to \ref{eq-soboldecompfijk}, 
+the equation \ref{eq-integrgu1} can be used to define the 
+functions $g_\bu$ recursively. 
+Indeed, the equation \ref{eq-integrgu1} implies 
+\begin{eqnarray}
+\label{eq-integrgu6}
+\int_{[0,1]^{|\overline{u}|}} g(\bx) d\bx_{\overline{u}} 
+= g_\bu(\bx_\bu) + \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
+\end{eqnarray}
+The previous equation implies 
+\begin{eqnarray}
+\label{eq-integrgu7}
+g_\bu(\bx_\bu)
+= \int_{[0,1]^{|\overline{u}|}} g(\bx) d\bx_{\overline{u}} 
+ -  \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
+\end{eqnarray}
+
+\begin{example}
+\emph{(Sobol' decomposition for $p=2$)}
+The Sobol' decomposition of the function $g(x_1,x_2)$ is:
+\begin{eqnarray}
+g_0 &=& \int_{[0,1]^2} g(x_1,x_2) dx_1 dx_2, \\
+g_1(x_1) &=& \int_0^1 g(x_1,x_2) dx_2 - g_0, \\
+g_2(x_2) &=& \int_0^1 g(x_1,x_2) dx_1 - g_0, \\
+g_{1,2}(x_1,x_2) &=& g(x_1,x_2)- g_0 - g_1(x_1) - x_2(x_2).
 \end{eqnarray}
 \end{example}
 
@@ -1939,10 +2097,17 @@ and get
 \label{prop-fundecexp11}
 f_{X|X_i=x_i}(x_i,\bx_{\sim i}) = f_{X_1}(x_1) f_{X_2}(x_2) \ldots f_{X_{i-1}}(x_{i-1}) f_{X_{i+1}}(x_{i+1}) \ldots f_{X_p}(x_p). 
 \end{eqnarray}
+In the right hand side, all the variables except $x_i$ are 
+involved. 
+Hence, we can write :
+\begin{eqnarray}
+\label{prop-fundecexp11bis}
+f_{X|X_i=x_i}(x_i,\bx_{\sim i}) = f_{X_{\sim i}}(\bx_{\sim i}). 
+\end{eqnarray}
 Since all these distribution function are equal to one, we have 
 \begin{eqnarray}
 \label{prop-fundecexp12}
-f_{X|X_i=x_i} = 1. 
+f_{X|X_i=x_i}(x_i,\bx_{\sim i}) = 1. 
 \end{eqnarray}
 Hence, the equation \ref{prop-fundecexp9} can be simplified into
 \begin{eqnarray}

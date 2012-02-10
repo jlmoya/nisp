@@ -3,6 +3,7 @@ changelog of the NISP Toolbox Manual
 "Introduction to sensitivity analysis with NISP" (not released yet)
  * Clarified the link between the expectation and the decomposition.
  * Clarified the decomposition of the variance.
+ * Clarified the recursive abstract definition of gu
 
 "Introduction to sensitivity analysis with NISP" (v0.3)
  * Separated "Nisp toolbox manual" and 
