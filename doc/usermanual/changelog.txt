@@ -4,6 +4,8 @@ changelog of the NISP Toolbox Manual
  * Clarified the link between the expectation and the decomposition.
  * Clarified the decomposition of the variance.
  * Clarified the recursive abstract definition of gu
+ * Created a new result for Cov(gu,gv) and proved that 
+   V(E(Y|Xu)) is the sum of V(gv) for v in u.
 
 "Introduction to sensitivity analysis with NISP" (v0.3)
  * Separated "Nisp toolbox manual" and 

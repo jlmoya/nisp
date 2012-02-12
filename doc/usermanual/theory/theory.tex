@@ -1752,16 +1752,20 @@ and the function $g_{123}$ satisfies
 \end{eqnarray}
 \end{example}
 
-The following proposition is a direct consequence of the proposition \ref{prop-fundecomp}. 
-Given a set of indices $\bu$, we denote by $\overline{u}$ the set of indices 
+Given a set of indices $\bu$, we denote by $\overline{\bu}$ the set of indices 
 which are the complement of $\bu$ in $\{1,2,\ldots,p\}$. 
 In other words, we have
 \begin{eqnarray}
-\bx = (\bx_\bu,\bx_{\overline{u}}),
+\bx = (\bx_\bu,\bx_{\overline{\bu}}),
 \end{eqnarray}
 where $\bx\in[0,1]^p$. 
+We denote by $|\overline{\bu}|$ the number of indices in $\overline{\bu}$.
+
 Consider, for example, the case where $p=5$.
-If $\bu=(1,3)$, for example, then $\overline{u}=(2,4,5)$.
+If $\bu=(1,3)$, for example, then $\overline{\bu}=(2,4,5)$ and 
+$|\overline{\bu}|=3$.
+
+The following proposition is a direct consequence of the proposition \ref{prop-fundecomp}. 
 
 \begin{proposition}
 \label{prop-integrgu}
@@ -1770,7 +1774,7 @@ The functions $g_\bu$ defined in the proposition \ref{prop-fundecomp}
 satisfy the equality 
 \begin{eqnarray}
 \label{eq-integrgu1}
-\int_{[0,1]^{|\overline{u}|}} g(\bx) d\bx_{\overline{u}} 
+\int_{[0,1]^{|\overline{\bu}|}} g(\bx) d\bx_{\overline{\bu}} 
 = \sum_{\bv\subseteq \bu} g_\bv(\bx_\bv),
 \end{eqnarray}
 for any $\bu\subseteq \emptyset \cup \{1,2,\ldots,p\}$.
@@ -1778,7 +1782,7 @@ for any $\bu\subseteq \emptyset \cup \{1,2,\ldots,p\}$.
 
 Although the equation \ref{eq-integrgu1} is just the generalization 
 of the equations \ref{eq-soboldecompf0} to \ref{eq-soboldecompfijk}, 
-the proof seems rather abstract, at first. 
+the proof seems rather abstract. 
 
 \begin{proof}
 Assume that $\bu$ is any subset of $\emptyset \cup \{1,2,\ldots,p\}$ and 
@@ -1838,19 +1842,34 @@ which concludes the proof.
 As we already noticed in the equations \ref{eq-soboldecompf0} to \ref{eq-soboldecompfijk}, 
 the equation \ref{eq-integrgu1} can be used to define the 
 functions $g_\bu$ recursively. 
-Indeed, the equation \ref{eq-integrgu1} implies 
+
+\begin{proposition}
+\label{prop-computedecomp}
+\emph{(Computing the decomposition)}
+The functions of the ANOVA decomposition of $g$ satisfy the equation:
 \begin{eqnarray}
-\label{eq-integrgu6}
-\int_{[0,1]^{|\overline{u}|}} g(\bx) d\bx_{\overline{u}} 
-= g_\bu(\bx_\bu) + \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
-\end{eqnarray}
-The previous equation implies 
-\begin{eqnarray}
-\label{eq-integrgu7}
+\label{eq-computedecomp}
 g_\bu(\bx_\bu)
-= \int_{[0,1]^{|\overline{u}|}} g(\bx) d\bx_{\overline{u}} 
+= \int_{[0,1]^{|\overline{\bu}|}} g(\bx_\bu,\bx_{\overline{\bu}}) d\bx_{\overline{\bu}} 
  -  \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
 \end{eqnarray}
+\end{proposition}
+
+The meaning of the previous equation is that the function 
+$g_\bu$ can be computed depending on the integral of $g$ 
+for all indices except those in $\bu$ and all the functions 
+$g_\bv$ of lower dimensionality.
+
+\begin{proof}
+The equation \ref{eq-integrgu1} implies 
+\begin{eqnarray}
+\label{eq-integrgu6}
+\int_{[0,1]^{|\overline{\bu}|}} g(\bx_\bu,\bx_{\overline{\bu}}) d\bx_{\overline{\bu}} 
+= g_\bu(\bx_\bu) + \sum_{\bv\subset \bu} g_\bv(\bx_\bv),
+\end{eqnarray}
+where we have written $g(\bx)=g(\bx_\bu,\bx_{\overline{\bu}})$ to 
+separate the components in $\bu$ and those not in $\bu$.
+\end{proof}
 
 \begin{example}
 \emph{(Sobol' decomposition for $p=2$)}
@@ -1995,6 +2014,43 @@ $$
 is finite, which concludes the proof.
 \end{proof}
 
+The orthogonality property has another consequence. 
+Indeed, the covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$ is zero, 
+which is presented in the following proposition.
+
+\begin{proposition}
+\label{prop-covgugv}
+(\emph{Covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$})
+Assume that $\bu$ and $\bv$ are subsets of 
+$\{1,2,\ldots,p\}$ and assume that 
+$\bu\neq \bv$. 
+Therefore,
+\begin{eqnarray}
+\label{eq-covgugv1}
+Cov(g_\bu(X_\bu),g_\bv(X_\bv)) = 0.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+By definition of the covariance, we have
+\begin{eqnarray}
+\label{eq-covgugv2}
+Cov(g_\bu(X_\bu),g_\bv(X_\bv)) 
+&=& E\left( (g_\bu(X_\bu) - \mu_\bu) (g_\bv(X_\bv) - \mu_\bv)\right) \\
+\end{eqnarray}
+where $\mu_\bu=E(g_\bu(X_\bu))$ and $\mu_\bv=E(g_\bu(X_\bv))$.
+From the proposition \ref{prop-fundecvargu}, we know that $\mu_\bu=\mu_\bv=0$. 
+Hence 
+\begin{eqnarray}
+\label{eq-covgugv3}
+Cov(g_\bu(X_\bu),g_\bv(X_\bv)) 
+&=& E\left( g_\bu(X_\bu) g_\bv(X_\bv) \right), \\
+&=& \int g_\bu(x_\bu) g_\bv(x_\bv) dx_\bu dx_\bv, \\
+&=& 0
+\end{eqnarray}
+where the last equality comes as a consequence of the orthogonality 
+proved in the proposition \ref{prop-fundecomporth}.
+\end{proof}
 
 We are now going to explicitely compute the decomposition functions $g_0$, $g_i$, $g_{i,j}$, etc... 
 by integrating the decomposition, using the orthogonality to simplify the results. 
@@ -2145,9 +2201,20 @@ g_{i,j,k}(x_i,x_j,x_k)
 \end{eqnarray}
 which leads to the equation \ref{prop-fundecexp4}. 
 
-The equality \ref{prop-fundecexp4ter} is just the straightforward 
-generalization of the previous scheme and can be derived 
-by induction on the number of indices in $\bu$.
+In order to get the equality \ref{prop-fundecexp4ter}, we start from the 
+equation \ref{eq-computedecomp}.
+Then we notice that 
+\begin{eqnarray}
+E(Y|X_\bu=\bx_\bu) = 
+\int_{[0,1]^{|\overline{\bu}|}} g(\bx_\bu,\bx_{\overline{\bu}}) d\bx_{\overline{\bu}}.
+\end{eqnarray}
+We plug the previous equation into \ref{eq-computedecomp} and get
+\begin{eqnarray}
+g_\bu(\bx_\bu)
+= E(Y|X_\bu=\bx_\bu)
+ -  \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
+\end{eqnarray}
+Then we get the equation \ref{prop-fundecexp4ter} by induction on $\bu$.
 \end{proof}
 
 As an example, we compute the ANOVA decomposition of the 
@@ -2261,12 +2328,12 @@ assume that $g_\bu$ are the functions defined in the proposition
 Therefore, 
 \begin{eqnarray}
 \label{eq-variancegu1}
-E(g_u(X_\bu)) = 0,
+E(g_\bu(X_\bu)) = 0,
 \end{eqnarray}
 and 
 \begin{eqnarray}
 \label{eq-variancegu2}
-V(g_u(X_\bu)) = \int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx_\bu,
+V(g_\bu(X_\bu)) = \int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx_\bu,
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$.
 \end{proposition}
@@ -2274,7 +2341,7 @@ for any $\bu\subseteq \{1,2,\ldots,p\}$.
 \begin{proof}
 First, we have 
 \begin{eqnarray}
-E( g_u(X_\bu) ) 
+E( g_\bu(X_\bu) ) 
 &=& \int_{[0,1]^p} g_\bu(\bx_\bu) d\bx_\bu \\
 &=& 0,
 \end{eqnarray}
@@ -2282,15 +2349,15 @@ because of the equation \ref{eq-sobolmeanzero}.
 
 Secondly, by definition of the variance, we have
 \begin{eqnarray}
-V(g_u(X_\bu)) 
-&=& E\left( \left( g_u(X_\bu) - E(g_u(X_\bu)) \right)^2 \right) \\
-&=& E( g_u(X_\bu)^2 ) -  E( g_u(X_\bu) )^2 \\
-&=& E( g_u(X_\bu)^2 )
+V(g_\bu(X_\bu)) 
+&=& E\left( \left( g_\bu(X_\bu) - E(g_\bu(X_\bu)) \right)^2 \right) \\
+&=& E( g_\bu(X_\bu)^2 ) -  E( g_\bu(X_\bu) )^2 \\
+&=& E( g_\bu(X_\bu)^2 )
 \end{eqnarray}
 because of the equation \ref{eq-variancegu1}.
 \end{proof}
 
-We now analyse the most important proposition of this article, 
+We now analyse the most important proposition of this document, 
 which decomposes the variance of $g$ in terms of the variance of 
 the functions $g_\bu$.
 
@@ -2314,6 +2381,27 @@ V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\}} V(g_\bu(X_\bu)).
 \end{eqnarray}
 \end{proposition}
 
+In other words, the variance of the function \ref{eq-sde-g} can be decomposed into
+\begin{eqnarray}
+V(Y)=\sum_{i=1}^p V_i + \sum_{1\leq i < j\leq p} V_{ij} + \ldots + V_{1,2,\ldots,p},
+\label{section-sde-vary}
+\end{eqnarray}
+where 
+\begin{eqnarray}
+V_i &=& V(g_i(X_i)), \label{eq-sde-varvi1-2} \\
+V_{ij} &=& V(g_{i,j}(X_i,X_j)), \\
+V_{ijk} &=& V(g_{i,j,k}(X_i,X_j,k)), \\
+\ldots&&\\
+V_{1,2,\ldots,p} &=& V(g_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)),
+\label{eq-sde-varv12p-2}
+\end{eqnarray}
+or, more generally, 
+\begin{eqnarray}
+V_{i_1,i_2,\ldots,i_s} = V(g_{i_1,i_2,\ldots,i_s}(X_{i_1},X_{i_2},\ldots,X_{i_s})),
+\end{eqnarray}
+for all indices $\{i_1,i_2,\ldots,i_p\}\in\{1,2,\ldots,p\}$.
+
+
 \begin{proof}
 By definition of the variance, we have
 \begin{eqnarray}
@@ -2326,8 +2414,9 @@ which implies
 \label{eq-fundecvarY4}
 V(Y) 
 &=& E(g(X)^2) - g_0^2 \\
-&=& \int_{[0,1]^p} g(\bx)^2 d\bx - g_0^2.
+&=& \int_{[0,1]^p} g(\bx)^2 d\bx - g_0^2,
 \end{eqnarray}
+since the variables $X_i$ are independent and uniform. 
 From the proposition \ref{prop-fundecl2}, we have 
 \begin{eqnarray}
 \int_{[0,1]^p} g(\bx)^2 d\bx = g_0^2 + 
@@ -2343,12 +2432,45 @@ in the right hand side is equal to $V(g_\bu(X_\bu))$.
 This immediately leads to the equation \ref{eq-fundecvarY2} and concludes the proof.
 \end{proof}
 
-The variance of the function \ref{eq-sde-g} can be decomposed into
+\begin{proposition}
+\label{prop-fundecvarcegu}
+(\emph{Decomposition of the conditional expectation})
+Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
+Moreover, assume that they are independent and uniform in $[0,1]^p$.
+Consider the function $g$ defined by 
 \begin{eqnarray}
-V(Y)=\sum_{i=1}^p V_i + \sum_{1\leq i < j\leq p} V_{ij} + \ldots + V_{1,2,\ldots,p},
-\label{section-sde-vary}
+\label{prop-fundecvarcegu1}
+Y=g(X_1,\ldots,X_p)
 \end{eqnarray}
-where 
+where $g$ is integrable in $[0,1]^p$ and 
+assume that $g_\bu$ are the functions defined in the proposition 
+\ref{prop-fundecexp}. 
+Therefore,
+\begin{eqnarray}
+\label{eq-fundecvarcegu2}
+V(E(Y|X_\bu)) = \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+From the proposition \ref{prop-integrgu}, 
+we have
+\begin{eqnarray}
+E(Y|X_\bu=\bx_\bu) 
+= \sum_{\bv\subseteq \bu} g_\bv(\bx_\bv),
+\end{eqnarray}
+for any $\bu\subseteq \emptyset \cup \{1,2,\ldots,p\}$. 
+We compute the variance of the previous equation and get :
+\begin{eqnarray}
+V(E(Y|X_\bu=\bx_\bu))
+&=& V\left(\sum_{\bv\subseteq \bu} g_\bv(\bx_\bv) \right).
+\end{eqnarray}
+Finally, the proposition \ref{prop-covgugv} states that 
+the covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$ is zero. 
+Hence, the variance of the sum is the sum of the variances. 
+\end{proof}
+
+The previous proposition can be written:
 \begin{eqnarray}
 V_i &=& V(E(Y|X_i)), \label{eq-sde-varvi1-1} \\
 V_{ij} &=& V(E(Y|X_i,X_j)) - V_i - V_j \\
@@ -2358,28 +2480,11 @@ V_{1,2,\ldots,p} &=& V(Y) - \sum_{i=1}^p V_i - \sum_{1\leq i,j\leq p} V_{ij}
 - \sum_{1\leq i_1 < i_2 <\ldots<i_{p-1}\leq p} V_{i_1 i_2 \ldots i_p}.
 \label{eq-sde-varv12p-1}
 \end{eqnarray}
-
 The previous equality is straightforward, since the equality \ref{eq-sde-varv12p-1} is 
 so that the equality \ref{section-sde-vary} must be satisfied, i.e. the term 
-$V_{1,2,\ldots,p}$ is the difference between $V(Y)$ and all the variances associated with 
-lower orders.
+$V_{1,2,\ldots,p}$ is the difference between $V(Y)$ and the lower orders 
+variances.
 
-It can be proved that the terms of the variance decomposition \ref{section-sde-vary} 
-are the variances of the functions defined by \ref{prop-fundecexp2}, \ref{prop-fundecexp2bis}, 
-\ref{prop-fundecexp3},  \ref{prop-fundecexp4}, i.e.
-\begin{eqnarray}
-V_{i_1,i_2,\ldots,i_s} = V(g_{i_1,i_2,\ldots,i_s}(X_{i_1},X_{i_2},\ldots,X_{i_s})),
-\end{eqnarray}
-for all indices $\{i_1,i_2,\ldots,i_p\}\in\{1,2,\ldots,p\}$.
-We can expand the previous equality to make it more explicit.
-\begin{eqnarray}
-V_i &=& V(g_i(X_i)), \label{eq-sde-varvi1-2} \\
-V_{ij} &=& V(g_{i,j}(X_i,X_j)), \\
-V_{ijk} &=& V(g_{i,j,k}(X_i,X_j,k)), \\
-\ldots&&\\
-V_{1,2,\ldots,p} &=& V(g_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)).
-\label{eq-sde-varv12p-2}
-\end{eqnarray}
 
 
 
