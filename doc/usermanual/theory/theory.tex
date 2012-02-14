@@ -532,7 +532,8 @@ the random variable $Y|X=x$.
 \end{proposition}
 
 \begin{proof}
-Obviously, the function $f_{Y|X}$ is positive. 
+Obviously, the function $f_{Y|X}$ is positive, 
+since both $f_{X,Y}(x,y)$ and $f_X(x)$ are positive. 
 Therefore, all we have to prove is that $f_{Y|X=x}$ 
 integrates to one. 
 We have
@@ -542,6 +543,63 @@ We have
 &=& \frac{\int f_{X,Y}(x,y) dy}{f_X(x)} \\
 &=& \frac{f_X(x)}{f_X(x)}  \\
 &=& 1,
+\end{eqnarray}
+which concludes the proof.
+\end{proof}
+
+The following proposition presents a property of the 
+conditional distribution $P(Y|X)$ of two jointly distribute 
+discrete random variables.
+
+\begin{proposition}
+\label{def-lawtotprobdiscr}
+(\emph{Law of total probability of a discrete random variable})
+Assume that $X$ and $Y$ are two jointly distributed 
+discrete random variables. 
+Therefore, for any outcome $x_i$ of the random variable $X$ 
+such that $P(X=x_i)>0$, 
+we have
+\begin{eqnarray}
+\label{eq-lawtotprobdiscr}
+P(Y=y_j)= \sum_i P(Y=y_j|X=x_i) P(X=x_i).
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+By definition of $P(Y=y_j|X=x_i)$, we have,
+\begin{eqnarray}
+\sum_i P(Y=y_j|X=x_i) P(X=x_i)
+&=& \sum_i \frac{P(Y=y_j,X=x_i)}{P(X=x_i)} P(X=x_i) \\
+&=& \sum_i P(Y=y_j,X=x_i) \\
+&=& P(Y=y_j),
+\end{eqnarray}
+which concludes the proof.
+\end{proof}
+
+The same proposition can be derived for continuous random variables.
+
+\begin{proposition}
+\label{def-lawtotprobcont}
+(\emph{Law of total probability of a continuous random variable})
+Assume that $X$ and $Y$ are two jointly distributed 
+continuous random variables. 
+Assume that $f_X$ is the probability density function of $X$ and 
+that $f_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
+We assume that, for any event $X=x$, we have $f_X(x)>0$. 
+Therefore, 
+\begin{eqnarray}
+\label{eq-lawtotprobcont}
+f_Y(y) = \int f_{Y|X=x}(y) f_X(x) dx.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+From the definition of the conditional distribution $f_{Y|X=x}$, we have
+\begin{eqnarray}
+\int f_{Y|X=x}(y) f_X(x) dx
+&=& \int \frac{f_{X,Y}(x,y)}{f_X(x) } f_X(x) dx \\
+&=& \int f_{X,Y}(x,y) dx \\
+&=& f_Y(y),
 \end{eqnarray}
 which concludes the proof.
 \end{proof}
@@ -632,17 +690,15 @@ We now plug the equation \ref{eq-conexpdiscr1} and get
 E(E(Y|X)) 
 &=& \sum_i \left( \sum_j y_j P(Y=y_j|X=x_i) \right) P(X=x_i)
 \end{eqnarray}
-We now plug the definition \ref{eq-condistdiscr1} 
-of the conditional probability $P(Y=y_j|X=x_i)$ 
-and get
+We switch the sums on $i$ and $j$ and get
 \begin{eqnarray}
 E(E(Y|X)) 
-&=& \sum_i \sum_j y_j \frac{P(Y=y_j,X=x_i)}{P(X=x_i)} P(X=x_i) \\
-&=& \sum_i \sum_j y_j P(Y=y_j,X=x_i) \\
-&=& \sum_j y_j \sum_i P(Y=y_j,X=x_i) \\
-&=& \sum_j y_j P(Y=y_j).
+&=& \sum_j y_j \sum_i P(Y=y_j|X=x_i) P(X=x_i) \\
+&=& \sum_j y_j P(Y=y_j),
 \end{eqnarray}
-The right hand side is equal to $E(Y)$, which concludes the first 
+where the last equality comes from the law of total 
+probability of two discrete random variables \ref{def-lawtotprobdiscr}.
+The right hand side of the previous equation is equal to $E(Y)$, which concludes the first 
 part of the proof.
 
 We now prove the proposition in the continuous case.
@@ -658,19 +714,15 @@ equality and get
 E(E(Y|X)) 
 &=& \int \left( \int y f_{Y|X=x}(y) dy \right) f_X(x) dx
 \end{eqnarray}
-We now introduce the definition of the probability 
-density function $f_{Y|X=x}(y)$ by plugging 
-the equation \ref{eq-condistcont1} into the 
-previous equality.
-Hence, 
+We switch the integrals and get
 \begin{eqnarray}
 E(E(Y|X)) 
-&=& \int \left( \int y \frac{f_{X,Y}(x,y)}{f_X(x)} dy \right) f_X(x) dx \\
-&=& \int \int y f_{X,Y}(x,y) dx dy \\
-&=& \int y \left( \int f_{X,Y}(x,y) dx \right) dy \\
-&=& \int y f_Y(y) dy \\
-&=& E(Y),
+&=& \int y \left( \int f_{Y|X=x}(y) f_X(x) dx \right) dy \\
+&=& \int y f_Y(y) dy,
 \end{eqnarray}
+where the last equality comes from the law of total 
+probability of two continuous random variables \ref{def-lawtotprobcont}. 
+The right hand side of the previous equation is $E(Y)$, 
 which concludes the proof.
 \end{proof}
 
@@ -718,7 +770,7 @@ V(Y|X=x)=E\left( \left( (Y|X=x) - E(Y|X=x)\right)^2 \right).
 \end{eqnarray}
 \end{definition}
 
-We know that, for a given discrete or random random variable $Y$, we have
+We know that, for a discrete or continuous random variable $Y$, we have
 \begin{eqnarray}
 \label{eq-varexpprop1}
 V(Y)=E(Y^2) - E(Y)^2.
@@ -2595,7 +2647,7 @@ Let us denote by $M_i$, the set of $s$-tuples $(i_1,i_2,\ldots,i_s)$ containing 
 with $s\leq p$. 
 More formally, $M_i$ is the set of $s$-tuples $(i_1,i_2,\ldots,i_s)$ such that 
 $i_1,i_2,\ldots,i_s\in\{1,2,\ldots,p\}$ and there is a $j\in\{1,2,\ldots,s\}$ such that $i_j=i$.
-In the previous example, we have $C_2=\{(2),(12),(23),(123)\}$. 
+In the previous example, we have $M_2=\{(2),(12),(23),(123)\}$. 
 
 \begin{definition}
 (\emph{Total sensitivity indices})
@@ -2744,7 +2796,7 @@ We plug the equality \ref{eq-sinsquare} into the previous equation and get
 &=& \pi - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
 \label{eq-sin42}
 \end{eqnarray}
-We combine \ref{eq-sin41} and \ref{eq-sin41} and get
+We combine \ref{eq-sin41} and \ref{eq-sin42} and get
 \begin{eqnarray}
 3 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \pi - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
 \end{eqnarray}
@@ -2827,7 +2879,7 @@ We are now going to use the expectations \ref{eq-ishigami-expsinx1},
 \ref{eq-ishigami-expsin2x2} and \ref{eq-ishigami-expx34} in order to 
 compute the expectation of the output $Y$. 
 The model \ref{eq-ishigamimodel} is a sum of functions. 
-Since the expectation of a sum of two random variables is the sum of the 
+Since the expectation of a sum of random variables is the sum of the 
 expectations (be the variables independent or not), we have 
 \begin{eqnarray}
 E(Y) 
@@ -2945,6 +2997,32 @@ which leads to the equation \ref{eq-ishigami-variance} and concludes the proof.
 In this section, we perform the Sobol' decompotion of the function $g$, as presented 
 in the section \ref{section-soboldecomp}.
 
+\begin{proposition}
+(\emph{Sobol' decomposition of the Ishigami function})
+The Sobol' decomposition functions are
+\begin{eqnarray}
+g_0      &=& \frac{a}{2} \\
+g_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
+g_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
+g_3(x_3) &=&0 \\
+g_{1,2}(x_1,x_2) &=&0 \\
+g_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
+g_{2,3}(x_2,x_3) &=& 0\\
+g_{1,2,3}(x_1,x_2,x_3) &=&0.
+\end{eqnarray}
+The Sobol' decomposition variances are
+\begin{eqnarray}
+V_1     &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2 \\
+V_2     &=& \frac{a^2}{8} \\
+V_3     &=& 0 \\
+V_{1,2} &=& 0 \\
+V_{1,3} &=& \frac{b^2 \pi^8}{2} \frac{16}{225} \\
+V_{2,3} &=& 0 \\
+V_{1,2,3} &=& 0.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
 By the equation \ref{prop-fundecexp2}, we have
 \begin{eqnarray}
 g_0 
@@ -2957,14 +3035,14 @@ $g_2$ and $g_3$ and their associated variances $V_1$, $V_2$ and $V_3$.
 
 By the equation \ref{eq-soboldecompfi}, we have 
 \begin{eqnarray}
-g_1(X_1) 
+g_1(x_1) 
 &=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{\sim 1} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_2 dx_3 \\
-&=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(X_1) + a \sin^2(x_2) + b x_3^4 \sin(X_1) \right) dx_2 dx_3\\
-&=& - \frac{a}{2} + \sin(X_1)  + a E(\sin^2(X_2)) + b E(x_3^4)\sin(X_1)\\
-&=& - \frac{a}{2} + \sin(X_1)  + a \frac{1}{2} + bE(X_3^4)\sin(X_1)\\
-&=& - \frac{a}{2} + \sin(X_1)  + a \frac{1}{2} + b\frac{\pi^4}{5} \sin(X_1)\\
-&=& \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right).
+&=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(x_1) + a \sin^2(x_2) + b x_3^4 \sin(x_1) \right) dx_2 dx_3\\
+&=& - \frac{a}{2} + \sin(x_1)  + a E(\sin^2(X_2)) + b E(X_3^4)\sin(x_1)\\
+&=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + bE(X_3^4)\sin(x_1)\\
+&=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + b\frac{\pi^4}{5} \sin(x_1)\\
+&=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right).
 \end{eqnarray}
 
 The variance of $g_1$ is
@@ -2973,25 +3051,22 @@ V_1
 &=& V(g_1(X_1)) \\
 &=& E(g_1(X_1)^2) - E(g_1(X_1))^2.
 \end{eqnarray}
-But the equality \ref{eq-sobolmeanzero} states that the integral 
-of any function $g_i$ with respect to its arguments is zero.
-Hence $E(g_1(X_1))=0$.
-This implies 
+From the equation \ref{eq-variancegu2}, we have
 \begin{eqnarray}
 V_1 
 &=& E(g_1(X_1)^2) \\
-&=& E\left( \left(\sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \right)^2\right) \\
-&=& E(\sin^2(x_1)) \left(1 + b\frac{\pi^4}{5} \right)\\
+&=& E\left( \left(\sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) \right)^2\right) \\
+&=& E(\sin^2(X_1)) \left(1 + b\frac{\pi^4}{5} \right)\\
 &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2.
 \end{eqnarray}
 
 Similarily, we have 
 \begin{eqnarray}
-g_2(X_2) 
+g_2(x_2) 
 &=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{\sim 2} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_3 \\
-&=& - \frac{a}{2} + E(\sin(X_1)) + a \sin^2(X_2) + b E(X_3^4)E(\sin(X_1)) \\
-&=& - \frac{a}{2} + a \sin^2(X_2).
+&=& - \frac{a}{2} + E(\sin(X_1)) + a \sin^2(x_2) + b E(X_3^4)E(\sin(X_1)) \\
+&=& - \frac{a}{2} + a \sin^2(x_2).
 \end{eqnarray}
 
 Hence,
@@ -3007,7 +3082,7 @@ V_2
 
 Similarily, we have 
 \begin{eqnarray}
-g_3(X_3) 
+g_3(x_3) 
 &=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{\sim 3} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_2 \\
 &=& - \frac{a}{2} + E(\sin(X_1)) + a E(\sin^2(X_2)) + b X_3 E(\sin(X_1)) \\
@@ -3035,13 +3110,13 @@ $g_{1,3}$ and $g_{2,3}$.
 
 We have 
 \begin{eqnarray}
-g_{1,2}(X_1,X_2) 
-&=& - g_0 - g_1(X_1) - g_2(X_2) + \int_0^1 g(x)dx_{\sim 1,2} \\
-&=& - g_0 - g_1(X_1) - g_2(X_2) + \int_0^1  g(x) dx_3 \\
-&=& - \frac{a}{2} - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) + \frac{a}{2} - a \sin^2(X_2) + \\
-&& \sin(X_1) + a\sin^2(X_2) + bE(X_3^4)\sin(X_1) \\
-&=&  - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) - a \sin^2(X_2) + \\
-&& \sin(X_1) + a\sin^2(X_2) + b \frac{\pi^4}{5} \sin(X_1) \\
+g_{1,2}(x_1,x_2) 
+&=& - g_0 - g_1(x_1) - g_2(x_2) + \int_0^1 g(x)dx_{\sim 1,2} \\
+&=& - g_0 - g_1(x_1) - g_2(x_2) + \int_0^1  g(x) dx_3 \\
+&=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + \frac{a}{2} - a \sin^2(x_2) + \\
+   && \sin(x_1) + a\sin^2(x_2) + bE(X_3^4)\sin(x_1) \\
+&=&  - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) - a \sin^2(x_2) + \\
+   && \sin(x_1) + a\sin^2(x_2) + b \frac{\pi^4}{5} \sin(x_1) \\
 &=&0.
 \end{eqnarray}
 Hence, 
@@ -3057,24 +3132,17 @@ is no interaction between the variables $X_1$ and $X_2$.
 
 We have 
 \begin{eqnarray}
-g_{1,3}(X_1,X_3) 
-&=& - g_0 - g_1(X_1) - g_3(X_3) + \int_0^1 g(x) dx_{\sim 1,3} \\
-&=& - g_0 - g_1(X_1) - g_3(X_3) + \int_0^1 g(x) dx_2 \\
-&=& - \frac{a}{2} - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) + \\
-&& \sin(X_1) + aE(\sin^2(X_2)) + b X_3^4 \sin(X_1) \\
-&=& - \frac{a}{2} - \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) + 
- \sin(X_1) + \frac{a}{2} + b X_3^4 \sin(X_1) \\
-&=&  - \sin(X_1) b\frac{\pi^4}{5}  + b X_3^4 \sin(X_1) \\
-&=&  b \sin(X_1) \left( X_3^4 - \frac{\pi^4}{5} \right).
+g_{1,3}(x_1,x_3) 
+&=& - g_0 - g_1(x_1) - g_3(x_3) + \int_0^1 g(x) dx_{\sim 1,3} \\
+&=& - g_0 - g_1(x_1) - g_3(x_3) + \int_0^1 g(x) dx_2 \\
+&=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + \\
+&& \sin(x_1) + aE(\sin^2(X_2)) + b x_3^4 \sin(x_1) \\
+&=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + 
+ \sin(x_1) + \frac{a}{2} + b x_3^4 \sin(x_1) \\
+&=&  - \sin(x_1) b\frac{\pi^4}{5}  + b X_3^4 \sin(x_1) \\
+&=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right).
 \end{eqnarray}
 
-Hence, 
-\begin{eqnarray}
-V_{1,3} 
-&=& V(g_{1,3}(X_1,X_3)) \\
-&=& E(g_{1,3}(X_1,X_3)^2) - E(g_{1,3}(X_1,X_3))^2
-\end{eqnarray}
-The equality \ref{eq-sobolmeanzero} implies that $E(g_{1,3}(X_1,X_3))=0$. 
 Hence, 
 \begin{eqnarray}
 V_{1,3} 
@@ -3085,15 +3153,16 @@ V_{1,3}
 &=& \frac{b^2}{2} ( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^4}{5} \frac{\pi^4}{5})\\
 &=& \frac{b^2}{2} ( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^8}{25})\\
 &=& \frac{b^2}{2} ( \frac{\pi^8}{9} - \frac{\pi^8}{25}) \\
-&=& \frac{b^2 \pi^8}{2} ( \frac{1}{9} - \frac{1}{25}).
+&=& \frac{b^2 \pi^8}{2} ( \frac{1}{9} - \frac{1}{25}) \\
+&=& \frac{b^2 \pi^8}{2} \frac{16}{225}.
 \end{eqnarray}
 
 We have 
 \begin{eqnarray}
-g_{2,3}(X_2,X_3) 
-&=& - g_0 - g_2(X_2) - g_3(X_3) + \int_0^1 g(x) dx_{\sim 2,3} \\
-&=& - g_0 - g_2(X_2) - g_3(X_3) + \int_0^1 g(x) dx_1 \\
-&=& - \frac{a}{2} - \left(- \frac{a}{2} + a \sin^2(X_2)\right) - 0 + \\
+g_{2,3}(x_2,x_3) 
+&=& - g_0 - g_2(x_2) - g_3(x_3) + \int_0^1 g(x) dx_{\sim 2,3} \\
+&=& - g_0 - g_2(x_2) - g_3(x_3) + \int_0^1 g(x) dx_1 \\
+&=& - \frac{a}{2} - \left(- \frac{a}{2} + a \sin^2(x_2)\right) - 0 + \\
  && E(\sin(X_1)) + a\sin^2(x_2) + b x_3^4 E(\sin(X_1)) \\
 &=& 0.
 \end{eqnarray}
@@ -3106,15 +3175,17 @@ V_{2,3} &=& 0.
 Finally, we can compute the function $g_{1,2,3}$ and the variance $V_{1,2,3}$.
 We have 
 \begin{eqnarray}
-g_{1,2,3}(X_1,X_2,X_3) 
-&=& - g_0 - g_1(X_1) - g_2(X_2) - g_3(X_3) - g_{1,2}(X_1,X_2)  \\
-&&  - g_{1,3}(X_1,X_3) - g_{2,3}(X_2,X_3) + g(X_1,X_2,X_3) \\
+g_{1,2,3}(x_1,x_2,x_3) 
+&=& - g_0 - g_1(x_1) - g_2(x_2) - g_3(x_3) - g_{1,2}(x_1,x_2)  \\
+&&  - g_{1,3}(x_1,x_3) - g_{2,3}(x_2,x_3) + g(x_1,x_2,x_3) \\
 &=&0.
 \end{eqnarray}
 Hence 
 \begin{eqnarray}
-V_{1,2,3} = 0.
+V_{1,2,3} = 0,
 \end{eqnarray}
+which concludes the proof.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Summary of the results}
@@ -3134,13 +3205,13 @@ V(Y) &=& \frac{1}{2} +  \frac{a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5
 The Sobol' decomposition functions are
 \begin{eqnarray}
 g_0      &=& \frac{a}{2} \\
-g_1(X_1) &=& \sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) \\
-g_2(X_2) &=& - \frac{a}{2} + a \sin^2(X_2) \\
-g_3(X_3) &=&0 \\
-g_{1,2}(X_1,X_2) &=&0 \\
-g_{1,3}(X_1,X_3) &=&  b \sin(X_1) \left( X_3^4 - \frac{\pi^4}{5} \right) \\
-g_{2,3}(X_2,X_3) &=& 0\\
-g_{1,2,3}(X_1,X_2,X_3) &=&0.
+g_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
+g_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
+g_3(x_3) &=&0 \\
+g_{1,2}(x_1,x_2) &=&0 \\
+g_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
+g_{2,3}(x_2,x_3) &=& 0\\
+g_{1,2,3}(x_1,x_2,x_3) &=&0.
 \end{eqnarray}
 The Sobol' decomposition variances are
 \begin{eqnarray}
@@ -3148,7 +3219,7 @@ V_1     &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2 \\
 V_2     &=& \frac{a^2}{8} \\
 V_3     &=& 0 \\
 V_{1,2} &=& 0 \\
-V_{1,3} &=& \frac{b^2 \pi^8}{2} ( \frac{1}{9} - \frac{1}{25}) \\
+V_{1,3} &=& \frac{b^2 \pi^8}{2} \frac{16}{225} \\
 V_{2,3} &=& 0 \\
 V_{1,2,3} &=& 0.
 \end{eqnarray}
