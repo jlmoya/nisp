@@ -8,6 +8,8 @@ changelog of the NISP Toolbox Manual
    V(E(Y|Xu)) is the sum of V(gv) for v in u.
  * Clarified the Ishigami decomposition.
  * Created law of total probability.
+ * Fixed typos in Ishigami example.
+ * Added sensitivity of a group of variables.
 
 "Introduction to sensitivity analysis with NISP" (v0.3)
  * Separated "Nisp toolbox manual" and 

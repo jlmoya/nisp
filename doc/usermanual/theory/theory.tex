@@ -1481,7 +1481,7 @@ Hence the variance of the averaged values of $Y$ is also zero.
 \begin{center}
 \includegraphics[width=12cm]{theory/product_scatter_zeroS1.png}
 \end{center}
-\caption{Scatter plot for the product function $X_1 \cdot X_2$ when $S_1=0$ - Variable $X_1$.}
+\caption{Scatter plot for the product function $X_1 \cdot X_2$ - Variable $X_1$.}
 \label{fig-product-scatterzeros1}
 \end{figure}
 
@@ -2449,9 +2449,9 @@ V_{1,2,\ldots,p} &=& V(g_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)),
 \end{eqnarray}
 or, more generally, 
 \begin{eqnarray}
-V_{i_1,i_2,\ldots,i_s} = V(g_{i_1,i_2,\ldots,i_s}(X_{i_1},X_{i_2},\ldots,X_{i_s})),
+V_\bu = V(g_\bu(X_\bu)),
 \end{eqnarray}
-for all indices $\{i_1,i_2,\ldots,i_p\}\in\{1,2,\ldots,p\}$.
+for any $\bu \subseteq \{1,2,\ldots,p\}$.
 
 
 \begin{proof}
@@ -2484,9 +2484,21 @@ in the right hand side is equal to $V(g_\bu(X_\bu))$.
 This immediately leads to the equation \ref{eq-fundecvarY2} and concludes the proof.
 \end{proof}
 
+\begin{example}
+(\emph{Decomposition of the variance with $p=3$})
+Suppose, for example, that we have $p=3$ independent and uniform 
+variables. 
+The previous proposition states that
+\begin{eqnarray}
+V(Y) 
+&=& V(g_1(X_1)) + V(g_2(X_2)) + V(g_3(X_3)) + V(g_{1,2}(X_1,X_2)) + \nonumber \\
+ && V(g_{1,3}(X_1,X_3)) + V(g_{2,3}(X_2,X_3)) + V(g_{1,2,3}(X_1,X_2,X_3)).
+\end{eqnarray}
+\end{example}
+
 \begin{proposition}
 \label{prop-fundecvarcegu}
-(\emph{Decomposition of the conditional expectation})
+(\emph{Decomposition of the conditional variance})
 Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
 Moreover, assume that they are independent and uniform in $[0,1]^p$.
 Consider the function $g$ defined by 
@@ -2522,7 +2534,30 @@ the covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$ is zero.
 Hence, the variance of the sum is the sum of the variances. 
 \end{proof}
 
-The previous proposition can be written:
+\begin{example}
+(\emph{Decomposition of the variance with $p=3$})
+Suppose, for example, that we have $p=3$ independent and uniform 
+variables. 
+Assume that we are interested in $V(E(Y|X_1,X_3))$. 
+The previous proposition states that
+\begin{eqnarray}
+V(E(Y|X_1,X_3)) = V(g_1(X_1)) + V(g_3(X_3)) + V(g_{1,3}(X_1,X_3)).
+\end{eqnarray}
+\end{example}
+
+
+The previous proposition implies
+\begin{eqnarray}
+\label{eq-fundecvarcegu3}
+V(E(Y|X_\bu)) = V(g_\bu(X_\bu)) + \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
+\end{eqnarray}
+Hence,
+\begin{eqnarray}
+\label{eq-fundecvarcegu4}
+V(g_\bu(X_\bu)) = V(E(Y|X_\bu)) - \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
+\end{eqnarray}
+In other words, the variances $V_\bu$ can be computed 
+recursively, with
 \begin{eqnarray}
 V_i &=& V(E(Y|X_i)), \label{eq-sde-varvi1-1} \\
 V_{ij} &=& V(E(Y|X_i,X_j)) - V_i - V_j \\
@@ -2537,8 +2572,35 @@ so that the equality \ref{section-sde-vary} must be satisfied, i.e. the term
 $V_{1,2,\ldots,p}$ is the difference between $V(Y)$ and the lower orders 
 variances.
 
+\begin{proposition}
+\label{prop-sensindgroup}
+(\emph{Sensitivity indice of a group of variables})
+Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
+Moreover, assume that they are independent and uniform in $[0,1]^p$.
+Consider the function $g$ defined by 
+\begin{eqnarray}
+\label{prop-sensindgroup1}
+Y=g(X_1,\ldots,X_p)
+\end{eqnarray}
+where $g$ is integrable in $[0,1]^p$ and 
+assume that $g_\bu$ are the functions defined in the proposition 
+\ref{prop-fundecexp}. 
+Therefore, for any subset $\bu$ of $\{1,2,\ldots,p\}$, 
+\begin{eqnarray}
+\label{eq-sensindgroup2}
+S_\bu = \frac{V(E(Y|X_\bu))}{V(Y)}
+\end{eqnarray}
+is the sensitivity indice for the group $\bu$.
+\end{proposition}
 
+From the propositions \ref{prop-fundecvarY} and \ref{prop-fundecvarcegu}, 
+we immediately have
 
+\begin{eqnarray}
+\label{eq-sensindgroup3}
+S_\bu = \frac{\sum_{\bv\subseteq \bu} V(g_\bv(X_\bv))}{\sum_{\bu\subseteq \{1,2,\ldots,p\}} V(g_\bu(X_\bu))},
+\end{eqnarray}
+for any $\bu\subseteq \{1,2,\ldots,p\}$.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2551,12 +2613,17 @@ to compute sensitivity indices beyond the first order indices.
 (\emph{High order sensitivity indices})
 The sensitivity indices are equal to 
 \begin{eqnarray}
-S_i &=& = \frac{V_i}{V(Y)} , \\
-S_{ij} &=& = \frac{V_{ij}}{V(Y)} , \\
-S_{ijk} &=& = \frac{V_{ijk}}{V(Y)} , \\
+S_i &=& \frac{V_i}{V(Y)} , \\
+S_{ij} &=& \frac{V_{ij}}{V(Y)} , \\
+S_{ijk} &=& \frac{V_{ijk}}{V(Y)} , \\
 \ldots && \\
-S_{1,2,\ldots,p} &=& = \frac{V_{1,2,\ldots,p}}{V(Y)}.
+S_{1,2,\ldots,p} &=& \frac{V_{1,2,\ldots,p}}{V(Y)},
 \end{eqnarray}
+or, more generally, 
+\begin{eqnarray}
+S_\bu &=& \frac{V_\bu}{V(Y)} , 
+\end{eqnarray}
+for any $\bu\subseteq \{1,2,\ldots,p\}$.
 \end{definition}
 
 The order 2 sensitivity index $S_{ij}$ is associated with 
@@ -2569,7 +2636,7 @@ of the inputs $X_i$, $X_j$ and $X_k$, which is not taken into account
 neither by the effect of the variables alone, nor by the interactions of 
 two variables.
 
-Consider a function $g$ with three inputs, i.e. $p=3$. 
+Consider for example a function $g$ with $p=3$ inputs. 
 There are three sensitivity indices of order 1, i.e. $S_1$, $S_2$ and $S_3$, 
 three sensitivity indices of order 2, i.e. $S_{12}$, $S_{13}$ and $S_{23}$, 
 and one sensitivity index of order 3, i.e. $S_{123}$.
@@ -2956,7 +3023,7 @@ E(\sin^2(X_1))
 \end{eqnarray}
 What remains to compute is $E(\sin^4(X_2))$ and $E(X_3^8)$.
 
-By definition, the expectation of the random variable $X_3^4$ is 
+By definition, the expectation of the random variable $X_3^8$ is 
 \begin{eqnarray}
 E(X_3^8) 
 &=& \frac{1}{2\pi} \int_{-\pi}^{\pi} x_3^8  dx_3, \\
@@ -2969,7 +3036,7 @@ E(X_3^8)
 
 On the other hand, the expectation of the random variable $\sin^4(X_2)$ is 
 \begin{eqnarray}
-E(\sin^2(X_2)) 
+E(\sin^4(X_2)) 
 &=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin^4(x_2) dx_2.
 \end{eqnarray}
 The equality \ref{eq-sin4} then implies that 
@@ -2985,7 +3052,8 @@ We now plug the equalities \ref{eq-ishigami-expsin2x1}, \ref{eq-ishigami-expx34}
 and get
 \begin{eqnarray}
 V(Y) 
-&=& \frac{1}{2} + a^2 \frac{3}{8} + b^2 \frac{1}{9} \pi^8 \frac{1}{2} + 2b \frac{1}{5} \pi^4 \frac{1}{2} - \frac{a^2}{2^2} \\
+&=& \frac{1}{2} + a^2 \frac{3}{8} + b^2 \frac{1}{9} \pi^8 \frac{1}{2} 
+  + 2b \frac{1}{5} \pi^4 \frac{1}{2} - \left( \frac{a}{2} \right)^2 \\
 &=& \frac{1}{2} +  \frac{3a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5}   - \frac{a^2}{4},
 \end{eqnarray}
 which leads to the equation \ref{eq-ishigami-variance} and concludes the proof.
@@ -3016,7 +3084,7 @@ V_1     &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2 \\
 V_2     &=& \frac{a^2}{8} \\
 V_3     &=& 0 \\
 V_{1,2} &=& 0 \\
-V_{1,3} &=& \frac{b^2 \pi^8}{2} \frac{16}{225} \\
+V_{1,3} &=& b^2 \pi^8 \frac{8}{225} \\
 V_{2,3} &=& 0 \\
 V_{1,2,3} &=& 0.
 \end{eqnarray}
@@ -3085,7 +3153,7 @@ Similarily, we have
 g_3(x_3) 
 &=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{\sim 3} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_2 \\
-&=& - \frac{a}{2} + E(\sin(X_1)) + a E(\sin^2(X_2)) + b X_3 E(\sin(X_1)) \\
+&=& - \frac{a}{2} + E(\sin(X_1)) + a E(\sin^2(X_2)) + b x_3^4 E(\sin(X_1)) \\
 &=& - \frac{a}{2} + \frac{a}{2} \\
 &=&0.
 \end{eqnarray}
@@ -3139,7 +3207,7 @@ g_{1,3}(x_1,x_3)
 && \sin(x_1) + aE(\sin^2(X_2)) + b x_3^4 \sin(x_1) \\
 &=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + 
  \sin(x_1) + \frac{a}{2} + b x_3^4 \sin(x_1) \\
-&=&  - \sin(x_1) b\frac{\pi^4}{5}  + b X_3^4 \sin(x_1) \\
+&=&  - \sin(x_1) b\frac{\pi^4}{5}  + b x_3^4 \sin(x_1) \\
 &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right).
 \end{eqnarray}
 
@@ -3148,13 +3216,14 @@ Hence,
 V_{1,3} 
 &=& E(g_{1,3}(X_1,X_3)^2) \\
 &=& b^2 E(\sin^2(X_1)) E\left(\left( X_3^4 - \frac{\pi^4}{5} \right)^2\right)\\
-&=& \frac{b^2}{2} E( X_3^8 + \frac{\pi^8}{25} - 2 X_3^4 \frac{\pi^4}{5})\\
-&=& \frac{b^2}{2} ( E(X_3^8) + \frac{\pi^8}{25} - 2 E(X_3^4) \frac{\pi^4}{5})\\
-&=& \frac{b^2}{2} ( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^4}{5} \frac{\pi^4}{5})\\
-&=& \frac{b^2}{2} ( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^8}{25})\\
-&=& \frac{b^2}{2} ( \frac{\pi^8}{9} - \frac{\pi^8}{25}) \\
-&=& \frac{b^2 \pi^8}{2} ( \frac{1}{9} - \frac{1}{25}) \\
-&=& \frac{b^2 \pi^8}{2} \frac{16}{225}.
+&=& \frac{b^2}{2} E\left( X_3^8 + \frac{\pi^8}{25} - 2 X_3^4 \frac{\pi^4}{5}\right)\\
+&=& \frac{b^2}{2} \left( E(X_3^8) + \frac{\pi^8}{25} - 2 E(X_3^4) \frac{\pi^4}{5}\right)\\
+&=& \frac{b^2}{2} \left( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^4}{5} \frac{\pi^4}{5}\right)\\
+&=& \frac{b^2}{2} \left( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^8}{25}\right)\\
+&=& \frac{b^2}{2} \left( \frac{\pi^8}{9} - \frac{\pi^8}{25}\right) \\
+&=& \frac{b^2 \pi^8}{2} \left( \frac{1}{9} - \frac{1}{25}\right) \\
+&=& \frac{b^2 \pi^8}{2} \frac{16}{225} \\
+&=& b^2 \pi^8 \frac{8}{225} \\
 \end{eqnarray}
 
 We have 
@@ -3219,7 +3288,7 @@ V_1     &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2 \\
 V_2     &=& \frac{a^2}{8} \\
 V_3     &=& 0 \\
 V_{1,2} &=& 0 \\
-V_{1,3} &=& \frac{b^2 \pi^8}{2} \frac{16}{225} \\
+V_{1,3} &=& b^2 \pi^8 \frac{8}{225} \\
 V_{2,3} &=& 0 \\
 V_{1,2,3} &=& 0.
 \end{eqnarray}
@@ -3291,7 +3360,7 @@ function exact = ishigami_saexact ( a , b )
     exact.S3 = 0;
     exact.S12 = 0;
     exact.S23 = 0;
-    exact.S13 = b^2*%pi^8/2*(1/9-1/25)/exact.var;
+    exact.S13 = b^2*%pi^8*(8/225)/exact.var;
     exact.S123 = 0;
     exact.ST1 = exact.S1 + exact.S12 + exact.S13 + exact.S123;
     exact.ST2 = exact.S2 + exact.S12 + exact.S23 + exact.S123;

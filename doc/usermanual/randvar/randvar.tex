@@ -1,3 +1,4 @@
+% Copyright (C) 2012 - Michael Baudin
 % Copyright (C) 2008-2010 - INRIA - Michael Baudin
 %
 % This file must be used under the terms of the 
@@ -137,15 +138,16 @@ is based on the compiler, so that its quality cannot be
 guaranted.
 
 The Uniforme law is associated with the parameters $a,b\in\RR$ with 
-$a<b$. It produces real values uniform in the interval $[a,b]$.
+$a<b$. 
+It produces real values uniform in the interval $[a,b]$.
 
 To compute the uniform random number $X$ in the interval $[a,b]$, a uniform 
-random number in the interval $[0,1]$ is generated and then scaled with
+random number $\underline{X}$ in the interval $[0,1]$ is generated and then scaled with
 \begin{eqnarray}
-X = a + (b-a) \overline{X}.
+X = a + (b-a) \underline{X}.
 \end{eqnarray}
 
-Let us now analyse how the uniform random number $\overline{X} \in [0,1]$ is computed.
+Let us now analyse how the uniform random number $\underline{X} \in [0,1]$ is computed.
 The uniform random generator is based on the C function \emph{rand}, which 
 returns an integer $n$ in the interval $[0,RAND\_MAX[$.
 The value of the $RAND\_MAX$ variable is defined in the file stdlib.h and 
@@ -154,9 +156,9 @@ For example, with the Visual Studio C++ 2008 compiler, the value is
 \begin{eqnarray}
 RAND\_MAX = 2^{15} - 1 = 32767.
 \end{eqnarray}
-A uniform value $\overline{X}$ in the range $[0,1[$ is computed from 
+A uniform value $\underline{X}$ in the range $[0,1[$ is computed from 
 \begin{eqnarray}
-\overline{X} = \frac{n}{N},
+\underline{X} = \frac{n}{N},
 \end{eqnarray}
 where $N=RAND\_MAX$ and $n\in [0,RAND\_MAX[$.
 
@@ -318,7 +320,7 @@ In the following session, we create two random variables.
 Assume now that we have lost the token 
 associated with the variable \scivar{vu2}.
 We can easily simulate this situation, by using the 
-\scifun{clear}, which destroys a variable from
+\scifun{clear} function, which destroys a variable from
 Scilab's memory space.
 \lstset{language=scilabscript}
 \begin{lstlisting}
