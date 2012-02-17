@@ -1087,7 +1087,7 @@ Consider the function
 \label{prop-productvar1}
 Y = g(X) = X_1 X_2,
 \end{eqnarray}
-where $X_1$ and $X_2$ are two independent normal random variables 
+where $X_1$ and $X_2$ are two independent random variables 
 with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
 and $\sigma_2^2$. 
 Therefore, the expectation of $Y$ is 
@@ -1177,7 +1177,7 @@ Consider the function
 \label{eq-productsens1}
 Y = g(X) = X_1 X_2,
 \end{eqnarray}
-where $X_1$ and $X_2$ are two independent normal random variables 
+where $X_1$ and $X_2$ are two independent random variables 
 with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
 and $\sigma_2^2$. 
 Therefore, the first order sensitivity indices are 
@@ -1305,11 +1305,11 @@ $S_2$ is lower than 1.
  ans  =
     0.9163880  
 \end{lstlisting}
-This is because the interaction between the two variables 
+This is because of the interaction between the two variables 
 $X_1$ and $X_2$ and is measured by $S_{1,2}=0.0836120$.
 
 The scatter plots for this function is presented in the figures 
-\ref{fig-product-scatter1} and {fig-product-scatter2}. 
+\ref{fig-product-scatter1} and \ref{fig-product-scatter2}. 
 These scatter plots are based on a Monte-Carlo simulation 
 with 1000 experiments. 
 It is clear that the variability of $Y$ increases with 
@@ -2085,9 +2085,9 @@ function and the conditional expectations.
 In order to make this link, we now have to introduce that the variables 
 $x_1,x_2,\ldots,x_p$ are the outcomes of random variables.
 
-\begin{proposition}
-\label{prop-covgugv}
-(\emph{Covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$})
+\begin{hypotheses}
+\label{hypo-guniform}
+(\emph{Case where $X$ is uniform})
 Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
 Moreover, assume that they are independent and uniform in $[0,1]^p$.
 Moreover, consider the function $g$ defined by 
@@ -2096,7 +2096,16 @@ Moreover, consider the function $g$ defined by
 Y=g(X_1,\ldots,X_p)
 \end{eqnarray}
 where $g$ is integrable in $[0,1]^p$.
-Consider the functions $g_\bu$ from the proposition \ref{prop-fundecomp}. 
+\end{hypotheses}
+
+We now prove that the covariance of the random variables $g_\bu(X_\bu)$ 
+and $g_\bu(X_\bu)$ is zero.
+
+\begin{proposition}
+\label{prop-covgugv}
+(\emph{Covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$})
+Under the hypotheses \ref{hypo-guniform}, consider 
+the functions $g_\bu$ from the proposition \ref{prop-fundecomp}. 
 Assume that $\bu$ and $\bv$ are subsets of 
 $\{1,2,\ldots,p\}$ and assume that 
 $\bu\neq \bv$. 
@@ -2132,14 +2141,7 @@ proved in the proposition \ref{prop-fundecomporth}.
 \begin{proposition}
 \label{prop-condexpunif}
 (\emph{Conditional expectation in the uniform case})
-Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
-Moreover, assume that they are independent and uniform in $[0,1]^p$.
-Moreover, consider the function $g$ defined by 
-\begin{eqnarray}
-\label{eq-condexpunif1}
-Y=g(X_1,\ldots,X_p)
-\end{eqnarray}
-where $g$ is integrable in $[0,1]^p$.
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
 Therefore, 
 \begin{eqnarray}
 \label{eq-condexpunif2}
@@ -2193,14 +2195,7 @@ and get the equation \ref{eq-condexpunif2}, which concludes the proof.
 \begin{proposition}
 \label{prop-fundecexp}
 (\emph{Decomposition and the conditional expectation})
-Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
-Moreover, assume that they are independent and uniform in $[0,1]^p$.
-Moreover, consider the function $g$ defined by 
-\begin{eqnarray}
-\label{prop-fundecexp1}
-Y=g(X_1,\ldots,X_p)
-\end{eqnarray}
-where $g$ is integrable in $[0,1]^p$.
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
 Therefore, 
 \begin{eqnarray}
 g_\bu(\bx_\bu) 
@@ -2337,15 +2332,8 @@ which simplifies the computation of $V(g_\bu(X))$.
 \begin{proposition}
 \label{prop-fundecvargu}
 (\emph{Expectation and variance of $g_\bu$})
-Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
-Moreover, assume that they are independent and uniform in $[0,1]^p$.
-Consider the function $g$ defined by 
-\begin{eqnarray}
-\label{prop-fundecvargu0}
-Y=g(X_1,\ldots,X_p)
-\end{eqnarray}
-where $g$ is integrable in $[0,1]^p$ and 
-assume that $g_\bu$ are the functions defined in the proposition 
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
+Assume that $g_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore, 
 \begin{eqnarray}
@@ -2357,23 +2345,32 @@ and
 \label{eq-variancegu2}
 V(g_\bu(X_\bu)) = \int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx_\bu,
 \end{eqnarray}
-for any $\bu\subseteq \{1,2,\ldots,p\}$.
+for any $\bu\subseteq \{1,2,\ldots,p\}$ such that $\bu\neq\emptyset$.
 \end{proposition}
 
 \begin{proof}
-First, we have 
+First, for any nonempty $\bu$, we have 
 \begin{eqnarray}
 E( g_\bu(X_\bu) ) 
 &=& \int_{[0,1]^p} g_\bu(\bx_\bu) d\bx_\bu \\
 &=& 0,
 \end{eqnarray}
-because of the equation \ref{eq-sobolmeanzero}.
+because of the equation \ref{eq-sobolmeanzero}. 
+
+For $\bu=\emptyset$, the equation \ref{eq-variancegu1} is 
+not true in general. 
+Indeed, if $E(g(Y))=g_0$ is nonzero, then the equation \ref{eq-variancegu1} is 
+not satisfied.
 
 Secondly, by definition of the variance, we have
 \begin{eqnarray}
 V(g_\bu(X_\bu)) 
 &=& E\left( \left( g_\bu(X_\bu) - E(g_\bu(X_\bu)) \right)^2 \right) \\
-&=& E( g_\bu(X_\bu)^2 ) -  E( g_\bu(X_\bu) )^2 \\
+&=& E( g_\bu(X_\bu)^2 ) -  E( g_\bu(X_\bu) )^2,
+\end{eqnarray}
+Hence, for any nonempty $\bu$, we have 
+\begin{eqnarray}
+V(g_\bu(X_\bu)) 
 &=& E( g_\bu(X_\bu)^2 )
 \end{eqnarray}
 because of the equation \ref{eq-variancegu1}.
@@ -2386,20 +2383,13 @@ the functions $g_\bu$.
 \begin{proposition}
 \label{prop-fundecvarY}
 (\emph{Decomposition of the variance})
-Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
-Moreover, assume that they are independent and uniform in $[0,1]^p$.
-Consider the function $g$ defined by 
-\begin{eqnarray}
-\label{prop-fundecvarY1}
-Y=g(X_1,\ldots,X_p)
-\end{eqnarray}
-where $g$ is integrable in $[0,1]^p$ and 
-assume that $g_\bu$ are the functions defined in the proposition 
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
+Assume that $g_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore,
 \begin{eqnarray}
 \label{eq-fundecvarY2}
-V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\}} V(g_\bu(X_\bu)).
+V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(g_\bu(X_\bu)).
 \end{eqnarray}
 \end{proposition}
 
@@ -2442,12 +2432,12 @@ since the variables $X_i$ are independent and uniform.
 From the proposition \ref{prop-fundecl2}, we have 
 \begin{eqnarray}
 \int_{[0,1]^p} g(\bx)^2 d\bx = g_0^2 + 
-\sum_{\bu\subseteq\{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
+\sum_{\bu\subseteq\{1,2,\ldots,p\},\bu\neq\emptyset} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
 \end{eqnarray}
 We plug the previous equation into \ref{eq-fundecvarY4} and get
 \begin{eqnarray}
 V(Y) 
-&=& \sum_{\bu\subseteq\{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
+&=& \sum_{\bu\subseteq\{1,2,\ldots,p\},\bu\neq\emptyset} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
 \end{eqnarray}
 The equation \ref{eq-variancegu2} proves that the integral 
 in the right hand side is equal to $V(g_\bu(X_\bu))$.
@@ -2469,15 +2459,8 @@ V(Y)
 \begin{proposition}
 \label{prop-fundecvarcegu}
 (\emph{Decomposition of the conditional variance})
-Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
-Moreover, assume that they are independent and uniform in $[0,1]^p$.
-Consider the function $g$ defined by 
-\begin{eqnarray}
-\label{prop-fundecvarcegu1}
-Y=g(X_1,\ldots,X_p)
-\end{eqnarray}
-where $g$ is integrable in $[0,1]^p$ and 
-assume that $g_\bu$ are the functions defined in the proposition 
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
+Assume that $g_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore,
 \begin{eqnarray}
@@ -2516,7 +2499,7 @@ V(E(Y|X_1,X_3)) = V(g_1(X_1)) + V(g_3(X_3)) + V(g_{1,3}(X_1,X_3)).
 \end{example}
 
 
-The previous proposition implies
+The proposition \ref{prop-fundecvarcegu} implies
 \begin{eqnarray}
 \label{eq-fundecvarcegu3}
 V(E(Y|X_\bu)) = V(g_\bu(X_\bu)) + \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
@@ -2542,35 +2525,8 @@ so that the equality \ref{section-sde-vary} must be satisfied, i.e. the term
 $V_{1,2,\ldots,p}$ is the difference between $V(Y)$ and the lower orders 
 variances.
 
-\begin{proposition}
-\label{prop-sensindgroup}
-(\emph{Sensitivity indice of a group of variables})
-Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
-Moreover, assume that they are independent and uniform in $[0,1]^p$.
-Consider the function $g$ defined by 
-\begin{eqnarray}
-\label{prop-sensindgroup1}
-Y=g(X_1,\ldots,X_p)
-\end{eqnarray}
-where $g$ is integrable in $[0,1]^p$ and 
-assume that $g_\bu$ are the functions defined in the proposition 
-\ref{prop-fundecexp}. 
-Therefore, for any subset $\bu$ of $\{1,2,\ldots,p\}$, 
-\begin{eqnarray}
-\label{eq-sensindgroup2}
-S_\bu = \frac{V(E(Y|X_\bu))}{V(Y)}
-\end{eqnarray}
-is the sensitivity indice for the group $\bu$.
-\end{proposition}
 
-From the propositions \ref{prop-fundecvarY} and \ref{prop-fundecvarcegu}, 
-we immediately have
 
-\begin{eqnarray}
-\label{eq-sensindgroup3}
-S_\bu = \frac{\sum_{\bv\subseteq \bu} V(g_\bv(X_\bv))}{\sum_{\bu\subseteq \{1,2,\ldots,p\}} V(g_\bu(X_\bu))},
-\end{eqnarray}
-for any $\bu\subseteq \{1,2,\ldots,p\}$.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2579,21 +2535,23 @@ for any $\bu\subseteq \{1,2,\ldots,p\}$.
 
 The previous decomposition of the variance can be used in order 
 to compute sensitivity indices beyond the first order indices.
+
 \begin{definition}
-(\emph{High order sensitivity indices})
-The sensitivity indices are equal to 
+\label{prop-highersens}
+(\emph{Higher order sensitivity indices})
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
+Assume that $g_\bu$ are the functions defined in the proposition 
+\ref{prop-fundecexp}. 
+Therefore, the sensitivity indices are equal to 
 \begin{eqnarray}
 S_i &=& \frac{V_i}{V(Y)} , \\
 S_{ij} &=& \frac{V_{ij}}{V(Y)} , \\
 S_{ijk} &=& \frac{V_{ijk}}{V(Y)} , \\
 \ldots && \\
-S_{1,2,\ldots,p} &=& \frac{V_{1,2,\ldots,p}}{V(Y)},
+S_{i_1,i_2,\ldots,i_s} &=& \frac{V_{i_1,i_2,\ldots,i_s}}{V(Y)}, \\
+\ldots && \\
+S_{1,2,\ldots,p} &=& \frac{V_{1,2,\ldots,p}}{V(Y)}.
 \end{eqnarray}
-or, more generally, 
-\begin{eqnarray}
-S_\bu &=& \frac{V_\bu}{V(Y)} , 
-\end{eqnarray}
-for any $\bu\subseteq \{1,2,\ldots,p\}$.
 \end{definition}
 
 The order 2 sensitivity index $S_{ij}$ is associated with 
@@ -2623,19 +2581,30 @@ Obviously, the constant function $g_0$ has no associated sensitivity
 indice, which concludes the proof.
 \end{proof}
 
-The equation \ref{section-sde-vary} states that the sum of the partial variances $V_i$, $V_{i,j}$, 
+\begin{proposition}
+\label{prop-sumsenindone}
+(\emph{Sum of sensitivity indices})
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
+Assume that $g_\bu$ are the functions defined in the proposition 
+\ref{prop-fundecexp}. 
+Therefore, 
+\begin{eqnarray}
+\label{eq-sumsenindone1}
+\sum_{i=1,2,...,p} S_i + \sum_{i,j=1,2,...,p} S_{ij} + \ldots + S_{1,2,\ldots,p} = 1.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+The equation \ref{section-sde-vary} states that the sum of the partial 
+variances $V_i$, $V_{i,j}$, 
 $V_{i,j,k}$, etc... is equal to the variance $V(Y)$. 
-We can divide the equation \ref{section-sde-vary} by $V(Y)$ and get 
+We divide the equation \ref{section-sde-vary} by $V(Y)$ and get 
 \begin{eqnarray}
-1=\sum_{i=1}^p \frac{V_i}{V(Y}) + \sum_{1\leq i < j\leq p} \frac{V_{ij}}{V(Y}) + \ldots 
-+ \frac{V_{1,2,\ldots,p}}{V(Y}).
+1=\sum_{i=1}^p \frac{V_i}{V(Y)} + \sum_{1\leq i < j\leq p} \frac{V_{ij}}{V(Y)} + \ldots 
++ \frac{V_{1,2,\ldots,p}}{V(Y)},
 \end{eqnarray}
-Hence, the sum of the sensitivity indices is equal to 1, i.e. 
-\begin{eqnarray}
-1=\sum_{i=1}^p S_i + \sum_{1\leq i < j\leq p} S_{i,j} + \ldots 
-+ S_{1,2,\ldots,p}.
-\label{section-sde-sumvari}
-\end{eqnarray}
+which immediately leads to the equation \ref{eq-sumsenindone1}.
+\end{proof}
 
 \begin{example}
 \emph{(High order sensitivity indices)}
@@ -2663,6 +2632,40 @@ Hence
 \begin{eqnarray}
 S_i  = 1 - \frac{E(V(Y|X_i))}{V(Y)}.
 \end{eqnarray}
+
+\begin{definition}
+(\emph{Sensitivity indice of a group of variables})
+\label{def-sensgroup}
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
+Assume that $g_\bu$ are the functions defined in the proposition 
+\ref{prop-fundecexp}. 
+Therefore, the sensitivity indice associated with the 
+group of variables $\bu$ is 
+\begin{eqnarray}
+\label{eq-sensgroup}
+S_\bu &=& \frac{V(E(Y|X_\bu))}{V(Y)} , 
+\end{eqnarray}
+for any $\bu\subseteq \{1,2,\ldots,p\}$.
+\end{definition}
+
+
+From the propositions \ref{prop-fundecvarY} and \ref{prop-fundecvarcegu}, 
+we immediately have
+\begin{eqnarray}
+\label{eq-sensindgroup3}
+S_\bu = \frac{\sum_{\bv\subseteq \bu} V(g_\bv(X_\bv))}{V(Y)},
+\end{eqnarray}
+for any $\bu\subseteq \{1,2,\ldots,p\}$. 
+
+\begin{example}
+\emph{(Sensitivity indices of a group of variables with $p=3$)}
+Consider the case $p=3$. 
+The sensitivity index associated 
+with $X_1$ and $X_2$ is 
+\begin{eqnarray}
+S_{12} = S_1 + S_2 + S_{12}.
+\end{eqnarray}
+\end{example}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -2705,19 +2708,6 @@ with $X_2$ is
 \begin{eqnarray}
 ST_2 = S_2 + S_{12} + S_{23} + S_{123}.
 \end{eqnarray}
-By the equation \ref{section-sde-sumvari}, we have 
-\begin{eqnarray}
-1 
-&=& S_1 + S_2 + S_3 + S_{12} + S_{23} + S_{13} + S_{123} \\
-&=& ST_2 + S_1 + S_3 + S_{13}.
-\end{eqnarray}
-In other words, the sum of the total sensitivity index with respect to $X_2$ 
-and the sensitivity indices not containing $2$ is 1.
-Hence, 
-\begin{eqnarray}
-ST_2 
-&=& 1 - S_1 - S_3 - S_{13}.
-\end{eqnarray}
 \end{example}
 
 We can make a link between the total sensitivity indice 
@@ -2738,12 +2728,13 @@ ST_i  = 1 - \frac{V(E(Y|X_{\sim i}))}{V(Y)}.
 \begin{definition}
 \label{def-totseingroup}
 (\emph{Total sensitivity indices of a group of variables})
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
 For any $\bu\subset\{1,2,\ldots,p\}$, the total sensitivity index $ST_\bu$ 
 with respect to the variables in the group $\bu$ is the 
 sum of all the sensitivity indices containing the indices in $\bu$, i.e. 
 \begin{eqnarray}
 \label{eq-totseingroup}
-ST_\bu = \sum_{\bv\cap\bu\neq\emptyset} S_\bu.
+ST_\bu = \frac{\sum_{\bv\cap\bu\neq\emptyset} V_\bu(g(X_\bu))}{V(Y)}.
 \end{eqnarray}
 \end{definition}
 
@@ -2751,7 +2742,7 @@ ST_\bu = \sum_{\bv\cap\bu\neq\emptyset} S_\bu.
 \emph{(Total sensitivity indices with $p=3$)}
 Consider the case $p=3$. 
 The total sensitivity index associated 
-with $X_1,X_2$ is 
+with $X_1$ and $X_2$ is 
 \begin{eqnarray}
 ST_{1,2} = S_1 + S_2 + S_{12} + S_{23} + S_{13} + S_{123}.
 \end{eqnarray}
@@ -2760,16 +2751,76 @@ ST_{1,2} = S_1 + S_2 + S_{12} + S_{23} + S_{13} + S_{123}.
 \begin{proposition}
 \label{def-sumtotseingroup}
 (\emph{A property of the total sensitivity indices of a group of variables})
-For any $\bu\subset\{1,2,\ldots,p\}$, we have
+Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
+For any $\bu\subset\{1,2,\ldots,p\}$, nonempty, we have
 \begin{eqnarray}
-\label{eq-sumtotseingroup}
+\label{eq-sumtotseingroup1}
 ST_\bu + S_{\overline{\bu}} = 1.
 \end{eqnarray}
 \end{proposition}
 
 \begin{proof}
-TODO...
+From the proposition \ref{prop-fundecvarY}, we have 
+\begin{eqnarray}
+\label{eq-sumtotseingroup2}
+V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(g_\bu(X_\bu)).
+\end{eqnarray}
+Assume that $\bu\subset\{1,2,\ldots,p\}$ is nonempty. 
+For any $\bv\subset\{1,2,\ldots,p\}$, either $\bv\cap\bu=\emptyset$ 
+or $\bv\cap\bu\neq\emptyset$. 
+Hence, 
+\begin{eqnarray}
+\label{eq-sumtotseingroup3}
+V(Y) = \sum_{\bv\cap\bu=\emptyset} V(g_\bv(X_\bv)) 
+  + \sum_{\bv\cap\bu\neq\emptyset} V(g_\bv(X_\bv)).
+\end{eqnarray}
+But $\bv\cap\bu=\emptyset$ is equivalent to $\bv\subseteq\overline{\bu}$. 
+Hence, 
+\begin{eqnarray}
+\label{eq-sumtotseingroup4}
+V(Y) = \sum_{\bv\subseteq\overline{\bu}} V(g_\bv(X_\bv)) 
+  + \sum_{\bv\cap\bu\neq\emptyset} V(g_\bv(X_\bv)).
+\end{eqnarray}
+We divide both sides of the previous equation by $V(Y)$ and get
+\begin{eqnarray}
+\label{eq-sumtotseingroup5}
+1 = \frac{\sum_{\bv\subseteq\overline{\bu}} V(g_\bv(X_\bv))}{V(Y)}
+  + \frac{\sum_{\bv\cap\bu\neq\emptyset} V(g_\bv(X_\bv))}{V(Y)}.
+\end{eqnarray}
+We recognize $S_{\overline{\bu}}$ 
+as the first fraction of the previous equation. 
+Indeed, from the equation \ref{eq-sensindgroup3}, we have 
+\begin{eqnarray}
+\label{eq-sumtotseingroup6}
+S_{\overline{\bu}} = \frac{\sum_{\bv\subseteq\overline{\bu}} V(g_\bv(X_\bv))}{V(Y)}.
+\end{eqnarray}
+Moreover, the second fraction in \ref{eq-sumtotseingroup5} is 
+just $ST_{\bu}$, as defined by the equation \ref{eq-totseingroup}. 
 \end{proof}
+
+\begin{example}
+\emph{(Total sensitivity indices with $p=3$)}
+Consider the case $p=3$. 
+The total sensitivity index associated 
+with $X_2$ is 
+\begin{eqnarray}
+ST_2 = S_2 + S_{12} + S_{23} + S_{123}.
+\end{eqnarray}
+By the equation \ref{eq-sumsenindone1}, we have 
+\begin{eqnarray}
+1 
+&=& S_1 + S_2 + S_3 + S_{12} + S_{23} + S_{13} + S_{123} \\
+&=& ST_2 + S_1 + S_3 + S_{13}.
+\end{eqnarray}
+Moreover, 
+\begin{eqnarray}
+S_{\overline{2}} = S_1 + S_3 + S_{13}
+\end{eqnarray}
+Hence, 
+\begin{eqnarray}
+1 = ST_2 + S_{\overline{2}}.
+\end{eqnarray}
+\end{example}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -3114,6 +3165,10 @@ g_1(x_1)
 &=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{\sim 1} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_2 dx_3 \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(x_1) + a \sin^2(x_2) + b x_3^4 \sin(x_1) \right) dx_2 dx_3\\
+\end{eqnarray}
+The previous equation implies
+\begin{eqnarray}
+g_1(x_1) 
 &=& - \frac{a}{2} + \sin(x_1)  + a E(\sin^2(X_2)) + b E(X_3^4)\sin(x_1)\\
 &=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + bE(X_3^4)\sin(x_1)\\
 &=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + b\frac{\pi^4}{5} \sin(x_1)\\
@@ -3188,13 +3243,17 @@ We have
 g_{1,2}(x_1,x_2) 
 &=& - g_0 - g_1(x_1) - g_2(x_2) + \int_0^1 g(x)dx_{\sim 1,2} \\
 &=& - g_0 - g_1(x_1) - g_2(x_2) + \int_0^1  g(x) dx_3 \\
+\end{eqnarray}
+Hence, 
+\begin{eqnarray}
+g_{1,2}(x_1,x_2) 
 &=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + \frac{a}{2} - a \sin^2(x_2) + \\
    && \sin(x_1) + a\sin^2(x_2) + bE(X_3^4)\sin(x_1) \\
 &=&  - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) - a \sin^2(x_2) + \\
    && \sin(x_1) + a\sin^2(x_2) + b \frac{\pi^4}{5} \sin(x_1) \\
 &=&0.
 \end{eqnarray}
-Hence, 
+Therefore, 
 \begin{eqnarray}
 V_{1,2} 
 &=& V(g_{1,2}(X_1,X_2)) \\
@@ -3222,7 +3281,11 @@ Hence,
 \begin{eqnarray}
 V_{1,3} 
 &=& E(g_{1,3}(X_1,X_3)^2) \\
-&=& b^2 E(\sin^2(X_1)) E\left(\left( X_3^4 - \frac{\pi^4}{5} \right)^2\right)\\
+&=& b^2 E(\sin^2(X_1)) E\left(\left( X_3^4 - \frac{\pi^4}{5} \right)^2\right)
+\end{eqnarray}
+The previous equation implies
+\begin{eqnarray}
+V_{1,3} 
 &=& \frac{b^2}{2} E\left( X_3^8 + \frac{\pi^8}{25} - 2 X_3^4 \frac{\pi^4}{5}\right)\\
 &=& \frac{b^2}{2} \left( E(X_3^8) + \frac{\pi^8}{25} - 2 E(X_3^4) \frac{\pi^4}{5}\right)\\
 &=& \frac{b^2}{2} \left( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^4}{5} \frac{\pi^4}{5}\right)\\
