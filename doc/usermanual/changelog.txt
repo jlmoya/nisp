@@ -12,6 +12,7 @@ changelog of the NISP Toolbox Manual
  * Added sensitivity of a group of variables.
  * Added total sensitivity of a group of variables.
  * Added proof that STu + SNon(u)=1
+ * Started generalization of Sobol' decomposition.
 
 "Introduction to sensitivity analysis with NISP" (v0.3)
  * Separated "Nisp toolbox manual" and 

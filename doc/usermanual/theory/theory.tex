@@ -1651,18 +1651,27 @@ g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p)
 && -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} g_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
 \end{eqnarray}
 
-If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
-variables, we get:
+We integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables, and get:
 \begin{eqnarray}
 \int_{[0,1]^p} g(\bx)d\bx 
 &=& \int_{[0,1]^p} g_0 d\bx + 
     \sum_{i=1,2,\ldots,p} \int_{[0,1]^p} g_i(x_i) d\bx \nonumber \\
   &&    + \sum_{1\leq i < j \leq p} \int_{[0,1]^p} g_{i,j}(x_i,x_j) d\bx + \ldots \nonumber \\
   && + \int_{[0,1]^p} g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) d\bx.
+\label{eq-fundecomp0}
 \end{eqnarray}
-But the equation \ref{eq-sobolmeanzero} implies 
+First, we have
 \begin{eqnarray}
-\int_{[0,1]^p} g_i(x_i) d\bx = 0,
+\int_{[0,1]^p} g_0 d\bx = g_0,
+\end{eqnarray}
+since $g_0$ is a constant and the volume of the 
+hypercube $[0,1]^p$ is one.
+The equation \ref{eq-sobolmeanzero} implies 
+\begin{eqnarray}
+\int_{[0,1]^p} g_i(x_i) d\bx 
+&=& \int_{[0,1]^p} g_i(x_i) dx_i \\
+&=& 0,
 \end{eqnarray}
 for any $i=1,2,\ldots,p$.
 Similarily, the equation \ref{eq-sobolmeanzero} implies
@@ -1670,8 +1679,8 @@ Similarily, the equation \ref{eq-sobolmeanzero} implies
 \int_{[0,1]^p} g_{i,j}(x_i,x_j) d\bx = 0,
 \end{eqnarray}
 for any $i,j=1,2,\ldots,p$.
-The other integrals are also zero for the same reason, so that 
-we have
+The other integrals in the equation \ref{eq-fundecomp0} are also zero 
+for the same reason, so that we have
 \begin{eqnarray}
 \int_{[0,1]^p} g(\bx)d\bx 
 &=& g_0,
@@ -1680,8 +1689,8 @@ The previous equation implies the equation \ref{eq-soboldecompf0}.
 Furthermore, we notice that the equation \ref{eq-soboldecompf0} uniquely 
 defines the constant $g_0$, which proves the unicity of $g_0$.
 
-If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
-variables except $i$, we get
+We integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables except $i$, and get
 \begin{eqnarray}
 \int_{[0,1]^{p-1}} g(\bx)d\bx_{\sim i} 
 &=& \int_{[0,1]^{p-1}} g_0 d\bx_{\sim i} 
@@ -1689,6 +1698,10 @@ variables except $i$, we get
   &&    + \sum_{1\leq j < k \leq p} \int_{[0,1]^{p-1}} g_{j,k}(x_j,x_k) d\bx_{\sim i} + \ldots \nonumber \\
   && + \int_{[0,1]^{p-1}} g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) d\bx_{\sim i}.
 \label{eq-soboldecompf3}
+\end{eqnarray}
+Obviously, we have 
+\begin{eqnarray}
+\int_{[0,1]^{p-1}} g_0 d\bx_{\sim i}  = g_0.
 \end{eqnarray}
 The equation \ref{eq-sobolmeanzero} implies 
 \begin{eqnarray}
@@ -1701,11 +1714,24 @@ Hence,
 \begin{eqnarray}
 \sum_{j=1,2,\ldots,p} \int_{[0,1]^{p-1}} g_j(x_j) d\bx_{\sim i} 
 &=& \int_{[0,1]^{p-1}} g_i(x_i) d\bx_{\sim i} \\
-&=& g_i(x_i)
+&=& g_i(x_i).
 \end{eqnarray}
+The previous equality is because $g_i(x_i)$ is a constant 
+when we integrate with respect to all indices except $i$. 
+Moreover, the volume of the hypercube 
+$[0,1]^{p-1}$ is equal to one. 
 Similarily, all the remaining integrals in \ref{eq-soboldecompf3} are 
 zero. 
-Hence, we have
+
+On the other hand, we have 
+\begin{eqnarray}
+\int_{[0,1]^{p-1}} g_{j,k}(x_j,x_k) d\bx_{\sim i} = 0,
+\end{eqnarray}
+for any $j$ and $k$ such that $j<k$. 
+Indeed, if $j\neq k$, then either $j$ or $k$ is in the set 
+$\sim i$.
+
+Therefore, 
 \begin{eqnarray}
 \int_{[0,1]^{p-1}} g(\bx)d\bx_{\sim i} = g_0 + g_i(x_i).
 \end{eqnarray}
@@ -1849,7 +1875,7 @@ We first notice that, if $\bv\cap \overline{\bu}=\emptyset$, therefore
 Indeed, if there is no indice both in $\bv$ and in $\overline{\bu}$, 
 then $g_\bv(\bx_\bv)$ is just a constant. 
 Furthermore, the volume of the hypercube $[0,1]^{|\overline{\bu}|}$ is just 
-unity. 
+one. 
 
 Secondly, we notice that, if $\bv\cap \overline{\bu}\neq \emptyset$, therefore 
 \begin{eqnarray}
@@ -1973,7 +1999,8 @@ The functions of the decomposition of the proposition \ref{prop-fundecomp} are
 orthogonal, i.e. 
 \begin{eqnarray}
 \label{eq-sobolortho}
-\int_0^1 g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) g_{j_1,\ldots,j_s}(x_{j_1},\ldots,x_{j_s})dx_1 \ldots dx_p = 0,
+\int_{[0,1]^p} g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) 
+  g_{j_1,\ldots,j_s}(x_{j_1},\ldots,x_{j_s}) dx_1 \ldots dx_p = 0,
 \end{eqnarray}
 if $(i_1,\ldots,i_s) \neq (j_1,\ldots,j_s)$. 
 \end{proposition}
@@ -1983,7 +2010,7 @@ compact way.
 For any $\bu$ and $\bv$, two subsets of $\{1,2,\ldots,p\}$, we have 
 \begin{eqnarray}
 \label{eq-sobolorthocompact}
-\int_0^1 g_\bu(\bx_\bu) g_\bv(\bx_\bv)d\bx = 0,
+\int_{[0,1]^p} g_\bu(\bx_\bu) g_\bv(\bx_\bv)d\bx = 0,
 \end{eqnarray}
 if $\bu \neq \bv$. 
 
@@ -1993,8 +2020,16 @@ where $1\leq i_1 < i_2 < \ldots <i_s \leq p$ and
 $1\leq j_1 < j_2 < \ldots <j_s \leq p$.
 Since the integration is done for all variables $x_1$, $x_2$, ..., to $x_p$, 
 therefore is at least one index $k$ which appears in $\bu$, 
-or in $\bv$. 
-By the equality \ref{eq-sobolmeanzero}, this implies that the integral is zero.
+or in $\bv$ (or both). 
+Without loss of generality, assume that $k$ is an indice in $\bv$. 
+Therefore, 
+\begin{eqnarray}
+\int_{[0,1]^p} g_\bu(\bx_\bu) g_\bv(\bx_\bv)d\bx 
+&=& \int_{[0,1]^{p-1}} g_\bu(\bx_\bu)  
+    \left( \int_0^1 g_\bv(\bx_\bv) dx_k \right) dx_1 \ldots dx_p \\
+&=& 0,
+\end{eqnarray}
+because of the equality \ref{eq-sobolmeanzero}.
 \end{proof}
 
 An interesting consequence of the orthogonality of the 
@@ -2010,7 +2045,7 @@ so that
 \begin{eqnarray}
 \label{eq-fundecl21}
 \int_{[0,1]^p} g(\bx)^2 d\bx = 
-\sum_{\bu\subseteq\{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
+\sum_{\bu\subseteq\{1,2,\ldots,p\}} \int_{[0,1]^{|\bu|}} g_\bu(\bx_\bu )^2 d\bx_\bu.
 \end{eqnarray}
 \end{proposition}
 
@@ -2019,28 +2054,38 @@ The equation \ref{eq-soboldecompcomp} implies
 \begin{eqnarray}
 \label{eq-fundecl22}
 \int_{[0,1]^p} g(\bx)^2 d\bx 
-&=&  \int_{[0,1]^p} \left(\sum_{\bu\subseteq\{1,2,\ldots,p\}} g_\bu(\bx)\right)^2 d\bx  .
+&=&  \int_{[0,1]^p} \left(\sum_{\bu\subseteq\{1,2,\ldots,p\}} g_\bu(\bx_\bu)\right)^2 d\bx.
 \end{eqnarray}
 We can expand the square in the previous equality and get
 \begin{eqnarray}
 \int_{[0,1]^p} g(\bx)^2 d\bx 
-&=&  \int_{[0,1]^p} \left( \sum_{\bu\subseteq\{1,2,\ldots,p\}} g_\bu(\bx)^2d\bx \right. \nonumber \\
-  && + \left. \sum_{\bu,\bv\subseteq\{1,2,\ldots,p\}, \bu\neq \bv} 2 g_\bu(\bx) g_\bv(\bx) \right) d\bx .
+&=&  \int_{[0,1]^p} \left( \sum_{\bu\subseteq\{1,2,\ldots,p\}} g_\bu(\bx_\bu)^2d\bx \right. \nonumber \\
+  && + \left. \sum_{\bu,\bv\subseteq\{1,2,\ldots,p\}, \bu\neq \bv} 2 g_\bu(\bx_\bu) g_\bv(\bx_\bv) \right) d\bx .
 \end{eqnarray}
 We now switch the sum and the integral and get 
 \begin{eqnarray}
 \int_{[0,1]^p} g(\bx)^2 d\bx 
-&=&  \sum_{\bu\subseteq \{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx)^2d\bx  \nonumber \\
+&=&  \sum_{\bu\subseteq \{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx_\bu)^2d\bx  \nonumber \\
   && + \sum_{\bu,\bv\subseteq \{1,2,\ldots,p\}, \bu\neq \bv} 
-            2 \int_{[0,1]^p} g_\bu(\bx) g_\bv(\bx)d\bx .
+            2 \int_{[0,1]^p} g_\bu(\bx_\bu) g_\bv(\bx_\bv) d\bx .
 \label{eq-fundecl23}
 \end{eqnarray}
 By the proposition \ref{prop-fundecomporth}, the integral 
 $$
-\int_{[0,1]^p} g_\bu(\bx) g_\bv(\bx)d\bx
+\int_{[0,1]^p} g_\bu(\bx_\bu) g_\bv(\bx_\bv) d\bx
 $$
-are zero for any $\bu\neq \bv$. 
+is zero for any $\bu\neq \bv$. 
 Therefore, the second expression in the equation \ref{eq-fundecl23} is zero, 
+which implies 
+\begin{eqnarray}
+\int_{[0,1]^p} g(\bx)^2 d\bx 
+&=&  \sum_{\bu\subseteq \{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx.
+\end{eqnarray}
+Moreover, the function $g_\bu$ only depends on $\bx_\bu$, so that
+\begin{eqnarray}
+\int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx
+= \int_{[0,1]^{|\bu|}} g_\bu(\bx_\bu)^2 d\bx_\bu,
+\end{eqnarray}
 which concludes the proof.
 \end{proof}
 
@@ -2068,7 +2113,7 @@ is finite, which concludes the proof.
 
 The orthogonality property has another consequence. 
 Indeed, the covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$ is zero, 
-which is presented in the following proposition.
+which is presented in the next section.
 
 We are now going to explicitely compute the decomposition functions $g_0$, $g_i$, $g_{i,j}$, etc... 
 by integrating the decomposition, using the orthogonality to simplify the results. 
@@ -2087,7 +2132,7 @@ $x_1,x_2,\ldots,x_p$ are the outcomes of random variables.
 
 \begin{hypotheses}
 \label{hypo-guniform}
-(\emph{Case where $X$ is uniform})
+(\emph{$X_i$ are independent and uniform})
 Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
 Moreover, assume that they are independent and uniform in $[0,1]^p$.
 Moreover, consider the function $g$ defined by 
@@ -2130,10 +2175,10 @@ Hence
 \label{eq-covgugv3}
 Cov(g_\bu(X_\bu),g_\bv(X_\bv)) 
 &=& E\left( g_\bu(X_\bu) g_\bv(X_\bv) \right), \\
-&=& \int g_\bu(x_\bu) g_\bv(x_\bv) dx_\bu dx_\bv, \\
+&=& \int g_\bu(x_\bu) g_\bv(x_\bv) d\bx, \\
 &=& 0
 \end{eqnarray}
-where the last equality comes as a consequence of the orthogonality 
+where the last equality is a consequence of the orthogonality 
 proved in the proposition \ref{prop-fundecomporth}.
 \end{proof}
 
@@ -3464,6 +3509,267 @@ The previous script produces the following output.
    ST2: 0.4424111
    ST3: 0.2436837
 \end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Extension to non-uniform random variables}
+
+In this section, we consider the case where the inputs $X_i$ are independent, 
+non necessarily uniform, random variables. 
+We prove that all the previous results can be generalized, 
+by taking the probability distribution functions $f_{X_i}$ into account.
+
+\subsection{ANOVA decomposition}
+
+\begin{hypotheses}
+\label{hypo-gindependent}
+(\emph{$X_i$ are independent})
+Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
+Assume that $f_X$ is the joint probability distribution function of $X$. 
+Moreover, assume that they are independent and that $f_i$ is the 
+probability distribution function associated with the variable $X_i$.
+Moreover, consider the function $g$ defined by 
+\begin{eqnarray}
+\label{prop-gencovgugv1}
+Y=g(X_1,\ldots,X_p).
+\end{eqnarray}
+\end{hypotheses}
+
+Since the $X_i$ variables are independent, the joint probability distribution 
+function $f_X$ is the product of the marginals, i.e. 
+\begin{eqnarray}
+\label{prop-genjointdens}
+f_X(\bx) = f_1(x_1) f_2(x_2) \ldots f_p(x_p),
+\end{eqnarray}
+for any $\bx$.
+The previous equation simplifies most of the demonstrations and 
+is at the core of the generalized ANOVA decomposition.
+
+\begin{proposition}
+\label{prop-genfundecomp}
+(\emph{General decomposition})
+Assume that the hypotheses \ref{hypo-gindependent} as satisfied. 
+If $g$ has a finite expectation, then there is a unique 
+decomposition 
+\begin{eqnarray}
+\label{eq-gensoboldecomp}
+Y = g_0 + \sum_{i=1,2,\ldots,p} g_i(x_i) + \sum_{1\leq i < j \leq p} g_{i,j}(x_i,x_j) + \ldots + 
+g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
+\end{eqnarray}
+where $g_0$ is a constant and the functions of the decomposition satisfy the equalities 
+\begin{eqnarray}
+\label{eq-gensobolmeanzero}
+\int g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) f_{i_k} (x_{i_k}) dx_{i_k} = 0,
+\end{eqnarray}
+for any $k=1,2,\ldots,s$ and any indices $1\leq i_1< i_2< \ldots< i_s\leq p$ and 
+$s=1,2,\ldots,p$.
+\end{proposition}
+
+\begin{proof}
+We are going to prove that the functions of the decomposition 
+of the proposition \ref{prop-fundecomp} satisfy the equations
+\begin{eqnarray}
+g_0 &=& \int g(\bx) f_X(\bx) d\bx \label{eq-gensoboldecompf0} \\
+g_i(x_i) &=& \int g(\bx) f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} - g_0 \label{eq-gensoboldecompfi} \\
+g_{i,j}(x_i,x_j) &=& \int g(\bx) f_{\sim i,j}(\bx_{\sim i,j}) d\bx_{\sim i,j} - g_0 - g_i(x_i) - g_j(x_j), \label{eq-gensoboldecompfij} \\
+g_{i,j,k}(x_i,x_j,x_k) 
+&=&\int g(\bx) f_{\sim i,j,k}(\bx_{\sim i,j,k}) d\bx_{\sim i,j,k} - g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k)  \\
+ && - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) - g_{j,k}(x_j,x_k), \label{eq-gensoboldecompfijk}
+\end{eqnarray}
+and
+\begin{eqnarray}
+\label{eq-gensoboldecompffinal}
+g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
+&=& g(\bx) - g_0 - \sum_{i=1,2,\ldots,p} g_i(x_i) - \ldots \\
+&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} g_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
+\end{eqnarray}
+
+We integrate the equation \ref{eq-soboldecomp} with respect to all the 
+variables, and get:
+\begin{eqnarray}
+\int g(\bx) f_X(\bx) d\bx 
+&=& \int g_0 f_X(\bx) d\bx + 
+    \sum_{i=1,2,\ldots,p} \int g_i(x_i) f_X(\bx) d\bx \nonumber \\
+  &&    + \sum_{1\leq i < j \leq p} \int g_{i,j}(x_i,x_j) f_X(\bx) d\bx + \ldots \nonumber \\
+  && + \int g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) f_X(\bx) d\bx.
+\label{eq-genfundecomp}
+\end{eqnarray}
+For any $i=1,2,\ldots,p$, the equation \ref{prop-genjointdens} implies 
+\begin{eqnarray}
+\int g_i(x_i) f_X(\bx) d\bx 
+&=& \int g_i(x_i) f_1(x_1) f_2(x_2) \ldots f_p(x_p) d\bx \\
+&=& \left(\int f_1 (x_1) dx_1\right) 
+    \left(\int f_2 (x_2) dx_2\right) 
+    \ldots \nonumber \\
+ && \left(\int f_{i-1} (x_{i-1}) dx_{i-1}\right) 
+    \left(\int g_i(x_i) f_i (x_i) dx_i\right) \nonumber \\
+ && \left(\int f_{i+1} (x_{i+1}) dx_{i+1}\right) 
+    \left(\int f_p (x_1) dx_p\right).
+\end{eqnarray}
+By definition of a probability distribution function, we have
+\begin{eqnarray}
+\int f_i (x_i) dx_i = 1,
+\end{eqnarray}
+for any $i=1,2,\ldots,p$. 
+Hence, 
+\begin{eqnarray}
+\int g_i(x_i) f_X(\bx) d\bx 
+&=& \int g_i(x_i) f_i (x_i) dx_i.
+\end{eqnarray}
+Therefore, the equation \ref{eq-gensobolmeanzero} implies 
+\begin{eqnarray}
+\int g_i(x_i) f_X(\bx) d\bx 
+&=& 0,
+\end{eqnarray}
+for any $i=1,2,\ldots,p$.
+Similarily, the equation \ref{eq-sobolmeanzero} implies
+\begin{eqnarray}
+\int g_{i,j}(x_i,x_j) f_X(\bx) d\bx = 0,
+\end{eqnarray}
+for any $i,j=1,2,\ldots,p$.
+The other integrals in the equation \ref{eq-genfundecomp} are also zero 
+for the same reason, so that we have
+\begin{eqnarray}
+\int g(\bx) f_X(\bx) d\bx 
+&=& g_0,
+\end{eqnarray}
+The previous equation implies the equation \ref{eq-gensoboldecompf0}.
+Furthermore, we notice that the equation \ref{eq-gensoboldecompf0} uniquely 
+defines the constant $g_0$, which proves the unicity of $g_0$.
+
+We integrate the equation \ref{eq-gensoboldecomp} with respect to all the 
+variables except $i$, and get
+\begin{eqnarray}
+\int g(\bx) f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} 
+&=& \int g_0 f_{\sim i} (\bx_{\sim i})d\bx_{\sim i} 
++ \sum_{j=1,2,\ldots,p} \int g_j(x_j) f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} \nonumber \\
+  &&    + \sum_{1\leq j < k \leq p} \int g_{j,k}(x_j,x_k) f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} + \ldots \nonumber \\
+  && + \int g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i}.
+\label{eq-gensoboldecompf3}
+\end{eqnarray}
+Obviously, we have
+\begin{eqnarray}
+\int g_0 f_{\sim i} (\bx_{\sim i})d\bx_{\sim i} 
+&=& g_0 \int f_{\sim i} (\bx_{\sim i})d\bx_{\sim i} \\
+&=& g_0.
+\end{eqnarray}
+The equation \ref{eq-gensobolmeanzero} implies 
+\begin{eqnarray}
+\int g_j(x_j) f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} 
+&=& 0
+\end{eqnarray}
+for any $j\neq i$. 
+Indeed, if $j\neq i$, then $d\bx_{\sim i}$ contains $dx_j$.
+Hence, 
+\begin{eqnarray}
+\sum_{j=1,2,\ldots,p} \int g_j(x_j) f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} 
+&=& \int g_i(x_i) f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} \\
+&=& g_i(x_i) \int f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} \\
+&=& g_i(x_i).
+\end{eqnarray}
+The previous equality is because $g_i(x_i)$ is a constant 
+when we integrate with respect to all indices except $i$. 
+Similarily, all the remaining integrals in \ref{eq-gensoboldecompf3} are 
+zero. 
+
+On the other hand, we have 
+\begin{eqnarray}
+\int g_{j,k}(x_j,x_k) f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} = 0,
+\end{eqnarray}
+for any $j$ and $k$ such that $j<k$. 
+Indeed, if $j\neq k$, then either $j$ or $k$ is in the set 
+$\sim i$.
+
+Therefore, 
+\begin{eqnarray}
+\int g(\bx)  f_{\sim i}(\bx_{\sim i}) d\bx_{\sim i} = g_0 + g_i(x_i).
+\end{eqnarray}
+The previous equation implies the equation \ref{eq-gensoboldecompfi}.
+As before, the equation \ref{eq-gensoboldecompfi} uniquely defines the 
+functions $g_i$, which proves the unicity of $g_i$.
+
+We integrate the equation \ref{eq-gensoboldecomp} with respect to all the 
+variables except $i$ and $j$, and get
+\begin{eqnarray}
+\int g(\bx) f_{\sim i,j}(\bx_{\sim i,j}) d\bx_{\sim i,j} 
+= g_0 + g_i(x_i) + g_j(x_j) + g_{i,j}(x_i,x_j),
+\end{eqnarray}
+which implies the equation \ref{eq-gensoboldecompfij}.
+
+We integrate the equation \ref{eq-gensoboldecomp} with respect to all the 
+variables except $i$ and $j$ and $k$, we get
+\begin{eqnarray}
+\int g(\bx) f_{\sim i,j,k}(\bx_{\sim i,j,k}) d\bx_{\sim i,j,k} 
+&=& g_0 + g_i(x_i) + g_j(x_j) + g_k(x_k) + \nonumber \\
+& & g_{i,j}(x_i,x_j) + g_{i,k}(x_i,x_k) + g_{j,k}(x_j,x_k) + \nonumber \\
+& & g_{i,j,k}(x_i,x_j,x_k),
+\end{eqnarray}
+which implies the equation \ref{eq-gensoboldecompfijk}.
+The last equation \ref{eq-gensoboldecompffinal} is so that 
+the equality \ref{eq-gensoboldecomp} is satisfied. 
+\end{proof}
+
+The following proposition is a direct consequence of the proposition \ref{prop-genfundecomp}. 
+
+\begin{proposition}
+\label{prop-genintegrgu}
+(\emph{Integrals of $g_\bu$})
+The functions $g_\bu$ defined in the proposition \ref{prop-genfundecomp} 
+satisfy the equality 
+\begin{eqnarray}
+\label{eq-genintegrgu1}
+\int g(\bx) f_{\overline{\bu}}(\bx_{\overline{\bu}}) d\bx_{\overline{\bu}} 
+= \sum_{\bv\subseteq \bu} g_\bv(\bx_\bv),
+\end{eqnarray}
+for any $\bu\subseteq \{1,2,\ldots,p\}$.
+\end{proposition}
+
+The equation \ref{eq-genintegrgu1} is just the generalization 
+of the equations \ref{eq-gensoboldecompf0} to \ref{eq-gensoboldecompfijk}. 
+The proposition \ref{prop-genintegrgu} is just the straightforward 
+generalization of the proposition \ref{prop-integrgu}. 
+The proof is similar and this is why it will not be detailed here.
+
+\begin{proposition}
+\label{prop-gencomputedecomp}
+\emph{(Computing the decomposition)}
+The functions of the ANOVA decomposition of $g$ satisfy the equation:
+\begin{eqnarray}
+\label{eq-gencomputedecomp}
+g_\bu(\bx_\bu)
+= \int g(\bx_\bu,\bx_{\overline{\bu}}) f_{\overline{\bu}}(\bx_{\overline{\bu}}) d\bx_{\overline{\bu}} 
+ -  \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
+\end{eqnarray}
+\end{proposition}
+
+The proposition \ref{prop-gencomputedecomp} is similar to the 
+proposition \ref{prop-computedecomp}. 
+This is why the proof will not be detailed.
+
+\begin{proposition}
+\label{prop-genfundecomporth}
+(\emph{Orthogonality of the decomposition})
+The functions of the decomposition of the proposition \ref{prop-fundecomp} are 
+orthogonal, i.e. 
+for any $\bu$ and $\bv$, two subsets of $\{1,2,\ldots,p\}$, we have 
+\begin{eqnarray}
+\label{eq-gensobolorthocompact}
+\int g_\bu(\bx_\bu) g_\bv(\bx_\bv) f_X(\bx) d\bx = 0,
+\end{eqnarray}
+if $\bu \neq \bv$. 
+\end{proposition}
+
+\begin{proposition}
+\label{prop-genfundecl2}
+(\emph{Decomposition of the $L_2$ norm})
+The functions of the decomposition of the proposition \ref{prop-genfundecomp} are 
+so that 
+\begin{eqnarray}
+\label{eq-genfundecl21}
+\int g(\bx)^2 f_X(\bx) d\bx = 
+\sum_{\bu\subseteq\{1,2,\ldots,p\}} \int g_\bu(\bx_\bu)^2  f_\bu(\bx_\bu) d\bx_\bu.
+\end{eqnarray}
+\end{proposition}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Estimating the sensitivity indices}
