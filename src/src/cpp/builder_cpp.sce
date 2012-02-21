@@ -31,7 +31,7 @@ files = [
 
 ldflags = "";
 
-if MSDOS then
+if ( getos() == "Windows" ) then
   include1 = "..\..\includes";
   include2 = "..\thirdparty";
   cflags   = "-DWIN32 -DLIBNISP_EXPORTS -I""" + include1 + """ -I""" + include2 + """";

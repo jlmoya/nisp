@@ -23,7 +23,7 @@ files = [
 
 ldflags = "";
 
-if MSDOS then
+if ( getos() == "Windows" ) then
   cflags   = "-DWIN32 -DLIBTHIRDPARTY_EXPORTS -I""..\..\includes""";
   libs     = [];
 else

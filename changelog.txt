@@ -24,6 +24,7 @@ NISP (not released yet)
    This produced errors in the example of "randvar": 
    the plot of the lognormal density did not match the plot 
    of the histogram of log-normal variables.
+ * Removed use of MSDOS variable, for compatibility with Scilab 5.4.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)

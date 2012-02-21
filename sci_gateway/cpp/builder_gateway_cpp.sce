@@ -151,7 +151,7 @@ files = [
   ];
 ldflags = ""
 
-if MSDOS then
+if ( getos() == "Windows" ) then
   include2 = "../../src/includes";
   include3 = SCI+"/modules/output_stream/includes";
   cflags = "-DWIN32 -I"""+include2+""" -I"""+include3+"""";
