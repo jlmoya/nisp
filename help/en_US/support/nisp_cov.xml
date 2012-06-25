@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from nisp_cov.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="nisp_cov" xml:lang="en"
@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>nisp_cov</refname><refpurpose>Returns the empirical covariance matrix of x and y.</refpurpose>
+    <refname>nisp_cov</refname><refpurpose>Returns the empirical covariance matrix.</refpurpose>
   </refnamediv>
 
 
@@ -24,7 +24,12 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   C = nisp_cov ( x , y )
+   C=nisp_cov(x)
+   C=nisp_cov(x,0)
+   C=nisp_cov(x,1)
+   C=nisp_cov(x,y)
+   C=nisp_cov(x,y,0)
+   C=nisp_cov(x,y,1)
    
    </synopsis>
 </refsynopsisdiv>
@@ -33,21 +38,43 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>x:</term>
-      <listitem><para> a n-by-1 matrix of doubles</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>y:</term>
-      <listitem><para> a n-by-1 matrix of doubles</para></listitem></varlistentry>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>C:</term>
-      <listitem><para> a 2-by-2 matrix of doubles, the empirical covariance</para></listitem></varlistentry>
+      <listitem><para> a square matrix of doubles, the empirical covariance</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
 <refsection>
    <title>Description</title>
    <para>
-Returns the empirical covariance matrix, normalized by n-1,
-where n is the number of observations.
-TODO : add the normalization by n
-TODO : add the C=cov(x) calling sequence
+If x is a nobs-by-1 matrix,
+then nisp_cov(x) returns the variance of x,
+normalized by nobs-1.
+   </para>
+   <para>
+If x is a nobs-by-nvar matrix,
+then nisp_cov(x) returns the nvar-by-nvar covariance matrix of the
+columns of x, normalized by nobs-1.
+Here, each column of x is a variable and
+each row of x is an observation.
+   </para>
+   <para>
+If x and y are two nobs-by-1 matrices,
+then nisp_cov(x,y) returns the 2-by-2 covariance matrix of x and
+y, normalized by nobs-1, where nobs is the number of observations.
+   </para>
+   <para>
+nisp_cov(x,0) is the same as nisp_cov(x) and
+nisp_cov(x,y,0) is the same as nisp_cov(x,y).
+In this case, if the population is from a normal distribution,
+then C is the best unbiased estimate of the covariance matrix.
+   </para>
+   <para>
+nisp_cov(x,1) and nisp_cov(x,y,1) normalize by nobs.
+In this case, C is the second moment matrix of the
+observations about their mean.
    </para>
    <para>
 </para>
@@ -58,13 +85,16 @@ TODO : add the C=cov(x) calling sequence
    <programlisting role="example"><![CDATA[
 x = [1;2];
 y = [3;4];
-C = nisp_cov (x,y)
+C=nisp_cov(x,y)
 expected = [0.5,0.5;0.5,0.5]
-
+//
 x = [230;181;165;150;97;192;181;189;172;170];
 y = [125;99;97;115;120;100;80;90;95;125];
-expected = [1152.4556,-88.911111;-88.911111,244.26667]
-C = nisp_cov (x,y)
+expected = [
+1152.4556,-88.911111
+-88.911111,244.26667
+]
+C=nisp_cov(x,y)
 
    ]]></programlisting>
 </refsection>
@@ -72,7 +102,9 @@ C = nisp_cov (x,y)
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Copyright (C) 2011 - INRIA - Michael Baudin</member>
+   <member>Copyright (C) 2012 - Michael Baudin</member>
+   <member>Copyright (C) 2009-2010 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 2009 - CEA - Jean-Marc Martinez</member>
    </simplelist>
 </refsection>
 

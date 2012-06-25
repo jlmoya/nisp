@@ -25,6 +25,8 @@ NISP (not released yet)
    the plot of the lognormal density did not match the plot 
    of the histogram of log-normal variables.
  * Removed use of MSDOS variable, for compatibility with Scilab 5.4.
+ * Improved nisp_cov to take into account for 
+   matrices of datas and normalization coefficients.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)
