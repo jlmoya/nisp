@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from nisp_product.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="nisp_product" xml:lang="en"
@@ -16,7 +16,7 @@
 
 
   <refnamediv>
-    <refname>nisp_product</refname><refpurpose>Returns the value of the Product function</refpurpose>
+    <refname>nisp_product</refname><refpurpose>Returns the value of the product function</refpurpose>
   </refnamediv>
 
 
