@@ -13,4 +13,6 @@ end
 mdelete(libpath+'/names');
 mdelete(libpath+'/lib');
 
+exec(fullfile(src_path,"internals/cleanmacros.sce"),-1)
+
 // ====================================================================
