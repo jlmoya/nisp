@@ -3,7 +3,7 @@
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
  * Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 -->
-<refentry version="5.0-subset Scilab" xml:id="randvar" xml:lang="fr"
+<refentry version="5.0-subset Scilab" xml:id="nisp_randvar" xml:lang="fr"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"

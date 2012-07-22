@@ -325,7 +325,6 @@ setrandvar_destroy(srvx);
     <title>See Also</title>
 
     <simplelist type="inline">
-      <member><link linkend="nisp">nisp</link></member>
       <member><link linkend="nisp_randvar">randvar</link></member>
       <member><link linkend="nisp_setrandvar">setrandvar</link></member>
       <member><link linkend="nisp_polychaos">polychaos</link></member>
