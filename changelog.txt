@@ -29,6 +29,8 @@ NISP (not released yet)
    matrices of datas and normalization coefficients.
  * Fixed a bug in the smolyak library (export of the symbols in the dll).
  * Added the original C tests.
+ * Added pragmas to disable some not interesting warnings.
+ * Added a test to check the demos.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)
