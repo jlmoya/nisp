@@ -12,6 +12,8 @@
 #include <cmath>
 #include <ctime>
 
+#pragma warning(disable : 4996)
+
 using namespace std;
 
 #include "utils.h"

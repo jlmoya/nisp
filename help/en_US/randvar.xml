@@ -53,25 +53,28 @@
     <para>This class manages a random variable.</para>
 
     <para>
-      The randvar_new function allows to create a new random variable.
-      The randvar_destroy function allows to destroy an existing random variable.
+      The <literal>randvar_new</literal> function allows to create a new random variable.
+      The <literal>randvar_destroy</literal> function allows to destroy an existing random variable.
       The type of random variable is chosen at the creation of the random variable to the
-      randvar_new function. Several random variable types are available, including Normal and Uniform variables (see below
-      for a complete list). Once a random variable is created, the randvar_getvalue function allows to
+      randvar_new function. 
+	  Several random variable types are available, including Normal and Uniform variables (see below
+      for a complete list). 
+	  Once a random variable is created, the <literal>randvar_getvalue</literal> function allows to
       generate random numbers from the associated distribution function.
     </para>
 
     <para>
-      The randvar_new function returns a token which is a unique identifier for the new random variable.
+      The <literal>randvar_new</literal> function returns a token which is a unique 
+	  identifier for the new random variable.
       Indeed, when a new random variable is created, a counter is updated which corresponds
       to the returned token. This way, each token is unique and can correspond only to
       one single random variable.
     </para>
 
     <para>
-      The functions randvar_tokens and randvar_size allow to manage the random variables
-      which have already been created. The function randvar_size returns the number of
-      random variables, while the randvar_tokens function returns the list of
+      The functions <literal>randvar_tokens</literal> and <literal>randvar_size</literal> allow to manage the random variables
+      which have already been created. The function <literal>randvar_size</literal> returns the number of
+      random variables, while the <literal>randvar_tokens</literal> function returns the list of
       current random variables.
     </para>
 
@@ -82,13 +85,13 @@
     <itemizedlist>
       <listitem>
         <para>
-          If $X$ is a random variable with a normal distribution, then $Y = exp(X)$ has a
+          If X is a random variable with a normal distribution, then Y=exp(X) has a
           log-normal distribution.
         </para>
       </listitem>
       <listitem>
         <para>
-          If $X$ is a random variable with a uniform distribution, then $Y = exp(X)$ has a
+          If X is a random variable with a uniform distribution, then Y=exp(X) has a
           log-uniform distribution.
         </para>
       </listitem>

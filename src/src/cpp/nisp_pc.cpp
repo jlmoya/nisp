@@ -25,6 +25,8 @@
 #include "nisp_msg.h"
 #include "nisp_inv.h"
 
+#pragma warning(disable : 4996)
+
 using namespace std;
 
 #define HERMITE  1

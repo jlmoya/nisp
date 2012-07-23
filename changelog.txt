@@ -27,6 +27,8 @@ NISP (not released yet)
  * Removed use of MSDOS variable, for compatibility with Scilab 5.4.
  * Improved nisp_cov to take into account for 
    matrices of datas and normalization coefficients.
+ * Fixed a bug in the smolyak library (export of the symbols in the dll).
+ * Added the original C tests.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)

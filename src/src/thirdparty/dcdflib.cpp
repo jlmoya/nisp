@@ -15,6 +15,7 @@
 using namespace std;
 
 #include "dcdflib.h"
+#pragma warning(disable : 4996)
 
 void E0000 ( int IENTRY, int *status, double *x, double *fx,
   unsigned long *qleft, unsigned long *qhi, double *zabsst,

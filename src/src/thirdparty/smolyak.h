@@ -31,8 +31,8 @@
 
 __BEGIN_DECLS
 
-void size_smolyak(int *dd, int *qq, int *size);
-void quad_smolyak(int *dd, int *qq, double *pt, double *wt);
+THIRDPARTY_IMPORTEXPORT void size_smolyak(int *dd, int *qq, int *size);
+THIRDPARTY_IMPORTEXPORT void quad_smolyak(int *dd, int *qq, double *pt, double *wt);
 
 __END_DECLS
 

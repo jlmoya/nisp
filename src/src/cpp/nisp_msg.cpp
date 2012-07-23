@@ -13,6 +13,7 @@
 
 using namespace std;
 
+#pragma warning(disable : 4996)
 #include "nisp_msg.h"
 
 int nisp_verboselevel = 0;

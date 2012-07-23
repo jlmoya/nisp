@@ -7,7 +7,7 @@ mode(-1);
 lines(0);
 // Uncomment to make a Debug version
 //setenv("DEBUG_SCILAB_DYNAMIC_LINK","YES")
-setenv("__USE_DEPRECATED_STACK_FUNCTIONS__","YES");
+//setenv("__USE_DEPRECATED_STACK_FUNCTIONS__","YES");
 try
  getversion("scilab");
 catch
