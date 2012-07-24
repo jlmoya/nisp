@@ -18,6 +18,11 @@
 #define NISP_IMPORTEXPORT
 #endif
 
+
+#include <string>
+#include <vector>
+using namespace std;
+
 #undef __BEGIN_DECLS
 #undef __END_DECLS
 #ifdef __cplusplus
@@ -34,9 +39,6 @@ __BEGIN_DECLS
 #pragma warning( disable : 4251 )
 #endif
 
-#include <string>
-#include <vector>
-using namespace std;
 
 	//! Class of random variables
 class NISP_IMPORTEXPORT RandomVariable {
