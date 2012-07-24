@@ -8,9 +8,9 @@
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 // ====================================================================
 function nispCleanSrc()
-    src_path=get_absolute_file_path('cleaner_src.sce');
-    exec(src_path+"cpp/cleaner.sce",-1)
-    exec(src_path+"thirdparty/cleaner.sce",-1)
+    src_path=get_absolute_file_path("cleaner_src.sce");
+    exec(fullfile(src_path,"cpp","cleaner.sce"),-1)
+    exec(fullfile(src_path,"thirdparty","cleaner.sce"),-1)
 endfunction
 nispCleanSrc();
 clear nispCleanSrc
