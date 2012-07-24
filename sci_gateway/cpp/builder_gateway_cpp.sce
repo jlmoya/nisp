@@ -166,8 +166,8 @@ else
 end
 // Caution : the order matters !
 libs = [
-  "../../src/src/thirdparty/libthirdparty"
-  "../../src/src/cpp/libnisp"
+  "../../src/thirdparty/libthirdparty"
+  "../../src/cpp/libnisp"
 ];
 
 tbx_build_gateway(libname, namelist, files, gateway_path, libs, ldflags, cflags);
