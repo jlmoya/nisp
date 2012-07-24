@@ -34,7 +34,9 @@ function nispBuildSrcCpp()
     if ( getos() == "Windows" ) then
         include1 = "..\includes";
         include2 = "..\thirdparty";
-        cflags   = "-DWIN32 -DLIBNISP_EXPORTS -I""" + include1 + ..
+        cflags   = "-DWIN32"+ ..
+		" -DLIBNISP_EXPORTS"+..
+		" -I""" + include1 + ..
         """ -I""" + include2 + """";
         libs     = ["..\thirdparty\libthirdparty"];
     else
@@ -44,7 +46,8 @@ function nispBuildSrcCpp()
         libs     = ["../thirdparty/libthirdparty"];
     end
 
-    tbx_build_src(linknames, files, src_path, cpp_dir, libs, ldflags, cflags);
+    tbx_build_src(linknames, files, src_path, ..
+	cpp_dir, libs, ldflags, cflags);
 
 endfunction 
 nispBuildSrcCpp();
