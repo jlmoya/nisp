@@ -31,10 +31,10 @@ int sci_setrandvar_getdimension (char *fname)
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
-	nisp_token2Setrandvar ( fname , 1 , token , &srv );
+	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	dim = srv->GetDimension ( );
-	nisp_CreateLhsInteger ( 1 , dim );
+	nispgw_CreateLhsInteger ( 1 , dim );
 	return 0;
 }
 /* ==================================================================== */

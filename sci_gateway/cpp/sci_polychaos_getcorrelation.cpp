@@ -39,17 +39,17 @@ int sci_polychaos_getcorrelation (char *fname)
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
 	// Get token
-	nisp_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token );
 	if ( Rhs == 2 ) {
 		Scierror(999,_("%s: Wrong number of input arguments: 1 or 3 expected.\n"),fname);
 		return 1;
 	}
 	if ( Rhs == 3 ) {
 		// polychaos_getcorrelation ( token , ovar1 , ovar2 )
-		nisp_GetOneInteger ( fname , 2 , &ovar1 );
-		nisp_GetOneInteger ( fname , 3 , &ovar2 );
+		nispgw_GetOneInteger ( fname , 2 , &ovar1 );
+		nispgw_GetOneInteger ( fname , 3 , &ovar2 );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if ( Rhs == 1 ) {
 		// polychaos_getcorrelation ( token )
 		ny = pc-> GetDimensionOutput();

@@ -40,13 +40,13 @@ int sci_polychaos_getquantwilks (char *fname)
 
 	CheckRhs(3,4) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
-	nisp_GetOneDouble ( fname , 2 , &alpha );
-	nisp_GetOneDouble ( fname , 3 , &beta );
+	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_GetOneDouble ( fname , 2 , &alpha );
+	nispgw_GetOneDouble ( fname , 3 , &beta );
 	if (Rhs==4) {
-		nisp_GetOneInteger ( fname , 4 , &ovar );
+		nispgw_GetOneInteger ( fname , 4 , &ovar );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if (Rhs==3) {
 		// polychaos_getquantwilks ( token , walpha , wbeta )
 		ny = pc-> GetDimensionOutput();

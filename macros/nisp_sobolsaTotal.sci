@@ -89,7 +89,7 @@ function [st , nbevalf] = nisp_sobolsaTotal ( varargin )
         yc = nisp_evalfunc ( C , __sobolfo_func__ )
         st(i) = 1 - nisp_sensitivityindex ( ya , yc );
     end
-	s = nisp_sensitivityTorange(s,inrange)
+	st = nisp_sensitivityTorange(st,inrange)
     nbevalf = n + nx * n
 endfunction
 

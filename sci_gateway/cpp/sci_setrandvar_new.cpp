@@ -39,12 +39,10 @@ int sci_setrandvar_new (char *fname)
 	if ( Rhs == 1 ) 
 	{
 		if ( GetType(1) == sci_matrix )		{
-			// token = sci_setrandvar_new ( n ) 
-			nisp_GetOneInteger ( fname , 1 , &nbvars );
+			nispgw_GetOneInteger ( fname , 1 , &nbvars );
 		} 
 		else if ( GetType(1) == sci_strings )		{
-			// token = sci_setrandvar_new ( file ) 
-			nisp_GetOneChar ( fname , 1 , &file );
+			nispgw_GetOneChar ( fname , 1 , &file );
 		} else {
 			// The 1st parameter is unknown
 			Scierror(204,_("%s: Wrong type for input argument #%d: Double or string expected.\n"),fname,1);
@@ -52,19 +50,16 @@ int sci_setrandvar_new (char *fname)
 		}
 	}
 	if ( Rhs == 0 ) {
-		// token = sci_setrandvar_new ( )
 		srv = new SetRandomVariable ( );
 	} else if ( Rhs == 1 ) {
 		if ( GetType(1) == sci_matrix ) {
-			// token = sci_setrandvar_new ( n ) 
 			srv = new SetRandomVariable ( nbvars );
 		} else if ( GetType(1) == sci_strings ) {
-			// token = sci_setrandvar_new ( file ) 
 			srv = new SetRandomVariable ( file );
 		}
 	}
 	token = nisp_SetRandomVariable_map_add ( srv );
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

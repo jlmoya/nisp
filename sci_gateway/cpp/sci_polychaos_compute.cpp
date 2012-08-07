@@ -41,16 +41,16 @@ int sci_polychaos_compute (char *fname)
 	CheckLhs(0,1) ;
 	//
 	// Get the token
-	nisp_gettoken ( fname , 1 , &token );
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	nx = pc-> GetDimensionInput();
 	ny = pc-> GetDimensionOutput();
 	//
 	// Get and check the input
-	nisp_AssertVarType(fname , 2 , sci_matrix );
+	nispgw_AssertVarType(fname , 2 , sci_matrix );
 	GetRhsVarMatrixDouble ( 2, &nRows, &nCols, &inputvector);
-	nisp_AssertNRows ( fname , 2 , nRows , 1 );
-	nisp_AssertNColumns ( fname , 2 , nCols , nx );
+	nispgw_AssertNRows ( fname , 2 , nRows , 1 );
+	nispgw_AssertNColumns ( fname , 2 , nCols , nx );
 	//
 	// Allocate a double * and put the input in it.
 	input = new double [nx+1];

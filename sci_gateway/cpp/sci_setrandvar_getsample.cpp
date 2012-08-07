@@ -43,20 +43,20 @@ int sci_setrandvar_getsample (char *fname)
 
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token );
 	if ( Rhs == 3 ) {
 		// sample = setrandvar_getsample ( token , k , i ) 
-		nisp_GetOneInteger ( fname , 2 , &k );
-		nisp_GetOneInteger ( fname , 3 , &i );
+		nispgw_GetOneInteger ( fname , 2 , &k );
+		nispgw_GetOneInteger ( fname , 3 , &i );
 	} else if ( Rhs == 2 ) {
 		// sample = setrandvar_getsample ( token , k )
-		nisp_GetOneInteger ( fname , 2 , &k );
+		nispgw_GetOneInteger ( fname , 2 , &k );
 	}
-	nisp_token2Setrandvar ( fname , 1 , token , &srv );
+	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	if ( Rhs == 3 ) {
 		// sample = setrandvar_getsample ( token , k , i ) 
 		sample = srv->GetSample ( k , i );
-		nisp_CreateLhsDouble ( 1 , sample );
+		nispgw_CreateLhsDouble ( 1 , sample );
 	} else if ( Rhs == 2 ) {
 		// sample = setrandvar_getsample ( token , k )
 		nx = srv->GetDimension();

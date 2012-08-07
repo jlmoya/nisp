@@ -41,32 +41,32 @@ int sci_randvar_getvalue (char *fname)
 	/* check that we have from 0 to 1 parameters output */
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
-	nisp_AssertVarType(fname , 1 , sci_matrix );
+	nispgw_AssertVarType(fname , 1 , sci_matrix );
 	// Get token
-	nisp_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token );
 	if ( (Rhs == 1) ) 
 	{
 		// Perform the sampling
-		nisp_token2Randvar ( fname , 1 , token , &rv );
+		nispgw_token2Randvar ( fname , 1 , token , &rv );
 		value = rv->GetValue();
 	} 
 	else if ( (Rhs == 3) ) 
 	{
-		nisp_AssertVarType(fname , 2 , sci_matrix );
+		nispgw_AssertVarType(fname , 2 , sci_matrix );
 		// Get random variable #2
 		GetRhsVarMatrixDouble(2, &nRows, &nCols, &mydata);
 		token2 = (int)mydata[0];
-		nisp_AssertVarType(fname , 3 , sci_matrix );
+		nispgw_AssertVarType(fname , 3 , sci_matrix );
 		// Get input value
 		GetRhsVarMatrixDouble(3, &nRows, &nCols, &invalue);
-		nisp_AssertNColumns ( fname , 3 , nCols , 1 );
-		nisp_AssertNRows ( fname , 3 , nRows , 1 );
+		nispgw_AssertNColumns ( fname , 3 , nCols , 1 );
+		nispgw_AssertNRows ( fname , 3 , nRows , 1 );
 		// Perform the sampling
-		nisp_token2RandomVariable ( fname , 1 , token , &rv );
-		nisp_token2RandomVariable ( fname , 2 , token2 , &rv2 );
+		nispgw_token2RandomVariable ( fname , 1 , token , &rv );
+		nispgw_token2RandomVariable ( fname , 2 , token2 , &rv2 );
 		value = rv->GetValue( rv2 , invalue[0] );
 	}
-	nisp_CreateLhsDouble ( 1 , value );
+	nispgw_CreateLhsDouble ( 1 , value );
 	return 0;
 }
 /* ==================================================================== */

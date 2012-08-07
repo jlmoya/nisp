@@ -39,60 +39,58 @@ int sci_randvar_new (char *fname)
 	double * parameter1 = NULL;
 	double * parameter2 = NULL;
 	double * mydata = NULL;
-	string stringname;
 	RandomVariable * rv = NULL;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 	double a , b;
 
 	CheckRhs(1,3) ;
 	CheckLhs(1,1) ;
-	nisp_AssertVarType(fname , 1 , sci_strings );
+	nispgw_AssertVarType(fname , 1 , sci_strings );
 	// Get name of law
 	GetRhsVar( 1, MATRIX_OF_STRING_DATATYPE, &nRows,   &nCols,   &stringdata);
-	nisp_AssertNRows ( fname , 1 , nRows , 1 );
-	nisp_AssertNColumns ( fname , 1 , nCols , 1 );
+	nispgw_AssertNRows ( fname , 1 , nRows , 1 );
+	nispgw_AssertNColumns ( fname , 1 , nCols , 1 );
 	// Get name
 	name = stringdata[0];
 	if ( (Rhs == 2) | (Rhs == 3) ) {
 		//token = nisp_RandomVariable_map_new2 ( name , a );
 		//token = nisp_RandomVariable_map_new3 ( name , a, b);
-		nisp_AssertVarType(fname , 2 , sci_matrix );
+		nispgw_AssertVarType(fname , 2 , sci_matrix );
 		// Get a
 		GetRhsVarMatrixDouble(2, &nRows, &nCols, &parameter1);
-		nisp_AssertNRows ( fname , 2 , nRows , 1 );
-		nisp_AssertNColumns ( fname , 2 , nCols , 1 );
+		nispgw_AssertNRows ( fname , 2 , nRows , 1 );
+		nispgw_AssertNColumns ( fname , 2 , nCols , 1 );
 		a = parameter1[0];
 	}
 	if ( Rhs == 3 ) {
 		//token = nisp_RandomVariable_map_new3 ( name , a, b);
-		nisp_AssertVarType(fname , 3 , sci_matrix );
+		nispgw_AssertVarType(fname , 3 , sci_matrix );
 		// Get b
 		GetRhsVarMatrixDouble(3, &nRows, &nCols, &parameter2);
-		nisp_AssertNRows ( fname , 3 , nRows , 1 );
-		nisp_AssertNColumns ( fname , 3 , nCols , 1 );
+		nispgw_AssertNRows ( fname , 3 , nRows , 1 );
+		nispgw_AssertNColumns ( fname , 3 , nCols , 1 );
 		b = parameter2[0];
 	}
-	stringname.assign(name);
 	//
 	// Create the object
 	//
 	if ( Rhs == 1 ) 
 	{
 		//token = nisp_RandomVariable_map_new1 ( name );
-		rv = new RandomVariable( stringname );
+		rv = new RandomVariable( name );
 	} 
 	else if ( Rhs == 2 ) 
 	{
 		//token = nisp_RandomVariable_map_new2 ( name , a );
-		rv = new RandomVariable( stringname , a );
+		rv = new RandomVariable( name , a );
 	} 
 	else	
 	{
 		//token = nisp_RandomVariable_map_new3 ( name , a, b);
-		rv = new RandomVariable( stringname , a , b );
+		rv = new RandomVariable( name , a , b );
 	}
 	token = nisp_RandomVariable_map_add ( rv );
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

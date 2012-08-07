@@ -30,7 +30,7 @@ int sci_setrandvar_size (char *fname)
 	CheckRhs(0,0) ;
 	CheckLhs(0,1) ;
 	size = nisp_SetRandomVariable_map_size ();
-	nisp_CreateLhsInteger ( 1 , size );
+	nispgw_CreateLhsInteger ( 1 , size );
 	return 0;
 }
 /* ==================================================================== */

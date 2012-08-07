@@ -49,24 +49,24 @@ int sci_polychaos_new (char *fname)
 	if ( (Rhs == 1) ) 
 	{
 		// token = polychaos_new ( file )
-		nisp_GetOneChar ( fname , 1 , &charfile );
+		nispgw_GetOneChar ( fname , 1 , &charfile );
 	} 
 	else if ( (Rhs == 2) )
 	{
 		// token = polychaos_new ( srv , ny )
-		nisp_gettoken ( fname , 1 , & srvtoken );
-		nisp_GetOneInteger ( fname , 2 , &ny );
+		nispgw_gettoken ( fname , 1 , & srvtoken );
+		nispgw_GetOneInteger ( fname , 2 , &ny );
 	} 
 	else if ( (Rhs == 3) )
 	{
 		// token = polychaos_new ( pc , nopt , varopt )
-		nisp_gettoken ( fname , 1 , & pctoken );
-		nisp_GetOneInteger ( fname , 2 , &nopt );
+		nispgw_gettoken ( fname , 1 , & pctoken );
+		nispgw_GetOneInteger ( fname , 2 , &nopt );
 		// Get varopt into doublevaropt
-		nisp_AssertVarType(fname , 3 , sci_matrix );
+		nispgw_AssertVarType(fname , 3 , sci_matrix );
 		GetRhsVarMatrixDouble(3, &nRows, &nCols, &doublevaropt);
-		nisp_AssertNRows ( fname , 3 , nRows , 1 );
-		nisp_AssertNColumns ( fname , 3 , nCols , nopt );
+		nispgw_AssertNRows ( fname , 3 , nRows , 1 );
+		nispgw_AssertNColumns ( fname , 3 , nCols , nopt );
 	}
 	//
 	// Create the object
@@ -79,7 +79,7 @@ int sci_polychaos_new (char *fname)
 	else if ( Rhs == 2 ) 
 	{
 		// token = polychaos_new ( srv , ny )
-		nisp_token2Setrandvar ( fname , 1 , srvtoken , &srv );
+		nispgw_token2Setrandvar ( fname , 1 , srvtoken , &srv );
 		pc = new PolynomialChaos( srv , ny );
 	} else	{
 		// token = polychaos_new ( pc , nopt , doublevaropt )
@@ -88,7 +88,7 @@ int sci_polychaos_new (char *fname)
 			intvaropt = (int *) malloc (nopt * sizeof (int));
 		}
 		for(int i=0;i<nopt;i++) {
-			nisp_Double2Integer(fname,3,doublevaropt[i],&(intvaropt[i]))
+			nispgw_Double2Integer(fname,3,doublevaropt[i],&(intvaropt[i]))
 		}
 		pc = new PolynomialChaos ( pc2 , intvaropt , nopt );
 		if (nopt > 0) {

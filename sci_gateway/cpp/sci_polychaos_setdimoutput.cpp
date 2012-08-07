@@ -35,9 +35,9 @@ int sci_polychaos_setdimoutput (char *fname)
 
 	CheckRhs(2,2) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
-	nisp_GetOneInteger ( fname , 2 , &ny );
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_GetOneInteger ( fname , 2 , &ny );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	// Set dimension output
 	pc -> SetDimensionOutput ( ny );
 	// Returns the token as the result

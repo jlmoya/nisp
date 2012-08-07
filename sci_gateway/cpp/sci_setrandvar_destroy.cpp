@@ -31,13 +31,13 @@ int sci_setrandvar_destroy (char *fname)
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
-	nisp_token2Setrandvar ( fname , 1 , token , &srv );
+	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	// Let the memory free.
 	srv->FreeMemory();
 	delete srv;
 	nisp_SetRandomVariable_map_remove ( token );
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

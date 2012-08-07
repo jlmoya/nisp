@@ -19,7 +19,7 @@ extern "C" {
 #include <limits.h>
 
 // 
-// nisp_AssertNumberOfRows --
+// nispgw_AssertNumberOfRows --
 //   Reports a wrong number of rows error in Scilab if the actual number of rows 
 //   is not equal to the expected number of rows.
 //   Returns 0 if an error is detected, returns 1 if not error occurs.
@@ -29,7 +29,7 @@ extern "C" {
 //   expected_nrows : the expected number of rows
 //   actual_nrows : the actual number of rows
 //
-int nisp_AssertNumberOfRows ( char * fname , int ivar , int expected_nrows , int actual_nrows )
+int nispgw_AssertNumberOfRows ( char * fname , int ivar , int expected_nrows , int actual_nrows )
 {
 	if ( expected_nrows != actual_nrows )
 	{
@@ -41,7 +41,7 @@ int nisp_AssertNumberOfRows ( char * fname , int ivar , int expected_nrows , int
 }
 
 // 
-// nisp_AssertNumberOfColumns --
+// nispgw_AssertNumberOfColumns --
 //   Reports a wrong number of columns error in Scilab if the actual number of rows 
 //   is not equal to the expected number of rows.
 //   Returns 0 if an error is detected, returns 1 if not error occurs.
@@ -51,7 +51,7 @@ int nisp_AssertNumberOfRows ( char * fname , int ivar , int expected_nrows , int
 //   expected_ncols : the expected number of columns
 //   actual_ncols : the actual number of columns
 //
-int nisp_AssertNumberOfColumns ( char * fname , int ivar , int expected_ncols , int actual_ncols )
+int nispgw_AssertNumberOfColumns ( char * fname , int ivar , int expected_ncols , int actual_ncols )
 {
 	if ( expected_ncols != actual_ncols )
 	{
@@ -63,7 +63,7 @@ int nisp_AssertNumberOfColumns ( char * fname , int ivar , int expected_ncols , 
 }
 
 // 
-// nisp_AssertVartype --
+// nispgw_AssertVartype --
 //   Reports a wrong type error in Scilab if the actual variable type does not 
 //   match the expected variable type.
 //   Returns 0 if an error is detected, returns 1 if not error occurs.
@@ -72,7 +72,7 @@ int nisp_AssertNumberOfColumns ( char * fname , int ivar , int expected_ncols , 
 //   ivar : the index of the input variable
 //   expected_type : the expected number of columns
 //
-int nisp_AssertVariableType ( char * fname , int ivar , int expected_type )
+int nispgw_AssertVariableType ( char * fname , int ivar , int expected_type )
 {
 	if ( GetType(ivar) != expected_type )
 	{
@@ -120,7 +120,7 @@ int nisp_AssertVariableType ( char * fname , int ivar , int expected_type )
 }
 
 // 
-// nisp_GetOneDoubleArgument --
+// nispgw_GetOneDoubleArgument --
 //   Gets one double precision number from the argument #ivar in the function fname.
 //   Returns 0 if an error is detected, returns 1 if not error occurs.
 // Arguments
@@ -128,20 +128,20 @@ int nisp_AssertVariableType ( char * fname , int ivar , int expected_type )
 //   ivar : the index of the input variable
 //   value : the value to get
 //
-int nisp_GetOneDoubleArgument ( char * fname , int ivar , double * value )
+int nispgw_GetOneDoubleArgument ( char * fname , int ivar , double * value )
 {
 	int nRows, nCols;
 	double * mydata = NULL;
-	if ( nisp_AssertVariableType(fname , ivar , sci_matrix) == 0 )
+	if ( nispgw_AssertVariableType(fname , ivar , sci_matrix) == 0 )
 	{
 		return 0;
 	}
 	GetRhsVarMatrixDouble(ivar, &nRows, &nCols, &mydata);
-	if ( nisp_AssertNumberOfRows(fname , ivar , 1 , nRows) == 0 )
+	if ( nispgw_AssertNumberOfRows(fname , ivar , 1 , nRows) == 0 )
 	{ 
 		return 0;
 	}
-	if ( nisp_AssertNumberOfColumns(fname , ivar , 1 , nCols) == 0 )
+	if ( nispgw_AssertNumberOfRows(fname , ivar , 1 , nCols) == 0 )
 	{
 		return 0;
 	}
@@ -150,7 +150,7 @@ int nisp_GetOneDoubleArgument ( char * fname , int ivar , double * value )
 }
 
 // 
-// nisp_GetOneIntegerArgument --
+// nispgw_GetOneIntegerArgument --
 //   Gets one integer number from the argument #ivar in the function fname.
 //   Returns 0 if an error is detected, returns 1 if not error occurs.
 // Arguments
@@ -158,31 +158,31 @@ int nisp_GetOneDoubleArgument ( char * fname , int ivar , double * value )
 //   ivar : the index of the input variable
 //   value : the value to get
 //
-int nisp_GetOneIntegerArgument ( char * fname , int ivar , int * value )
+int nispgw_GetOneIntegerArgument ( char * fname , int ivar , int * value )
 {
 	int nRows, nCols;
 	double * mydata = NULL;
-	if ( nisp_AssertVariableType(fname , ivar , sci_matrix) == 0 )
+	if ( nispgw_AssertVariableType(fname , ivar , sci_matrix) == 0 )
 	{
 		return 0;
 	}
 	GetRhsVarMatrixDouble(ivar, &nRows, &nCols, &mydata);
-	if ( nisp_AssertNumberOfRows(fname , ivar , 1 , nRows) == 0 )
+	if ( nispgw_AssertNumberOfRows(fname , ivar , 1 , nRows) == 0 )
 	{ 
 		return 0;
 	}
-	if ( nisp_AssertNumberOfColumns(fname , ivar , 1 , nCols) == 0 )
+	if ( nispgw_AssertNumberOfRows(fname , ivar , 1 , nCols) == 0 )
 	{
 		return 0;
 	}
-	if ( nisp_Double2IntegerArgument ( fname , ivar , mydata[0] , value ) == 0 ) {
+	if ( nispgw_Double2IntegerArgument ( fname , ivar , mydata[0] , value ) == 0 ) {
 		return 0;
 	}
 	return 1;
 }
 
 // 
-// nisp_GetOneCharArgument --
+// nispgw_GetOneCharArgument --
 //   Gets one string from the argument #ivar in the function fname.
 //   Returns 0 if an error is detected, returns 1 if not error occurs.
 // Arguments
@@ -190,20 +190,20 @@ int nisp_GetOneIntegerArgument ( char * fname , int ivar , int * value )
 //   ivar : the index of the input variable
 //   value : the value to get
 //
-int nisp_GetOneCharArgument ( char * fname , int ivar , char ** value )
+int nispgw_GetOneCharArgument ( char * fname , int ivar , char ** value )
 {
 	int nRows, nCols;
 	char ** mydata = NULL;
-	if ( nisp_AssertVariableType(fname , ivar , sci_strings) == 0 )
+	if ( nispgw_AssertVariableType(fname , ivar , sci_strings) == 0 )
 	{
 		return 0;
 	}
 	GetRhsVar( ivar, MATRIX_OF_STRING_DATATYPE, &nRows,   &nCols,   &mydata);
-	if ( nisp_AssertNumberOfRows(fname , ivar , 1 , nRows) == 0 )
+	if ( nispgw_AssertNumberOfRows(fname , ivar , 1 , nRows) == 0 )
 	{ 
 		return 0;
 	}
-	if ( nisp_AssertNumberOfColumns(fname , ivar , 1 , nCols) == 0 )
+	if ( nispgw_AssertNumberOfRows(fname , ivar , 1 , nCols) == 0 )
 	{
 		return 0;
 	}
@@ -212,7 +212,7 @@ int nisp_GetOneCharArgument ( char * fname , int ivar , char ** value )
 }
 
 // 
-// nisp_Double2IntegerArgument --
+// nispgw_Double2IntegerArgument --
 //   Compute if the given double is storable as an integer.
 //   Returns 0 if an error is detected, returns 1 if not error occurs.
 // Arguments
@@ -220,7 +220,7 @@ int nisp_GetOneCharArgument ( char * fname , int ivar , char ** value )
 //   ivar : the index of the input variable
 //   value : the value to get
 //
-int nisp_Double2IntegerArgument ( char * fname , int ivar , double dvalue , int * ivalue )
+int nispgw_Double2IntegerArgument ( char * fname , int ivar , double dvalue , int * ivalue )
 {
 	if ( dvalue > INT_MAX ) {
 		Scierror(999,_("%s: Too large integer value in argument #%d: found %e while maximum value is %d.\n"),fname,ivar , dvalue , INT_MAX );
@@ -242,14 +242,14 @@ int nisp_Double2IntegerArgument ( char * fname , int ivar , double dvalue , int 
 }
 
 // 
-// nisp_CreateLhsInteger --
+// nispgw_CreateLhsInteger --
 //   Creates an integer variable on the Left Hand Side at location ivar.
 // Arguments
 //   fname : the name of the Scilab function generating this error
 //   ivar : the index of the input variable
 //   value : the value to create
 //
-void nisp_CreateLhsInteger ( int ivar , int value )
+void nispgw_CreateLhsInteger ( int ivar , int value )
 {
 	int nRows, nCols;
 	double *pdblFinalVar = NULL;
@@ -261,14 +261,14 @@ void nisp_CreateLhsInteger ( int ivar , int value )
 }
 
 // 
-// nisp_CreateLhsDouble --
+// nispgw_CreateLhsDouble --
 //   Creates a double variable on the Left Hand Side at location ivar.
 // Arguments
 //   fname : the name of the Scilab function generating this error
 //   ivar : the index of the input variable
 //   value : the value to create
 //
-void nisp_CreateLhsDouble ( int ivar , double value )
+void nispgw_CreateLhsDouble ( int ivar , double value )
 {
 	int nRows, nCols;
 	double *pdblFinalVar = NULL;

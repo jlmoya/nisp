@@ -33,8 +33,8 @@ int sci_polychaos_freememory (char *fname)
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc -> FreeMemory ( );
 	// Returns the token as the result
 	m=1;

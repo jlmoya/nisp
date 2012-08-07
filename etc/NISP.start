@@ -1,73 +1,78 @@
+// Copyright (C) 2012 - Michael Baudin
 // Copyright (C) 2009 - 2011 - INRIA - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
+function nisplib = nisp_load()
 
+    TOOLBOX_NAME = "NISP"
+    TOOLBOX_TITLE = "Nisp"
 
-function root_tlbx = loadlibnisp ()
-    modulename = "NISP"
-    mprintf("Start %s\n",modulename);
+    mprintf("Start %s\n",TOOLBOX_TITLE);
 
-    etc_tlbx  = get_absolute_file_path("NISP.start");
-    etc_tlbx = getshortpathname(etc_tlbx);
+    etc_tlbx  = get_absolute_file_path(TOOLBOX_NAME+".start");
+    etc_tlbx  = getshortpathname(etc_tlbx);
     root_tlbx = strncpy( etc_tlbx, length(etc_tlbx)-length("\etc\") );
 
-    //Load  functions library
+    // Load  functions library
     // =============================================================================
 
     mprintf("\tLoad macros\n");
     pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
-    libnisp = lib(pathmacros);
+    nisplib  = lib(pathmacros);
+    clear pathmacros;
 
+    // load gateways
     // =============================================================================
-    // Load gateways
-    mprintf("\tLoad gateways\n");
-    ilib_verbose(0);
-    exec(pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
 
-    // =============================================================================
+    if ( %t ) then
+        mprintf("\tLoad gateways\n");
+        ilib_verbose(0);
+        exec( pathconvert(root_tlbx+"/sci_gateway/loader_gateway.sce",%f));
+    end
+
     // Load and add help chapter
-    if or(getscilabmode() == ["NW";"STD"]) then
-        mprintf("\tLoad help\n");
-        path_addchapter = pathconvert(root_tlbx+"/jar");
-        if ( isdir(path_addchapter) <> [] ) then
-            add_help_chapter(modulename, path_addchapter, %F);
+    // =============================================================================
+
+    if ( %t ) then
+        if or(getscilabmode() == ["NW";"STD"]) then
+            mprintf("\tLoad help\n");
+            path_addchapter = pathconvert(root_tlbx+"/jar");
+            if ( isdir(path_addchapter) <> [] ) then
+                add_help_chapter(TOOLBOX_TITLE, path_addchapter, %F);
+            end
         end
     end
 
+    // add demos
     // =============================================================================
-    // Add demos
-    if or(getscilabmode() == ["NW";"STD"]) then
-        mprintf("\tLoad demos\n");
-        pathdemos = pathconvert(root_tlbx+"/demos/nisp.dem.gateway.sce",%f,%t);
-        add_demo(modulename,pathdemos);
+
+    if ( %t ) then
+        if or(getscilabmode() == ["NW";"STD"]) then
+            mprintf("\tLoad demos\n");
+            demoscript = TOOLBOX_NAME + ".dem.gateway.sce"
+            pathdemos = pathconvert(fullfile(root_tlbx,"demos",demoscript),%f,%t);
+            add_demo(TOOLBOX_TITLE,pathdemos);
+        end
     end
 
     // ====================================================================
-    // Startup the NISP library
+    // Startup the library
     nisp_startup();
-    
+	
     // ====================================================================
     // A Welcome message.
 
     mprintf("\tType ""help nisp_overview"" for quick start.\n");
-    mprintf("\tType ""demo_gui()"" and search for ""%s"" for Demonstrations.\n",modulename);
+    mprintf("\tType ""demo_gui()"" and search for ""%s"" for Demonstrations.\n",TOOLBOX_TITLE);
 
-    // =============================================================================
-    // Create variables at level #0
-    
-    libnisp = resume(libnisp)
+endfunction 
 
-endfunction
-
-
-if ( isdef("libnisp") ) then
-    warning("	Library is already loaded (""ulink(); clear libnisp;"" to unload.)");
+if ( isdef("nisplib") ) then
+    warning("	Library is already loaded (""ulink(); clear nisplib;"" to unload.)");
     return;
 end
 
-loadlibnisp();
-clear loadlibnisp;
-
-
+nisplib = nisp_load ();
+clear nisp_load;

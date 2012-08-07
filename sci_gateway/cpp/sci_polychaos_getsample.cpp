@@ -41,14 +41,14 @@ int sci_polychaos_getsample (char *fname)
 
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token );
 	if ( (Rhs==2) | (Rhs==3) ) {
-		nisp_GetOneInteger ( fname , 2 , &k );
+		nispgw_GetOneInteger ( fname , 2 , &k );
 	}
 	if (Rhs==3) {
-		nisp_GetOneInteger ( fname , 3 , &ovar );
+		nispgw_GetOneInteger ( fname , 3 , &ovar );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if (Rhs==1) {
 		// polychaos_getsample ( token )
 		ny = pc->GetDimensionOutput();

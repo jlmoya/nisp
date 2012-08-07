@@ -42,7 +42,7 @@ expected = [
   0.732869077959217
   0.088855990494258
 ]';
-assert_checkalmostequal ( computed , expected , 10*%eps );
+assert_checkalmostequal ( computed , expected , 100*%eps );
 //
 // A column vector
 computed = nisp_erfcinv([0.1 0.2 0.3 0.9]');
@@ -52,12 +52,12 @@ expected = [
   0.732869077959217
   0.088855990494258
 ];
-assert_checkalmostequal ( computed , expected , 10*%eps );
+assert_checkalmostequal ( computed , expected , 100*%eps );
 //
 // A matrix
 computed = nisp_erfcinv(0.5*ones(2,3));
 expected = 0.476936276204470 * ones(2,3);
-assert_checkalmostequal ( computed , expected , 10*%eps );
+assert_checkalmostequal ( computed , expected , 100*%eps );
 ////////////////////////////////////////////////////////////
 //
 // Some simple accuracy tests

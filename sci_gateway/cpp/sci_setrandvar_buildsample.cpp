@@ -46,39 +46,36 @@ int sci_setrandvar_buildsample (char *fname)
 	SetRandomVariable * srv2 = NULL;
 	char * name = NULL;
 	int np;
-	string stringname;
 	int ne;
 	int token2;
 
 	CheckRhs(2,4) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token );
 	if ( (Rhs == 2) ) {
-		nisp_GetOneInteger ( fname , 2 , &token2 );
+		nispgw_GetOneInteger ( fname , 2 , &token2 );
 	} else {
-		nisp_GetOneChar ( fname , 2 , &name );
-		nisp_GetOneInteger ( fname , 3 , &np );
+		nispgw_GetOneChar ( fname , 2 , &name );
+		nispgw_GetOneInteger ( fname , 3 , &np );
 		if ( (Rhs == 4) ) {
-			nisp_GetOneInteger ( fname , 4 , &ne );
+			nispgw_GetOneInteger ( fname , 4 , &ne );
 		}
 	}
-	nisp_token2Setrandvar ( fname , 1 , token , &srv );
+	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	if ( (Rhs == 2) ) 
 	{
-		nisp_token2Setrandvar ( fname , 2 , token2 , &srv2 );
+		nispgw_token2Setrandvar ( fname , 2 , token2 , &srv2 );
 		srv->BuildSample ( srv2 );
 	}
 	else if ( (Rhs == 3) ) 
 	{
-		stringname.assign(name);
-		srv->BuildSample ( stringname , np );
+		srv->BuildSample ( name , np );
 	}
 	else if ( (Rhs == 4) ) 
 	{
-		stringname.assign(name);
-		srv->BuildSample ( stringname , np , ne );
+		srv->BuildSample ( name , np , ne );
 	}
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

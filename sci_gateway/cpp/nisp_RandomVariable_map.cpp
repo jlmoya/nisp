@@ -4,13 +4,11 @@
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
-
 //
 // nisp_RandomVariable_map.cpp --
 //   A map to manage RandomVariable from NISP for the tbxnisp Scilab Toolbox
 //
 #include <stdlib.h>
-#include <string>
 #include <map>
 
 #include "nisp_va.h"
@@ -55,6 +53,7 @@ int nisp_RandomVariable_map_size ()
 {
 	return nisp_RandomVariable_map.size();
 }
+
 void nisp_RandomVariable_map_tokens (int * tokens)
 {
 	int index = 0;

@@ -20,7 +20,7 @@ expected  = [
     0.9205527    0.1715891  
     0.1097627    0.9247127  
 ];
-assert_checkalmostequal ( computed , expected , 1.e-7 );
+assert_checkalmostequal ( computed , expected , [], 1.e-7 );
 
 // Create a Lhs design with 1000 points in 2 dimensions.
 n = 100;

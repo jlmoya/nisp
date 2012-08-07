@@ -26,7 +26,7 @@ int sci_nisp_initseed (char *fname) {
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nisp_GetOneInteger ( fname , 1 , &seedint )
+	nispgw_GetOneIntegerArgument ( fname , 1 , &seedint );
 	nisp_initseed ( seedint );
 	return 0;
 }

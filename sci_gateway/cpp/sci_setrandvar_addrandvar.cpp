@@ -36,11 +36,11 @@ int sci_setrandvar_addrandvar (char *fname)
 
 	CheckRhs(2,2) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
-	nisp_gettoken ( fname , 2 , & rvtoken );
+	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 2 , & rvtoken );
 	// Get the set random variable and the random variable
-	nisp_token2Setrandvar ( fname , 1 , token , &srv );
-	nisp_token2Randvar ( fname , 2 , rvtoken , &rv );
+	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
+	nispgw_token2Randvar ( fname , 2 , rvtoken , &rv );
 	srv->AddRandomVariable ( rv );
 	// Returns the token as the result
 	nRows=1;

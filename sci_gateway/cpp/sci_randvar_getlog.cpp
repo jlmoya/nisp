@@ -32,10 +32,10 @@ int sci_randvar_getlog (char *fname)
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
-	nisp_token2Randvar ( fname , 1 , token , &rv );
+	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_token2Randvar ( fname , 1 , token , &rv );
 	rv->GetLog();
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

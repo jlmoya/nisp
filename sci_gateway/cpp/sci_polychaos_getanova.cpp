@@ -34,17 +34,17 @@ int sci_polychaos_getanova (char *fname)
 
 	CheckRhs(1,2) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token );
 	if (Rhs==2) {
-		nisp_GetOneInteger ( fname , 2 , &r );
+		nispgw_GetOneInteger ( fname , 2 , &r );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if (Rhs==1) {
 		pc -> GetAnova ( );
 	} else if (Rhs==2) {
 		pc -> GetAnova ( r );
 	}
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

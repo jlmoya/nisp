@@ -35,8 +35,8 @@ int sci_polychaos_getsizetarget (char *fname)
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	// Get size
 	np = pc -> GetSizeTarget ( );
 	// Returns the degree as the result

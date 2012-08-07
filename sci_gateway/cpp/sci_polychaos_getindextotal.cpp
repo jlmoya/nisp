@@ -45,17 +45,17 @@ int sci_polychaos_getindextotal (char *fname)
 
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token );
 	if ( ( Rhs == 2 ) | ( Rhs == 3 ) ) {
 		// polychaos_getindextotal ( token , ivar )
 		// polychaos_getindextotal ( token , ivar , ovar )
-		nisp_GetOneInteger ( fname , 2 , &ivar );
+		nispgw_GetOneInteger ( fname , 2 , &ivar );
 	}
 	if ( Rhs == 3 ) {
 		// polychaos_getindextotal ( token , ivar , ovar )
-		nisp_GetOneInteger ( fname , 3 , &ovar );
+		nispgw_GetOneInteger ( fname , 3 , &ovar );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if ( Rhs == 1 ) {
 		// polychaos_getindextotal ( token )
 		nx = pc-> GetDimensionInput();
@@ -90,11 +90,11 @@ int sci_polychaos_getindextotal (char *fname)
 	} else if ( Rhs == 2 ) {
 		// polychaos_getvariance ( token , ivar )
 		index = pc -> GetIndiceTotalOrder ( ivar );
-		nisp_CreateLhsDouble ( 1 , index );
+		nispgw_CreateLhsDouble ( 1 , index );
 	} else if ( Rhs == 3 ) {
 		// polychaos_getvariance ( token , ivar , ovar )
 		index = pc -> GetIndiceTotalOrder ( ivar , ovar );
-		nisp_CreateLhsDouble ( 1 , index );
+		nispgw_CreateLhsDouble ( 1 , index );
 	}
 	return 0;
 }

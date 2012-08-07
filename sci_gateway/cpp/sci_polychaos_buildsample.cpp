@@ -33,18 +33,16 @@ int sci_polychaos_buildsample (char *fname)
 	int np;
 	char * type = NULL;
 	int order;
-	string stringtype;
 
 	CheckRhs(4,4) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
-	nisp_GetOneChar ( fname , 2 , &type );
-	nisp_GetOneInteger ( fname , 3 , &np );
-	nisp_GetOneInteger ( fname , 4 , &order );
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
-	stringtype.assign(type);
-	pc-> BuildSample ( stringtype , np , order );
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_GetOneChar ( fname , 2 , &type );
+	nispgw_GetOneInteger ( fname , 3 , &np );
+	nispgw_GetOneInteger ( fname , 4 , &order );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
+	pc-> BuildSample ( type , np , order );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

@@ -1108,6 +1108,11 @@ void PolynomialChaos::GetAnovaOrderedCoefficients(double seuil, int r) { // sort
 }
 
 // TODO : it is not clear why the polynomialchaos should contain a SetRandomVariable ?
+void PolynomialChaos::BuildSample(char * type, int np, int order) {
+	string stype;
+	stype.assign(type);
+	this->BuildSample ( stype , np , order );
+}
 void PolynomialChaos::BuildSample(string type, int np, int order) {
 	if(gpx->np) {
 		free_dmatrix(sample,ny);

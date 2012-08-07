@@ -25,7 +25,7 @@ int sci_nisp_verboselevelset (char *fname) {
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nisp_GetOneInteger ( fname , 1 , &level )
+	nispgw_GetOneIntegerArgument ( fname , 1 , &level );
 	nisp_verboselevelset ( level);
 	return 0;
 }

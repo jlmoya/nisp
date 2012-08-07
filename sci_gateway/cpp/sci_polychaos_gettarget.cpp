@@ -41,17 +41,17 @@ int sci_polychaos_gettarget (char *fname)
 
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token );
 	if ( ( Rhs == 2 ) | (Rhs == 3 ) ) {
 		// output = polychaos_gettarget ( token , k )
 		// output = polychaos_gettarget ( token , k , j )
-		nisp_GetOneInteger ( fname , 2 , &k );
+		nispgw_GetOneInteger ( fname , 2 , &k );
 	}
 	if ( Rhs == 3 ) {
 		// output = polychaos_gettarget ( token , k , j )
-		nisp_GetOneInteger ( fname , 3 , &j );
+		nispgw_GetOneInteger ( fname , 3 , &j );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if ( Rhs == 1 ) {
 		// output = polychaos_gettarget ( token )
 		ny = pc -> GetDimensionOutput ();

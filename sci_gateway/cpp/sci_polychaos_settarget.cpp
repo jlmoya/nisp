@@ -43,7 +43,7 @@ int sci_polychaos_settarget (char *fname)
 
 	CheckRhs(2,4) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token );
 	if ( (Rhs == 2) ) {
 		// polychaos_settarget ( token , output ) 
 		//
@@ -59,7 +59,7 @@ int sci_polychaos_settarget (char *fname)
 	if ( (Rhs == 3) | (Rhs == 4) ) {
 		// polychaos_settarget ( token , k , output ) 
 		// polychaos_settarget ( token , k , j , output )
-		nisp_GetOneInteger ( fname , 2 , &k );
+		nispgw_GetOneInteger ( fname , 2 , &k );
 	}
 	if ( (Rhs == 3) ) {
 		// polychaos_settarget ( token , k , output ) 
@@ -75,10 +75,10 @@ int sci_polychaos_settarget (char *fname)
 	}
 	else if ( (Rhs == 4) ) {
 		// polychaos_settarget ( token , k , j , output )
-		nisp_GetOneInteger ( fname , 3 , &j );
-		nisp_GetOneDouble ( fname , 4 , &output );
+		nispgw_GetOneInteger ( fname , 3 , &j );
+		nispgw_GetOneDouble ( fname , 4 , &output );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if ( (Rhs == 2) ) {
 		// polychaos_settarget ( token , output ) 
 		ny = pc -> GetDimensionOutput ();
@@ -123,7 +123,7 @@ int sci_polychaos_settarget (char *fname)
 		pc -> SetTarget ( k, j, output );
 	}
 	// Returns the token as the result
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

@@ -11,7 +11,6 @@
 //
 
 #include <stdlib.h>
-#include <string.h>
 #include <map>
 
 #include "nisp_gva.h"

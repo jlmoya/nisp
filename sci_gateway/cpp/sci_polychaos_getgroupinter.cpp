@@ -40,12 +40,12 @@ int sci_polychaos_getgroupinter (char *fname)
 
 	CheckRhs(1,2) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token );
 	if ( Rhs == 2 ) {
 		// polychaos_getgroupinter ( token , ovar )
-		nisp_GetOneInteger ( fname , 2 , &ovar );
+		nispgw_GetOneInteger ( fname , 2 , &ovar );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if ( Rhs == 1 ) {
 		// polychaos_getgroupinter ( token )
 		ny = pc-> GetDimensionOutput();

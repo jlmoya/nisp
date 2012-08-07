@@ -39,12 +39,12 @@ int sci_polychaos_getquantile (char *fname)
 
 	CheckRhs(2,3) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
-	nisp_GetOneDouble ( fname , 2 , &alpha );
+	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_GetOneDouble ( fname , 2 , &alpha );
 	if (Rhs==3) {
-		nisp_GetOneInteger ( fname , 3 , &ovar );
+		nispgw_GetOneInteger ( fname , 3 , &ovar );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if (Rhs==2) {
 		// polychaos_getquantile ( token , alpha )
 		ny = pc-> GetDimensionOutput();

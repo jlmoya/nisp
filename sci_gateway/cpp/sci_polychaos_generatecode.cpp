@@ -35,12 +35,12 @@ int sci_polychaos_generatecode (char *fname)
 
 	CheckRhs(3,3) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
-	nisp_GetOneChar ( fname , 2 , &filename );
-	nisp_GetOneChar ( fname , 3 , &funname );
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_GetOneChar ( fname , 2 , &filename );
+	nispgw_GetOneChar ( fname , 3 , &funname );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc-> GenerateCode ( filename , funname );
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

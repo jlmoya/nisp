@@ -32,11 +32,11 @@ int sci_polychaos_save (char *fname)
 
 	CheckRhs(2,2) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
-	nisp_GetOneChar ( fname , 2 , &file );
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_GetOneChar ( fname , 2 , &file );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc -> Save ( file );
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

@@ -32,12 +32,12 @@ int sci_randvar_destroy (char *fname)
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
-	nisp_token2Randvar ( fname , 1 , token , &rv );
+	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_token2Randvar ( fname , 1 , token , &rv );
 	delete rv;
 	// Remove the random variable
 	nisp_RandomVariable_map_remove ( token );
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

@@ -41,19 +41,19 @@ int sci_polychaos_getinvquantile (char *fname)
 
 	CheckRhs(2,3) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token );
 	if ( Rhs == 2 ) {
 		// polychaos_getinvquantile ( token , threshold )
-		nisp_GetOneDouble ( fname , 2 , &threshold );
+		nispgw_GetOneDouble ( fname , 2 , &threshold );
 	}
 	else if ( Rhs == 3 ) 
 	{
 		// polychaos_getinvquantile ( token , threshold , ovar )
-		nisp_GetOneDouble ( fname , 2 , &threshold );
-		nisp_GetOneInteger ( fname , 3 , &ovar );
+		nispgw_GetOneDouble ( fname , 2 , &threshold );
+		nispgw_GetOneInteger ( fname , 3 , &ovar );
 	}
 	// Get object
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if ( Rhs == 2 ) {
 		// polychaos_getinvquantile ( token , threshold )
 		ny = pc-> GetDimensionOutput();

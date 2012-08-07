@@ -24,14 +24,14 @@ extern "C" {
 
 /* ==================================================================== */
 // 
-// nisp_GetTokenIndex --
+// nispgw_GetTokenIndex --
 //   Returns the value of the token corresponding to RHS #ivar.
 //   Checks that the rhs variable #ivar is a matrix of double with 1 row and 1 column.
 //   Returns 0 in case of error, returns 1 in case of regular run.
 //
-int nisp_GetTokenIndex ( char * fname , int ivar , int * token )
+int nispgw_GetTokenIndex ( char * fname , int ivar , int * token )
 {
-	if (nisp_GetOneIntegerArgument ( fname , ivar , token ) == 0 ) {
+	if (nispgw_GetOneIntegerArgument ( fname , ivar , token ) == 0 ) {
 		return 0;
 	}
 	return 1;
@@ -39,11 +39,11 @@ int nisp_GetTokenIndex ( char * fname , int ivar , int * token )
 /* ==================================================================== */
 
 // 
-// nisp_token2RandomVariable --
+// nispgw_token2RandomVariable --
 //   Sets into rv the Random Variable which corresponds to the token.
 //   Returns 0 in case of error, returns 1 in case of regular run.
 //
-int nisp_token2RandomVariable( char * fname, int ivar , int token, RandomVariable ** rv)
+int nispgw_token2RandomVariable( char * fname, int ivar , int token, RandomVariable ** rv)
 {
 	*rv = nisp_RandomVariable_map_getobject ( token );
 	if (*rv==NULL) {
@@ -54,11 +54,11 @@ int nisp_token2RandomVariable( char * fname, int ivar , int token, RandomVariabl
 }
 
 // 
-// nisp_token2SetRandomVariable --
+// nispgw_token2SetRandomVariable --
 //   Sets into rv the Set Random Variable which corresponds to the token.
 //   Returns 0 in case of error, returns 1 in case of regular run.
 //
-int nisp_token2SetRandomVariable( char * fname, int ivar , int token, SetRandomVariable ** srv)
+int nispgw_token2SetRandomVariable( char * fname, int ivar , int token, SetRandomVariable ** srv)
 {
 	*srv = nisp_SetRandomVariable_map_getobject ( token );
 	if (*srv==NULL) {
@@ -69,11 +69,11 @@ int nisp_token2SetRandomVariable( char * fname, int ivar , int token, SetRandomV
 }
 
 // 
-// nisp_token2PolynomialChaos --
+// nispgw_token2PolynomialChaos --
 //   Sets into rv the Set Random Variable which corresponds to the token.
 //   Returns 0 in case of error, returns 1 in case of regular run.
 //
-int nisp_token2PolynomialChaos( char * fname, int ivar , int token, PolynomialChaos ** pc)
+int nispgw_token2PolynomialChaos( char * fname, int ivar , int token, PolynomialChaos ** pc)
 {
 	*pc = nisp_PolynomialChaos_map_getobject ( token );
 	if (*pc==NULL) {

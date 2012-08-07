@@ -41,29 +41,28 @@ int sci_setrandvar_setsample (char *fname)
 	int i, k;
 	char * name = NULL;
 	int np;
-	string stringname;
 	double * valueVector;
 	int nx;
 
 	CheckRhs(2,4) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token );
 	if ( (Rhs == 4) ) {
 		// setrandvar_setsample ( token , k , i , value ) 
-		nisp_GetOneInteger ( fname , 2 , &k );
-		nisp_GetOneInteger ( fname , 3 , &i );
-		nisp_GetOneDouble ( fname , 4 , &value );
+		nispgw_GetOneInteger ( fname , 2 , &k );
+		nispgw_GetOneInteger ( fname , 3 , &i );
+		nispgw_GetOneDouble ( fname , 4 , &value );
 	} else if ( (Rhs == 3) ) {
 		if ( GetType(2) == sci_strings )
 		{
 			// setrandvar_setsample ( token , name , np ) 
-			nisp_GetOneChar ( fname , 2 , &name );
-			nisp_GetOneInteger ( fname , 3 , &np );
+			nispgw_GetOneChar ( fname , 2 , &name );
+			nispgw_GetOneInteger ( fname , 3 , &np );
 		} else if ( GetType(2) == sci_matrix ) {
 			// setrandvar_setsample ( token , k , value ) 
-			nisp_GetOneInteger ( fname , 2 , &k );
+			nispgw_GetOneInteger ( fname , 2 , &k );
 			// Get value as valueVector
-			nisp_AssertVarType(fname , 3 , sci_matrix );
+			nispgw_AssertVarType(fname , 3 , sci_matrix );
 			GetRhsVarMatrixDouble ( 3, &nRows, &nCols, &valueVector);
 		} else {
 			Scierror(204,_("%s: Wrong type for input argument #%d: String or double expected.\n"),fname,2);
@@ -71,25 +70,22 @@ int sci_setrandvar_setsample (char *fname)
 		}
 	} else if ( (Rhs == 2) ) {
 		// setrandvar_setsample ( token , value ) 
-		nisp_AssertVarType(fname , 2 , sci_matrix);
+		nispgw_AssertVarType(fname , 2 , sci_matrix);
 		GetRhsVarMatrixDouble ( 2, &nRows, &nCols, &valueVector);
 	}
 	// Get the set random variable
-	nisp_token2Setrandvar ( fname , 1 , token , &srv );
+	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	if ( (Rhs == 4) ) {
 		srv->SetSample ( k , i , value );
 	} else if ( (Rhs == 3) ) {
 		if ( GetType(2) == sci_strings )
 		{
-			// setrandvar_setsample ( token , name , np ) 
-			stringname.assign(name);
-			srv->SetSample ( stringname , np );
+			srv->SetSample ( name , np );
 		} else if ( GetType(2) == sci_matrix ) {
-			// setrandvar_setsample ( token , k , value ) 
 			nx = srv->GetDimension();
 			// Check that input matrix has size 1 x (nx)
-			nisp_AssertNRows ( fname , 3 , nRows , 1 );
-			nisp_AssertNColumns ( fname , 3 , nCols , nx );
+			nispgw_AssertNRows ( fname , 3 , nRows , 1 );
+			nispgw_AssertNColumns ( fname , 3 , nCols , nx );
 			for(int i=1;i<=nx;i++) {
 				srv->SetSample(k, i, valueVector[i-1]);
 			}
@@ -99,15 +95,15 @@ int sci_setrandvar_setsample (char *fname)
 		// Check that input matrix has size np x (nx)
 		nx = srv->GetDimension();
 		np = srv->GetSize();
-		nisp_AssertNRows ( fname , 2 , nRows , np );
-		nisp_AssertNColumns ( fname , 2 , nCols , nx );
+		nispgw_AssertNRows ( fname , 2 , nRows , np );
+		nispgw_AssertNColumns ( fname , 2 , nCols , nx );
 		for(int i=1;i<=nx;i++) {
 			for(int k=1;k<=np;k++) {
 				srv->SetSample(k, i, *(valueVector + (i-1) * np + (k-1)));
 			}
 		}
 	}
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

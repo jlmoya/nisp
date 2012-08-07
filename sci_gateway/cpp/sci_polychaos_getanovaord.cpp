@@ -37,14 +37,14 @@ int sci_polychaos_getanovaord (char *fname)
 
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token );
 	if ( (Rhs==2) | (Rhs==3) ) {
-		nisp_GetOneDouble ( fname , 2 , &threshold );
+		nispgw_GetOneDouble ( fname , 2 , &threshold );
 	}
 	if ( Rhs==3 ) {
-		nisp_GetOneInteger ( fname , 3 , &r );
+		nispgw_GetOneInteger ( fname , 3 , &r );
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if (Rhs==1) {
 		pc -> GetAnovaOrdered ( );
 	} else if (Rhs==2) {
@@ -52,7 +52,7 @@ int sci_polychaos_getanovaord (char *fname)
 	} else if (Rhs==3) {
 		pc -> GetAnovaOrdered ( threshold , r );
 	}
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

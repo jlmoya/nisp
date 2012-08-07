@@ -36,7 +36,6 @@ int sci_polychaos_computeexp (char *fname)
 	int srvtoken;
 	char * method;
 	SetRandomVariable * srv = NULL;
-	string stringmethod;
 	int pctoken2;
 	int nRowsInvalue, nColsInvalue;
 	int nColsVaropt;
@@ -50,35 +49,34 @@ int sci_polychaos_computeexp (char *fname)
 
 	CheckRhs(3,4) ;
 	CheckLhs(0,1) ;
-	nisp_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token );
 	if (Rhs==3) {
 		// polychaos_computeexp ( token , srv , method )
-		nisp_gettoken ( fname , 2 , &srvtoken);
-		nisp_GetOneChar ( fname , 3 , &method );
+		nispgw_gettoken ( fname , 2 , &srvtoken);
+		nispgw_GetOneChar ( fname , 3 , &method );
 	} 
 	else if (Rhs==4) 
 	{
 		// polychaos_computeexp ( token , pc2 , invalue , varopt )
 		// How to make the difference between this calling sequence and the previous one?
-		nisp_gettoken ( fname , 2 , &pctoken2);
-		nisp_AssertVarType(fname , 3 , sci_matrix );
+		nispgw_gettoken ( fname , 2 , &pctoken2);
+		nispgw_AssertVarType(fname , 3 , sci_matrix );
 		GetRhsVarMatrixDouble ( 3, &nRowsInvalue, &nColsInvalue, &inputvector);
-		nisp_AssertVarType(fname , 4 , sci_matrix );
+		nispgw_AssertVarType(fname , 4 , sci_matrix );
 		GetRhsVarMatrixDouble ( 4, &nopt, &nColsVaropt, &doublevaropt);
 	}
-	nisp_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if (Rhs==3) {
-		nisp_token2Setrandvar ( fname , 2 , srvtoken , &srv );
-		stringmethod.assign ( method );
-		pc -> ComputeChaosExpansion ( srv , stringmethod );
+		nispgw_token2Setrandvar ( fname , 2 , srvtoken , &srv );
+		pc -> ComputeChaosExpansion ( srv , method );
 	}
 	else if (Rhs==4) 
 	{
 		nx = pc-> GetDimensionInput();
-		nisp_AssertNRows    ( fname , 3 , nRowsInvalue , 1 );
-		nisp_AssertNColumns ( fname , 3 , nColsInvalue , nopt );
-		nisp_AssertNColumns ( fname , 4 , nColsVaropt , 1 );
-		nisp_token2Polychaos ( fname , 2 , pctoken2 , &pc2 );
+		nispgw_AssertNRows    ( fname , 3 , nRowsInvalue , 1 );
+		nispgw_AssertNColumns ( fname , 3 , nColsInvalue , nopt );
+		nispgw_AssertNColumns ( fname , 4 , nColsVaropt , 1 );
+		nispgw_token2Polychaos ( fname , 2 , pctoken2 , &pc2 );
 		if ( (nopt <= 0) | (nopt > nx) ) {
 			Scierror(999,_("%s: Inconsistent size of argument #%d and #%d: should have the same number of rows.\n"),fname,3,4);
 			return 0;
@@ -87,7 +85,7 @@ int sci_polychaos_computeexp (char *fname)
 		{
 			intvaropt = (int *) malloc (nopt * sizeof (int));
 			for(int i=0;i<nopt;i++) {
-				nisp_Double2Integer(fname,4,doublevaropt[i],&(intvaropt[i]))
+				nispgw_Double2Integer(fname,4,doublevaropt[i],&(intvaropt[i]))
 			}
 			inputvectorNX = (double *) malloc ((nx+1) * sizeof (double));
 			for(int i=1;i<nx;i++) {
@@ -98,7 +96,7 @@ int sci_polychaos_computeexp (char *fname)
 			free(inputvectorNX);
 		} 
 	}
-	nisp_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
 }
 /* ==================================================================== */

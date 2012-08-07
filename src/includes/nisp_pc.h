@@ -172,6 +172,7 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   //! Build a sample for statitical analysis (quantile)
   // TODO : what is order ?
   void BuildSample(string type, int np, int order=1);
+  void BuildSample(char * type, int np, int order);
   //! The value of the output j for the example k
   double GetSample(int k, int j=1);
   // Returns the size used to sample the polynomial (this is gpx->np and not np)
