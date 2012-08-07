@@ -35,6 +35,8 @@ NISP (not released yet)
    exchanged between dlls.
  * Updated unit tests.
  * Fixed bug #816: the macros cleaner was wrong.
+ * Fixed bug #811: the authors of parts of NISP were 
+ not acknowledged.
 
 ------------------------------------------------------------------------
 NISP (2.3 - March 2011)

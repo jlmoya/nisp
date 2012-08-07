@@ -40,7 +40,7 @@ OPUS project :
 http://opus-project.fr/
 
 within the workpackage 2.1.1 "Construction de meta-modeles".
-This project has received funding by Agence Nationale de la recherche :
+This project has received funding (2008-2011) by Agence Nationale de la recherche :
 
 http://www.agence-nationale-recherche.fr/
 
@@ -79,10 +79,12 @@ Configuration Functions:
  * nisp_verboselevelget : Returns the current verbose level.
  * nisp_verboselevelset : Sets the current verbose level.
 
-Sensitivity Analysis Functions:
+Sensitivity Analysis
 
  * nisp_bruteforcesa : Compute sensitivity indices by brute force.
- * nisp_sobolsa : Compute sensitivity indices by Sobol, Ishigami, Homma.
+ * nisp_sobolsaAll : Compute sensitivity indices by Sobol, Ishigami, Homma.
+ * nisp_sobolsaFirst : Compute sensitivity indices by Sobol, Ishigami, Homma.
+ * nisp_sobolsaTotal : Compute sensitivity indices by Sobol, Ishigami, Homma.
 
 Support functions:
 
@@ -118,6 +120,9 @@ Authors
 
  * Copyright (C) 2008-2011 - Jean-Marc Martinez - CEA
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
+ * Copyright (C) 2004-2006 - John Burkardt
+ * Copyright (C) 2000-2001 - Knut Petras
+ * Copyright (C) 2002 - Chong Gu
 
 Forge
 -----
@@ -189,3 +194,32 @@ This toolbox is released under the terms of the GNU Lesser General Public Licens
 
 http://www.gnu.org/copyleft/lesser.html
 
+History
+-------
+
+ * The C++ version of LINPACK is based on the original Fortran 77 source code 
+by Jack Dongarra, Jim Bunch, Cleve Moler, Pete Stewart. 
+
+Jack Dongarra, Jim Bunch, Cleve Moler, Pete Stewart,
+LINPACK User's Guide, SIAM, 1979,
+
+ * The C++ version of BLAS is based on the original Fortran 77 source code 
+by Charles Lawson, Richard Hanson, David Kincaid, Fred Krogh.
+
+Charles Lawson, Richard Hanson, David Kincaid, Fred Krogh,
+Algorithm 539: Basic Linear Algebra Subprograms for Fortran Usage,
+ACM Transactions on Mathematical Software,
+Volume 5, Number 3, September 1979, pages 308-323.
+
+ * The C++ version of the Sobol sequence is based on the original Fortran 77 
+source code by Bennett Fox.
+ 
+Paul Bratley, Bennett Fox,
+Algorithm 659: Implementing Sobol's Quasirandom Sequence Generator,
+ACM Transactions on Mathematical Software,
+Volume 14, Number 1, March 1988, pages 88-100.
+
+Bennett Fox,
+Algorithm 647: Implementation and Relative Efficiency of Quasirandom Sequence Generators,
+ACM Transactions on Mathematical Software,
+Volume 12, Number 4, December 1986, pages 362-376.
