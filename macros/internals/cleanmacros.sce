@@ -3,6 +3,7 @@
 // DIGITEO 2009
 // This file is released into the public domain
 // ====================================================================
+function nistCleanInternalMacros()
 libpath = get_absolute_file_path('cleanmacros.sce');
 
 binfiles = ls(libpath+'/*.bin');
@@ -14,3 +15,7 @@ mdelete(libpath+'/names');
 mdelete(libpath+'/lib');
 
 // ====================================================================
+endfunction 
+nistCleanInternalMacros();
+clear nistCleanInternalMacros
+
