@@ -106,13 +106,13 @@ class NISP_IMPORTEXPORT SetRandomVariable {
   //===================================================
   private:
 
-  void nisp_lhs(int np);
-  void nisp_qmcsobol(int np);
-  void nisp_lhsmaxmin(int np, int ne);
-  void nisp_petras(int degre);
-  void nisp_quadrature(int degre);
-  void nisp_montecarlo(int np);
-  void smolyak(string type, int degre);
+  void nisp_BuildSampleLHS(int np);
+  void nisp_BuildSampleQMCSobol(int np);
+  void nisp_BuildSampleLHSmaxmin(int np, int ne);
+  void nisp_BuildSamplePetras(int degre);
+  void nisp_BuildSampleQuadrature(int degre);
+  void nisp_BuildSampleMontecarlo(int np);
+  void nisp_BuildSampleSmolyak(string type, int degre);
 };
 
 #endif /* _NISP_GVA_H_ */

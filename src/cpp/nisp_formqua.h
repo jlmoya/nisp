@@ -25,14 +25,23 @@ using namespace std;
 #endif
 
 
+// Class to manage a 1-dimensional quadrature formula.
 
 class NISP_IMPORTEXPORT FormuleQuadrature {
 public:
+    // The type of formula
 	string type;
+    // The level of the formula
 	int niveau;
-	int *np;    // np[0 ... niveau-1]
-	double **x; // x[i=0 ... niveau-1][0,...,np[i]]
-	double **w; // w[i=0 ... niveau-1][0,...,np[i]]
+	// For each level, the number of experiments
+	// np[0 ... niveau-1]
+	int *np;    
+	// For each level, the abcissas
+	// x[i=0 ... niveau-1][0,...,np[i]]
+	double **x; 
+	// For each level, the weight
+	// w[i=0 ... niveau-1][0,...,np[i]]
+	double **w; 
 public:
 	FormuleQuadrature(string type_va, string type_quadrature, int level);
 	~FormuleQuadrature();

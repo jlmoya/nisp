@@ -1,4 +1,3 @@
-// Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 // Copyright (C) 2011 - INRIA - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
@@ -11,44 +10,6 @@
 //
 // <-- Short Description -->
 // The computeoutput / getoutput functions do not work.
-
-//
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
-  if expected==0.0 then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if shift < epsilon then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
-
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_equal ( computed , expected )
-  if computed==expected then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
 
 function y = ishigami(x)
   a=7.;
@@ -114,7 +75,7 @@ u(3) = randvar_getvalue ( rvu3 , rvx3 , x(3) );
 
 expected = ishigami(u);
 
-assert_close ( computed, expected, 1.e-4 );
+assert_checkalmostequal ( computed, expected, 1.e-4 );
 
 polychaos_destroy(pc);
 setrandvar_destroy(srvu);

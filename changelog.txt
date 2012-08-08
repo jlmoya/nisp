@@ -1,6 +1,17 @@
 changelog of the NISP Scilab Toolbox
 
 NISP (not released yet)
+ * setrandvar help page: clarified the various samples we can build
+   with the setrandvar_buildsample function.
+ * Fixed bug #268: 
+   The setrandvar_save function saves one extra-column in the file, 
+   which corresponds to the weight of the integration rule.
+   Clarified the help of setrandvar_save on this point.
+ * Fixed Bug #854
+   The two docs in the doc directory are not in the sources anymore. 
+   The files are available in the Downloads section of the Forge.
+
+NISP (v2.4 - August 2012)
  * Improved description of size of input and output arguments of 
    polychaos methods.
  * Added sources of the LaTeX files presented at 

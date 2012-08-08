@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
+ * Copyright (C) 2012 - Michael Baudin
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
  * Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 -->
@@ -223,7 +224,7 @@
 
         <listitem>
           <para>
-            Initialize the number of simulation to np and stores the name
+            Initialize the number of simulations to np and stores the name
             of the sampling.
           </para>
         </listitem>
@@ -320,8 +321,15 @@
         <listitem>
           <para>
             Build a sampling with sampling method "name" and np
-            experiments. (TODO : clarify the difference between np as
-            experiments and np as degree)
+            experiments.
+          </para>
+
+          <para>
+            The "SmolyakGauss", "SmolyakTrapeze", "SmolyakFejer", "SmolyakClenshawCurtis" samplings
+            are sparse grids.
+            The idea of the algorithm is to use a Smolyak construction
+            of a multivariate quadrature formula on the basis of
+            one-dimensional quadrature formulas in a tensor product setting.
           </para>
 
           <para>
@@ -329,49 +337,98 @@
             the following. <itemizedlist>
               <listitem>
                 <para>
-                  "MonteCarlo" In that case, np is the number of experiments.
+                  "MonteCarlo"
+                </para>
+                <para>
+                  In that case, <literal>np</literal> is the number of experiments.
+                  This sampling is a simple random sampling.
                 </para>
               </listitem>
 
               <listitem>
                 <para>
-                  "Lhs" In that case, np is the number of experiments.
+                  "Lhs"
+                </para>
+                <para>
+                  In that case, <literal>np</literal> is the number of experiments.
+                  This sampling is a centered Latin Hypercube Sampling, which
+                  is well suited for numerical integration.
+                  This is different from the classical Lating Hypercube Sampling,
+                  which can be produced with <literal>nisp_buildlhs</literal>.
                 </para>
               </listitem>
 
               <listitem>
                 <para>
-                  "QmcSobol" In that case, np is the number of experiments.
+                  "QmcSobol"
+                </para>
+                <para>
+                  In that case, np is the number of experiments.
+                  This sampling is a Quasi-Monte-Carlo sampling based on the
+                  Sobol sequence.
                 </para>
               </listitem>
 
               <listitem>
                 <para>
-                  "Quadrature" The random variables must be normalized.
+                  "Quadrature"
+                </para>
+                <para>
+                  This sampling is a multi-dimensional tensor product quadrature
+                  of 1-dimensional quadrature formulas defined on the unit interval [0,1].
+                </para>
+                <para>
+                  The random variables must be normalized.
                 </para>
               </listitem>
 
               <listitem>
                 <para>
-                  "Petras" In that case, np is the degree of the polynomial which must be lower
-                  or equal to 40. The random variables must be normalized.
+                  "Petras"
+                </para>
+                <para>
+                  This sampling is an sparse tensor product quadrature based on
+                  the Smolyak algorithm by Knut Petras.
+                </para>
+                <para>
+                  In that case, <literal>np</literal> is the maximum degree of the chaos polynomial that
+                  we can compute.
+                  The value of <literal>np</literal> must be lower or equal to 40.
+                  The random variables must be normalized.
                 </para>
               </listitem>
 
               <listitem>
                 <para>"SmolyakGauss" </para>
+                <para>
+                  This sampling computes a multi-dimensional sparse grid based on a Gauss one-dimensional
+                  formula.
+                </para>
               </listitem>
 
               <listitem>
                 <para>"SmolyakTrapeze" </para>
+                <para>
+                  This sampling computes a multi-dimensional sparse grid based on a Trapezoidal one-dimensional
+                  formula.
+                </para>
               </listitem>
 
               <listitem>
                 <para>"SmolyakFejer" </para>
+                <para>
+                  This sampling computes a multi-dimensional sparse grid based on a Fejer one-dimensional
+                  formula.
+                </para>
               </listitem>
 
               <listitem>
                 <para>"SmolyakClenshawCurtis" </para>
+                <para>
+                  This sampling computes a multi-dimensional sparse grid based on a Clenshaw-Curtis one-dimensional
+                  formula.
+                  This one-dimensional formula uses absissas based on the roots of Chebyshev polynomials.
+                </para>
               </listitem>
             </itemizedlist>
           </para>
@@ -383,9 +440,11 @@
 
         <listitem>
           <para>
-            Builds a sampling with sampling method name = "LhsMaxMin"
-            of size np, selected from ntry "Lhs" samples.
-            This function attempts to optimize the sample by maximizing the minium
+            Builds a sampling with LhsMaxMin sampling
+            with <literal>np</literal> simulations.
+            The sampling requires to generate <literal>ntry</literal>
+            intermediate centered "Lhs" samplings.
+            This function attempts to maximize the minium
             distance between design points.
           </para>
         </listitem>
@@ -405,7 +464,33 @@
         <term>setrandvar_save ( srv , file )</term>
 
         <listitem>
-          <para>Save the set into the file.</para>
+          <para>
+            Save the set into the file.
+          </para>
+          <para>
+            The file is made of two parts: the header and the body.
+          </para>
+          <para>
+            The header, where the first character is "<literal>#</literal>",
+            describes the body of the file: type of design (e.g. "Petras"),
+            the number of simulations,
+            the number of variables,
+            the maximum degree of the quadrature (if this can
+            be applied),
+            the type of each distribution (e.g. "Normale")
+            and its parameters (e.g. the actual mean and standard deviation).
+          </para>
+          <para>
+            The body of the file is a <literal>np-by-(nx+1)</literal> matrix of doubles,
+            where np is the number of simulations and <literal>nx</literal> is the number of
+            variables.
+            Each row of the body of the file corresponds to a sample.
+            The columns 1, 2, ..., nx of the body of the file contains
+            the value of the variables and the column <literal>nx+1</literal>
+            contains the weight of the sample in the integration.
+            For quadrature designs (e.g. Petras), the weights are non equal, and
+            are all equal to 1/np for other designs (e.g. Monte-Carlo, LHS).
+          </para>
         </listitem>
       </varlistentry>
 
@@ -511,7 +596,8 @@
     <para>
       In the following example, we create a Lhs sampling for 10 points in
       dimension 2.
-      The Lhs design which is provided in this module is not classical:
+      The Lhs design which is provided in this module is a centered Lhs
+      (which is different from the classical):
       as we can see, the points are in the center of each cell.
     </para>
 
@@ -536,16 +622,67 @@
 
   </refsection>
 
+  <refsection>
+    <title>Example: Save a design</title>
+
+    <para>
+      In the following example, we create a Petras sampling for 751 samples in
+      dimension 3.
+    </para>
+
+    <programlisting role="example">
+      nx = 3;
+      srvx = setrandvar_new( nx );
+      degre = 9;
+      setrandvar_buildsample(srvx,"Petras",degre);
+      filename=fullfile(TMPDIR,"PetrasDesign.txt");
+      setrandvar_save(srvx,filename);
+      path = nisp_getpath();
+      editor(filename);
+      setrandvar_destroy(srvx);
+    </programlisting>
+
+  </refsection>
 
   <refsection>
     <title>Bibliography</title>
 
-    <para>TODO</para>
+    <para>
+      Asymptotically minimal Smolyak cubature, Knut Petras, 2000
+    </para>
+
+    <para>
+      Fast Calculation of Coefficients in the Smolyak Algorithm, Knut Petras,
+      Numerical Algorithms, Volume 26, Number 2 (2001), 93-109
+    </para>
+
+    <para>
+      Paul Bratley, Bennett Fox,
+      Algorithm 659: Implementing Sobol's Quasirandom Sequence Generator,
+      ACM Transactions on Mathematical Software,
+      Volume 14, Number 1, March 1988, pages 88-100.
+    </para>
+
+    <para>
+      Bennett Fox,
+      Algorithm 647: Implementation and Relative Efficiency of Quasirandom Sequence Generators,
+      ACM Transactions on Mathematical Software,
+      Volume 12, Number 4, December 1986, pages 362-376.
+    </para>
+    
+    <para>
+      gss: General Smoothing Splines. Chong Gu, R Package, 2012.
+      A comprehensive package for structural multivariate function estimation using smoothing splines.
+    </para>
+    
   </refsection>
 
   <refsection>
     <title>Authors</title>
 
+    <para>
+      Copyright (C) 2012 - Michael Baudin
+    </para>
     <para>
       Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
     </para>

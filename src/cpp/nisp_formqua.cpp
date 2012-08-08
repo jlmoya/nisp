@@ -19,10 +19,16 @@ using namespace std;
 
 #include "nisp_util.h"
 #include "nisp_math.h"
-#include "nisp_smolyak.h"
 #include "nisp_msg.h"
 #include "nisp_qua.h"
 #include "nisp_formqua.h"
+
+//======================================================
+// Private functions:
+void TrapezoidalRule(double x[], double w[], int n);
+void FejerRule(double x[], double w[], int n);
+void ClenshawCurtisRule(double x[], double w[], int n);
+//======================================================
 
 FormuleQuadrature::FormuleQuadrature(string type_va, string type_quadrature, int level) {
 	int i,j;
@@ -99,3 +105,57 @@ FormuleQuadrature::~FormuleQuadrature() {
 	}
 	free_ivector(np);
 }
+
+// Methode du trapeze (bords retires n = 2 ** (l-1) + 1)
+void TrapezoidalRule(double x[], double w[], int n) {
+	int i;
+	double delta = 1./ (n + 1.);
+	for(i=0;i<n;i++) {
+		x[i]= (i+1.)*delta; w[i]=1./n;
+	}
+}
+
+// Methode de Fejer
+void FejerRule(double x[], double w[], int n) {
+	int i,j;
+	double theta;
+	for(i=0;i<n;i++) {
+		theta=(i+1.)*M_PI/(n+1.);
+		x[i]=cos(theta);
+		for(w[i]=0,j=0;j<(n+1)/2;j++) {
+			w[i]+=sin((2.*j+1.)*theta)/(2.*j+1.);
+		}
+		w[i]=w[i]*sin(theta)*4./(n+1.);
+	}
+	for(i=0;i<n;i++) {
+		x[i]=(x[i]+1.)/2.; 
+		w[i]=w[i]/2.;
+	} // entre [0,1]
+}
+
+// Methode de Clenshaw Curtis
+void ClenshawCurtisRule(double x[], double w[], int n) {
+	int i,j;
+	double theta;
+	if(n==1) {x[0]=0.; w[0]=2.;}
+	else { // ici n est > 2
+		for(i=0;i<n;i++) {
+			x[i]=-cos(M_PI * i / (n-1));
+		}
+		w[0]=w[n-1]=1./(n*(n-2.));
+		for(i=1;i<n-1;i++) {
+			theta=M_PI * i / (n-1);
+			for(w[i]=0.,j=1;j<=(n-1)/2-1;j++) {
+				w[i]+=2./(1-4*j*j) * cos(2.*theta*j);
+			}
+			w[i]+=1./(1-4*j*j) * cos(theta*(n-1));
+			w[i]=(2./(n-1))*(1.+w[i]);
+		}
+	}
+	for(i=0;i<n;i++) {
+		x[i]=(x[i]+1.)/2.; 
+		w[i]=w[i]/2.;
+	} // entre [0,1]
+}
+
+

@@ -118,6 +118,7 @@ Dependencies
 Authors
 =======
 
+ * Copyright (C) 2012 - Michael Baudin
  * Copyright (C) 2008-2011 - Jean-Marc Martinez - CEA
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
  * Copyright (C) 2004-2006 - John Burkardt

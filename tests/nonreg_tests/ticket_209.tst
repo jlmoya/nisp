@@ -1,4 +1,3 @@
-// Scilab ( http://www.scilab.org/ ) - This file is part of Scilab
 // Copyright (C) 2008-2009 - INRIA - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
@@ -11,44 +10,6 @@
 //
 // <-- Short Description -->
 // The getgroupinter function can fail.
-
-//
-// assert_close --
-//   Returns 1 if the two real matrices computed and expected are close,
-//   i.e. if the relative distance between computed and expected is lesser than epsilon.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_close ( computed, expected, epsilon )
-  if expected==0.0 then
-    shift = norm(computed-expected);
-  else
-    shift = norm(computed-expected)/norm(expected);
-  end
-  if shift < epsilon then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
-
-//
-// assert_equal --
-//   Returns 1 if the two real matrices computed and expected are equal.
-// Arguments
-//   computed, expected : the two matrices to compare
-//   epsilon : a small number
-//
-function flag = assert_equal ( computed , expected )
-  if computed==expected then
-    flag = 1;
-  else
-    flag = 0;
-  end
-  if flag <> 1 then pause,end
-endfunction
 
 function [ pc , srv , rvx1 , rvx2 ] = createMyPolychaos ()
  rvx1 = randvar_new("Normale");
@@ -90,7 +51,7 @@ polychaos_setgroupaddvar ( pc , 1 );
 polychaos_setgroupaddvar ( pc , 2 );
 computed = polychaos_getgroupinter ( pc );
 expected = 0.04687499486871491;
-assert_close ( computed , expected , 10*%eps );
+assert_checkalmostequal ( computed , expected , 1.e-13 );
 polychaos_destroy(pc);
 setrandvar_destroy(srv);
 randvar_destroy(rvx1);

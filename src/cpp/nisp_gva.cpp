@@ -27,13 +27,22 @@
 #include "nisp_util.h"
 #include "nisp_math.h"
 #include "nisp_msg.h"
-#include "nisp_smolyak.h"
 #include "nisp_qua.h"
 #include "nisp_formqua.h"
 
 using namespace std;
 
+//======================================================
+// Private functions:
 void teststo(string type,double a, double b);
+void nisp_Build_MultiIndex_Filtre_norme_L1(vector<int *> * indices, int * min, int * max, int nx, int vmin, int vmax);
+void nisp_Compute_Coef_Cnp_Signe(int *coef_Cnp, int *signe, vector<int *> * indices, int nx, int l);
+int nisp_incrementation(int k[], int min[], int max[], int nx);
+int Cnp(int n, int p);
+int Filtre_norme_L1(int k[], int nx, int vmin, int vmax);
+int norme_Linf(int k[], int nx);
+int norme_L1(int k[], int nx);
+//======================================================
 
 // ===================
 // Methodes classe SetRandomVariable
@@ -134,31 +143,31 @@ void SetRandomVariable::BuildSample(string name, int n) {
 		FreeMemory();
 	}
 	if     (typesampling=="MonteCarlo") {
-		this->nisp_montecarlo(n);
+		this->nisp_BuildSampleMontecarlo(n);
 	}
 	else if(typesampling=="Lhs")        {
-		this->nisp_lhs(n);
+		this->nisp_BuildSampleLHS(n);
 	}
 	else if(typesampling=="QmcSobol")   {
-		this->nisp_qmcsobol(n);
+		this->nisp_BuildSampleQMCSobol(n);
 	}
 	else if(typesampling=="Quadrature") {
-		this->nisp_quadrature(n);
+		this->nisp_BuildSampleQuadrature(n);
 	}
 	else if(typesampling=="Petras")     {
-		this->nisp_petras(n);
+		this->nisp_BuildSamplePetras(n);
 	}
 	else if(typesampling=="SmolyakGauss")   {
-		this->smolyak(typesampling,n); // JMModif 26 mai 2009
+		this->nisp_BuildSampleSmolyak(typesampling,n);
 	}
 	else if(typesampling=="SmolyakTrapeze") {
-		this->smolyak(typesampling,n); // JMModif 26 mai 2009
+		this->nisp_BuildSampleSmolyak(typesampling,n);
 	}
 	else if(typesampling=="SmolyakFejer")   {
-		this->smolyak(typesampling,n); // JMModif 26 mai 2009
+		this->nisp_BuildSampleSmolyak(typesampling,n);
 	}
 	else if(typesampling=="SmolyakClenshawCurtis")   {
-		this->smolyak(typesampling,n); // JMModif 28 mai 2009
+		this->nisp_BuildSampleSmolyak(typesampling,n);
 	}
 	else {
 		ostringstream msg;
@@ -276,7 +285,7 @@ void SetRandomVariable::BuildSample(string name, int n, int ne) {
 		if(np) {
 			FreeMemory();
 		}
-		this->nisp_lhsmaxmin(n,ne);
+		this->nisp_BuildSampleLHSmaxmin(n,ne);
 	}
 	else {
 		ostringstream msg;
@@ -336,8 +345,9 @@ void SetRandomVariable::Save(char *fichier) {
 	sortie << "# Variables    : " << nx << endl;
 	sortie << "# DegreMax     : " << degre_max << endl;
 	for(int i=0;i<nx;i++) {
-		sortie << "# PDF          : " << va[i]->type << " " << va[i]->a << " " << va[i]->b << endl;
+		sortie << "# Column#"<<i+1<<", PDF: " << va[i]->type << " " << va[i]->a << " " << va[i]->b << endl;
 	}
+	sortie << "# Column#"<<nx+1<<": Quadrature Weight" << endl;
 	sortie << endl;
 	sortie.setf(ios::scientific, ios::floatfield);
 	sortie.precision(datafile_precision);
@@ -409,13 +419,13 @@ double SetRandomVariable::GetSample(int k, int i) {
 }
 
 // Latin Hypercube Sampling
-void SetRandomVariable::nisp_lhs(int np) {
+void SetRandomVariable::nisp_BuildSampleLHS(int np) {
 	this->degre_max=-1;
 	int nx=this->nx;
 	if(nx<1) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(nisp_lhs) : stochastic dimension " << nx << " < 1" << endl;
+		msg << "Nisp(nisp_BuildSampleLHS) : stochastic dimension " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -439,14 +449,14 @@ void SetRandomVariable::nisp_lhs(int np) {
 	}
 }
 // Quasi Monte Carlo Sobol sequence 
-void SetRandomVariable::nisp_qmcsobol(int np) {
+void SetRandomVariable::nisp_BuildSampleQMCSobol(int np) {
 	RandomVariable *va;
 	this->degre_max=-1;
 	int nx=this->nx;
 	if(nx<1) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(nisp_qmcsobol) : stochastic dimension " << nx << " < 1" << endl;
+		msg << "Nisp(nisp_BuildSampleQMCSobol) : stochastic dimension " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -471,14 +481,14 @@ void SetRandomVariable::nisp_qmcsobol(int np) {
 	free_dvector(x);
 }
 // Latin Hypercube Sampling critere Max Min
-void SetRandomVariable::nisp_lhsmaxmin(int np, int ne) {
+void SetRandomVariable::nisp_BuildSampleLHSmaxmin(int np, int ne) {
 	int i,j,k,ii,kk,k1;
 	double **xt,dmin,dmaxmin,d,dx;
 	int nx=this->nx;
 	if(nx<1) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(nisp_lhsmaxmin) : stochastic dimension " << nx << " < 1" << endl;
+		msg << "Nisp(nisp_BuildSampleLHSmaxmin) : stochastic dimension " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -534,21 +544,21 @@ void SetRandomVariable::nisp_lhsmaxmin(int np, int ne) {
 	}
 }
 // Quadrature Tensorisee
-void SetRandomVariable::nisp_quadrature(int degre) {
+void SetRandomVariable::nisp_BuildSampleQuadrature(int degre) {
 	int nx=this->nx;
 	int nq=degre+1; // le nombre de points doit etre egal au degre + 1
 
 	if(nx<1) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(nisp_quadrature) : stochastic dimension = " << nx << " < 1" << endl;
+		msg << "Nisp(nisp_BuildSampleQuadrature) : stochastic dimension = " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(degre<0) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(nisp_quadrature) : degree of quadrature == " << degre << " < 0" << endl;
+		msg << "Nisp(nisp_BuildSampleQuadrature) : degree of quadrature == " << degre << " < 0" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -577,19 +587,19 @@ void SetRandomVariable::nisp_quadrature(int degre) {
 }
 // Quadrature Tensorisee Incomplete (Smolyak, Petras)
 // Le niveau correspond au degre max des PC qu'on peut calculer
-void SetRandomVariable::nisp_petras(int degre) {
+void SetRandomVariable::nisp_BuildSamplePetras(int degre) {
 	int niveau=degre;
 	if(degre<1) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(nisp_petras) : degree of cubature == " << degre << " < 1" << endl;
+		msg << "Nisp(nisp_BuildSamplePetras) : degree of cubature == " << degre << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(niveau>40) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(nisp_petras) : level of cubature == " << niveau << " > 40 (value max of the level)" << endl;
+		msg << "Nisp(nisp_BuildSamplePetras) : level of cubature == " << niveau << " > 40 (value max of the level)" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -599,7 +609,7 @@ void SetRandomVariable::nisp_petras(int degre) {
 	if(nx<1) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(nisp_petras) : stochastic dimension = " << nx << " < 1" << endl;
+		msg << "Nisp(nisp_BuildSamplePetras) : stochastic dimension = " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -629,13 +639,13 @@ void SetRandomVariable::nisp_petras(int degre) {
 	free_dvector(ps);
 }
 // Monte Carlo
-void SetRandomVariable::nisp_montecarlo(int np) {
+void SetRandomVariable::nisp_BuildSampleMontecarlo(int np) {
 	this->degre_max=-1;
 	int nx=this->nx;
 	if(nx<1) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(nisp_montecarlo) : stochastic dimension " << nx << " < 1" << endl;
+		msg << "Nisp(nisp_BuildSampleMontecarlo) : stochastic dimension " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -673,7 +683,7 @@ void SetRandomVariable::nisp_montecarlo(int np) {
 //
 // Methodologie : pour nx < 3 utiliser la quadrature tensorisee
 //
-void SetRandomVariable::smolyak(string type, int degre) {
+void SetRandomVariable::nisp_BuildSampleSmolyak(string type, int degre) {
 	int nx=this->nx;
 	int l;
 	if(type=="SmolyakGauss") {
@@ -697,14 +707,14 @@ void SetRandomVariable::smolyak(string type, int degre) {
 	if(nx<1) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(smolyak) : stochastic dimension = " << nx << " < 1" << endl;
+		msg << "Nisp(nisp_BuildSampleSmolyak) : stochastic dimension = " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(degre<0) {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(smolyak) : degree  == " << degre << " < 0" << endl;
+		msg << "Nisp(nisp_BuildSampleSmolyak) : degree  == " << degre << " < 0" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -924,3 +934,125 @@ void testnor(string type,double a, double b) {
 		nisp_error ( msg.str() );
 	}
 }
+// Constition de l'ensemble des multi indices
+// A l'etat initial *indices est un vecteur nul
+// A l'etat final *indices contient tous les multi indices k
+// qui verifient la contrainte vmin <= norme_L1(k) <= vmax
+void nisp_Build_MultiIndex_Filtre_norme_L1(vector<int *> * indices, int * min, int * max, int nx, int vmin, int vmax) {
+	int * k = ivector(nx);
+	int * knew;
+	int i;
+
+	for(i=0;i<nx;i++) k[i]=min[i];
+	if(Filtre_norme_L1(k,nx,vmin,vmax)) {
+		knew = ivector(nx);
+		for(i=0;i<nx;i++) {
+			knew[i]=k[i];
+		}
+		indices->push_back(knew);
+	}
+	while (nisp_incrementation(k,min,max,nx)) {
+		if(Filtre_norme_L1(k,nx,vmin,vmax)) {
+			knew = ivector(nx);
+			for(i=0;i<nx;i++) {
+				knew[i]=k[i];
+			}
+			indices->push_back(knew);
+		}
+	}
+	free_ivector(k);
+}
+
+void nisp_Compute_Coef_Cnp_Signe(int *coef_Cnp, int *signe, vector<int *> * indices, int nx, int l) {
+	vector<int *>::iterator it;
+	int *k, norme, j=0;
+	for(it=indices->begin();it!=indices->end();++it) {
+		k=*it;
+		norme = norme_L1(k,nx);
+		coef_Cnp[j]= Cnp(nx-1,norme-l);
+		if((l+nx-norme-1)%2) {
+			signe[j]=-1;
+		}
+		else {
+			signe[j]=1;
+		}
+		j++;
+	}
+}
+
+int Cnp(int n, int p) {
+	if(n<p) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(Cnp) : n =" << n << " < p=" << p << " !! " << endl;
+		nisp_error ( msg.str() );
+		return(0);
+	}
+	if(p<0) {
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(Cnp) : p=" << p << " < 0 !! " << endl;
+		nisp_error ( msg.str() );
+		return(0);
+	}
+	int i,fn,fd;
+	// factoriel n sur factoriel p
+	for(fn=1,i=p+1;i<=n;i++) {
+		fn=fn*i;
+	}
+	// factoriel n-p
+	for(fd=1,i=1;i<=(n-p);i++) {
+		fd=fd*i;
+	}
+	return(fn/fd);
+}
+
+// incrementation du multi indice (k(0),k(1),...,k(nx-1))
+// min(i)<= k(i) <= max(i)
+// Remarque : avant l'appel l'initialisation doit avoir ete effectuee
+// Valeur initiale du multi indice (min(0),min(1),...,min(nx-1))
+// retour 1 si l'incrementation a ete realisee 
+// retour 0 si l'incrementation n'a pas ete realisee
+// car le maximun a ete atteint (max(0),max(1),...,max(nx-1)
+int nisp_incrementation(int k[], int min[], int max[], int nx) {
+	for(int i=0;i<nx;i++) {
+		if(k[i]<max[i]) {
+			k[i]+=1;
+			for(int j=0;j<i;j++) {
+				k[j]=min[j];
+			}
+			return(1);
+		}
+	}
+	return(0);
+}
+
+// Norme L1 du multi indice
+int norme_L1(int k[], int nx) {
+	int i,s=0;
+	for(i=0;i<nx;i++) s+=k[i];
+	return(s);
+}
+
+//Norme Linfini du multi indice
+int norme_Linf(int k[], int nx) {
+	int i,s;
+	for(s=k[0],i=1;i<nx;i++) {
+		if(k[i]>s) {
+			s=k[i];
+		}
+	}
+	return(s);
+}
+
+// Filtre : norme min <= L1 <= max
+int Filtre_norme_L1(int k[], int nx, int vmin, int vmax) {
+	int norme=norme_L1(k,nx);
+	if((norme>=vmin) && (norme<=vmax)) {
+		return(1);
+	}
+	else {
+		return(0);
+	}
+}
+
