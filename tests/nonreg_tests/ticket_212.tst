@@ -12,14 +12,15 @@
 // The polychaos_readtarget function is undefined.
 
 path = nisp_getpath();
-
-srvx = setrandvar_new(fullfile(path,"tests","nonreg_tests","PlanStochastique.txt"));
+filename=fullfile(path,"tests","nonreg_tests","PlanStochastique.txt");
+srvx = setrandvar_new(filename);
 np   = setrandvar_getsize(srvx);
 pc   = polychaos_new(srvx,1);
 degre = 2;
 polychaos_setdegree(pc, degre);
 polychaos_setsizetarget(pc, np);
-polychaos_readtarget(pc, fullfile(path,"tests","nonreg_tests","Reponses.dat"));
+repfile=fullfile(path,"tests","nonreg_tests","Reponses.txt");
+polychaos_readtarget(pc, repfile);
 //
 setrandvar_destroy(srvx);
 polychaos_destroy(pc);

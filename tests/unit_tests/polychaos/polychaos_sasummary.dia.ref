@@ -1,0 +1,25 @@
+// Copyright (C) 2012 - Michael Baudin
+//
+// This file must be used under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+// Load several functions require for the test.
+path = nisp_getpath();
+testpath = fullfile(path,"tests","unit_tests","polychaos");
+exec(fullfile(testpath,"createMyPolychaos.sci"));
+exec(fullfile(testpath,"cleanupMyPolychaos.sci"));
+[ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
+polychaos_computeexp(pc,srvx,"Integration");
+polychaos_sasummary ( pc );
+Mean     = 1.75
+Variance = 1
+First order sensitivity indices
+    Variable X1 = 0.765625
+    Variable X2 = 0.1875
+Total sensitivity indices
+    Variable X1 = 0.8125
+    Variable X2 = 0.234375
+Functional ANOVA:
+1 0  : 0.765625
+0 1  : 0.1875
+1 1  : 0.046875
+cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );

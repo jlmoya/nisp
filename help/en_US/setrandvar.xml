@@ -22,8 +22,8 @@
     <title>Static Functions</title>
 
     <synopsis>
-      tokenmatrix = setrandvar_tokens ()
-      nb = setrandvar_size ()
+      tokenmatrix=setrandvar_tokens()
+      nb=setrandvar_size()
     </synopsis>
   </refsection>
 
@@ -31,10 +31,10 @@
     <title>Creation/Destruction</title>
 
     <synopsis>
-      srv = setrandvar_new ( )
-      srv = setrandvar_new ( n )
-      srv = setrandvar_new ( file )
-      setrandvar_destroy ( srv )
+      srv=setrandvar_new()
+      srv=setrandvar_new(n)
+      srv=setrandvar_new(file)
+      setrandvar_destroy(srv)
     </synopsis>
   </refsection>
 
@@ -42,9 +42,9 @@
     <title>Methods: Configuration</title>
 
     <synopsis>
-      setrandvar_addrandvar ( srv , rv )
-      np = setrandvar_getsize ( srv )
-      nx = setrandvar_getdimension ( srv )
+      setrandvar_addrandvar(srv,rv)
+      np=setrandvar_getsize(srv)
+      nx=setrandvar_getdimension(srv)
     </synopsis>
   </refsection>
 
@@ -52,16 +52,16 @@
     <title>Methods: Samples</title>
 
     <synopsis>
-      setrandvar_setsample ( srv , name , np )
-      setrandvar_setsample ( srv , k , i , value )
-      setrandvar_setsample ( srv , k , value )
-      setrandvar_setsample ( srv , value )
-      sampling = setrandvar_getsample ( srv , k , i )
-      sampling = setrandvar_getsample ( srv , k )
-      sampling = setrandvar_getsample ( srv )
-      setrandvar_buildsample ( srv , srv2 )
-      setrandvar_buildsample ( srv , name , np )
-      setrandvar_buildsample ( srv , name , np , ne )
+      setrandvar_setsample(srv,name,np)
+      setrandvar_setsample(srv,k,i,value)
+      setrandvar_setsample(srv,k,value)
+      setrandvar_setsample(srv,value)
+      sampling=setrandvar_getsample(srv,k,i)
+      sampling=setrandvar_getsample(srv,k)
+      sampling=setrandvar_getsample(srv)
+      setrandvar_buildsample(srv,srv2)
+      setrandvar_buildsample(srv,name,np)
+      setrandvar_buildsample(srv,name,np,ne)
     </synopsis>
   </refsection>
 
@@ -69,9 +69,9 @@
     <title>Methods: Miscellaneous</title>
 
     <synopsis>
-      setrandvar_save ( srv , file )
-      setrandvar_getlog ( srv )
-      setrandvar_freememory ( srv )
+      setrandvar_save(srv,file)
+      setrandvar_getlog(srv)
+      setrandvar_freememory(srv)
     </synopsis>
   </refsection>
 
@@ -79,13 +79,13 @@
     <title>Description</title>
 
     <para>
-      The setrandvar_new function allows to create a new set of random
-      variables. The setrandvar_destroy function allows to destroy an existing
+      The <literal>setrandvar_new</literal> function allows to create a new set of random
+      variables. The <literal>setrandvar_destroy</literal> function allows to destroy an existing
       set of random variables.
     </para>
 
     <para>
-      The setrandvar_new function returns a token which is a unique
+      The <literal>setrandvar_new</literal> function returns a token which is a unique
       identifier for the new set of random variables. Indeed, when a new set is
       created, a counter is updated which corresponds to the returned token.
       This way, each token is unique and can correspond only to one single
@@ -93,9 +93,11 @@
     </para>
 
     <para>
-      The functions setrandvar_tokens and setrandvar_size allow to manage
-      the sets which have already been created. The function setrandvar_size
-      returns the number of sets, while the setrandvar_tokens function returns
+      The functions <literal>setrandvar_tokens</literal> and 
+	  <literal>setrandvar_size</literal> allow to manage
+      the sets which have already been created. 
+	  The function <literal>setrandvar_size</literal>
+      returns the number of sets, while the <literal>setrandvar_tokens</literal> function returns
       the matrix of current tokens.
     </para>
   </refsection>
@@ -105,7 +107,7 @@
 
     <variablelist>
       <varlistentry>
-        <term>tokenmatrix = randvar_tokens ()</term>
+        <term>tokenmatrix=setrandvar_tokens()</term>
 
         <listitem>
           <para>
@@ -116,7 +118,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>n = setrandvar_size ()</term>
+        <term>n=setrandvar_size()</term>
 
         <listitem>
           <para>
@@ -136,7 +138,7 @@
     <variablelist>
 
       <varlistentry>
-        <term>srv = setrandvar_new ( )</term>
+        <term>srv=setrandvar_new()</term>
 
         <listitem>
           <para>Creates a new set of random variables.</para>
@@ -144,7 +146,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>srv = setrandvar_new ( n )</term>
+        <term>srv=setrandvar_new(n)</term>
 
         <listitem>
           <para>
@@ -155,7 +157,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>srv = setrandvar_new ( file )</term>
+        <term>srv=setrandvar_new(file)</term>
 
         <listitem>
           <para>
@@ -166,7 +168,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_destroy ( srv )</term>
+        <term>setrandvar_destroy(srv)</term>
 
         <listitem>
           <para>Destroys the current object.</para>
@@ -183,7 +185,7 @@
     <variablelist>
 
       <varlistentry>
-        <term>setrandvar_addrandvar ( srv , rv )</term>
+        <term>setrandvar_addrandvar(srv,rv)</term>
 
         <listitem>
           <para>Add the random variable "rv" to the set.</para>
@@ -191,7 +193,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>np = setrandvar_getsize ( srv )</term>
+        <term>np=setrandvar_getsize(srv)</term>
 
         <listitem>
           <para>
@@ -202,7 +204,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>nx = setrandvar_getdimension ( srv )</term>
+        <term>nx=setrandvar_getdimension(srv)</term>
 
         <listitem>
           <para>Returns the number of input random variables.</para>
@@ -220,18 +222,20 @@
     <variablelist>
 
       <varlistentry>
-        <term>setrandvar_setsample ( srv , name , np )</term>
+        <term>setrandvar_setsample(srv,name,np)</term>
 
         <listitem>
           <para>
-            Initialize the number of simulations to np and stores the name
-            of the sampling.
+            Set the type of the sampling to <literal>name</literal> 
+			and set the number of simulations to <literal>np</literal>. 
+			The value of <literal>name</literal> must be 
+			one of the available samplings in <literal>setrandvar_buildsample</literal>.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_setsample ( srv , k , i , value )</term>
+        <term>setrandvar_setsample(srv,k,i,value)</term>
 
         <listitem>
           <para>
@@ -244,7 +248,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_setsample ( srv , k , value )</term>
+        <term>setrandvar_setsample(srv,k,value)</term>
 
         <listitem>
           <para>
@@ -256,7 +260,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_setsample ( srv , value )</term>
+        <term>setrandvar_setsample(srv,value)</term>
 
         <listitem>
           <para>
@@ -268,7 +272,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>sampling = setrandvar_getsample ( srv , k , i )</term>
+        <term>sampling=setrandvar_getsample(srv,k,i)</term>
 
         <listitem>
           <para>
@@ -280,7 +284,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>sampling = setrandvar_getsample ( srv , k )</term>
+        <term>sampling=setrandvar_getsample(srv,k)</term>
 
         <listitem>
           <para>
@@ -292,7 +296,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>sampling = setrandvar_getsample ( srv )</term>
+        <term>sampling=setrandvar_getsample(srv)</term>
 
         <listitem>
           <para>
@@ -304,7 +308,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_buildsample ( srv , srv2 )</term>
+        <term>setrandvar_buildsample(srv,srv2)</term>
 
         <listitem>
           <para>
@@ -316,7 +320,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_buildsample ( srv , name , np )</term>
+        <term>setrandvar_buildsample(srv,name,np)</term>
 
         <listitem>
           <para>
@@ -436,7 +440,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_buildsample ( srv , name , np , ntry )</term>
+        <term>setrandvar_buildsample(srv,name,np,ntry)</term>
 
         <listitem>
           <para>
@@ -461,20 +465,26 @@
     <variablelist>
 
       <varlistentry>
-        <term>setrandvar_save ( srv , file )</term>
+        <term>setrandvar_save(srv,file)</term>
 
         <listitem>
           <para>
             Save the set into the file.
           </para>
           <para>
+		  The file can be used to create a new <literal>setrandvar</literal> variable, 
+		  with the <literal>srv2=setrandvar_new(file)</literal> calling sequence. 
+		  This can be useful in order to build a sample in a first session, 
+		  save the sample on the disk and use it in another session. 
+          </para>
+          <para>
             The file is made of two parts: the header and the body.
           </para>
           <para>
-            The header, where the first character is "<literal>#</literal>",
-            describes the body of the file: type of design (e.g. "Petras"),
-            the number of simulations,
-            the number of variables,
+            In the header, the first character of each line is "<literal>#</literal>". 
+            This header describes the body of the file, i.e. the type of sampling (e.g. "Petras"),
+            the number of simulations <literal>np</literal>,
+            the number of variables <literal>nx</literal>,
             the maximum degree of the quadrature (if this can
             be applied),
             the type of each distribution (e.g. "Normale")
@@ -497,7 +507,7 @@
 
 
       <varlistentry>
-        <term>setrandvar_getlog ( srv )</term>
+        <term>setrandvar_getlog(srv)</term>
 
         <listitem>
           <para>Prints out a log of the set of random variables.</para>
@@ -505,7 +515,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_freememory ( srv )</term>
+        <term>setrandvar_freememory(srv)</term>
 
         <listitem>
           <para>Free the memory of the current set.</para>
@@ -544,13 +554,13 @@
       rvu1 = randvar_new("Normale",1,3);
       rvu2 = randvar_new("Uniforme",2,3);
       //
-      srvu = setrandvar_new();
-      setrandvar_addrandvar ( srvu, rvu1);
-      setrandvar_addrandvar ( srvu, rvu2);
+      srvu=setrandvar_new();
+      setrandvar_addrandvar(srvu, rvu1);
+      setrandvar_addrandvar(srvu, rvu2);
       //
       np = 5000;
       setrandvar_buildsample(srvu, "MonteCarlo",np);
-      sampling = setrandvar_getsample(srvu);
+      sampling=setrandvar_getsample(srvu);
       // Check sampling of random variable #1
       mean(sampling(1:np,1))
       // Check sampling of random variable #2
@@ -578,15 +588,15 @@
     </para>
 
     <programlisting role="example">
-      srv = setrandvar_new(2);
+      srv=setrandvar_new(2);
       np = 1000;
       ntry = 10;
-      setrandvar_buildsample ( srv , "LhsMaxMin" , np , ntry );
-      sampling = setrandvar_getsample ( srv );
+      setrandvar_buildsample(srv,"LhsMaxMin",np,ntry);
+      sampling=setrandvar_getsample(srv);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("LHS Max Min Design","X1,"X2");
-      setrandvar_destroy ( srv )
+      setrandvar_destroy(srv)
     </programlisting>
   </refsection>
 
@@ -602,22 +612,22 @@
     </para>
 
     <programlisting role="example">
-      srv = setrandvar_new(2);
+      srv=setrandvar_new(2);
       np = 10;
-      setrandvar_buildsample ( srv , "Lhs" , np );
-      sampling = setrandvar_getsample ( srv );
+      setrandvar_buildsample(srv,"Lhs",np);
+      sampling=setrandvar_getsample(srv);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("LHS Design","X1","X2");
       // Add the cuts
-      cut = linspace ( 0 , 1 , np + 1 );
+      cut = linspace ( 0 , 1,np + 1);
       for i = 1 : np + 1
-      plot( [cut(i) cut(i)] , [0 1] , "-" )
+      plot( [cut(i) cut(i)] , [0 1] , "-")
       end
       for i = 1 : np + 1
-      plot( [0 1] , [cut(i) cut(i)] , "-" )
+      plot( [0 1] , [cut(i) cut(i)] , "-")
       end
-      setrandvar_destroy ( srv )
+      setrandvar_destroy(srv)
     </programlisting>
 
   </refsection>
@@ -632,7 +642,7 @@
 
     <programlisting role="example">
       nx = 3;
-      srvx = setrandvar_new( nx );
+      srvx=setrandvar_new( nx);
       degre = 9;
       setrandvar_buildsample(srvx,"Petras",degre);
       filename=fullfile(TMPDIR,"PetrasDesign.txt");

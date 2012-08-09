@@ -20,12 +20,16 @@ extern "C" {
 	int sci_nisp_shutdown (char *fname);
 	int sci_nisp_verboselevelset (char *fname);
 	int sci_nisp_verboselevelget (char *fname);
+	
+	// Randvar
 	int sci_randvar_tokens (char *fname);
 	int sci_randvar_size (char *fname);
 	int sci_randvar_new (char *fname);
 	int sci_randvar_getvalue (char *fname);
 	int sci_randvar_getlog (char *fname);
 	int sci_randvar_destroy (char *fname);
+	
+	// Setrandvar
 	int sci_setrandvar_tokens (char *fname);
 	int sci_setrandvar_size (char *fname);
 	int sci_setrandvar_new (char *fname);
@@ -37,8 +41,12 @@ extern "C" {
 	int sci_setrandvar_getsize (char *fname);
 	int sci_setrandvar_getsample (char *fname);
 	int sci_setrandvar_setsample (char *fname);
+	int sci_setrandvar_setsamplesize (char *fname);
+	int sci_setrandvar_setsampletype (char *fname);
 	int sci_setrandvar_save (char *fname);
 	int sci_setrandvar_buildsample (char *fname);
+	
+	// Polychaos
 	int sci_polychaos_new (char *fname);
 	int sci_polychaos_destroy (char *fname);
 	int sci_polychaos_tokens (char *fname);
@@ -73,6 +81,8 @@ extern "C" {
 	int sci_polychaos_getsample (char *fname);
 	int sci_polychaos_setgroupempty (char *fname);
 	int sci_polychaos_setgroupaddvar (char *fname);
+	int sci_polychaos_printgroup (char *fname);
+	int sci_polychaos_getgroup (char *fname);
 	int sci_polychaos_computeexp (char *fname);
 	int sci_polychaos_getanova (char *fname);
 	int sci_polychaos_getanovaord (char *fname);

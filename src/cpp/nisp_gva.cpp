@@ -52,6 +52,7 @@ SetRandomVariable::SetRandomVariable() {
 	np=0;
 	datafile_nbchar = 17;
 	datafile_precision = 8;
+	degre_max=-1;
 }
 SetRandomVariable::~SetRandomVariable() {
 	// TODO : destroy the included random variables if they were automatically created with a read in the data file
@@ -64,11 +65,16 @@ SetRandomVariable::SetRandomVariable(int n) { // par defaut les variables sont u
 	np=0;
 	datafile_nbchar = 17;
 	datafile_precision = 8;
+	degre_max=-1;
 	for(int j=1;j<=n;j++) {
 		this->AddRandomVariable(new RandomVariable("Uniforme"));
 	}
 }
 SetRandomVariable::SetRandomVariable(char *fichier) {
+	// Caution: This has to be consistent with SetRandomVariable::Save, i.e.
+	// if the file fichier has been saved with SetRandomVariable::Save(fichier),  
+	// then we must be able to create the same SetRandomVariable with 
+	// SetRandomVariable(fichier)
 	datafile_nbchar = 17;
 	datafile_precision = 8;
 	ifstream entree(fichier,ios::in);
@@ -82,6 +88,7 @@ SetRandomVariable::SetRandomVariable(char *fichier) {
 	string ttypesampling,type,str; 
 	int nnp,nnx,dmax; 
 	double a,b;
+	// 1. Read the header
 	entree >> str >> str >> str >> ttypesampling;
 	entree >> str >> str >> str >> nnp;
 	entree >> str >> str >> str >> nnx;
@@ -90,6 +97,9 @@ SetRandomVariable::SetRandomVariable(char *fichier) {
 		entree >> str >> str >> str >> type >> a >> b;
 		this->AddRandomVariable(new RandomVariable(type,a,b));
 	}
+	// Ignore the line with the Weight comment
+	entree >> str >> str >> str;
+	// 2. Read the sampling
 	if(nnp) {
 		x=dmatrix(nnp+1,nx+1); 
 		w=dvector(nnp+1);
@@ -125,6 +135,7 @@ void SetRandomVariable::BuildSample(char * name, int n) {
 }
 void SetRandomVariable::BuildSample(string name, int n) {
 	typesampling=name;
+	int flag;
 	if(n<0) {
 		ostringstream msg;
 		msg << "NISP - ERROR" << endl;
@@ -139,56 +150,96 @@ void SetRandomVariable::BuildSample(string name, int n) {
 		nisp_error ( msg.str() );
 		return;
 	}
+	// Check the sample type
+	flag = this->CheckSampleType();
+	if(flag==0) 
+	{
+		// Error: the sample type is unknown.
+		return;
+	}
+
 	if(np) {
 		FreeMemory();
 	}
-	if     (typesampling=="MonteCarlo") {
+	if (typesampling=="MonteCarlo") 
+	{
 		this->nisp_BuildSampleMontecarlo(n);
 	}
-	else if(typesampling=="Lhs")        {
+	else if(typesampling=="Lhs")        
+	{
 		this->nisp_BuildSampleLHS(n);
 	}
-	else if(typesampling=="QmcSobol")   {
+	else if(typesampling=="QmcSobol")  
+	{
 		this->nisp_BuildSampleQMCSobol(n);
 	}
-	else if(typesampling=="Quadrature") {
+	else if(typesampling=="Quadrature") 
+	{
 		this->nisp_BuildSampleQuadrature(n);
 	}
-	else if(typesampling=="Petras")     {
+	else if(typesampling=="Petras")     
+	{
 		this->nisp_BuildSamplePetras(n);
 	}
-	else if(typesampling=="SmolyakGauss")   {
+	else if(typesampling=="SmolyakGauss")   
+	{
 		this->nisp_BuildSampleSmolyak(typesampling,n);
 	}
-	else if(typesampling=="SmolyakTrapeze") {
+	else if(typesampling=="SmolyakTrapeze") 
+	{
 		this->nisp_BuildSampleSmolyak(typesampling,n);
 	}
-	else if(typesampling=="SmolyakFejer")   {
+	else if(typesampling=="SmolyakFejer")   
+	{
 		this->nisp_BuildSampleSmolyak(typesampling,n);
 	}
-	else if(typesampling=="SmolyakClenshawCurtis")   {
+	else if(typesampling=="SmolyakClenshawCurtis")   
+	{
 		this->nisp_BuildSampleSmolyak(typesampling,n);
 	}
-	else {
+}
+int SetRandomVariable::CheckSampleType() {
+	// Returns 1 if the sample type is OK.
+	// Returns 0 if the sample type does not exist.
+	if (typesampling=="MonteCarlo" || 
+		typesampling=="Lhs" || 
+		typesampling=="QmcSobol" || 
+		typesampling=="Quadrature" || 
+		typesampling=="Petras" || 
+		typesampling=="SmolyakGauss" || 
+		typesampling=="SmolyakTrapeze" || 
+		typesampling=="SmolyakFejer" || 
+		typesampling=="SmolyakClenshawCurtis")   
+	{
+		return 1;
+	}
+	else 
+	{
 		ostringstream msg;
 		msg << "NISP - ERROR" << endl;
-		msg << "Nisp(SetRandomVariable::BuildSample) : the method " << name << " is unknown" << endl;
+		msg << "Nisp(SetRandomVariable::CheckSampleType) : the sample type " << typesampling << " is unknown" << endl;
 		nisp_error ( msg.str() );
-		return;
+		return 0;
 	}
 }
 
-// TODO : what is "name" for if it is not used ?
-void SetRandomVariable::SetSample(char * name, int n) {
+void SetRandomVariable::SetSampleType(string name) {
+	typesampling = name;
+	int flag;
+	flag = this->CheckSampleType();
+}
+
+void SetRandomVariable::SetSampleType(char * name) {
 	string sname;
 	sname.assign(name);
-	this->SetSample ( sname , n );
+	this->SetSampleType ( sname );
 }
-void SetRandomVariable::SetSample(string name, int n) {
+
+void SetRandomVariable::SetSampleSize(int n) {
 	if(n<1) {
 		ostringstream msg;
 		msg << "NISP - ERROR" << endl;
-		msg << "Nisp(SetRandomVariable::SetSample) : size " << n << " < 1" << endl;
+		msg << "Nisp(SetRandomVariable::SetSampleSize) : size " << n << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -196,20 +247,19 @@ void SetRandomVariable::SetSample(string name, int n) {
 	if(nx<1) {
 		ostringstream msg;
 		msg << "NISP - ERROR" << endl;
-		msg << "Nisp(SetRandomVariable::SetSample) : stochastic dimension = " << nx << " < 1" << endl;
+		msg << "Nisp(SetRandomVariable::SetSampleSize) : stochastic dimension = " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(np!=0) {
 		ostringstream msg;
 		msg << "NISP - ERROR" << endl;
-		msg << "Nisp(SetRandomVariable::SetSample) : the current number of simulations is np=" << np << endl;
+		msg << "Nisp(SetRandomVariable::SetSampleSize) : the current number of simulations is np=" << np << endl;
 		msg << "Call FreeMemory before configuring a new sampling." << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	np=n; 
-	typesampling = name;
 	x=dmatrix(np+1,nx+1); 
 	w=dvector(np+1);
 	for(int k=1;k<=np;k++) {
@@ -347,7 +397,7 @@ void SetRandomVariable::Save(char *fichier) {
 	for(int i=0;i<nx;i++) {
 		sortie << "# Column#"<<i+1<<", PDF: " << va[i]->type << " " << va[i]->a << " " << va[i]->b << endl;
 	}
-	sortie << "# Column#"<<nx+1<<": Quadrature Weight" << endl;
+	sortie << "# Column#"<<nx+1<<": Weight" << endl;
 	sortie << endl;
 	sortie.setf(ios::scientific, ios::floatfield);
 	sortie.precision(datafile_precision);

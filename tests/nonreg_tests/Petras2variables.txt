@@ -5,7 +5,7 @@
 # Column#1, PDF: Uniforme 0 1
 # Column#2, PDF: Uniforme 0 1
 # Column#3, PDF: Uniforme 0 1
-# Column#4: Quadrature Weight
+# Column#4: Weight
 
   5.00000000e-001  5.00000000e-001  5.00000000e-001  9.27558109e-002
   5.00000000e-001  5.00000000e-001  8.87298335e-001  2.74676169e-002

@@ -138,19 +138,32 @@ class NISP_IMPORTEXPORT PolynomialChaos {
   //! Total indice of sensitivity
   double GetIndiceTotalOrder(int i, int j=1);
   void GetIndiceTotalOrder( double ** ind );
+  //=====================================================
+  // Gestion d'un groupe de variables
+  //
+  //! Set the group as empty
+  void SetGroupEmpty();
+  //! Add a random variable (rank i) in the set
+  void SetGroupAddVar(int i);
   //! Prints the multiple indices
-  // TODO : rename into LogMultipleIndices
+  // TODO : rename into PringMultipleIndices
   void GetMultipleIndices();
+  //! Returns the current number of variables in the group
+  int GetGroupSize();
+  //! Returns the current variables in the group
+  // The vararray array must have size GetGroupSize().
+  // vararray[i] is the i-th variable in the group.
+  void GetGroup(int * vararray);
+  // Print the current group of variables
+  void PrintGroup();
   //! Indice of sensitivity of a set of variables - output 1 by default
   double GetGroupIndice(int=1);
   void GetGroupIndice( double * ind );
   //! Indice of interaction sensitivity of a set of variables - output 1 by default
   double GetGroupIndiceInteraction(int=1);
   void GetGroupIndiceInteraction( double * ind );
-  //! Add a random variable (rank i) in the set
-  void SetGroupAddVar(int i);
-  //! Freeing the set
-  void SetGroupEmpty();
+  //=====================================================
+  
   //! Edition of the ANOVA decomposition
   void GetAnova(int r=1);
   //! Edition of the ANOVA ordered decomposition

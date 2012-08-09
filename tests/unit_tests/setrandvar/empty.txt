@@ -1,0 +1,6 @@
+# Type         : 
+# Simulations  : 0
+# Variables    : 0
+# DegreMax     : -1
+# Column#1: Weight
+

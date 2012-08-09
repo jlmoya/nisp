@@ -38,23 +38,32 @@ int sci_setrandvar_new (char *fname)
 	CheckLhs(1,1) ;
 	if ( Rhs == 1 ) 
 	{
-		if ( GetType(1) == sci_matrix )		{
+		if ( GetType(1) == sci_matrix )		
+		{
 			nispgw_GetOneInteger ( fname , 1 , &nbvars );
 		} 
-		else if ( GetType(1) == sci_strings )		{
+		else if ( GetType(1) == sci_strings )		
+		{
 			nispgw_GetOneChar ( fname , 1 , &file );
-		} else {
+		} 
+		else 
+		{
 			// The 1st parameter is unknown
 			Scierror(204,_("%s: Wrong type for input argument #%d: Double or string expected.\n"),fname,1);
 			return 0;
 		}
 	}
-	if ( Rhs == 0 ) {
+	if ( Rhs == 0 )
+	{
 		srv = new SetRandomVariable ( );
-	} else if ( Rhs == 1 ) {
-		if ( GetType(1) == sci_matrix ) {
+	} 
+	else if ( Rhs == 1 ) 
+	{
+		if ( GetType(1) == sci_matrix ) 
+		{
 			srv = new SetRandomVariable ( nbvars );
-		} else if ( GetType(1) == sci_strings ) {
+		} else if ( GetType(1) == sci_strings ) 
+		{
 			srv = new SetRandomVariable ( file );
 		}
 	}

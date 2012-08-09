@@ -1,8 +1,11 @@
 changelog of the NISP Scilab Toolbox
 
 NISP (not released yet)
- * setrandvar help page: clarified the various samples we can build
+ * setrandvar help page: 
+   Clarified the various samples we can build 
    with the setrandvar_buildsample function.
+   Clarified the purposes of the setrandvar_save and setrandvar_new(file) 
+   calling sequences. 
  * Fixed bug #268: 
    The setrandvar_save function saves one extra-column in the file, 
    which corresponds to the weight of the integration rule.
@@ -10,6 +13,18 @@ NISP (not released yet)
  * Fixed Bug #854
    The two docs in the doc directory are not in the sources anymore. 
    The files are available in the Downloads section of the Forge.
+ * Fixed Bug #857: 
+   The setrandvar1 unit test is split in several unit tests, 
+   in the test/unit_tests/setrandvar directory.
+ * Fixed Bug #257:
+   The setgroupempty method is now automatically called when the 
+   polychaos object is created. 
+   Created the polychaos_printgroup function to print the current group of 
+   variables.
+   Created the polychaos_getgroup to get the current group of 
+   variables.
+ * Created the polychaos_sasummary to print a summary of the 
+   sensitivity analysis.
 
 NISP (v2.4 - August 2012)
  * Improved description of size of input and output arguments of 

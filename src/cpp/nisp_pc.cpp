@@ -113,6 +113,7 @@ PolynomialChaos::PolynomialChaos(SetRandomVariable *gva, int nny) {
 	moyenne=dvector(ny+1);
 	variance=dvector(ny+1);
 	groupe=ivector(nx+1);
+	this->SetGroupEmpty();
 	ni=nisp_puissance2(nx)-1; // le nombre d'indices (ni=2**nx-1)
 	indices=dmatrix(ny+1,ni+1);
 	indices_globaux=dmatrix(ny+1,nx+1);
@@ -994,7 +995,60 @@ void PolynomialChaos::SetGroupAddVar(int i) {
 		nisp_error ( msg.str() );
 		return;
 	}
-	groupe[i]=1;
+	if (groupe[i]==0) 
+	{
+		groupe[i]=1;
+	}
+	else
+	{
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(PolynomialChaos::SetGroupAddVar) :  the variable #" << i << " is already in the group"<< endl;
+		nisp_error ( msg.str() );
+	}
+}
+
+int PolynomialChaos::GetGroupSize()
+{
+	int s;
+	s=0;
+	for(int i=1;i<=nx;i++) {
+		if (groupe[i]==1) 
+		{
+			s=s+1;
+		}
+	}
+	return s;
+}
+
+void PolynomialChaos::GetGroup(int * vararray) {
+	int s;
+	s=0;
+	for(int i=1;i<=nx;i++) {
+		if (groupe[i]==1) 
+		{
+			vararray[s]=i;
+			s = s+1;
+		}
+	}
+}
+
+void PolynomialChaos::PrintGroup() {
+	int s;
+	ostringstream msg;
+	s = this->GetGroupSize();
+	msg << "***********************************************" << endl;
+	msg << "Nisp(PolynomialChaos::PrintGroup)" << endl;
+	msg << "Total number of variables       : " << nx << endl;
+	msg << "Number of variables in the group: " << s << endl;
+	for(int i=1;i<=nx;i++) {
+		if (groupe[i]==1) 
+		{
+			msg << "Variable #" << i << endl;
+		}
+	}
+	msg << "***********************************************" << endl;
+	nisp_message ( msg.str() );
 }
 
 void PolynomialChaos::SetGroupEmpty() {

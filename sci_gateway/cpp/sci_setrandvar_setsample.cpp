@@ -47,52 +47,69 @@ int sci_setrandvar_setsample (char *fname)
 	CheckRhs(2,4) ;
 	CheckLhs(0,1) ;
 	nispgw_gettoken ( fname , 1 , & token );
-	if ( (Rhs == 4) ) {
+	if ( (Rhs == 4) ) 
+	{
 		// setrandvar_setsample ( token , k , i , value ) 
 		nispgw_GetOneInteger ( fname , 2 , &k );
 		nispgw_GetOneInteger ( fname , 3 , &i );
 		nispgw_GetOneDouble ( fname , 4 , &value );
-	} else if ( (Rhs == 3) ) {
+	} 
+	else if ( (Rhs == 3) ) 
+	{
 		if ( GetType(2) == sci_strings )
 		{
 			// setrandvar_setsample ( token , name , np ) 
 			nispgw_GetOneChar ( fname , 2 , &name );
 			nispgw_GetOneInteger ( fname , 3 , &np );
-		} else if ( GetType(2) == sci_matrix ) {
+		} 
+		else if ( GetType(2) == sci_matrix ) 
+		{
 			// setrandvar_setsample ( token , k , value ) 
 			nispgw_GetOneInteger ( fname , 2 , &k );
 			// Get value as valueVector
 			nispgw_AssertVarType(fname , 3 , sci_matrix );
 			GetRhsVarMatrixDouble ( 3, &nRows, &nCols, &valueVector);
-		} else {
+		} 
+		else 
+		{
 			Scierror(204,_("%s: Wrong type for input argument #%d: String or double expected.\n"),fname,2);
 			return 0;
 		}
-	} else if ( (Rhs == 2) ) {
+	} 
+	else if ( (Rhs == 2) ) 
+	{
 		// setrandvar_setsample ( token , value ) 
 		nispgw_AssertVarType(fname , 2 , sci_matrix);
 		GetRhsVarMatrixDouble ( 2, &nRows, &nCols, &valueVector);
 	}
 	// Get the set random variable
 	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
-	if ( (Rhs == 4) ) {
+	if ( (Rhs == 4) ) 
+	{
 		srv->SetSample ( k , i , value );
-	} else if ( (Rhs == 3) ) {
+	} 
+	else if ( (Rhs == 3) ) 
+	{
 		if ( GetType(2) == sci_strings )
 		{
-			srv->SetSample ( name , np );
-		} else if ( GetType(2) == sci_matrix ) {
+			srv->SetSampleSize ( np );
+			srv->SetSampleType ( name );
+		} else if ( GetType(2) == sci_matrix ) 
+		{
 			nx = srv->GetDimension();
 			// Check that input matrix has size 1 x (nx)
 			nispgw_AssertNRows ( fname , 3 , nRows , 1 );
 			nispgw_AssertNColumns ( fname , 3 , nCols , nx );
-			for(int i=1;i<=nx;i++) {
+			for(int i=1;i<=nx;i++) 
+			{
 				srv->SetSample(k, i, valueVector[i-1]);
 			}
 		}
-	} else if ( (Rhs == 2) ) {
+	} 
+	else if ( (Rhs == 2) ) 
+	{
 		// setrandvar_setsample ( token , value ) 
-		// Check that input matrix has size np x (nx)
+		// Check that input matrix has size np x nx
 		nx = srv->GetDimension();
 		np = srv->GetSize();
 		nispgw_AssertNRows ( fname , 2 , nRows , np );
