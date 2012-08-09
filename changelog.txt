@@ -25,10 +25,12 @@ NISP (not released yet)
    variables.
  * Created the polychaos_sasummary to print a summary of the 
    sensitivity analysis.
- * Fixed bug #861: The order of the help pages was wrong.
+ * Fixed Bug #861: The order of the help pages was wrong.
  * Clarified the help page of randvar.
    Added the default value of the parameters all distributions. 
    Added an example of the Exponential distribution. 
+ * Fixed Bug #863: polychaos_sasummary failed when there 
+   are several outputs.
 
 NISP (v2.4 - August 2012)
  * Improved description of size of input and output arguments of 

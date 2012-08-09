@@ -32,7 +32,7 @@ function polychaos_sasummary(pc)
     // Authors
     //   Copyright (C) 2012 - Michael Baudin
 
-	[lhs, rhs] = argn();
+    [lhs, rhs] = argn();
     apifun_checkrhs ( "polychaos_sasummary" , rhs , 1:1 )
     apifun_checklhs ( "polychaos_sasummary" , lhs , 0:1 )
     //
@@ -46,28 +46,51 @@ function polychaos_sasummary(pc)
     apifun_checkscalar ( "polychaos_sasummary" , pc ,    "pc" , 1 )
     //
     // Check content
-	apifun_checkflint ( "polychaos_sasummary" , pc , "pc" , 1 )
-	apifun_checkgreq ( "polychaos_sasummary" , pc , "pc" , 1, 0 )
-    nb=polychaos_size()
-	apifun_checkrange ( "polychaos_sasummary" , pc , "pc" , 1, 0 , nb )
-	//
-	// Proceed...
+    apifun_checkflint ( "polychaos_sasummary" , pc , "pc" , 1 )
+    apifun_checkgreq ( "polychaos_sasummary" , pc , "pc" , 1, 0 )
+    pctok = polychaos_tokens()
+    if (find(pc==pctok)==[]) then
+        error(mprintf(gettext("%s: polychaos %d does not exist"),"polychaos_sasummary",pc))
+    end
+    //
+    // Proceed...
 
     average = polychaos_getmean(pc);
     var = polychaos_getvariance(pc);
-    mprintf("Mean     = %s\n",string(average));
-    mprintf("Variance = %s\n",string(var));
+    mprintf("Mean     = %s\n",nisp_tostring(average));
+    mprintf("Variance = %s\n",nisp_tostring(var));
     nx = polychaos_getdiminput(pc)
+    ny = polychaos_getdimoutput(pc)
     mprintf("First order sensitivity indices\n");
-    for i = 1:nx
-        si = polychaos_getindexfirst(pc,i)
-        mprintf("    Variable X%d = %s\n",i,string(si));
+    for j=1:ny
+        mprintf("  Output #%d\n",j);
+        for i = 1:nx
+            si = polychaos_getindexfirst(pc,i,j)
+            mprintf("    Variable X%d = %s\n",i,string(si));
+        end
     end
     mprintf("Total sensitivity indices\n");
-    for i = 1:nx
-        sti=polychaos_getindextotal(pc,i)
-        mprintf("    Variable X%d = %s\n",i,string(sti));
+    for j=1:ny
+        mprintf("  Output #%d\n",j);
+        for i = 1:nx
+            sti=polychaos_getindextotal(pc,i,j)
+            mprintf("    Variable X%d = %s\n",i,string(sti));
+        end
     end
     mprintf("Functional ANOVA:\n");
     polychaos_getanova(pc)
 endfunction
+function s = nisp_tostring ( x )
+    if ( x==[] ) then
+        s = "[]"
+    else
+        n = size ( x , "*" )
+        if ( n == 1 ) then
+            s = string(x)
+        else
+            s = "["+strcat(string(x)," ")+"]"
+        end
+    end
+endfunction
+
+
