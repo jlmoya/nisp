@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
+ * Copyright (C) 2012 - Michael Baudin
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
  * Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 -->
-<refentry version="5.0-subset Scilab" xml:id="nisp_randvar" xml:lang="fr"
+<refentry version="5.0-subset Scilab" 
+          xml:id="nisp_randvar" 
+          xml:lang="fr"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
           xmlns:svg="http://www.w3.org/2000/svg"
@@ -21,8 +24,8 @@
     <title>Static Functions</title>
 
     <synopsis>
-      tokenmatrix = randvar_tokens ()
-      nb = randvar_size ()
+      tokenmatrix=randvar_tokens()
+      nb=randvar_size()
     </synopsis>
   </refsection>
 
@@ -30,10 +33,10 @@
     <title>Creation/Destruction</title>
 
     <synopsis>
-      rv = randvar_new ( name , a , b )
-      rv = randvar_new ( name , a )
-      rv = randvar_new ( name )
-      randvar_destroy ( rv )
+      rv=randvar_new(name,a,b)
+      rv=randvar_new(name,a)
+      rv=randvar_new(name)
+      randvar_destroy(rv)
     </synopsis>
   </refsection>
 
@@ -41,9 +44,9 @@
     <title>Methods</title>
 
     <synopsis>
-      value = randvar_getvalue ( rv )
-      value = randvar_getvalue ( rv , rv2 , value2 )
-      randvar_getlog ( rv )
+      value=randvar_getvalue(rv)
+      value=randvar_getvalue(rv,rv2,value2)
+      randvar_getlog(rv)
     </synopsis>
   </refsection>
 
@@ -56,16 +59,16 @@
       The <literal>randvar_new</literal> function allows to create a new random variable.
       The <literal>randvar_destroy</literal> function allows to destroy an existing random variable.
       The type of random variable is chosen at the creation of the random variable to the
-      randvar_new function. 
-	  Several random variable types are available, including Normal and Uniform variables (see below
-      for a complete list). 
-	  Once a random variable is created, the <literal>randvar_getvalue</literal> function allows to
+      randvar_new function.
+      Several random variable types are available, including Normal and Uniform variables (see below
+      for a complete list).
+      Once a random variable is created, the <literal>randvar_getvalue</literal> function allows to
       generate random numbers from the associated distribution function.
     </para>
 
     <para>
-      The <literal>randvar_new</literal> function returns a token which is a unique 
-	  identifier for the new random variable.
+      The <literal>randvar_new</literal> function returns a token which is a unique
+      identifier for the new random variable.
       Indeed, when a new random variable is created, a counter is updated which corresponds
       to the returned token. This way, each token is unique and can correspond only to
       one single random variable.
@@ -105,7 +108,7 @@
     <variablelist>
       <varlistentry>
         <term>
-          tokenmatrix = randvar_tokens ()
+          tokenmatrix=randvar_tokens()
         </term>
         <listitem>
           <para>
@@ -117,7 +120,7 @@
 
       <varlistentry>
         <term>
-          n = randvar_size ()
+          n=randvar_size()
         </term>
         <listitem>
           <para>
@@ -139,29 +142,41 @@
 
       <varlistentry>
         <term>
-          rv = randvar_new ( name )
+          rv=randvar_new(name)
         </term>
         <listitem>
           <para>
-            Returns a new random variable rv which corresponds to the distribution
+            Returns a new random variable <literal>rv</literal> which
+            corresponds to the distribution
             function given by name, with default parameters.
           </para>
           <para>
             The following is the list of possible values for the name input argument.
+            See below for the details of <literal>a</literal> and <literal>b</literal>.
             <itemizedlist>
               <listitem>
                 <para>
-                  "Normale" with mean=0 and standard deviation=1
+                  "Normale" with a=0 and b=1
                 </para>
               </listitem>
               <listitem>
                 <para>
-                  "Uniforme" with min=0 and max=1
+                  "Uniforme" with a=0 and b=1
                 </para>
               </listitem>
               <listitem>
                 <para>
-                  "Exponentielle" with lambda=1
+                  "Exponentielle" with a=1
+                </para>
+              </listitem>
+              <listitem>
+                <para>
+                  "LogNormale" with a=0.1 and b=1.
+                </para>
+              </listitem>
+              <listitem>
+                <para>
+                  "LogUniforme" with a=0.1 and b=1.
                 </para>
               </listitem>
             </itemizedlist>
@@ -172,11 +187,12 @@
 
       <varlistentry>
         <term>
-          rv = randvar_new ( name , a )
+          rv=randvar_new(name,a)
         </term>
         <listitem>
           <para>
-            Returns a new random variable rv with first parameter a.
+            Returns a new random variable <literal>rv</literal> with
+            first parameter <literal>a</literal>.
           </para>
           <para>
             The following is the list of possible values for the name input argument.
@@ -193,11 +209,12 @@
 
       <varlistentry>
         <term>
-          rv = randvar_new ( name , a , b )
+          rv=randvar_new(name,a,b)
         </term>
         <listitem>
           <para>
-            Returns a new random variable rv with first parameter a and second parameter b.
+            Returns a new random variable rv with first parameter <literal>a</literal>
+            and second parameter <literal>b</literal>.
           </para>
           <para>
             The following is the list of possible values for the name input argument.
@@ -236,7 +253,7 @@
 
       <varlistentry>
         <term>
-          randvar_destroy ( rv )
+          randvar_destroy(rv)
         </term>
         <listitem>
           <para>
@@ -258,7 +275,7 @@
 
       <varlistentry>
         <term>
-          value = randvar getvalue ( rv )
+          value = randvar getvalue(rv)
         </term>
         <listitem>
           <para>
@@ -269,7 +286,7 @@
 
       <varlistentry>
         <term>
-          value = randvar getvalue ( rv , rv2 , value2 )
+          value = randvar getvalue(rv,rv2,value2)
         </term>
         <listitem>
           <para>
@@ -281,7 +298,7 @@
 
       <varlistentry>
         <term>
-          randvar getlog ( rv )
+          randvar getlog(rv)
         </term>
         <listitem>
           <para>
@@ -308,15 +325,15 @@
     </para>
 
     <programlisting role="example">
-      nisp_initseed ( 0 );
+      nisp_initseed(0);
       mu = 1.0;
       sigma = 0.5;
-      rv = randvar_new("Normale" , mu , sigma);
+      rv=randvar_new("Normale",mu,sigma);
 
       nbshots = 1000;
       values = zeros(nbshots);
       for i=1:nbshots
-      values(i) = randvar_getvalue(rv);
+      values(i)=randvar_getvalue(rv);
       end
 
       mymean = mean (values);
@@ -349,7 +366,7 @@
     <programlisting role="example">
       mu = 1.0;
       sigma = 0.5;
-      rv = randvar_new("Normale" , mu , sigma);
+      rv=randvar_new("Normale",mu,sigma);
       randvar_getlog(rv);
       randvar_destroy(rv);
     </programlisting>
@@ -379,19 +396,19 @@
     </para>
 
     <programlisting role="example">
-      nisp_initseed ( 0 );
+      nisp_initseed(0);
       // Define a Normal variable.
       mu = 1.0;
       sigma = 0.5;
       // Define the associated Log-Normal variable.
       a = exp(mu+0.5*sigma^2);
       b = sigma;
-      rv = randvar_new("LogNormale" , a , b);
+      rv=randvar_new("LogNormale",a,b);
       // Perform Monte-Carlo simulations
       nbshots = 1000;
       values = zeros(nbshots);
       for i=1:nbshots
-      values(i) = randvar_getvalue(rv);
+      values(i)=randvar_getvalue(rv);
       end
       // Check the mean
       mymean = mean (values)
@@ -406,8 +423,44 @@
       xtitle("Histogram of X","X","P(x)");
       // Compare with PDF
       x = linspace(0,10,100);
-      p = nisp_lognormalpdf ( x , mu*ones(1,100) , sigma*ones(1,100) );
-      plot ( x , p , "b-");
+      p = nisp_lognormalpdf(x,mu*ones(1,100),sigma*ones(1,100));
+      plot(x,p,"b-");
+      legend(["Empirical" "Theory"]);
+    </programlisting>
+
+  </refsection>
+
+  <refsection>
+    <title>
+      Example of Exponential variable.
+    </title>
+
+    <programlisting role="example">
+      nisp_initseed(0);
+      // Define a Exponential variable.
+      lambda = 12.0;
+      rv=randvar_new("Exponentielle",lambda);
+      // Perform Monte-Carlo simulations
+      nbshots = 1000;
+      values = zeros(nbshots);
+      for i=1:nbshots
+      values(i)=randvar_getvalue(rv);
+      end
+      // Check the mean
+      mymean = mean (values)
+      expected = 1/lambda
+      // Check the variance
+      myvariance = variance (values)
+      expected = 1/lambda^2
+      randvar_destroy(rv);
+      // Draw the histogram
+      scf();
+      histplot(50,values);
+      xtitle("Histogram of X","X","P(x)");
+      // Compare with PDF
+      x = linspace(0,1,100);
+      p = nisp_exppdf(x,lambda*ones(1,100));
+      plot(x,p,"b-");
       legend(["Empirical" "Theory"]);
     </programlisting>
 
@@ -416,6 +469,9 @@
   <refsection>
 
     <title>Authors</title>
+    <para>
+      Copyright (C) 2012 - Michael Baudin
+    </para>
     <para>
       Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
     </para>
