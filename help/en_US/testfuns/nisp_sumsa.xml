@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from nisp_sumsa.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="nisp_sumsa" xml:lang="en"
@@ -12,13 +12,13 @@
           xmlns:svg="http://www.w3.org/2000/svg"
           xmlns:ns3="http://www.w3.org/1999/xhtml"
           xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
           xmlns:db="http://docbook.org/ns/docbook">
 
-
   <refnamediv>
-    <refname>nisp_sumsa</refname><refpurpose>Returns the sensitivity indices of the Sum function</refpurpose>
+    <refname>nisp_sumsa</refname>
+    <refpurpose>Returns the sensitivity indices of the Sum function</refpurpose>
   </refnamediv>
-
 
 
 <refsynopsisdiv>
@@ -33,25 +33,21 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>a:</term>
-      <listitem><para> a 5-by-1 matrix of doubles</para></listitem></varlistentry>
+      <listitem><para> a (p+1)-by-1 or 1-by-(p+1) matrix of doubles</para></listitem></varlistentry>
    <varlistentry><term>mu:</term>
-      <listitem><para> a 4-by-1 matrix of doubles, the means.</para></listitem></varlistentry>
+      <listitem><para> a p-by-1 or 1-by-p matrix of doubles, the means.</para></listitem></varlistentry>
    <varlistentry><term>sigma:</term>
-      <listitem><para> a 4-by-1 matrix of doubles, the standard deviations.</para></listitem></varlistentry>
+      <listitem><para> a p-by-1 or 1-by-p matrix of doubles, the standard deviations.</para></listitem></varlistentry>
    <varlistentry><term>exact:</term>
-      <listitem><para> a struct with the following fields: expectation, var, S1, S2, S3, S4.</para></listitem></varlistentry>
+      <listitem><para> a struct with the following fields: expectation, var, S, ST.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
 <refsection>
    <title>Description</title>
    <para>
-This function returns the sensitivity indices of the Sum function.
-The second order sensitivity indices Sij, for i,j=1,4 and i different from j are all zeros.
-The third order indices Sijk are all zero.
-The fourth order indice S1234 is zero.
-The total order sensitivity indices are equal to the first order
-indices: STi=Si.
+This function returns the first and
+total order sensitivity indices of the Sum function.
    </para>
    <para>
 This function is defined by
@@ -59,13 +55,51 @@ This function is defined by
    <para>
 <latex>
 \begin{eqnarray}
-Y = a_1 X_1 + a_2 X_2 + a_3 X_3 + a_4 X_4 + a_5
+Y = a_1 X_1 + a_2 X_2 + ... + a_p X_p + a_{p+1}
 \end{eqnarray}
 </latex>
    </para>
    <para>
-where X1, X2, X3, X4 are normal random variables with means
-mu1,mu2,mu3,mu4 and standard variations sigma1,sigma2,sigma3,sigma4.
+where Xi is a random variables with mean
+mu(i) and standard variation sigma(i),
+for i=1,2,...,p.
+   </para>
+   <para>
+The first order indice are
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+S_i = \frac{a_i^2 \sigma_i^2}{V(Y)}
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+for i=1,2,...,p, where the variance of Y is:
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+V(Y)=a_1^2 \sigma_1^2+...+a_p^2 \sigma_p^2
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+The second order sensitivity indices Sij, for i,j=1,,2,...,p
+and i different from j are all zeros.
+Other higher order sensitivity indices are zero.
+The total sensitivity indices are equal to the
+first order indices:
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+ST_i=S_i
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+for i=1,2,...,p.
    </para>
    <para>
 </para>
@@ -77,12 +111,20 @@ mu1,mu2,mu3,mu4 and standard variations sigma1,sigma2,sigma3,sigma4.
 mu=[0 0 0 0]';
 sigma=[1 2 3 4]';
 a = [1 1 1 1 0]'
-exact = nisp_sumsa ( x , a , mu , sigma )
+exact = nisp_sumsa ( a , mu , sigma )
+// expectation: 0
+// var: 30
+// S: [0.0333333 0.1333333 0.3 0.5333333]'
+// ST: [0.0333333 0.1333333 0.3 0.5333333]'
 
 mu=[1 2 3 4]';
 sigma=[5 6 7 8]';
 a = [1 2 3 4 5]';
-exact = nisp_sumsa ( x , a , mu , sigma )
+exact = nisp_sumsa ( a , mu , sigma )
+// expectation: 15
+// var: 1634
+// S: [0.0152999 0.0881273 0.2698898 0.6266830]'
+// ST: [0.0152999 0.0881273 0.2698898 0.6266830]'
 
    ]]></programlisting>
 </refsection>
@@ -90,6 +132,7 @@ exact = nisp_sumsa ( x , a , mu , sigma )
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
+   <member>Copyright (C) 2013 - Michael Baudin</member>
    <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
    </simplelist>
 </refsection>
