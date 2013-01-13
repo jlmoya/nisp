@@ -33,7 +33,7 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>a:</term>
-      <listitem><para> a (p+1)-by-1 or 1-by-(p+1) matrix of doubles</para></listitem></varlistentry>
+      <listitem><para> a (p+1)-by-1 or 1-by-(p+1) matrix of doubles, where p is the number of parameters</para></listitem></varlistentry>
    <varlistentry><term>mu:</term>
       <listitem><para> a p-by-1 or 1-by-p matrix of doubles, the means.</para></listitem></varlistentry>
    <varlistentry><term>sigma:</term>
@@ -65,17 +65,17 @@ mu(i) and standard variation sigma(i),
 for i=1,2,...,p.
    </para>
    <para>
-The first order indice are
+The expected value of Y is:
    </para>
    <para>
 <latex>
 \begin{eqnarray}
-S_i = \frac{a_i^2 \sigma_i^2}{V(Y)}
+E(Y)=a_1 \mu_1+...+a_p \mu_p+a_{p+1}.
 \end{eqnarray}
 </latex>
    </para>
    <para>
-for i=1,2,...,p, where the variance of Y is:
+The variance of Y is:
    </para>
    <para>
 <latex>
@@ -85,9 +85,23 @@ V(Y)=a_1^2 \sigma_1^2+...+a_p^2 \sigma_p^2
 </latex>
    </para>
    <para>
-The second order sensitivity indices Sij, for i,j=1,,2,...,p
-and i different from j are all zeros.
-Other higher order sensitivity indices are zero.
+The first order indices are
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+S_i = \frac{a_i^2 \sigma_i^2}{V(Y)}
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+for i=1,2,...,p.
+   </para>
+   <para>
+Other higher order sensitivity indices are zero,
+since there is no interaction between the variables.
+   </para>
+   <para>
 The total sensitivity indices are equal to the
 first order indices:
    </para>
@@ -112,6 +126,8 @@ mu=[0 0 0 0]';
 sigma=[1 2 3 4]';
 a = [1 1 1 1 0]'
 exact = nisp_sumsa ( a , mu , sigma )
+disp(exact.S)
+disp(exact.ST)
 // expectation: 0
 // var: 30
 // S: [0.0333333 0.1333333 0.3 0.5333333]'
@@ -121,7 +137,9 @@ mu=[1 2 3 4]';
 sigma=[5 6 7 8]';
 a = [1 2 3 4 5]';
 exact = nisp_sumsa ( a , mu , sigma )
-// expectation: 15
+disp(exact.S)
+disp(exact.ST)
+// expectation: 35
 // var: 1634
 // S: [0.0152999 0.0881273 0.2698898 0.6266830]'
 // ST: [0.0152999 0.0881273 0.2698898 0.6266830]'

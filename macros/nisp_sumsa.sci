@@ -32,7 +32,23 @@ function exact = nisp_sumsa ( a , mu , sigma )
     // mu(i) and standard variation sigma(i), 
     // for i=1,2,...,p.
     // 
-    // The first order indice are
+	// The expected value of Y is:
+    //
+    // <latex>
+    // \begin{eqnarray}
+    // E(Y)=a_1 \mu_1+...+a_p \mu_p+a_{p+1}.
+    // \end{eqnarray}
+    // </latex>
+    // 
+	// The variance of Y is:
+    //
+    // <latex>
+    // \begin{eqnarray}
+    // V(Y)=a_1^2 \sigma_1^2+...+a_p^2 \sigma_p^2
+    // \end{eqnarray}
+    // </latex>
+	//
+    // The first order indices are
     //
     // <latex>
     // \begin{eqnarray}
@@ -40,17 +56,11 @@ function exact = nisp_sumsa ( a , mu , sigma )
     // \end{eqnarray}
     // </latex>
     //
-    // for i=1,2,...,p, where the variance of Y is:
+    // for i=1,2,...,p.
     //
-    // <latex>
-    // \begin{eqnarray}
-    // V(Y)=a_1^2 \sigma_1^2+...+a_p^2 \sigma_p^2
-    // \end{eqnarray}
-    // </latex>
-    //
-    //   The second order sensitivity indices Sij, for i,j=1,,2,...,p 
-    //   and i different from j are all zeros.
-    //   Other higher order sensitivity indices are zero. 
+    //   Other higher order sensitivity indices are zero, 
+	//   since there is no interaction between the variables. 
+	//
     //   The total sensitivity indices are equal to the 
     //   first order indices:
     //
