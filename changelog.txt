@@ -34,7 +34,11 @@ NISP (not released yet)
  * Updated nisp_sumsa. 
    Now returns the vector exact.S instead of exact.S1, exact.S2, exact.S3, 
    and exact.S4.
+   Extended nisp_sumsa for p parameters (instead of p=4 before).
    New feature : returns exact.ST (which is equal to exact.S).
+   Fixed a bug in the computation of the expectation.
+ * Fixed bug 997: The help page of nisp_sum had a bug.
+ * Extended nisp_sum to manage p parameters instead of just p=4 before.
 
 NISP (v2.4 - August 2012)
  * Improved description of size of input and output arguments of 

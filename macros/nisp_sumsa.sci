@@ -11,7 +11,7 @@ function exact = nisp_sumsa ( a , mu , sigma )
     //   exact = nisp_sumsa ( a , mu , sigma )
     //
     // Parameters
-    // a: a (p+1)-by-1 or 1-by-(p+1) matrix of doubles
+    // a: a (p+1)-by-1 or 1-by-(p+1) matrix of doubles, where p is the number of parameters
     // mu: a p-by-1 or 1-by-p matrix of doubles, the means.
     // sigma: a p-by-1 or 1-by-p matrix of doubles, the standard deviations.
     // exact: a struct with the following fields: expectation, var, S, ST.
@@ -80,7 +80,7 @@ function exact = nisp_sumsa ( a , mu , sigma )
     // exact = nisp_sumsa ( a , mu , sigma )
 	// disp(exact.S)
 	// disp(exact.ST)
-    // // expectation: 15
+    // // expectation: 35
     // // var: 1634
     // // S: [0.0152999 0.0881273 0.2698898 0.6266830]'
     // // ST: [0.0152999 0.0881273 0.2698898 0.6266830]'
@@ -118,7 +118,7 @@ function exact = nisp_sumsa ( a , mu , sigma )
     a=a(:)
     mu=mu(:)
     sigma=sigma(:)
-    exact.expectation = sum(mu)+a(p+1);
+    exact.expectation = sum(a(1:p).*mu)+a(p+1);
     exact.var = sum((a(1:p).*sigma).^2);
     exact.S = a(1:p).^2 .*sigma(1:p).^2 ./exact.var
     exact.ST=exact.S
