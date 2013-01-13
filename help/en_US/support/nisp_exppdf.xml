@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <!--
- * 
+ *
  * This help file was generated from nisp_exppdf.sci using help_from_sci().
- * 
+ *
  -->
 
 <refentry version="5.0-subset Scilab" xml:id="nisp_exppdf" xml:lang="en"
@@ -12,13 +12,13 @@
           xmlns:svg="http://www.w3.org/2000/svg"
           xmlns:ns3="http://www.w3.org/1999/xhtml"
           xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
           xmlns:db="http://docbook.org/ns/docbook">
 
-
   <refnamediv>
-    <refname>nisp_exppdf</refname><refpurpose>Computes the Exponential PDF.</refpurpose>
+    <refname>nisp_exppdf</refname>
+    <refpurpose>Computes the Exponential PDF.</refpurpose>
   </refnamediv>
-
 
 
 <refsynopsisdiv>
