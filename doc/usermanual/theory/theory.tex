@@ -1,5 +1,5 @@
-% Copyright (C) 2012 - 2013 - Michael Baudin
-% Copyright (C) 2008-2010 \compset{i}NRIA - Michael Baudin
+% Copyright (C) 2012-2013 - Michael Baudin
+% Copyright (C) 2008-2010 - INRIA - Michael Baudin
 % Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 %
 % This file must be used under the terms of the 
@@ -1684,7 +1684,7 @@ hypercube $[0,1]^p$ is one.
 The equation \ref{eq-sobolmeanzero} implies 
 \begin{eqnarray}
 \int_{[0,1]^p} g_i(x_i) d\bx 
-&=& \int_{[0,1]^p} g_i(x_i) dx_i \\
+&=& \int_{[0,1]} g_i(x_i) dx_i \\
 &=& 0,
 \end{eqnarray}
 for any $i=1,2,\ldots,p$.
@@ -1785,10 +1785,10 @@ y = g(x_1,x_2),
 \end{eqnarray}
 where $x_1,x_2\in[0,1]$.
 The Sobol' decomposition theorem states that there exists 
-4 functions $g_0,g_1,g_2,g_{12}$ such that 
+4 functions $g_0,g_1,g_2,g_{1,2}$ such that 
 \begin{eqnarray}
 g(x_1,x_2) 
-&=& g_0 + g_1(x_1) + g_2(x_2) + g_{12}(x_1,x_2).
+&=& g_0 + g_1(x_1) + g_2(x_2) + g_{1,2}(x_1,x_2).
 \end{eqnarray}
 More precisely, the constant $g_0$ is such that 
 \begin{eqnarray}
@@ -1801,8 +1801,8 @@ the functions $g_1$, $g_2$ satisfy
 \end{eqnarray}
 and the function $g_{12}$ satisfy
 \begin{eqnarray}
-&&\int_0^1 g_{12}(x_1,x_2) dx_1 = 0, \qquad 
-\int_0^1 g_{12}(x_1,x_2) dx_2 = 0.
+&&\int_0^1 g_{1,2}(x_1,x_2) dx_1 = 0, \qquad 
+\int_0^1 g_{1,2}(x_1,x_2) dx_2 = 0.
 \end{eqnarray}
 \end{example}
 
@@ -1815,11 +1815,11 @@ y = g(x_1,x_2,x_3),
 \end{eqnarray}
 where $x_1,x_2,x_3\in[0,1]$.
 The Sobol' decomposition theorem states that there exists 
-8 functions $g_0,g_1,g_2,g_3,g_{12},g_{13},g_{23}$ and $g_{123}$ such that 
+8 functions $g_0,g_1,g_2,g_3,g_{1,2},g_{1,3},g_{2,3}$ and $g_{1,2,3}$ such that 
 \begin{eqnarray}
 g(x_1,x_2,x_3) 
-&=& g_0 + g_1(x_1) + g_2(x_2) + g_3(x_3) + g_{12}(x_1,x_2)+ \\
-&&g_{13}(x_1,x_3) + g_{23}(x_2,x_3) + g_{123}(x_1,x_2,x_3).
+&=& g_0 + g_1(x_1) + g_2(x_2) + g_3(x_3) + g_{1,2}(x_1,x_2)+ \\
+&&g_{1,3}(x_1,x_3) + g_{2,3}(x_2,x_3) + g_{1,2,3}(x_1,x_2,x_3).
 \end{eqnarray}
 More precisely, the constant $g_0$ is such that 
 \begin{eqnarray}
@@ -1831,20 +1831,20 @@ the functions $g_1$, $g_2$ and $g_3$ satisfy
 \int_0^1 g_2(x_2) dx_2 = 0, \qquad 
 \int_0^1 g_3(x_3) dx_3 = 0,
 \end{eqnarray}
-and the functions $g_{12}$, $g_{13}$ and $g_{23}$ satisfy
+and the functions $g_{1,2}$, $g_{1,3}$ and $g_{2,3}$ satisfy
 \begin{eqnarray}
-&&\int_0^1 g_{12}(x_1,x_2) dx_1 = 0, \qquad 
-\int_0^1 g_{12}(x_1,x_2) dx_2 = 0, \\
-&&\int_0^1 g_{13}(x_1,x_3) dx_1 = 0, \qquad 
-\int_0^1 g_{13}(x_1,x_3) dx_3 = 0, \\
-&&\int_0^1 g_{23}(x_2,x_3) dx_2 = 0, \qquad 
-\int_0^1 g_{23}(x_2,x_3) dx_3 = 0, 
+&&\int_0^1 g_{1,2}(x_1,x_2) dx_1 = 0, \qquad 
+\int_0^1 g_{1,2}(x_1,x_2) dx_2 = 0, \\
+&&\int_0^1 g_{1,3}(x_1,x_3) dx_1 = 0, \qquad 
+\int_0^1 g_{1,3}(x_1,x_3) dx_3 = 0, \\
+&&\int_0^1 g_{2,3}(x_2,x_3) dx_2 = 0, \qquad 
+\int_0^1 g_{2,3}(x_2,x_3) dx_3 = 0, 
 \end{eqnarray}
-and the function $g_{123}$ satisfies 
+and the function $g_{1,2,3}$ satisfies 
 \begin{eqnarray}
-&&\int_0^1 g_{123}(x_1,x_2,x_3) dx_1 = 0, \qquad 
-\int_0^1 g_{123}(x_1,x_2,x_3) dx_2 = 0,  \\
-&&\int_0^1 g_{123}(x_1,x_2,x_3) dx_3 = 0.
+&&\int_0^1 g_{1,2,3}(x_1,x_2,x_3) dx_1 = 0, \qquad 
+\int_0^1 g_{1,2,3}(x_1,x_2,x_3) dx_2 = 0,  \\
+&&\int_0^1 g_{1,2,3}(x_1,x_2,x_3) dx_3 = 0.
 \end{eqnarray}
 \end{example}
 
@@ -2127,7 +2127,7 @@ is finite, which concludes the proof.
 \end{proof}
 
 The orthogonality property has another consequence. 
-Indeed, the covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$ is zero, 
+Indeed, the covariance of $g_\bu(\bX_\bu)$ and $g_\bv(X_\bv)$ is zero, 
 which is presented in the next section.
 
 We are now going to explicitely compute the decomposition functions $g_0$, $g_i$, $g_{i,j}$, etc... 
@@ -2165,7 +2165,7 @@ Assume that the hypotheses \ref{hypo-guniform} are satisfied.
 Therefore, 
 \begin{eqnarray}
 \label{eq-condexpunif2}
-E(Y|X_\bu=\bx_\bu) = 
+E(Y|\bX_\bu=\bx_\bu) = 
 \int_{[0,1]^{|\compset{\bu}|}} 
    g(\bx_\bu,\bx_{\compset{\bu}}) d\bx_{\compset{\bu}}.
 \end{eqnarray}
@@ -2175,38 +2175,38 @@ E(Y|X_\bu=\bx_\bu) =
 By definition of the conditional expectation, we have
 \begin{eqnarray}
 \label{eq-condexpunif3}
-E(Y|X_\bu=\bx_\bu) = 
+E(Y|\bX_\bu=\bx_\bu) = 
 \int_{[0,1]^{|\compset{\bu}|}} 
    g(\bx_\bu,\bx_{\compset{\bu}}) 
-   f_{X|X_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
+   f_{\bX|\bX_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
    d\bx_{\compset{\bu}},
 \end{eqnarray}
-where $f_{X|X_\bu=x_\bu}$ is the conditional distribution 
-of $X$ given that $X_\bu=\bx_\bu$. 
+where $f_{\bX|\bX_\bu=x_\bu}$ is the conditional distribution 
+of $\bX$ given that $\bX_\bu=\bx_\bu$. 
 From the definition of the conditional distribution, we have
 \begin{eqnarray}
 \label{eq-condexpunif4}
-f_{X|X_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
-&=& \frac{f_{X_\bu,X_{\compset{\bu}}}(\bx_\bu,\bx_{\compset{\bu}})}
-         {f_{X_{\compset{\bu}}(\bx_{\compset{\bu}})}},
+f_{\bX|\bX_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
+&=& \frac{f_{\bX_\bu,X_{\compset{\bu}}}(\bx_\bu,\bx_{\compset{\bu}})}
+         {f_{\bX_{\compset{\bu}}(\bx_{\compset{\bu}})}},
 \end{eqnarray}
-where $f_{X_\bu,X_{\compset{\bu}}}=f_X$ is the 
-joint distribution of $X_\bu$ and $X_{\compset{\bu}}$ and 
-$f_{X_{\compset{\bu}}}$ is the probability distribution 
-function of $X_{\compset{\bu}}$.
+where $f_{\bX_\bu,\bX_{\compset{\bu}}}=f_\bX$ is the 
+joint distribution of $\bX_\bu$ and $\bX_{\compset{\bu}}$ and 
+$f_{\bX_{\compset{\bu}}}$ is the probability distribution 
+function of $\bX_{\compset{\bu}}$.
 The variables $X_i$ are independent, which implies 
 \begin{eqnarray}
 \label{eq-condexpunif5}
-f_{X_\bu,X_{\compset{\bu}}} (\bx_\bu,\bx_{\compset{\bu}}) = 
-f_{X_\bu}(\bx_\bu) 
-f_{X_{\compset{\bu}}}(\bx_{\compset{\bu}}).
+f_{\bX_\bu,X_{\compset{\bu}}} (\bx_\bu,\bx_{\compset{\bu}}) = 
+f_{\bX_\bu}(\bx_\bu) 
+f_{\bX_{\compset{\bu}}}(\bx_{\compset{\bu}}).
 \end{eqnarray}
 We plug \ref{eq-condexpunif5} into \ref{eq-condexpunif4} and 
 get
 \begin{eqnarray}
 \label{eq-condexpunif6}
-f_{X|X_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
-&=& f_{X_\bu}(\bx_\bu).
+f_{\bX|\bX_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
+&=& f_{\bX_\bu}(\bx_\bu).
 \end{eqnarray}
 We now plug \ref{eq-condexpunif6} into \ref{eq-condexpunif3} 
 and get the equation \ref{eq-condexpunif2}, which concludes the proof.
@@ -2216,11 +2216,11 @@ and get the equation \ref{eq-condexpunif2}, which concludes the proof.
 \label{prop-fundecexp}
 (\emph{Decomposition and the conditional expectation})
 Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
-Therefore, 
+Therefore, the functions 
 \begin{eqnarray}
 g_\bu(\bx_\bu) 
-&=& E(Y|X_\bu=\bx_\bu) 
-       - \sum_{\bv\subset \bu} E(Y|X_\bv=\bx_\bv), 
+&=& E(Y|\bX_\bu=\bx_\bu) 
+       - \sum_{\bv\subset \bu} E(Y|\bX_\bv=\bx_\bv), 
 \label{eq-fundecexp4ter}
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$, 
@@ -2245,7 +2245,7 @@ for any $i,j,k=1,2,\ldots,p$, or, more generally,
 We plug the equation \ref{eq-condexpunif2} into \ref{eq-computedecomp} and get
 \begin{eqnarray}
 g_\bu(\bx_\bu)
-= E(Y|X_\bu=\bx_\bu)
+= E(Y|\bX_\bu=\bx_\bu)
  -  \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
 \end{eqnarray}
 Then we get the equation \ref{eq-fundecexp4ter} by induction on $\bu$.
@@ -2271,12 +2271,12 @@ Assume that $g_\bu$ are the functions defined in the proposition
 Therefore, 
 \begin{eqnarray}
 \label{eq-variancegu1}
-E(g_\bu(X_\bu)) = 0,
+E(g_\bu(\bX_\bu)) = 0,
 \end{eqnarray}
 and 
 \begin{eqnarray}
 \label{eq-variancegu2}
-V(g_\bu(X_\bu)) = \int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx_\bu,
+V(g_\bu(\bX_\bu)) = \int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx_\bu,
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$ such that $\bu\neq\emptyset$.
 \end{proposition}
@@ -2284,7 +2284,7 @@ for any $\bu\subseteq \{1,2,\ldots,p\}$ such that $\bu\neq\emptyset$.
 \begin{proof}
 First, for any nonempty $\bu$, we have 
 \begin{eqnarray}
-E( g_\bu(X_\bu) ) 
+E( g_\bu(\bX_\bu) ) 
 &=& \int_{[0,1]^p} g_\bu(\bx_\bu) d\bx_\bu \\
 &=& 0,
 \end{eqnarray}
@@ -2297,24 +2297,24 @@ not satisfied.
 
 Secondly, by definition of the variance, we have
 \begin{eqnarray}
-V(g_\bu(X_\bu)) 
-&=& E\left( \left( g_\bu(X_\bu) - E(g_\bu(X_\bu)) \right)^2 \right) \\
-&=& E( g_\bu(X_\bu)^2 ) -  E( g_\bu(X_\bu) )^2,
+V(g_\bu(\bX_\bu)) 
+&=& E\left( \left( g_\bu(\bX_\bu) - E(g_\bu(\bX_\bu)) \right)^2 \right) \\
+&=& E( g_\bu(\bX_\bu)^2 ) -  E( g_\bu(\bX_\bu) )^2,
 \end{eqnarray}
 Hence, for any nonempty $\bu$, we have 
 \begin{eqnarray}
-V(g_\bu(X_\bu)) 
-&=& E( g_\bu(X_\bu)^2 )
+V(g_\bu(\bX_\bu)) 
+&=& E( g_\bu(\bX_\bu)^2 )
 \end{eqnarray}
 because of the equation \ref{eq-variancegu1}.
 \end{proof}
 
-We now prove that the covariance of the random variables $g_\bu(X_\bu)$ 
-and $g_\bu(X_\bu)$ is zero.
+We now prove that the covariance of the random variables $g_\bu(\bX_\bu)$ 
+and $g_\bu(\bX_\bu)$ is zero.
 
 \begin{proposition}
 \label{prop-covgugv}
-(\emph{Covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$})
+(\emph{Covariance of $g_\bu(\bX_\bu)$ and $g_\bv(X_\bv)$})
 Under the hypotheses \ref{hypo-guniform}, consider 
 the functions $g_\bu$ from the proposition \ref{prop-fundecomp}. 
 Assume that $\bu$ and $\bv$ are subsets of 
@@ -2323,7 +2323,7 @@ $\bu\neq \bv$.
 Therefore,
 \begin{eqnarray}
 \label{eq-covgugv1}
-Cov(g_\bu(X_\bu),g_\bv(X_\bv)) = 0.
+Cov(g_\bu(\bX_\bu),g_\bv(X_\bv)) = 0.
 \end{eqnarray}
 \end{proposition}
 
@@ -2331,16 +2331,16 @@ Cov(g_\bu(X_\bu),g_\bv(X_\bv)) = 0.
 By definition of the covariance, we have
 \begin{eqnarray}
 \label{eq-covgugv2}
-Cov(g_\bu(X_\bu),g_\bv(X_\bv)) 
-&=& E\left( (g_\bu(X_\bu) - \mu_\bu) (g_\bv(X_\bv) - \mu_\bv)\right) \\
+Cov(g_\bu(\bX_\bu),g_\bv(X_\bv)) 
+&=& E\left( (g_\bu(\bX_\bu) - \mu_\bu) (g_\bv(X_\bv) - \mu_\bv)\right) \\
 \end{eqnarray}
-where $\mu_\bu=E(g_\bu(X_\bu))$ and $\mu_\bv=E(g_\bu(X_\bv))$.
+where $\mu_\bu=E(g_\bu(\bX_\bu))$ and $\mu_\bv=E(g_\bu(X_\bv))$.
 From the proposition \ref{prop-fundecvargu}, we know that $\mu_\bu=\mu_\bv=0$. 
 Hence 
 \begin{eqnarray}
 \label{eq-covgugv3}
-Cov(g_\bu(X_\bu),g_\bv(X_\bv)) 
-&=& E\left( g_\bu(X_\bu) g_\bv(X_\bv) \right), \\
+Cov(g_\bu(\bX_\bu),g_\bv(X_\bv)) 
+&=& E\left( g_\bu(\bX_\bu) g_\bv(X_\bv) \right), \\
 &=& \int g_\bu(x_\bu) g_\bv(x_\bv) d\bx, \\
 &=& 0
 \end{eqnarray}
@@ -2361,30 +2361,29 @@ Assume that $g_\bu$ are the functions defined in the proposition
 Therefore,
 \begin{eqnarray}
 \label{eq-fundecvarY2}
-V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(g_\bu(X_\bu)).
+V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(g_\bu(\bX_\bu)).
 \end{eqnarray}
 \end{proposition}
 
 In other words, the variance of the function \ref{eq-sde-g} can be decomposed into
 \begin{eqnarray}
-V(Y)=\sum_{i=1}^p V_i + \sum_{1\leq i < j\leq p} V_{ij} + \ldots + V_{1,2,\ldots,p},
+V(Y)=\sum_{i=1}^p V_i + \sum_{1\leq i < j\leq p} V_{i,j} + \ldots + V_{1,2,\ldots,p},
 \label{section-sde-vary}
 \end{eqnarray}
 where 
 \begin{eqnarray}
 V_i &=& V(g_i(X_i)), \label{eq-sde-varvi1-2} \\
-V_{ij} &=& V(g_{i,j}(X_i,X_j)), \\
-V_{ijk} &=& V(g_{i,j,k}(X_i,X_j,k)), \\
+V_{i,j} &=& V(g_{i,j}(X_i,X_j)), \\
+V_{i,j,k} &=& V(g_{i,j,k}(X_i,X_j,k)), \\
 \ldots&&\\
 V_{1,2,\ldots,p} &=& V(g_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)),
 \label{eq-sde-varv12p-2}
 \end{eqnarray}
 or, more generally, 
 \begin{eqnarray}
-V_\bu = V(g_\bu(X_\bu)),
+V_\bu = V(g_\bu(\bX_\bu)),
 \end{eqnarray}
 for any $\bu \subseteq \{1,2,\ldots,p\}$.
-
 
 \begin{proof}
 By definition of the variance, we have
@@ -2412,7 +2411,7 @@ V(Y)
 &=& \sum_{\bu\subseteq\{1,2,\ldots,p\},\bu\neq\emptyset} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
 \end{eqnarray}
 The equation \ref{eq-variancegu2} proves that the integral 
-in the right hand side is equal to $V(g_\bu(X_\bu))$.
+in the right hand side is equal to $V(g_\bu(\bX_\bu))$.
 This immediately leads to the equation \ref{eq-fundecvarY2} and concludes the proof.
 \end{proof}
 
@@ -2437,7 +2436,7 @@ Assume that $g_\bu$ are the functions defined in the proposition
 Therefore,
 \begin{eqnarray}
 \label{eq-fundecvarcegu2}
-V(E(Y|X_\bu)) = \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
+V(E(Y|\bX_\bu)) = \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
 \end{eqnarray}
 \end{proposition}
 
@@ -2445,17 +2444,17 @@ V(E(Y|X_\bu)) = \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
 From the proposition \ref{prop-integrgu}, 
 we have
 \begin{eqnarray}
-E(Y|X_\bu=\bx_\bu) 
+E(Y|\bX_\bu=\bx_\bu) 
 = \sum_{\bv\subseteq \bu} g_\bv(\bx_\bv),
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$. 
 We compute the variance of the previous equation and get :
 \begin{eqnarray}
-V(E(Y|X_\bu=\bx_\bu))
+V(E(Y|\bX_\bu=\bx_\bu))
 &=& V\left(\sum_{\bv\subseteq \bu} g_\bv(\bx_\bv) \right).
 \end{eqnarray}
 Finally, the proposition \ref{prop-covgugv} states that 
-the covariance of $g_\bu(X_\bu)$ and $g_\bv(X_\bv)$ is zero. 
+the covariance of $g_\bu(\bX_\bu)$ and $g_\bv(X_\bv)$ is zero. 
 Hence, the variance of the sum is the sum of the variances. 
 \end{proof}
 
@@ -2474,22 +2473,22 @@ V(E(Y|X_1,X_3)) = V(g_1(X_1)) + V(g_3(X_3)) + V(g_{1,3}(X_1,X_3)).
 The proposition \ref{prop-fundecvarcegu} implies
 \begin{eqnarray}
 \label{eq-fundecvarcegu3}
-V(E(Y|X_\bu)) = V(g_\bu(X_\bu)) + \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
+V(E(Y|\bX_\bu)) = V(g_\bu(\bX_\bu)) + \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
 \end{eqnarray}
 Hence,
 \begin{eqnarray}
 \label{eq-fundecvarcegu4}
-V(g_\bu(X_\bu)) = V(E(Y|X_\bu)) - \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
+V(g_\bu(\bX_\bu)) = V(E(Y|\bX_\bu)) - \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
 \end{eqnarray}
 In other words, the variances $V_\bu$ can be computed 
 recursively, with
 \begin{eqnarray}
 V_i &=& V(E(Y|X_i)), \label{eq-sde-varvi1-1} \\
-V_{ij} &=& V(E(Y|X_i,X_j)) - V_i - V_j \\
-V_{i,j,k} &=& V(E(Y|X_i,X_j,X_k))  - V_{ij} - V_{ik} - V_{jk} - V_i - V_j - V_k, \\
+V_{i,j} &=& V(E(Y|X_i,X_j)) - V_i - V_j \\
+V_{i,j,k} &=& V(E(Y|X_i,X_j,X_k))  - V_{i,j} - V_{i,k} - V_{j,k} - V_i - V_j - V_k, \\
 \ldots &&\\
-V_{1,2,\ldots,p} &=& V(Y) - \sum_{i=1}^p V_i - \sum_{1\leq i,j\leq p} V_{ij} 
-- \sum_{1\leq i_1 < i_2 <\ldots<i_{p-1}\leq p} V_{i_1 i_2 \ldots i_p}.
+V_{1,2,\ldots,p} &=& V(Y) - \sum_{i=1}^p V_i - \sum_{1\leq i,j\leq p} V_{i,j} 
+- \sum_{1\leq i_1 < i_2 <\ldots<i_{p-1}\leq p} V_{i_1,i_2,\ldots,i_p}.
 \label{eq-sde-varv12p-1}
 \end{eqnarray}
 The previous equality is straightforward, since the equality \ref{eq-sde-varv12p-1} is 
@@ -2517,8 +2516,8 @@ Assume that $g_\bu$ are the functions defined in the proposition
 Therefore, the sensitivity indices are equal to 
 \begin{eqnarray}
 S_i &=& \frac{V_i}{V(Y)} , \\
-S_{ij} &=& \frac{V_{ij}}{V(Y)} , \\
-S_{ijk} &=& \frac{V_{ijk}}{V(Y)} , \\
+S_{i,j} &=& \frac{V_{i,j}}{V(Y)} , \\
+S_{i,j,k} &=& \frac{V_{i,j,k}}{V(Y)} , \\
 \ldots && \\
 S_{i_1,i_2,\ldots,i_s} &=& \frac{V_{i_1,i_2,\ldots,i_s}}{V(Y)}, \\
 \ldots && \\
@@ -2538,8 +2537,8 @@ two variables.
 
 Consider for example a function $g$ with $p=3$ inputs. 
 There are three sensitivity indices of order 1, i.e. $S_1$, $S_2$ and $S_3$, 
-three sensitivity indices of order 2, i.e. $S_{12}$, $S_{13}$ and $S_{23}$, 
-and one sensitivity index of order 3, i.e. $S_{123}$.
+three sensitivity indices of order 2, i.e. $S_{1,2}$, $S_{1,3}$ and $S_{2,3}$, 
+and one sensitivity index of order 3, i.e. $S_{1,2,3}$.
 
 \begin{proposition}
 (\emph{Number of sensitivity indices})
@@ -2562,7 +2561,7 @@ Assume that $g_\bu$ are the functions defined in the proposition
 Therefore, 
 \begin{eqnarray}
 \label{eq-sumsenindone1}
-\sum_{i=1,2,...,p} S_i + \sum_{i,j=1,2,...,p} S_{ij} + \ldots + S_{1,2,\ldots,p} = 1.
+\sum_{i=1,2,...,p} S_i + \sum_{i,j=1,2,...,p} S_{i,j} + \ldots + S_{1,2,\ldots,p} = 1.
 \end{eqnarray}
 \end{proposition}
 
@@ -2572,7 +2571,7 @@ variances $V_i$, $V_{i,j}$,
 $V_{i,j,k}$, etc... is equal to the variance $V(Y)$. 
 We divide the equation \ref{section-sde-vary} by $V(Y)$ and get 
 \begin{eqnarray}
-1=\sum_{i=1}^p \frac{V_i}{V(Y)} + \sum_{1\leq i < j\leq p} \frac{V_{ij}}{V(Y)} + \ldots 
+1=\sum_{i=1}^p \frac{V_i}{V(Y)} + \sum_{1\leq i < j\leq p} \frac{V_{i,j}}{V(Y)} + \ldots 
 + \frac{V_{1,2,\ldots,p}}{V(Y)},
 \end{eqnarray}
 which immediately leads to the equation \ref{eq-sumsenindone1}.
@@ -2584,7 +2583,7 @@ Consider the case $p=3$.
 We have 
 \begin{eqnarray}
 \label{ex-sumsenindone1}
-1 &=& S_1 + S_2 + S_3 + S_{12} + S_{23} + S_{13} + S_{123}.
+1 &=& S_1 + S_2 + S_3 + S_{1,2} + S_{2,3} + S_{1,3} + S_{1,2,3}.
 \end{eqnarray}
 \end{example}
 
@@ -2619,7 +2618,7 @@ Therefore, the sensitivity indice associated with the
 group of variables $\bu$ is 
 \begin{eqnarray}
 \label{eq-sensgroup}
-S_\bu &=& \frac{V(E(Y|X_\bu))}{V(Y)} , 
+S_\bu &=& \frac{V(E(Y|\bX_\bu))}{V(Y)} , 
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$.
 \end{definition}
@@ -2649,15 +2648,15 @@ S_{\{1,2\}} = S_1 + S_2 + S_{12}.
 
 In this section, we present the total sensitivity indices. 
 
-We are interested in all the sensitivity indices $S_i$, $S_{ij}$, $S_{ijk}$, etc...
+We are interested in all the sensitivity indices $S_i$, $S_{i,j}$, $S_{i,j,k}$, etc...
 associated with a given variable $X_i$. 
 
 For example, we are interested in the sensitivity indices associated 
 with $X_2$, in a function with $p=3$ parameters. 
-In this case, the associated sensitivity indices are $S_2$, $S_{12}$, 
-$S_{23}$ and $S_{123}$. 
+In this case, the associated sensitivity indices are $S_2$, $S_{1,2}$, 
+$S_{2,3}$ and $S_{1,2,3}$. 
 In other words, the set of indices containing 2, 
-for example, is $\{(2),(12),(23),(123)\}$.
+for example, is $\{(2),(1,2),(2,3),(1,2,3)\}$.
 
 Let us consider the set of $s$-tuples $(i_1,i_2,\ldots,i_s)$ containing $i$, 
 with $s\leq p$. 
@@ -2681,7 +2680,7 @@ ST_i = \sum_{\bu\ni i} S_\bu.
 The equation \ref{eq-sensindgroup3} then implies
 \begin{eqnarray}
 \label{eq-totalsensindi1}
-ST_i = \sum_{\bu\ni i} \frac{V(g_\bu(X_\bu))}{V(Y)}.
+ST_i = \sum_{\bu\ni i} \frac{V(g_\bu(\bX_\bu))}{V(Y)}.
 \end{eqnarray}
 
 \begin{example}
@@ -2689,7 +2688,7 @@ ST_i = \sum_{\bu\ni i} \frac{V(g_\bu(X_\bu))}{V(Y)}.
 Consider the case $p=3$. The total sensitivity index associated 
 with $X_2$ is 
 \begin{eqnarray}
-ST_2 = S_2 + S_{12} + S_{23} + S_{123}.
+ST_2 = S_2 + S_{1,2} + S_{2,3} + S_{1,2,3}.
 \end{eqnarray}
 \end{example}
 
@@ -2730,17 +2729,17 @@ which concludes the proof.
 Consider the case $p=3$. We have
 \begin{eqnarray}
 \label{ex-totalsi1}
-1 = S_1 + S_2 + S_3 + S_{12} + S_{23} + S_{13} + S_{123}.
+1 = S_1 + S_2 + S_3 + S_{1,2} + S_{2,3} + S_{1,3} + S_{1,2,3}.
 \end{eqnarray}
 The sensitivity indice associated with the group $-3=\{1,2\}$ is
 \begin{eqnarray}
 \label{ex-totalsi2}
-S_{-3} = S_{\{1,2\}} = S_1 + S_2 + S_{12}.
+S_{-3} = S_{\{1,2\}} = S_1 + S_2 + S_{1,2}.
 \end{eqnarray}
 The total sensitivity indice associated with $X_3$ is
 \begin{eqnarray}
 \label{ex-totalsi3}
-ST_3 = S_3+S_{13}+S_{23}+S_{123}.
+ST_3 = S_3+S_{1,3}+S_{2,3}+S_{1,2,3}.
 \end{eqnarray}
 If we make the sum of the equations \ref{ex-totalsi2} 
 and \ref{ex-totalsi3}, we recognize the equation \ref{ex-totalsi1} 
@@ -2793,8 +2792,12 @@ Consider the case $p=3$.
 The total sensitivity index associated 
 with the group $\{X_1,X_2\}$ is 
 \begin{eqnarray}
-ST_{\{1,2\}} = S_1 + S_2 + S_{12} + S_{23} + S_{13} + S_{123}.
+ST_{\{1,2\}} = S_1 + S_2 + S_{1,2} + S_{2,3} + S_{1,3} + S_{1,2,3}.
 \end{eqnarray}
+Notice that the total sensitivity indice of the group 
+$\{X_1,X_2\}$ is denoted by $ST_{\{1,2\}}$ and is 
+different from the sensitivity indice of the interaction 
+between $X_1$ and $X_2$, which is $S_{1,2}$.
 \end{example}
 
 \begin{proposition}
@@ -2812,7 +2815,7 @@ ST_\bu + S_{\compset{\bu}} = 1.
 From the proposition \ref{prop-fundecvarY}, we have 
 \begin{eqnarray}
 \label{eq-sumtotseingroup2}
-V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(g_\bu(X_\bu)).
+V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(g_\bu(\bX_\bu)).
 \end{eqnarray}
 Assume that $\bu\subset\{1,2,\ldots,p\}$ is nonempty. 
 For any $\bv\subset\{1,2,\ldots,p\}$, either $\bv\cap\bu=\emptyset$ 
@@ -3192,654 +3195,11 @@ so that
 \end{eqnarray}
 \end{proposition}
 
-
-
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\section{Ishigami function}
-
-In this section, we consider the model 
-\begin{eqnarray}
-\label{eq-ishigamimodel}
-Y=g(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
-\end{eqnarray}
-where $X_1,X_2,X_3$ are three independent random variables uniform in $[-\pi,\pi]$.
-This implies that the distribution function of the variable $X_i$, 
-$f_i$, satisfies the equation 
-\begin{eqnarray}
-f_i(X_i) = \frac{1}{2\pi},
-\end{eqnarray}
-for $i=1,2,3$.
-
-We are going to compute the expectation, the variance and the sensitivity 
-indices of this function.
-Before this, we need auxiliary results which are presented first. 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Elementary integration}
-
-We first notice that the integral of the $\sin$ function in the interval $[-\pi,\pi]$ is 
-zero, since this function is symetric.
-Hence, 
-\begin{eqnarray}
-\int_{-\pi}^{\pi} \sin(x)dx = 0.
-\end{eqnarray}
-
-\begin{proposition}
-We have
-\begin{eqnarray}
-\label{eq-sinsquare}
-\int_{-\pi}^{\pi} \sin^2(x)dx = \pi.
-\end{eqnarray}
-\end{proposition}
-
-\begin{proof}
-Indeed, if we integrate the $\sin^2(x)$ function by part, we get
-\begin{eqnarray}
-\int_{-\pi}^{\pi} \sin^2(x)dx 
-&=& \left[-\cos(x)\sin(x)\right]_{-\pi}^{\pi} - \int_{-\pi}^{\pi} (-\cos(x))\cos(x) dx \\
-&=& 0 + \int_{-\pi}^{\pi} \cos^2(x) dx.
-\label{eq-sinsquare1}
-\end{eqnarray}
-On the other hand, the equality $\cos^2(x)+\sin^2(x)=1$ implies 
-\begin{eqnarray}
-\int_{-\pi}^{\pi} \sin^2(x)dx 
-&=& \int_{-\pi}^{\pi} (1 - \cos^2(x) ) dx  \\
-&=& 2\pi - \int_{-\pi}^{\pi} \cos^2(x) dx.
-\label{eq-sinsquare2}
-\end{eqnarray}
-We now combine \ref{eq-sinsquare1} and \ref{eq-sinsquare2} and get
-\begin{eqnarray}
-\int_{-\pi}^{\pi} \cos^2(x) dx = 2\pi - \int_{-\pi}^{\pi} \cos^2(x) dx.
-\end{eqnarray}
-The previous equality implies that 
-\begin{eqnarray}
-2 \int_{-\pi}^{\pi} \cos^2(x) dx = 2\pi,
-\end{eqnarray}
-which leads to 
-\begin{eqnarray}
-\int_{-\pi}^{\pi} \cos^2(x) dx = \pi.
-\end{eqnarray}
-Finally, the previous equality, combined with \ref{eq-sinsquare1} immediately 
-leads to \ref{eq-sinsquare}.
-\end{proof}
-
-\begin{proposition}
-We have
-\begin{eqnarray}
-\label{eq-sin4}
-\int_{-\pi}^{\pi} \sin^4(x)dx = \frac{3\pi}{4}.
-\end{eqnarray}
-\end{proposition}
-
-\begin{proof}
-Indeed, if we integrate the $\sin^4(x)$ function by part, we get
-\begin{eqnarray}
-\int_{-\pi}^{\pi} \sin^4(x)dx 
-&=& \left[-\cos(x)\sin^3(x)\right]_{-\pi}^{\pi} - \int_{-\pi}^{\pi} (-\cos(x)) (3 \sin^2(x)\cos(x)) dx \\
-&=& 0 + 3 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
-\label{eq-sin41}
-\end{eqnarray}
-On the other hand, the equality $\cos^2(x)+\sin^2(x)=1$ implies  
-\begin{eqnarray}
-\int_{-\pi}^{\pi} \sin^4(x)dx 
-&=&\int_{-\pi}^{\pi} \sin^2(x) \sin^2(x)dx \\
-&=& \int_{-\pi}^{\pi} (1 - \cos^2(x) )\sin^2(x) dx  \\
-&=& \int_{-\pi}^{\pi} \sin^2(x) dx  - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
-\end{eqnarray}
-We plug the equality \ref{eq-sinsquare} into the previous equation and get
-\begin{eqnarray}
-\int_{-\pi}^{\pi} \sin^4(x)dx 
-&=& \pi - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
-\label{eq-sin42}
-\end{eqnarray}
-We combine \ref{eq-sin41} and \ref{eq-sin42} and get
-\begin{eqnarray}
-3 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \pi - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
-\end{eqnarray}
-The previous equation leads to 
-\begin{eqnarray}
-4 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \pi,
-\end{eqnarray}
-which implies 
-\begin{eqnarray}
-\int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \frac{\pi}{4},
-\label{eq-sin43}
-\end{eqnarray}
-We finally plug the equation \ref{eq-sin43} into \ref{eq-sin41} and 
-get the equation \ref{eq-sin4}.
-\end{proof}
-
-
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Expectation}
-\label{section-ishigamiexp}
-
-By assumption, the three random variables $X_1$, $X_2$ and $X_3$ are independent, so that the 
-joint distribution function is the product of the three distribution functions 
-$f_i$, i.e.
-\begin{eqnarray}
-f_{1,2,3}(x_1,x_2,x_3) = f_1(x_1) f_2(x_2) f_3(x_3).
-\end{eqnarray}
-
-\begin{proposition}
-The expectation of the output $Y$ is 
-\begin{eqnarray}
-\label{eq-ishigamiexp}
-E(Y) 
-&=& \frac{a}{2}.
-\end{eqnarray}
-\end{proposition}
-
-\begin{proof}
-By definition, the expectation of the random variable $\sin(X_1)$ is 
-\begin{eqnarray}
-E(\sin(X_1)) 
-&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \sin(x_1) f_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
-&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \sin(x_1) f_1(x_1) f_2(x_2) f_3(x_3) dx_1 dx_2 dx_3 \\
-&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin(x_1) dx_1 \\
-&=& 0.
-\label{eq-ishigami-expsinx1}
-\end{eqnarray}
-
-By definition, the expectation of the random variable $\sin^2(X_2)$ is 
-\begin{eqnarray}
-E(\sin^2(X_2)) 
-&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \sin^2(x_2) f_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
-&=& \int_{-\pi}^{\pi} \sin^2(x_2) f_2(x_2) dx_2 \\
-&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin^2(x_2) dx_2.
-\end{eqnarray}
-The equality \ref{eq-sinsquare} then implies that 
-\begin{eqnarray}
-E(\sin^2(X_2)) 
-&=& \frac{1}{2\pi} \cdot \pi  \\
-&=& \frac{1}{2}.
-\label{eq-ishigami-expsin2x2}
-\end{eqnarray}
-
-By definition, the expectation of the random variable $X_3^4$ is 
-\begin{eqnarray}
-E(X_3^4) 
-&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} x_3^4 f_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
-&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} x_3^4 f_1(x_1) f_2(x_2) f_3(x_3) dx_1 dx_2 dx_3 \\
-&=& \int_{-\pi}^{\pi} x_3^4 g_3(x_3) dx_3 \\
-&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} x_3^4  dx_3, \\
-&=& \frac{1}{2\pi} \left[ \frac{1}{5} x_3^5 \right]_{-\pi}^{\pi} \\
-&=& \frac{1}{2\pi} \left( \frac{1}{5} \pi^5 - \frac{1}{5} (-\pi)^5 \right) \\
-&=& \frac{1}{2\pi} \frac{2}{5} \pi^5 \\
-&=& \frac{1}{5} \pi^4.
-\label{eq-ishigami-expx34}
-\end{eqnarray}
-
-We are now going to use the expectations \ref{eq-ishigami-expsinx1}, 
-\ref{eq-ishigami-expsin2x2} and \ref{eq-ishigami-expx34} in order to 
-compute the expectation of the output $Y$. 
-The model \ref{eq-ishigamimodel} is a sum of functions. 
-Since the expectation of a sum of random variables is the sum of the 
-expectations (be the variables independent or not), we have 
-\begin{eqnarray}
-E(Y) 
-&=& E(\sin(X_1)) + E(a \sin^2(X_1)) + E(bX_3^4 \sin(X_1)) \\
-&=& E(\sin(X_1)) + a E(\sin^2(X_1)) + b E(X_3^4 \sin(X_1)).
-\end{eqnarray}
-
-The expectation of the variable $X_3^4 \sin(X_1)$ is 
-\begin{eqnarray}
-E(X_3^4 \sin(X_1)) 
-&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} ( x_3^4 \sin(x_1) ) f_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
-&=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} ( x_3^4 \sin(x_1) ) f_1(x_1) f_2(x_2) f_3(x_3) dx_1 dx_2 dx_3 \\
-&=& E(X_3^4) E(\sin(X_1)).
-\end{eqnarray}
-
-Hence, the expectation of $Y$ is 
-\begin{eqnarray}
-E(Y) 
-&=& E(\sin(X_1)) + a E(\sin^2(X_1)) + b E(X_3^4) E(\sin(X_1)).
-\end{eqnarray}
-We now combine the equations \ref{eq-ishigami-expsinx1}, 
-\ref{eq-ishigami-expsin2x2} and \ref{eq-ishigami-expx34} and get
-\begin{eqnarray}
-E(Y) 
-&=& 0 + a \frac{1}{2} + b \frac{1}{5} \pi^4 \cdot 0,
-\end{eqnarray}
-which leads to the equation \ref{eq-ishigamiexp}.
-\end{proof}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Variance}
-
-\begin{proposition}
-The variance of the output $Y$ is 
-\begin{eqnarray}
-V(Y) 
-&=& \frac{1}{2} +  \frac{a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5}
-\label{eq-ishigami-variance}
-\end{eqnarray}
-\end{proposition}
-
-\begin{proof}
-The variance of the output $Y$ is
-\begin{eqnarray}
-V(Y) &=& E(Y^2) - E(Y)^2 \\
-&=& E\left( \left(\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)\right)^2\right) - E(Y)^2 \\
-&=& E\left( \sin^2(X_1) + a^2 \sin^4(X_2) + b^2 X_3^8 \sin^2(X_1) + \right.\\
-  && \left. 2\sin(X_1) a \sin^2(X_2) +  2 \sin^2(X_1) b X_3^4 + \right.\\
-  && \left. 2 a \sin^2(X_2) b X_3^4 \sin(X_1) \right) - E(Y)^2 \\
-&=& E( \sin^2(X_1) ) + a^2 E(\sin^4(X_2)) + b^2 E(X_3^8) E(\sin^2(X_1)) + \\
-  && 2aE(\sin(X_1)) E(\sin^2(X_2)) + 2b E(\sin^2(X_1)) E(X_3^4) + \\
-  &&  2 ab E(\sin^2(X_2)) E(X_3^4) E(\sin(X_1)) - E(Y)^2.
-\end{eqnarray}
-By the equality \ref{eq-ishigami-expsinx1}, the expectation of $\sin(X_1)$ is zero in the interval $[-\pi,\pi]$.
-Therefore, the terms associated with $E(\sin(X_1))$ can be simplified in the previous 
-equality. 
-This leads to 
-\begin{eqnarray}
-V(Y) 
-&=& E(\sin^2(X_1)) + a^2 E(\sin^4(X_2)) + b^2 E(X_3^8)E(\sin^2(X_1)) + \\
-  && 2bE(X_3^4)E(\sin^2(X_1)) - E(Y)^2
-\label{eq-ishigami-variance2}
-\end{eqnarray}
-We now compute the terms appearing in the previous equality. 
-Actually, we do not have much to compute, since the equalities 
-\ref{eq-ishigami-expsin2x2} and \ref{eq-ishigami-expx34} are already 
-available. 
-Indeed, the equality \ref{eq-ishigami-expsin2x2} immediately leads to 
-\begin{eqnarray}
-E(\sin^2(X_1)) 
-&=& E(\sin^2(X_2))  \\
-&=& \frac{1}{2}.
-\label{eq-ishigami-expsin2x1}
-\end{eqnarray}
-What remains to compute is $E(\sin^4(X_2))$ and $E(X_3^8)$.
-
-By definition, the expectation of the random variable $X_3^8$ is 
-\begin{eqnarray}
-E(X_3^8) 
-&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} x_3^8  dx_3, \\
-&=& \frac{1}{2\pi} \left[ \frac{1}{9} x_3^9 \right]_{-\pi}^{\pi} \\
-&=& \frac{1}{2\pi} \left( \frac{1}{9} \pi^9 - \frac{1}{9} (-\pi)^9 \right) \\
-&=& \frac{1}{2\pi} \frac{2}{9} \pi^9 \\
-&=& \frac{1}{9} \pi^8.
-\label{eq-ishigami-expx38}
-\end{eqnarray}
-
-On the other hand, the expectation of the random variable $\sin^4(X_2)$ is 
-\begin{eqnarray}
-E(\sin^4(X_2)) 
-&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin^4(x_2) dx_2.
-\end{eqnarray}
-The equality \ref{eq-sin4} then implies that 
-\begin{eqnarray}
-E(\sin^4(X_2)) 
-&=& \frac{1}{2\pi} \cdot \frac{3\pi}{4} \\
-&=& \frac{3}{8}.
-\label{eq-ishigami-expsin4x2}
-\end{eqnarray}
-
-We now plug the equalities \ref{eq-ishigami-expsin2x1}, \ref{eq-ishigami-expx34}, 
-\ref{eq-ishigami-expx38} and \ref{eq-ishigami-expsin4x2} into \ref{eq-ishigami-variance2}, 
-and get
-\begin{eqnarray}
-V(Y) 
-&=& \frac{1}{2} + a^2 \frac{3}{8} + b^2 \frac{1}{9} \pi^8 \frac{1}{2} 
-  + 2b \frac{1}{5} \pi^4 \frac{1}{2} - \left( \frac{a}{2} \right)^2 \\
-&=& \frac{1}{2} +  \frac{3a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5}   - \frac{a^2}{4},
-\end{eqnarray}
-which leads to the equation \ref{eq-ishigami-variance} and concludes the proof.
-\end{proof}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Sobol' decomposition}
-
-In this section, we perform the Sobol' decompotion of the function $g$, as presented 
-in the section \ref{section-soboldecomp}.
-
-\begin{proposition}
-(\emph{Sobol' decomposition of the Ishigami function})
-The Sobol' decomposition functions are
-\begin{eqnarray}
-g_0      &=& \frac{a}{2} \\
-g_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
-g_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
-g_3(x_3) &=&0 \\
-g_{1,2}(x_1,x_2) &=&0 \\
-g_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
-g_{2,3}(x_2,x_3) &=& 0\\
-g_{1,2,3}(x_1,x_2,x_3) &=&0.
-\end{eqnarray}
-The Sobol' decomposition variances are
-\begin{eqnarray}
-V_1     &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2 \\
-V_2     &=& \frac{a^2}{8} \\
-V_3     &=& 0 \\
-V_{1,2} &=& 0 \\
-V_{1,3} &=& b^2 \pi^8 \frac{8}{225} \\
-V_{2,3} &=& 0 \\
-V_{1,2,3} &=& 0.
-\end{eqnarray}
-\end{proposition}
-
-\begin{proof}
-By the equation \ref{prop-fundecexp2}, we have
-\begin{eqnarray}
-g_0 
-&=& E(Y) \\
-&=&\frac{a}{2}.
-\end{eqnarray}
-
-We are first interested in the first order decomposition functions $g_1$, 
-$g_2$ and $g_3$ and their associated variances $V_1$, $V_2$ and $V_3$.
-
-By the equation \ref{eq-soboldecompfi}, we have 
-\begin{eqnarray}
-g_1(x_1) 
-&=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{- 1} \\
-&=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_2 dx_3 \\
-&=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(x_1) + a \sin^2(x_2) + b x_3^4 \sin(x_1) \right) dx_2 dx_3\\
-\end{eqnarray}
-The previous equation implies
-\begin{eqnarray}
-g_1(x_1) 
-&=& - \frac{a}{2} + \sin(x_1)  + a E(\sin^2(X_2)) + b E(X_3^4)\sin(x_1)\\
-&=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + bE(X_3^4)\sin(x_1)\\
-&=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + b\frac{\pi^4}{5} \sin(x_1)\\
-&=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right).
-\end{eqnarray}
-
-The variance of $g_1$ is
-\begin{eqnarray}
-V_1 
-&=& V(g_1(X_1)) \\
-&=& E(g_1(X_1)^2) - E(g_1(X_1))^2.
-\end{eqnarray}
-From the equation \ref{eq-variancegu2}, we have
-\begin{eqnarray}
-V_1 
-&=& E(g_1(X_1)^2) \\
-&=& E\left( \left(\sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) \right)^2\right) \\
-&=& E(\sin^2(X_1)) \left(1 + b\frac{\pi^4}{5} \right)\\
-&=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2.
-\end{eqnarray}
-
-Similarily, we have 
-\begin{eqnarray}
-g_2(x_2) 
-&=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{- 2} \\
-&=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_3 \\
-&=& - \frac{a}{2} + E(\sin(X_1)) + a \sin^2(x_2) + b E(X_3^4)E(\sin(X_1)) \\
-&=& - \frac{a}{2} + a \sin^2(x_2).
-\end{eqnarray}
-
-Hence,
-\begin{eqnarray}
-V_2 
-&=& E(g_2(X_2)^2) \\
-&=& E((- \frac{a}{2} + a \sin^2(X_2))^2) \\
-&=& E(\frac{a^2}{4} + a^2 \sin^4(X_2) - a^2 \sin^2(X_2)) \\
-&=& \frac{a^2}{4} + a^2 E( \sin^4(X_2) ) - a^2 E(\sin^2(X_2)) \\
-&=& \frac{a^2}{4} + \frac{3}{8} a^2 -  \frac{a^2}{2} \\
-&=& \frac{a^2}{8}.
-\end{eqnarray}
-
-Similarily, we have 
-\begin{eqnarray}
-g_3(x_3) 
-&=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{- 3} \\
-&=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_2 \\
-&=& - \frac{a}{2} + E(\sin(X_1)) + a E(\sin^2(X_2)) + b x_3^4 E(\sin(X_1)) \\
-&=& - \frac{a}{2} + \frac{a}{2} \\
-&=&0.
-\end{eqnarray}
-
-Hence, 
-\begin{eqnarray}
-V_3 
-&=& E(g_3(X_3)^2) \\
-&=& 0.
-\end{eqnarray}
-
-We can immediately conclude that $S_3$ is zero. 
-The fact that $S_3$ is zero illustrates the fact that conditional variances 
-may be difficult to analyze. 
-Indeed, the equation $S_3=0$ implies that the fraction of the variance that 
-can be explained by the effect of $X_3$ alone is zero. 
-It does not imply that the variable $X_3$ has no effect: $X_3$ as an effect, 
-when we consider its interaction with $X_1$, because of the $b\sin(X_1)$ term.
-
-We are now interested in the second order decomposition functions $g_{1,2}$, 
-$g_{1,3}$ and $g_{2,3}$.
-
-We have 
-\begin{eqnarray}
-g_{1,2}(x_1,x_2) 
-&=& - g_0 - g_1(x_1) - g_2(x_2) + \int_0^1 g(x)dx_{- 1,2} \\
-&=& - g_0 - g_1(x_1) - g_2(x_2) + \int_0^1  g(x) dx_3 \\
-\end{eqnarray}
-Hence, 
-\begin{eqnarray}
-g_{1,2}(x_1,x_2) 
-&=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + \frac{a}{2} - a \sin^2(x_2) + \\
-   && \sin(x_1) + a\sin^2(x_2) + bE(X_3^4)\sin(x_1) \\
-&=&  - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) - a \sin^2(x_2) + \\
-   && \sin(x_1) + a\sin^2(x_2) + b \frac{\pi^4}{5} \sin(x_1) \\
-&=&0.
-\end{eqnarray}
-Therefore, 
-\begin{eqnarray}
-V_{1,2} 
-&=& V(g_{1,2}(X_1,X_2)) \\
-&=& 0.
-\end{eqnarray}
-
-We can immediately conclude that $S_{1,2}$ is zero. 
-This can be predicted from the equation \ref{eq-ishigamimodel}, since there 
-is no interaction between the variables $X_1$ and $X_2$.
-
-We have 
-\begin{eqnarray}
-g_{1,3}(x_1,x_3) 
-&=& - g_0 - g_1(x_1) - g_3(x_3) + \int_0^1 g(x) dx_{- 1,3} \\
-&=& - g_0 - g_1(x_1) - g_3(x_3) + \int_0^1 g(x) dx_2 \\
-&=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + \\
-&& \sin(x_1) + aE(\sin^2(X_2)) + b x_3^4 \sin(x_1) \\
-&=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + 
- \sin(x_1) + \frac{a}{2} + b x_3^4 \sin(x_1) \\
-&=&  - \sin(x_1) b\frac{\pi^4}{5}  + b x_3^4 \sin(x_1) \\
-&=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right).
-\end{eqnarray}
-
-Hence, 
-\begin{eqnarray}
-V_{1,3} 
-&=& E(g_{1,3}(X_1,X_3)^2) \\
-&=& b^2 E(\sin^2(X_1)) E\left(\left( X_3^4 - \frac{\pi^4}{5} \right)^2\right)
-\end{eqnarray}
-The previous equation implies
-\begin{eqnarray}
-V_{1,3} 
-&=& \frac{b^2}{2} E\left( X_3^8 + \frac{\pi^8}{25} - 2 X_3^4 \frac{\pi^4}{5}\right)\\
-&=& \frac{b^2}{2} \left( E(X_3^8) + \frac{\pi^8}{25} - 2 E(X_3^4) \frac{\pi^4}{5}\right)\\
-&=& \frac{b^2}{2} \left( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^4}{5} \frac{\pi^4}{5}\right)\\
-&=& \frac{b^2}{2} \left( \frac{\pi^8}{9} + \frac{\pi^8}{25} - 2 \frac{\pi^8}{25}\right)\\
-&=& \frac{b^2}{2} \left( \frac{\pi^8}{9} - \frac{\pi^8}{25}\right) \\
-&=& \frac{b^2 \pi^8}{2} \left( \frac{1}{9} - \frac{1}{25}\right) \\
-&=& \frac{b^2 \pi^8}{2} \frac{16}{225} \\
-&=& b^2 \pi^8 \frac{8}{225} \\
-\end{eqnarray}
-
-We have 
-\begin{eqnarray}
-g_{2,3}(x_2,x_3) 
-&=& - g_0 - g_2(x_2) - g_3(x_3) + \int_0^1 g(x) dx_{- 2,3} \\
-&=& - g_0 - g_2(x_2) - g_3(x_3) + \int_0^1 g(x) dx_1 \\
-&=& - \frac{a}{2} - \left(- \frac{a}{2} + a \sin^2(x_2)\right) - 0 + \\
- && E(\sin(X_1)) + a\sin^2(x_2) + b x_3^4 E(\sin(X_1)) \\
-&=& 0.
-\end{eqnarray}
-Hence,
-\begin{eqnarray}
-V_{2,3} &=& 0.
-\end{eqnarray}
-
-
-Finally, we can compute the function $g_{1,2,3}$ and the variance $V_{1,2,3}$.
-We have 
-\begin{eqnarray}
-g_{1,2,3}(x_1,x_2,x_3) 
-&=& - g_0 - g_1(x_1) - g_2(x_2) - g_3(x_3) - g_{1,2}(x_1,x_2)  \\
-&&  - g_{1,3}(x_1,x_3) - g_{2,3}(x_2,x_3) + g(x_1,x_2,x_3) \\
-&=&0.
-\end{eqnarray}
-Hence 
-\begin{eqnarray}
-V_{1,2,3} = 0,
-\end{eqnarray}
-which concludes the proof.
-\end{proof}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Summary of the results}
-
-In this section, we present a summary of the results 
-for the Ishigami function
-\begin{eqnarray}
-\label{eq-ishigamimodel1}
-Y=g(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
-\end{eqnarray}
-where $X_1,X_2,X_3$ are three random variables uniform in $[-\pi,\pi]$.
-The expectation and the variance of $Y$ are 
-\begin{eqnarray}
-E(Y)  &=& \frac{a}{2} \\
-V(Y) &=& \frac{1}{2} +  \frac{a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5}
-\end{eqnarray}
-The Sobol' decomposition functions are
-\begin{eqnarray}
-g_0      &=& \frac{a}{2} \\
-g_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
-g_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
-g_3(x_3) &=&0 \\
-g_{1,2}(x_1,x_2) &=&0 \\
-g_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
-g_{2,3}(x_2,x_3) &=& 0\\
-g_{1,2,3}(x_1,x_2,x_3) &=&0.
-\end{eqnarray}
-The Sobol' decomposition variances are
-\begin{eqnarray}
-V_1     &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2 \\
-V_2     &=& \frac{a^2}{8} \\
-V_3     &=& 0 \\
-V_{1,2} &=& 0 \\
-V_{1,3} &=& b^2 \pi^8 \frac{8}{225} \\
-V_{2,3} &=& 0 \\
-V_{1,2,3} &=& 0.
-\end{eqnarray}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Numerical results}
-
-In this section, we present numerical results associated 
-with the Ishigami function.
-
-We begin by defining the Ishigami function, which takes the 
-n-by-2 matrix of doubles \scivar{x} as input argument and 
-returns the n-by-1 matrix of doubles \scivar{y}. 
-Here, each row of \scivar{x} represents an experiment and each column 
-represents a variable. 
-\lstset{language=scilabscript}
-\begin{lstlisting}
-function y = ishigami (x)
-  a=7.
-  b=0.1
-  s1=sin(x(:,1))
-  s2=sin(x(:,2))
-  x34 = x(:,3).^4
-  y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
-endfunction
-\end{lstlisting}
-
-In the following script, we perform a Monte-Carlo 
-sampling and compute the output of the Ishigami function. 
-Then we plot the output $Y$ against its input 
-arguments $X_1$, $X_2$ and $X_3$.
-\lstset{language=scilabscript}
-\begin{lstlisting}
-np = 1000;
-A = grand(np,3,"def")*2*%pi - %pi;
-y = ishigami (A);
-scf();
-subplot(1,3,1);
-plot(A(:,1),y,"bo")
-xtitle("","X1","g(X1,X2,X3)");
-subplot(1,3,2);
-plot(A(:,2),y,"bo")
-xtitle("","X2","g(X1,X2,X3)");
-subplot(1,3,3);
-plot(A(:,3),y,"bo")
-xtitle("","X3","g(X1,X2,X3)");
-// Put the marks as transparent
-h.children(1).children.children.mark_background = 0;
-h.children(2).children.children.mark_background = 0;
-h.children(3).children.children.mark_background = 0;
-\end{lstlisting}
-
-The previous script produces the figure \ref{fig-ishigami-outputscatter}.
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=16cm]{theory/ishigami_outputscatter.png}
-\end{center}
-\caption{Output of the Ishigami function with respect to each input argument.}
-\label{fig-ishigami-outputscatter}
-\end{figure}
-
-The following function returns the exact expectation, 
-variance and sensitivity indices of the Ighigami function.
-\lstset{language=scilabscript}
-\begin{lstlisting}
-function exact = ishigami_saexact ( a , b )
-    // Exact results for the Ishigami function
-    exact.expectation = a/2;
-    exact.var = 1/2 + a^2/8 + b*%pi^4/5 + b^2*%pi^8/18;
-    // Sensitivity indices.
-    exact.S1 = (1/2 + b*%pi^4/5+b^2*%pi^8/50)/exact.var;
-    exact.S2 = (a^2/8)/exact.var;
-    exact.S3 = 0;
-    exact.S12 = 0;
-    exact.S23 = 0;
-    exact.S13 = b^2*%pi^8*(8/225)/exact.var;
-    exact.S123 = 0;
-    exact.ST1 = exact.S1 + exact.S13;
-    exact.ST2 = exact.S2;
-    exact.ST3 = exact.S13;
-endfunction
-\end{lstlisting}
-
-The following script allows to get the results associated 
-with the parameters $a=7$ and $b=0.1$.
-\lstset{language=scilabscript}
-\begin{lstlisting}
-a=7.;
-b=0.1;
-exact = ishigami_saexact ( a , b )
-\end{lstlisting}
-The previous script produces the following output.
-\lstset{language=scilabscript}
-\begin{lstlisting}
--->exact = ishigami_saexact ( a , b )
- exact  =
-   expectation: 3.5
-   var: 13.844588
-   S1: 0.3139052
-   S2: 0.4424111
-   S3: 0
-   S12: 0
-   S23: 0
-   S13: 0.2436837
-   S123: 0
-   ST1: 0.5575889
-   ST2: 0.4424111
-   ST3: 0.2436837
-\end{lstlisting}
+%
+% Ishigami
+%
+\input{theory/SAExamples-ishigami}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Estimating the sensitivity indices}
