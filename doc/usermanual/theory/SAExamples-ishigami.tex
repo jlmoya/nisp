@@ -167,7 +167,7 @@ By definition, the expectation of the random variable $X_3^4$ is
 E(X_3^4) 
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} x_3^4 f_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} x_3^4 f_1(x_1) f_2(x_2) f_3(x_3) dx_1 dx_2 dx_3 \\
-&=& \int_{-\pi}^{\pi} x_3^4 g_3(x_3) dx_3 \\
+&=& \int_{-\pi}^{\pi} x_3^4 f_3(x_3) dx_3 \\
 &=& \frac{1}{2\pi} \int_{-\pi}^{\pi} x_3^4  dx_3, \\
 &=& \frac{1}{2\pi} \left[ \frac{1}{5} x_3^5 \right]_{-\pi}^{\pi} \\
 &=& \frac{1}{2\pi} \left( \frac{1}{5} \pi^5 - \frac{1}{5} (-\pi)^5 \right) \\
@@ -302,14 +302,14 @@ In this section, we perform the Sobol' decompotion of the function $g$.
 (\emph{Sobol' decomposition of the Ishigami function})
 The Sobol' decomposition functions are
 \begin{eqnarray}
-g_0      &=& \frac{a}{2} \\
-g_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
-g_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
-g_3(x_3) &=&0 \\
-g_{1,2}(x_1,x_2) &=&0 \\
-g_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
-g_{2,3}(x_2,x_3) &=& 0\\
-g_{1,2,3}(x_1,x_2,x_3) &=&0.
+h_0      &=& \frac{a}{2} \\
+h_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
+h_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
+h_3(x_3) &=&0 \\
+h_{1,2}(x_1,x_2) &=&0 \\
+h_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
+h_{2,3}(x_2,x_3) &=& 0\\
+h_{1,2,3}(x_1,x_2,x_3) &=&0.
 \end{eqnarray}
 The Sobol' decomposition variances are
 \begin{eqnarray}
@@ -326,40 +326,40 @@ V_{1,2,3} &=& 0.
 \begin{proof}
 We have
 \begin{eqnarray}
-g_0 
+h_0 
 &=& E(Y) \\
 &=&\frac{a}{2}.
 \end{eqnarray}
 
-We are first interested in the first order decomposition functions $g_1$, 
-$g_2$ and $g_3$ and their associated variances $V_1$, $V_2$ and $V_3$.
+We are first interested in the first order decomposition functions $h_1$, 
+$h_2$ and $h_3$ and their associated variances $V_1$, $V_2$ and $V_3$.
 
 We have 
 \begin{eqnarray}
-g_1(x_1) 
-&=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{- 1} \\
+h_1(x_1) 
+&=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\overline{1}} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_2 dx_3 \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(x_1) + a \sin^2(x_2) + b x_3^4 \sin(x_1) \right) dx_2 dx_3\\
 \end{eqnarray}
 The previous equation implies
 \begin{eqnarray}
-g_1(x_1) 
+h_1(x_1) 
 &=& - \frac{a}{2} + \sin(x_1)  + a E(\sin^2(X_2)) + b E(X_3^4)\sin(x_1)\\
 &=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + bE(X_3^4)\sin(x_1)\\
 &=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + b\frac{\pi^4}{5} \sin(x_1)\\
 &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right).
 \end{eqnarray}
 
-The variance of $g_1$ is
+The variance of $h_1$ is
 \begin{eqnarray}
 V_1 
-&=& V(g_1(X_1)) \\
-&=& E(g_1(X_1)^2) - E(g_1(X_1))^2.
+&=& V(h_1(X_1)) \\
+&=& E(h_1(X_1)^2) - E(h_1(X_1))^2.
 \end{eqnarray}
 We have
 \begin{eqnarray}
 V_1 
-&=& E(g_1(X_1)^2) \\
+&=& E(h_1(X_1)^2) \\
 &=& E\left( \left(\sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) \right)^2\right) \\
 &=& E(\sin^2(X_1)) \left(1 + b\frac{\pi^4}{5} \right)\\
 &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2.
@@ -367,8 +367,8 @@ V_1
 
 Similarily, we have 
 \begin{eqnarray}
-g_2(x_2) 
-&=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{- 2} \\
+h_2(x_2) 
+&=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\overline{2}} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_3 \\
 &=& - \frac{a}{2} + E(\sin(X_1)) + a \sin^2(x_2) + b E(X_3^4)E(\sin(X_1)) \\
 &=& - \frac{a}{2} + a \sin^2(x_2).
@@ -377,7 +377,7 @@ g_2(x_2)
 Hence,
 \begin{eqnarray}
 V_2 
-&=& E(g_2(X_2)^2) \\
+&=& E(h_2(X_2)^2) \\
 &=& E((- \frac{a}{2} + a \sin^2(X_2))^2) \\
 &=& E(\frac{a^2}{4} + a^2 \sin^4(X_2) - a^2 \sin^2(X_2)) \\
 &=& \frac{a^2}{4} + a^2 E( \sin^4(X_2) ) - a^2 E(\sin^2(X_2)) \\
@@ -387,8 +387,8 @@ V_2
 
 Similarily, we have 
 \begin{eqnarray}
-g_3(x_3) 
-&=& - g_0 + \int_0^1 \int_0^1 g(x)dx_{- 3} \\
+h_3(x_3) 
+&=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\overline{3}} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_2 \\
 &=& - \frac{a}{2} + E(\sin(X_1)) + a E(\sin^2(X_2)) + b x_3^4 E(\sin(X_1)) \\
 &=& - \frac{a}{2} + \frac{a}{2} \\
@@ -398,7 +398,7 @@ g_3(x_3)
 Hence, 
 \begin{eqnarray}
 V_3 
-&=& E(g_3(X_3)^2) \\
+&=& E(h_3(X_3)^2) \\
 &=& 0.
 \end{eqnarray}
 
@@ -410,18 +410,18 @@ can be explained by the effect of $X_3$ alone is zero.
 It does not imply that the variable $X_3$ has no effect: $X_3$ as an effect, 
 when we consider its interaction with $X_1$, because of the $b\sin(X_1)$ term.
 
-We are now interested in the second order decomposition functions $g_{1,2}$, 
-$g_{1,3}$ and $g_{2,3}$.
+We are now interested in the second order decomposition functions $h_{1,2}$, 
+$h_{1,3}$ and $h_{2,3}$.
 
 We have 
 \begin{eqnarray}
-g_{1,2}(x_1,x_2) 
-&=& - g_0 - g_1(x_1) - g_2(x_2) + \int_0^1 g(x)dx_{- 1,2} \\
-&=& - g_0 - g_1(x_1) - g_2(x_2) + \int_0^1  g(x) dx_3 \\
+h_{1,2}(x_1,x_2) 
+&=& - h_0 - h_1(x_1) - h_2(x_2) + \int_0^1 g(x)dx_{\overline{\{1,2\}}} \\
+&=& - h_0 - h_1(x_1) - h_2(x_2) + \int_0^1  g(x) dx_3 \\
 \end{eqnarray}
 Hence, 
 \begin{eqnarray}
-g_{1,2}(x_1,x_2) 
+h_{1,2}(x_1,x_2) 
 &=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + \frac{a}{2} - a \sin^2(x_2) + \\
    && \sin(x_1) + a\sin^2(x_2) + bE(X_3^4)\sin(x_1) \\
 &=&  - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) - a \sin^2(x_2) + \\
@@ -431,7 +431,7 @@ g_{1,2}(x_1,x_2)
 Therefore, 
 \begin{eqnarray}
 V_{1,2} 
-&=& V(g_{1,2}(X_1,X_2)) \\
+&=& V(h_{1,2}(X_1,X_2)) \\
 &=& 0.
 \end{eqnarray}
 
@@ -441,9 +441,9 @@ is no interaction between the variables $X_1$ and $X_2$.
 
 We have 
 \begin{eqnarray}
-g_{1,3}(x_1,x_3) 
-&=& - g_0 - g_1(x_1) - g_3(x_3) + \int_0^1 g(x) dx_{- 1,3} \\
-&=& - g_0 - g_1(x_1) - g_3(x_3) + \int_0^1 g(x) dx_2 \\
+h_{1,3}(x_1,x_3) 
+&=& - h_0 - h_1(x_1) - h_3(x_3) + \int_0^1 g(x) dx_{\overline{\{1,3\}}} \\
+&=& - h_0 - h_1(x_1) - h_3(x_3) + \int_0^1 g(x) dx_2 \\
 &=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + \\
 && \sin(x_1) + aE(\sin^2(X_2)) + b x_3^4 \sin(x_1) \\
 &=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + 
@@ -455,7 +455,7 @@ g_{1,3}(x_1,x_3)
 Hence, 
 \begin{eqnarray}
 V_{1,3} 
-&=& E(g_{1,3}(X_1,X_3)^2) \\
+&=& E(h_{1,3}(X_1,X_3)^2) \\
 &=& b^2 E(\sin^2(X_1)) E\left(\left( X_3^4 - \frac{\pi^4}{5} \right)^2\right)
 \end{eqnarray}
 The previous equation implies
@@ -473,9 +473,9 @@ V_{1,3}
 
 We have 
 \begin{eqnarray}
-g_{2,3}(x_2,x_3) 
-&=& - g_0 - g_2(x_2) - g_3(x_3) + \int_0^1 g(x) dx_{- 2,3} \\
-&=& - g_0 - g_2(x_2) - g_3(x_3) + \int_0^1 g(x) dx_1 \\
+h_{2,3}(x_2,x_3) 
+&=& - h_0 - h_2(x_2) - h_3(x_3) + \int_0^1 g(x) dx_{\overline{\{2,3\}}} \\
+&=& - h_0 - h_2(x_2) - h_3(x_3) + \int_0^1 g(x) dx_1 \\
 &=& - \frac{a}{2} - \left(- \frac{a}{2} + a \sin^2(x_2)\right) - 0 + \\
  && E(\sin(X_1)) + a\sin^2(x_2) + b x_3^4 E(\sin(X_1)) \\
 &=& 0.
@@ -486,12 +486,12 @@ V_{2,3} &=& 0.
 \end{eqnarray}
 
 
-Finally, we can compute the function $g_{1,2,3}$ and the variance $V_{1,2,3}$.
+Finally, we can compute the function $h_{1,2,3}$ and the variance $V_{1,2,3}$.
 We have 
 \begin{eqnarray}
-g_{1,2,3}(x_1,x_2,x_3) 
-&=& - g_0 - g_1(x_1) - g_2(x_2) - g_3(x_3) - g_{1,2}(x_1,x_2)  \\
-&&  - g_{1,3}(x_1,x_3) - g_{2,3}(x_2,x_3) + g(x_1,x_2,x_3) \\
+h_{1,2,3}(x_1,x_2,x_3) 
+&=& - h_0 - h_1(x_1) - h_2(x_2) - h_3(x_3) - h_{1,2}(x_1,x_2)  \\
+&&  - h_{1,3}(x_1,x_3) - h_{2,3}(x_2,x_3) + g(x_1,x_2,x_3) \\
 &=&0.
 \end{eqnarray}
 Hence 
@@ -518,14 +518,14 @@ V(Y) &=& \frac{1}{2} +  \frac{a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5
 \end{eqnarray}
 The Sobol' decomposition functions are
 \begin{eqnarray}
-g_0      &=& \frac{a}{2} \\
-g_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
-g_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
-g_3(x_3) &=&0 \\
-g_{1,2}(x_1,x_2) &=&0 \\
-g_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
-g_{2,3}(x_2,x_3) &=& 0\\
-g_{1,2,3}(x_1,x_2,x_3) &=&0.
+h_0      &=& \frac{a}{2} \\
+h_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
+h_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
+h_3(x_3) &=&0 \\
+h_{1,2}(x_1,x_2) &=&0 \\
+h_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
+h_{2,3}(x_2,x_3) &=& 0\\
+h_{1,2,3}(x_1,x_2,x_3) &=&0.
 \end{eqnarray}
 The Sobol' decomposition variances are
 \begin{eqnarray}

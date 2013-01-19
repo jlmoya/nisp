@@ -6,6 +6,19 @@
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
+%% Probability distribution function for X
+\newcommand{\pdff}{f}
+
+%% Cumulated distribution function for X
+\newcommand{\cdff}{F}
+
+%% The model
+%%\newcommand{\modelg}{\mathsf{g}}
+\newcommand{\modelg}{g}
+
+%% Sobol decomposition functions
+%%\newcommand{\sobolh}{\mathsf{h}}
+\newcommand{\sobolh}{h}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -20,17 +33,17 @@ local and global analysis is clear.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Sensitivity analysis}
+\subsection{Local or global analysis}
 In this section, we present the sensitivity analysis and emphasize 
 the difference between global and local analysis.
 
 Let $p\geq 1$ and $m\geq 1$ be two nonzero integers. 
 Consider the model
 \begin{eqnarray}
-\bY = g(\bX),
+\bY = \modelg(\bX),
 \end{eqnarray}
-where $\bX\in D_X\subset \RR^p$ is the input and $\bY\in D_Y\subset\RR^m$ is the output of the model.
-The mapping $g$ is presented in figure \ref{fig-sa-globallocal}.
+where $\bX\in D_\bX\subset \RR^p$ is the input and $\bY\in D_\bY\subset\RR^m$ is the output of the model.
+The mapping $\modelg$ is presented in figure \ref{fig-sa-globallocal}.
 
 \begin{figure}[htbp]
 \begin{center}
@@ -55,43 +68,47 @@ is maximum,
 \end{itemize}
 
 Consider the mapping presented in figure \ref{fig-sa-globallocal}.
-The $g$ mapping transforms the domain $D_X$ into the domain $D_Y$.
-If $g$ is sufficiently smooth, small perturbations of $X$ 
-generate small perturbations of $Y$. 
+The $\modelg$ mapping transforms the domain $D_\bX$ into the domain $D_\bY$.
+If $\modelg$ is sufficiently smooth, small perturbations of $\bX$ 
+generate small perturbations of $\bY$. 
 The local sensitivity analysis focuses on the behaviour of the mapping in the 
-neighbourhood of a particular point $X\in D_X$ toward a particular 
-point $Y\in D_Y$. 
+neighbourhood of a particular point $X\in D_\bX$ toward a particular 
+point $Y\in D_\bY$. 
 The global sensisitivity analysis models the propagation 
-of uncertainties transforming the whole set $D_X$ into the 
-set $D_Y$.
+of uncertainties transforming the whole set $D_\bX$ into the 
+set $D_\bY$.
 
 In the following, we assume that there is only one 
 output variable so that $Y\in\RR$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Uncertainty analysis and sensitivity analysis}
 
 There are two types of analysis that we are going to 
 perform, that is uncertainty analysis and sensitivity
 analysis.
 
-In uncertainty analysis, we assume that $f_X$ is the 
+We assume that $\pdff_\bX$ is the 
 probability density function of the variable $\bX$
 and we are searching for the probability density function 
-$f_Y$ of the variable $Y$ and by its cumulated 
-density function $F_Y(y)=P(Y\leq y)$. This problem is difficult in the 
+$\pdff_Y$ of the variable $Y$. 
+This problem is difficult in the 
 general case, and this is why we often are looking for 
 an estimate of the expectation of $Y$, as 
 defined by 
 \begin{eqnarray}
-E(Y) = \int_{D_X} y f_Y(y)dy,
+E(Y) = \int_{D_\bX} \modelg(\bx) \pdff_\bX(\bx)d\bx,
 \end{eqnarray}
 and an estimate of its variance
 \begin{eqnarray}
-V(Y) = \int_{D_X} (y-E(Y))^2 f_Y(y)dy.
+V(Y) = \int_{D_\bX} (\modelg(\bx)-E(Y))^2 \pdff_\bX(\bx)d\bx.
 \end{eqnarray}
 We might also be interested in the computation of the 
 probability that $Y$ become greater than a threshold $t$, i.e. 
 we might consider
 \begin{eqnarray}
-F(t) = P(Y\geq t).
+P(Y\geq t).
 \end{eqnarray}
 
 In sensitivity analysis, we focus on the relative importance 
@@ -118,7 +135,7 @@ Let us consider the random variable $Y$ as an affine function of the
 variables $X_i$:
 \begin{eqnarray}
 \label{eq-YlinearXindep}
-Y = g(X) = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
+Y = \modelg(\bX) = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
 \end{eqnarray}
 where $\beta_i$ are real parameters, for $i=1,2,\ldots,p$.
 
@@ -148,7 +165,7 @@ for $i=1,2,\ldots,p$.
 \begin{proposition}
 (\emph{Sum of SRC})
 \label{prop-SRCsum}
-For an affine model $g$, the sum of the standardized regression coefficients is one:
+For an affine model $\modelg$, the sum of the standardized regression coefficients is one:
 \begin{eqnarray}
 \label{eq-SRCsum}
 SRC_1 + SRC_2 + \ldots + SRC_p = 1.
@@ -278,7 +295,7 @@ V(X_3) = 9, \qquad V(X_4) = 16.
 
 Let us consider the affine model
 \begin{eqnarray}
-Y = g(X) = X_1 + X_2 + X_3 + X_4.
+Y = \modelg(\bX) = X_1 + X_2 + X_3 + X_4.
 \end{eqnarray}
 Since $Y$ is the sum of normal random variables, we 
 know that $Y$ is also a normal random variable. 
@@ -425,7 +442,7 @@ The previous script also produces the scatter plots for $X_1$, $X_2$,
 $X_3$ and $X_4$. 
 The figure \ref{fig-affine-scatter4} present the 
 scatter plot for $X_4$. 
-The linearity of the function $Y=g(X)$ is obvious from these 
+The linearity of the function $Y=\modelg(\bX)$ is obvious from these 
 scatter plots.
 
 \begin{figure}[htbp]
@@ -472,7 +489,7 @@ of two jointly distributed random variables.
 \begin{definition}
 \label{def-condistdiscr}
 (\emph{Conditional probability of a discrete random variable})
-Assume that $X$ and $Y$ are jointly distributed discrete random variables. 
+Assume that $X$ and $Y$ are jointly distributed integer random variables. 
 For any outcome $x_i$ of the random variable $X$ such that 
 $P(X=x_i)>0$, the probability that $Y=y_j$ given that 
 $X=x_i$ is denoted by $P(Y=y_j|X=x_i)$ and is defined by the equation 
@@ -490,7 +507,7 @@ Therefore, for any outcome $x_i$ of the random variable $X$
 such that $P(X=x_i)>0$, 
 the function defined by the equation 
 \begin{eqnarray}
-f_{Y|X=x_i}(y_j) = P(Y=y_j|X=x_i)
+\pdff_{Y|X=x_i}(y_j) = P(Y=y_j|X=x_i)
 \end{eqnarray}
 is the probability distribution function of the random variable 
 $Y|X=x_i$.
@@ -498,12 +515,12 @@ $Y|X=x_i$.
 
 \begin{proof}
 The proof is similar to the proof of \ref{def-condistdiscrprobfun}.
-Obviously, the function $f_{Y|X=x_i}$ is positive. 
-Therefore, all we have to prove is that $f_{Y|X=x_i}$ 
+Obviously, the function $\pdff_{Y|X=x_i}$ is positive. 
+Therefore, all we have to prove is that $\pdff_{Y|X=x_i}$ 
 sums to one. 
 We have
 \begin{eqnarray}
-\sum_j f_{Y|X=x_i}(y_j)
+\sum_j \pdff_{Y|X=x_i}(y_j)
 &=& \sum_j P(Y=y_j|X=x_i) \\
 &=& \sum_j \frac{P(X=x_i,Y=y_j)}{P(X=x_i)} \\
 &=& \frac{\sum_j P(X=x_i,Y=y_j)}{P(X=x_i)} \\
@@ -518,30 +535,30 @@ which concludes the proof.
 (\emph{Conditional distribution of a continuous random variable})
 Assume that $X$ and $Y$ are two jointly distributed 
 continuous random variables. 
-Assume that $f_X$ is the probability density function of $X$ and 
-that $f_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
-We assume that, for any event $X=x$, we have $f_X(x)>0$. 
+Assume that $\pdff_X$ is the probability density function of $X$ and 
+that $\pdff_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
+We assume that, for any event $X=x$, we have $\pdff_X(x)>0$. 
 Therefore, for any outcome $x$ of the random variable $X$, 
-the function $f_{Y|X=x}$ defined by the equation
+the function $\pdff_{Y|X=x}$ defined by the equation
 \begin{eqnarray}
 \label{eq-condistcont1}
-f_{Y|X=x}(y)=\frac{f_{X,Y}(x,y)}{f_X(x)}.
+\pdff_{Y|X=x}(y)=\frac{\pdff_{X,Y}(x,y)}{\pdff_X(x)}.
 \end{eqnarray}
 is the probability density function of 
 the random variable $Y|X=x$.
 \end{proposition}
 
 \begin{proof}
-Obviously, the function $f_{Y|X}$ is positive, 
-since both $f_{X,Y}(x,y)$ and $f_X(x)$ are positive. 
-Therefore, all we have to prove is that $f_{Y|X=x}$ 
+Obviously, the function $\pdff_{Y|X}$ is positive, 
+since both $\pdff_{X,Y}(x,y)$ and $\pdff_X(x)$ are positive. 
+Therefore, all we have to prove is that $\pdff_{Y|X=x}$ 
 integrates to one. 
 We have
 \begin{eqnarray}
-\int f_{Y|X}(y) dy 
-&=& \int \frac{f_{X,Y}(x,y)}{f_X(x)} dy \\
-&=& \frac{\int f_{X,Y}(x,y) dy}{f_X(x)} \\
-&=& \frac{f_X(x)}{f_X(x)}  \\
+\int \pdff_{Y|X}(y) dy 
+&=& \int \frac{\pdff_{X,Y}(x,y)}{\pdff_X(x)} dy \\
+&=& \frac{\int \pdff_{X,Y}(x,y) dy}{\pdff_X(x)} \\
+&=& \frac{\pdff_X(x)}{\pdff_X(x)}  \\
 &=& 1,
 \end{eqnarray}
 which concludes the proof.
@@ -583,23 +600,23 @@ The same proposition can be derived for continuous random variables.
 (\emph{Law of total probability of a continuous random variable})
 Assume that $X$ and $Y$ are two jointly distributed 
 continuous random variables. 
-Assume that $f_X$ is the probability density function of $X$ and 
-that $f_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
-We assume that, for any event $X=x$, we have $f_X(x)>0$. 
+Assume that $\pdff_X$ is the probability density function of $X$ and 
+that $\pdff_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
+We assume that, for any event $X=x$, we have $\pdff_X(x)>0$. 
 Therefore, 
 \begin{eqnarray}
 \label{eq-lawtotprobcont}
-f_Y(y) = \int f_{Y|X=x}(y) f_X(x) dx.
+\pdff_Y(y) = \int \pdff_{Y|X=x}(y) \pdff_X(x) dx.
 \end{eqnarray}
 \end{proposition}
 
 \begin{proof}
-From the definition of the conditional distribution $f_{Y|X=x}$, we have
+From the definition of the conditional distribution $\pdff_{Y|X=x}$, we have
 \begin{eqnarray}
-\int f_{Y|X=x}(y) f_X(x) dx
-&=& \int \frac{f_{X,Y}(x,y)}{f_X(x) } f_X(x) dx \\
-&=& \int f_{X,Y}(x,y) dx \\
-&=& f_Y(y),
+\int \pdff_{Y|X=x}(y) \pdff_X(x) dx
+&=& \int \frac{\pdff_{X,Y}(x,y)}{\pdff_X(x) } \pdff_X(x) dx \\
+&=& \int \pdff_{X,Y}(x,y) dx \\
+&=& \pdff_Y(y),
 \end{eqnarray}
 which concludes the proof.
 \end{proof}
@@ -638,22 +655,22 @@ E(Y|X=x_i)= \frac{\sum_j y_j P(X=x_i,Y=y_i)}{P(X=x_i)}.
 \label{def-conexpcontin}
 (\emph{Conditional expectation of a continuous random variable})
 Assume that $X$ and $Y$ are two continuous random variables. 
-Assume that $f_X$ is the probability density function of $X$ and 
-that $f_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
-We assume that, for any event $X=x$, we have $f_X(x)>0$. 
+Assume that $\pdff_X$ is the probability density function of $X$ and 
+that $\pdff_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
+We assume that, for any event $X=x$, we have $\pdff_X(x)>0$. 
 Therefore, for any outcome $x$ of the random variable $X$, 
 the expectation of the random variable $Y|X=x$ is denoted by
 $E(Y|X=x)$ and is defined by the equation 
 \begin{eqnarray}
 \label{eq-conexpcontin1}
-E(Y|X=x)=\int y f_{Y|X=x}(y) dy.
+E(Y|X=x)=\int y \pdff_{Y|X=x}(y) dy.
 \end{eqnarray}
 \end{definition}
 
 A straightforward consequence of the definition \ref{def-condistcont}
 is that the expectation of $Y|X=x$ is 
 \begin{eqnarray}
-E(Y|X=x)= \frac{\int y f_{X,Y}(x,y) dy}{f_X(x)}.
+E(Y|X=x)= \frac{\int y \pdff_{X,Y}(x,y) dy}{\pdff_X(x)}.
 \end{eqnarray}
 
 Let us consider the particular case of two jointly distributed 
@@ -706,19 +723,19 @@ By definition of the expectation of the random variable $E(Y|X=x)$,
 we have 
 \begin{eqnarray}
 E(E(Y|X)) 
-&=& \int E(Y|X=x) f_X(x) dx
+&=& \int E(Y|X=x) \pdff_X(x) dx
 \end{eqnarray}
 We plug the equation \ref{eq-conexpcontin1} into the previous 
 equality and get
 \begin{eqnarray}
 E(E(Y|X)) 
-&=& \int \left( \int y f_{Y|X=x}(y) dy \right) f_X(x) dx
+&=& \int \left( \int y \pdff_{Y|X=x}(y) dy \right) \pdff_X(x) dx
 \end{eqnarray}
 We switch the integrals and get
 \begin{eqnarray}
 E(E(Y|X)) 
-&=& \int y \left( \int f_{Y|X=x}(y) f_X(x) dx \right) dy \\
-&=& \int y f_Y(y) dy,
+&=& \int y \left( \int \pdff_{Y|X=x}(y) \pdff_X(x) dx \right) dy \\
+&=& \int y \pdff_Y(y) dy,
 \end{eqnarray}
 where the last equality comes from the law of total 
 probability of two continuous random variables \ref{def-lawtotprobcont}. 
@@ -926,7 +943,7 @@ Then we consider higher order sensitivity indices and, finally, total sensitivit
 \subsection{Sensitivity analysis for nonlinear models}
 \label{section-sensannonlin}
 
-Let us focus on one particular input $X_i$ of the model $g$, with 
+Let us focus on one particular input $X_i$ of the model $\modelg$, with 
 $i=1,2,\ldots,p$. 
 If we set $X_i$ to a particular value, say $x_i$ for example, 
 then the variance of the output $Y$ may decrease or 
@@ -978,7 +995,7 @@ is caused by the uncertainty in $X_i$.
 When this uncertainty is large, then $S_i$ is large.
 
 We now discuss various particular values of the first order sensitivity indices 
-of a general function $g$. 
+of a general function $\modelg$. 
 
 The following proposition allows to support the idea that, 
 if $S_i=0$, then $Y$ is uncorrelated to $X_i$ \emph{on average}. 
@@ -987,7 +1004,7 @@ if $S_i=0$, then $Y$ is uncorrelated to $X_i$ \emph{on average}.
 (\emph{First order sensitivity indice equal to 0})
 Assume that the output $Y$ depends on the input $X_i$:
 \begin{eqnarray}
-Y = g(X_1,X_2,\ldots,X_p)
+Y = \modelg(X_1,X_2,\ldots,X_p)
 \end{eqnarray}
 where the input variables $X_i$ are independent jointly distributed 
 random variables. 
@@ -1019,7 +1036,7 @@ In the section \ref{section-productvariables}, we present a counter-example.
 (\emph{First order sensitivity indice equal to 1})
 Assume that the output $Y$ depends on the input $X_i$:
 \begin{eqnarray}
-Y = g(X_1,X_2,\ldots,X_p)
+Y = \modelg(X_1,X_2,\ldots,X_p)
 \end{eqnarray}
 where the input variables $X_i$ are independent jointly distributed 
 random variables. 
@@ -1032,8 +1049,8 @@ We first prove that if,
 for some $i=1,2,\ldots,p$, the output variable $Y$ does depend only 
 on $X_i$, then $S_i=1$.
 Obvously, if the output variable $Y$ does depend only 
-on $X_i$, therefore we can write $Y=g(X_i)$. 
-Therefore, $E(Y|X_i) = g(X_i)$ which implies $V(Y)=V(E(Y|X_i))$.
+on $X_i$, therefore we can write $Y=\modelg(X_i)$. 
+Therefore, $E(Y|X_i) = \modelg(X_i)$ which implies $V(Y)=V(E(Y|X_i))$.
 The definition of the first order sensitivity indices 
 \ref{eq-firstoindices} concludes the first part of the proof.
 
@@ -1084,7 +1101,7 @@ have to consider the interations between the variables.
 Consider the function 
 \begin{eqnarray}
 \label{prop-productvar1}
-Y = g(X) = X_1 X_2,
+Y = \modelg(\bX) = X_1 X_2,
 \end{eqnarray}
 where $X_1$ and $X_2$ are two independent random variables 
 with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
@@ -1106,23 +1123,23 @@ V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
 Let us compute the expectation of the random variable $Y$.
 The expectation of $Y$ is 
 \begin{eqnarray}
-E(Y) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 f_{X_1,X_2}(x_1,x_2) dx_1 dx_2,
+E(Y) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 \pdff_{X_1,X_2}(x_1,x_2) dx_1 dx_2,
 \end{eqnarray}
-where $f_{X_1,X_2}$ is the joint probability distribution function 
+where $\pdff_{X_1,X_2}$ is the joint probability distribution function 
 of the variables $X_1$ and $X_2$. 
 Since $X_1$ and $X_2$ are independent variables, we 
 have
 \begin{eqnarray}
-f_{X_1,X_2}(x_1,x_2) = f_{X_1}(x_1) f_{X_2}(x_2),
+\pdff_{X_1,X_2}(x_1,x_2) = \pdff_{X_1}(x_1) \pdff_{X_2}(x_2),
 \end{eqnarray}
-where $f_{X_1}$ is the probability distribution function of $X_1$ and 
-$f_{X_2}$ is the probability distribution function of $X_2$.
+where $\pdff_{X_1}$ is the probability distribution function of $X_1$ and 
+$\pdff_{X_2}$ is the probability distribution function of $X_2$.
 Then, we have 
 \begin{eqnarray}
 E(Y) 
-&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 f_{X_1}(x_1) f_{X_2}(x_2) dx_1 dx_2 \\
-&=& \left( \int_{-\infty}^{\infty} x_1 f_{X_1}(x_1) dx_1 \right)  
-    \left( \int_{-\infty}^{\infty} x_2 f_{X_2}(x_2) dx_2 \right). \\
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 \pdff_{X_1}(x_1) \pdff_{X_2}(x_2) dx_1 dx_2 \\
+&=& \left( \int_{-\infty}^{\infty} x_1 \pdff_{X_1}(x_1) dx_1 \right)  
+    \left( \int_{-\infty}^{\infty} x_2 \pdff_{X_2}(x_2) dx_2 \right). \\
 &=& E(X_1) E(X_2),
 \end{eqnarray}
 which implies the equation \ref{prop-productvar2}.
@@ -1134,10 +1151,10 @@ V(Y) = E(Y^2)-E(Y)^2.
 The expectation $E(Y^2)$ is 
 \begin{eqnarray}
 E(Y^2) 
-&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 x_2)^2 f_{X_1,X_2}(x_1,x_2) dx_1 dx_2 \\
-&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 x_2)^2 f_{X_1}(x_1) f_{X_2}(x_2) dx_1 dx_2 \\
-&=& \left( \int_{-\infty}^{\infty} x_1^2 f_{X_1}(x_1) dx_1 \right)  
-    \left( \int_{-\infty}^{\infty} x_2^2 f_{X_2}(x_2) dx_2 \right), \\
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 x_2)^2 \pdff_{X_1,X_2}(x_1,x_2) dx_1 dx_2 \\
+&=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 x_2)^2 \pdff_{X_1}(x_1) \pdff_{X_2}(x_2) dx_1 dx_2 \\
+&=& \left( \int_{-\infty}^{\infty} x_1^2 \pdff_{X_1}(x_1) dx_1 \right)  
+    \left( \int_{-\infty}^{\infty} x_2^2 \pdff_{X_2}(x_2) dx_2 \right), \\
 &=& E(X_1^2) E(X_2^2).
 \end{eqnarray}
 Now, we have 
@@ -1174,7 +1191,7 @@ so that we finally get \ref{prop-productvar3}.
 Consider the function 
 \begin{eqnarray}
 \label{eq-productsens1}
-Y = g(X) = X_1 X_2,
+Y = \modelg(\bX) = X_1 X_2,
 \end{eqnarray}
 where $X_1$ and $X_2$ are two independent random variables 
 with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
@@ -1492,7 +1509,7 @@ Hence the variance of the averaged values of $Y$ is also zero.
 In this section, we compute the sensitivity indices of affine models.
 
 In the following proposition, we compute the sensitivity indices 
-when the function $g$ is linear. 
+when the function $\modelg$ is linear. 
 
 \begin{proposition}
 (\emph{First order sensitivity indice of an affine model})
@@ -1560,7 +1577,7 @@ for $i=1,2,\ldots,p$.
 \label{section-soboldecomp}
 
 Sobol' \cite{Sobol1993} introduced the sensitivity index based on $V(E(Y|X_i))$ by 
-decomposing the function $g$ as a sum of function with an increasing number of 
+decomposing the function $\modelg$ as a sum of function with an increasing number of 
 parameters. 
 This decomposition is also called "ANOVA decomposition" or Hoeffding decomposition 
 in other documents (see \ref{section-notes} for more details on this topic).
@@ -1595,14 +1612,14 @@ Hence, if $\bx\in[0,1]^p$, then
 \begin{eqnarray}
 \bx_{\compset{i}} = (x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
 \end{eqnarray}
-Consider the function $g$ defined by the equation 
+Consider the function $\modelg$ defined by the equation 
 \begin{eqnarray}
-Y = g(x_1,x_2,\ldots,x_p),
+Y = \modelg(x_1,x_2,\ldots,x_p),
 \end{eqnarray}
 where $x_1,\ldots,x_p\in[0,1]$.
 With this notation, we can write 
 \begin{eqnarray}
-g(\bx) = g(x_i,\bx_{\compset{i}}),
+\modelg(\bx) = \modelg(x_i,\bx_{\compset{i}}),
 \end{eqnarray}
 where $\bx$.
 
@@ -1611,23 +1628,23 @@ We now turn to the main result of this section.
 \begin{proposition}
 \label{prop-fundecomp}
 (\emph{Sobol' decomposition})
-Consider the function $g$ defined by the equation
+Consider the function $\modelg$ defined by the equation
 \begin{eqnarray}
-y = g(x_1,x_2,\ldots,x_p),
+y = \modelg(x_1,x_2,\ldots,x_p),
 \label{eq-sde-g}
 \end{eqnarray}
 where $x_1,\ldots,x_p\in[0,1]$.
-If $g$ can be integrated in $[0,1]^p$, then there is a unique 
+If $\modelg$ can be integrated in $[0,1]^p$, then there is a unique 
 decomposition 
 \begin{eqnarray}
 \label{eq-soboldecomp}
-y = g_0 + \sum_{i=1,2,\ldots,p} g_i(x_i) + \sum_{1\leq i < j \leq p} g_{i,j}(x_i,x_j) + \ldots + 
-g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
+y = \sobolh_0 + \sum_{i=1,2,\ldots,p} \sobolh_i(x_i) + \sum_{1\leq i < j \leq p} \sobolh_{i,j}(x_i,x_j) + \ldots + 
+\sobolh_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
 \end{eqnarray}
-where $g_0$ is a constant and the functions of the decomposition satisfy the equalities 
+where $\sobolh_0$ is a constant and the functions of the decomposition satisfy the equalities 
 \begin{eqnarray}
 \label{eq-sobolmeanzero}
-\int_0^1 g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s})dx_{i_k} = 0,
+\int_0^1 \sobolh_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s})dx_{i_k} = 0,
 \end{eqnarray}
 for any $k=1,2,\ldots,s$ and any indices $1\leq i_1< i_2< \ldots< i_s\leq p$ and 
 $s=1,2,\ldots,p$.
@@ -1641,96 +1658,96 @@ The equation \ref{eq-soboldecomp} can then be written in the
 more compact, but more abstract, equation:
 \begin{eqnarray}
 \label{eq-soboldecompcomp}
-g(\bx) = \sum_{\bu\subseteq \{1,2,\ldots,p\}} g_\bu(\bx_\bu).
+\modelg(\bx) = \sum_{\bu\subseteq \{1,2,\ldots,p\}} \sobolh_\bu(\bx_\bu).
 \end{eqnarray}
-Moreover, we define the function $g_\emptyset=g_0$, so that 
+Moreover, we define the function $\sobolh_\emptyset=\sobolh_0$, so that 
 the equations \ref{eq-soboldecompcomp} and \ref{eq-soboldecomp} are consistent. 
 
 \begin{proof}
 We are going to prove that the functions of the decomposition 
 of the proposition \ref{prop-fundecomp} satisfy the equations
 \begin{eqnarray}
-g_0 &=& \int_{[0,1]^p} g(\bx)d\bx \label{eq-soboldecompf0} \\
-g_i(x_i) &=& \int_{[0,1]^{p-1}} g(\bx)d\bx_{\compset{i}} - g_0 \label{eq-soboldecompfi} \\
-g_{i,j}(x_i,x_j) &=& \int_{[0,1]^{p-2}} g(\bx)d\bx_{\compset{\{i,j\}}} - g_0 - g_i(x_i) - g_j(x_j), \label{eq-soboldecompfij} \\
-g_{i,j,k}(x_i,x_j,x_k) 
-&=&\int_{[0,1]^{p-3}} g(\bx)d\bx_{\compset{\{i,j,k\}}} - g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k)  \\
- && - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) - g_{j,k}(x_j,x_k), \label{eq-soboldecompfijk}
+\sobolh_0 &=& \int_{[0,1]^p} \modelg(\bx)d\bx \label{eq-soboldecompf0} \\
+\sobolh_i(x_i) &=& \int_{[0,1]^{p-1}} \modelg(\bx)d\bx_{\compset{i}} - \sobolh_0 \label{eq-soboldecompfi} \\
+\sobolh_{i,j}(x_i,x_j) &=& \int_{[0,1]^{p-2}} \modelg(\bx)d\bx_{\compset{\{i,j\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j), \label{eq-soboldecompfij} \\
+\sobolh_{i,j,k}(x_i,x_j,x_k) 
+&=&\int_{[0,1]^{p-3}} \modelg(\bx)d\bx_{\compset{\{i,j,k\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j) - \sobolh_k(x_k)  \\
+ && - \sobolh_{i,j}(x_i,x_j)- \sobolh_{i,k}(x_i,x_k) - \sobolh_{j,k}(x_j,x_k), \label{eq-soboldecompfijk}
 \end{eqnarray}
 and
 \begin{eqnarray}
 \label{eq-soboldecompffinal}
-g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
-&=& g(\bx) - g_0 - \sum_{i=1,2,\ldots,p} g_i(x_i) - \ldots \\
-&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} g_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
+\sobolh_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
+&=& \modelg(\bx) - \sobolh_0 - \sum_{i=1,2,\ldots,p} \sobolh_i(x_i) - \ldots \\
+&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} \sobolh_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
 \end{eqnarray}
 
 We integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables, and get:
 \begin{eqnarray}
-\int_{[0,1]^p} g(\bx)d\bx 
-&=& \int_{[0,1]^p} g_0 d\bx + 
-    \sum_{i=1,2,\ldots,p} \int_{[0,1]^p} g_i(x_i) d\bx \nonumber \\
-  &&    + \sum_{1\leq i < j \leq p} \int_{[0,1]^p} g_{i,j}(x_i,x_j) d\bx + \ldots \nonumber \\
-  && + \int_{[0,1]^p} g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) d\bx.
+\int_{[0,1]^p} \modelg(\bx)d\bx 
+&=& \int_{[0,1]^p} \sobolh_0 d\bx + 
+    \sum_{i=1,2,\ldots,p} \int_{[0,1]^p} \sobolh_i(x_i) d\bx \nonumber \\
+  &&    + \sum_{1\leq i < j \leq p} \int_{[0,1]^p} \sobolh_{i,j}(x_i,x_j) d\bx + \ldots \nonumber \\
+  && + \int_{[0,1]^p} \sobolh_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) d\bx.
 \label{eq-fundecomp0}
 \end{eqnarray}
 First, we have
 \begin{eqnarray}
-\int_{[0,1]^p} g_0 d\bx = g_0,
+\int_{[0,1]^p} \sobolh_0 d\bx = \sobolh_0,
 \end{eqnarray}
-since $g_0$ is a constant and the volume of the 
+since $\sobolh_0$ is a constant and the volume of the 
 hypercube $[0,1]^p$ is one.
 The equation \ref{eq-sobolmeanzero} implies 
 \begin{eqnarray}
-\int_{[0,1]^p} g_i(x_i) d\bx 
-&=& \int_{[0,1]} g_i(x_i) dx_i \\
+\int_{[0,1]^p} \sobolh_i(x_i) d\bx 
+&=& \int_{[0,1]} \sobolh_i(x_i) dx_i \\
 &=& 0,
 \end{eqnarray}
 for any $i=1,2,\ldots,p$.
 Similarily, the equation \ref{eq-sobolmeanzero} implies
 \begin{eqnarray}
-\int_{[0,1]^p} g_{i,j}(x_i,x_j) d\bx = 0,
+\int_{[0,1]^p} \sobolh_{i,j}(x_i,x_j) d\bx = 0,
 \end{eqnarray}
 for any $i,j=1,2,\ldots,p$.
 The other integrals in the equation \ref{eq-fundecomp0} are also zero 
 for the same reason, so that we have
 \begin{eqnarray}
-\int_{[0,1]^p} g(\bx)d\bx 
-&=& g_0,
+\int_{[0,1]^p} \modelg(\bx)d\bx 
+&=& \sobolh_0,
 \end{eqnarray}
 The previous equation implies the equation \ref{eq-soboldecompf0}.
 Furthermore, we notice that the equation \ref{eq-soboldecompf0} uniquely 
-defines the constant $g_0$, which proves the unicity of $g_0$.
+defines the constant $\sobolh_0$, which proves the unicity of $\sobolh_0$.
 
 We integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$, and get
 \begin{eqnarray}
-\int_{[0,1]^{p-1}} g(\bx)d\bx_{\compset{i}} 
-&=& \int_{[0,1]^{p-1}} g_0 d\bx_{\compset{i}} 
-+ \sum_{j=1,2,\ldots,p} \int_{[0,1]^{p-1}} g_j(x_j) d\bx_{\compset{i}} \nonumber \\
-  &&    + \sum_{1\leq j < k \leq p} \int_{[0,1]^{p-1}} g_{j,k}(x_j,x_k) d\bx_{\compset{i}} + \ldots \nonumber \\
-  && + \int_{[0,1]^{p-1}} g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) d\bx_{\compset{i}}.
+\int_{[0,1]^{p-1}} \modelg(\bx)d\bx_{\compset{i}} 
+&=& \int_{[0,1]^{p-1}} \sobolh_0 d\bx_{\compset{i}} 
++ \sum_{j=1,2,\ldots,p} \int_{[0,1]^{p-1}} \sobolh_j(x_j) d\bx_{\compset{i}} \nonumber \\
+  &&    + \sum_{1\leq j < k \leq p} \int_{[0,1]^{p-1}} \sobolh_{j,k}(x_j,x_k) d\bx_{\compset{i}} + \ldots \nonumber \\
+  && + \int_{[0,1]^{p-1}} \sobolh_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) d\bx_{\compset{i}}.
 \label{eq-soboldecompf3}
 \end{eqnarray}
 Obviously, we have 
 \begin{eqnarray}
-\int_{[0,1]^{p-1}} g_0 d\bx_{\compset{i}}  = g_0.
+\int_{[0,1]^{p-1}} \sobolh_0 d\bx_{\compset{i}}  = \sobolh_0.
 \end{eqnarray}
 The equation \ref{eq-sobolmeanzero} implies 
 \begin{eqnarray}
-\int_{[0,1]^{p-1}} g_j(x_j) d\bx_{\compset{i}} 
+\int_{[0,1]^{p-1}} \sobolh_j(x_j) d\bx_{\compset{i}} 
 &=& 0
 \end{eqnarray}
 for any $j\neq i$. 
 Indeed, if $j\neq i$, then $d\bx_{\compset{i}}$ contains $dx_j$.
 Hence, 
 \begin{eqnarray}
-\sum_{j=1,2,\ldots,p} \int_{[0,1]^{p-1}} g_j(x_j) d\bx_{\compset{i}} 
-&=& \int_{[0,1]^{p-1}} g_i(x_i) d\bx_{\compset{i}} \\
-&=& g_i(x_i).
+\sum_{j=1,2,\ldots,p} \int_{[0,1]^{p-1}} \sobolh_j(x_j) d\bx_{\compset{i}} 
+&=& \int_{[0,1]^{p-1}} \sobolh_i(x_i) d\bx_{\compset{i}} \\
+&=& \sobolh_i(x_i).
 \end{eqnarray}
-The previous equality is because $g_i(x_i)$ is a constant 
+The previous equality is because $\sobolh_i(x_i)$ is a constant 
 when we integrate with respect to all indices except $i$. 
 Moreover, the volume of the hypercube 
 $[0,1]^{p-1}$ is equal to one. 
@@ -1739,7 +1756,7 @@ zero.
 
 On the other hand, we have 
 \begin{eqnarray}
-\int_{[0,1]^{p-1}} g_{j,k}(x_j,x_k) d\bx_{\compset{i}} = 0,
+\int_{[0,1]^{p-1}} \sobolh_{j,k}(x_j,x_k) d\bx_{\compset{i}} = 0,
 \end{eqnarray}
 for any $j$ and $k$ such that $j<k$. 
 Indeed, if $j\neq k$, then either $j$ or $k$ is in the set 
@@ -1747,25 +1764,25 @@ $\compset{i}$.
 
 Therefore, 
 \begin{eqnarray}
-\int_{[0,1]^{p-1}} g(\bx)d\bx_{\compset{i}} = g_0 + g_i(x_i).
+\int_{[0,1]^{p-1}} \modelg(\bx)d\bx_{\compset{i}} = \sobolh_0 + \sobolh_i(x_i).
 \end{eqnarray}
 The previous equation implies the equation \ref{eq-soboldecompfi}.
 As before, the equation \ref{eq-soboldecompfi} uniquely defines the 
-functions $g_i$, which proves the unicity of $g_i$.
+functions $\sobolh_i$, which proves the unicity of $\sobolh_i$.
 
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$, we get
 \begin{eqnarray}
-\int_{[0,1]^{p-2}} g(\bx)d\bx_{\compset{\{i,j\}}} = g_0 + g_i(x_i) + g_j(x_j) + g_{i,j}(x_i,x_j),
+\int_{[0,1]^{p-2}} \modelg(\bx)d\bx_{\compset{\{i,j\}}} = \sobolh_0 + \sobolh_i(x_i) + \sobolh_j(x_j) + \sobolh_{i,j}(x_i,x_j),
 \end{eqnarray}
 which implies the equation \ref{eq-soboldecompfij}.
 
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$ and $k$, we get
 \begin{eqnarray}
-\int_{[0,1]^{p-3}} g(\bx)d\bx_{\compset{\{i,j,k\}}} 
-&=& g_0 + g_i(x_i) + g_j(x_j) + g_k(x_k) + \\
-& & g_{i,j}(x_i,x_j) + g_{i,k}(x_i,x_k) + g_{j,k}(x_j,x_k) + g_{i,j,k}(x_i,x_j,x_k),
+\int_{[0,1]^{p-3}} \modelg(\bx)d\bx_{\compset{\{i,j,k\}}} 
+&=& \sobolh_0 + \sobolh_i(x_i) + \sobolh_j(x_j) + \sobolh_k(x_k) + \\
+& & \sobolh_{i,j}(x_i,x_j) + \sobolh_{i,k}(x_i,x_k) + \sobolh_{j,k}(x_j,x_k) + \sobolh_{i,j,k}(x_i,x_j,x_k),
 \end{eqnarray}
 which implies the equation \ref{eq-soboldecompfijk}.
 The last equation \ref{eq-soboldecompffinal} is so that 
@@ -1781,28 +1798,28 @@ the equality \ref{eq-soboldecomp} is satisfied.
 \emph{(Sobol' decomposition for $p=2$)}
 Consider the case $p=2$, i.e. consider the function
 \begin{eqnarray}
-y = g(x_1,x_2),
+y = \modelg(x_1,x_2),
 \end{eqnarray}
 where $x_1,x_2\in[0,1]$.
 The Sobol' decomposition theorem states that there exists 
-4 functions $g_0,g_1,g_2,g_{1,2}$ such that 
+4 functions $\sobolh_0,\sobolh_1,\sobolh_2,\sobolh_{1,2}$ such that 
 \begin{eqnarray}
-g(x_1,x_2) 
-&=& g_0 + g_1(x_1) + g_2(x_2) + g_{1,2}(x_1,x_2).
+\modelg(x_1,x_2) 
+&=& \sobolh_0 + \sobolh_1(x_1) + \sobolh_2(x_2) + \sobolh_{1,2}(x_1,x_2).
 \end{eqnarray}
-More precisely, the constant $g_0$ is such that 
+More precisely, the constant $\sobolh_0$ is such that 
 \begin{eqnarray}
-g_0 = \int_0^1 g(x) dx_1 dx_2 = 0,
+\sobolh_0 = \int_0^1 \modelg(x) dx_1 dx_2 = 0,
 \end{eqnarray}
-the functions $g_1$, $g_2$ satisfy
+the functions $\sobolh_1$, $\sobolh_2$ satisfy
 \begin{eqnarray}
-&&\int_0^1 g_1(x_1) dx_1 = 0, \qquad 
-\int_0^1 g_2(x_2) dx_2 = 0,
+&&\int_0^1 \sobolh_1(x_1) dx_1 = 0, \qquad 
+\int_0^1 \sobolh_2(x_2) dx_2 = 0,
 \end{eqnarray}
-and the function $g_{12}$ satisfy
+and the function $\sobolh_{12}$ satisfy
 \begin{eqnarray}
-&&\int_0^1 g_{1,2}(x_1,x_2) dx_1 = 0, \qquad 
-\int_0^1 g_{1,2}(x_1,x_2) dx_2 = 0.
+&&\int_0^1 \sobolh_{1,2}(x_1,x_2) dx_1 = 0, \qquad 
+\int_0^1 \sobolh_{1,2}(x_1,x_2) dx_2 = 0.
 \end{eqnarray}
 \end{example}
 
@@ -1811,40 +1828,40 @@ and the function $g_{12}$ satisfy
 \emph{(Sobol' decomposition for $p=3$)}
 Consider the case $p=3$, i.e. consider the function
 \begin{eqnarray}
-y = g(x_1,x_2,x_3),
+y = \modelg(x_1,x_2,x_3),
 \end{eqnarray}
 where $x_1,x_2,x_3\in[0,1]$.
 The Sobol' decomposition theorem states that there exists 
-8 functions $g_0,g_1,g_2,g_3,g_{1,2},g_{1,3},g_{2,3}$ and $g_{1,2,3}$ such that 
+8 functions $\sobolh_0,\sobolh_1,\sobolh_2,\sobolh_3,\sobolh_{1,2},\sobolh_{1,3},\sobolh_{2,3}$ and $\sobolh_{1,2,3}$ such that 
 \begin{eqnarray}
-g(x_1,x_2,x_3) 
-&=& g_0 + g_1(x_1) + g_2(x_2) + g_3(x_3) + g_{1,2}(x_1,x_2)+ \\
-&&g_{1,3}(x_1,x_3) + g_{2,3}(x_2,x_3) + g_{1,2,3}(x_1,x_2,x_3).
+\modelg(x_1,x_2,x_3) 
+&=& \sobolh_0 + \sobolh_1(x_1) + \sobolh_2(x_2) + \sobolh_3(x_3) + \sobolh_{1,2}(x_1,x_2)+ \\
+&&\sobolh_{1,3}(x_1,x_3) + \sobolh_{2,3}(x_2,x_3) + \sobolh_{1,2,3}(x_1,x_2,x_3).
 \end{eqnarray}
-More precisely, the constant $g_0$ is such that 
+More precisely, the constant $\sobolh_0$ is such that 
 \begin{eqnarray}
-g_0 = \int_0^1 g(x) dx_1 dx_2 dx_3 = 0,
+\sobolh_0 = \int_0^1 \modelg(x) dx_1 dx_2 dx_3 = 0,
 \end{eqnarray}
-the functions $g_1$, $g_2$ and $g_3$ satisfy
+the functions $\sobolh_1$, $\sobolh_2$ and $\sobolh_3$ satisfy
 \begin{eqnarray}
-&&\int_0^1 g_1(x_1) dx_1 = 0, \qquad 
-\int_0^1 g_2(x_2) dx_2 = 0, \qquad 
-\int_0^1 g_3(x_3) dx_3 = 0,
+&&\int_0^1 \sobolh_1(x_1) dx_1 = 0, \qquad 
+\int_0^1 \sobolh_2(x_2) dx_2 = 0, \qquad 
+\int_0^1 \sobolh_3(x_3) dx_3 = 0,
 \end{eqnarray}
-and the functions $g_{1,2}$, $g_{1,3}$ and $g_{2,3}$ satisfy
+and the functions $\sobolh_{1,2}$, $\sobolh_{1,3}$ and $\sobolh_{2,3}$ satisfy
 \begin{eqnarray}
-&&\int_0^1 g_{1,2}(x_1,x_2) dx_1 = 0, \qquad 
-\int_0^1 g_{1,2}(x_1,x_2) dx_2 = 0, \\
-&&\int_0^1 g_{1,3}(x_1,x_3) dx_1 = 0, \qquad 
-\int_0^1 g_{1,3}(x_1,x_3) dx_3 = 0, \\
-&&\int_0^1 g_{2,3}(x_2,x_3) dx_2 = 0, \qquad 
-\int_0^1 g_{2,3}(x_2,x_3) dx_3 = 0, 
+&&\int_0^1 \sobolh_{1,2}(x_1,x_2) dx_1 = 0, \qquad 
+\int_0^1 \sobolh_{1,2}(x_1,x_2) dx_2 = 0, \\
+&&\int_0^1 \sobolh_{1,3}(x_1,x_3) dx_1 = 0, \qquad 
+\int_0^1 \sobolh_{1,3}(x_1,x_3) dx_3 = 0, \\
+&&\int_0^1 \sobolh_{2,3}(x_2,x_3) dx_2 = 0, \qquad 
+\int_0^1 \sobolh_{2,3}(x_2,x_3) dx_3 = 0, 
 \end{eqnarray}
-and the function $g_{1,2,3}$ satisfies 
+and the function $\sobolh_{1,2,3}$ satisfies 
 \begin{eqnarray}
-&&\int_0^1 g_{1,2,3}(x_1,x_2,x_3) dx_1 = 0, \qquad 
-\int_0^1 g_{1,2,3}(x_1,x_2,x_3) dx_2 = 0,  \\
-&&\int_0^1 g_{1,2,3}(x_1,x_2,x_3) dx_3 = 0.
+&&\int_0^1 \sobolh_{1,2,3}(x_1,x_2,x_3) dx_1 = 0, \qquad 
+\int_0^1 \sobolh_{1,2,3}(x_1,x_2,x_3) dx_2 = 0,  \\
+&&\int_0^1 \sobolh_{1,2,3}(x_1,x_2,x_3) dx_3 = 0.
 \end{eqnarray}
 \end{example}
 
@@ -1856,13 +1873,13 @@ The following proposition is a direct consequence of the proposition \ref{prop-f
 
 \begin{proposition}
 \label{prop-integrgu}
-(\emph{Integrals of $g_\bu$})
-The functions $g_\bu$ defined in the proposition \ref{prop-fundecomp} 
+(\emph{Integrals of $\sobolh_\bu$})
+The functions $\sobolh_\bu$ defined in the proposition \ref{prop-fundecomp} 
 satisfy the equality 
 \begin{eqnarray}
 \label{eq-integrgu1}
-\int_{[0,1]^{|\compset{\bu}|}} g(\bx) d\bx_{\compset{\bu}} 
-= \sum_{\bv\subseteq \bu} g_\bv(\bx_\bv),
+\int_{[0,1]^{|\compset{\bu}|}} \modelg(\bx) d\bx_{\compset{\bu}} 
+= \sum_{\bv\subseteq \bu} \sobolh_\bv(\bx_\bv),
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$.
 \end{proposition}
@@ -1878,16 +1895,16 @@ consider another set $\bv$ of indices in $\{1,2,\ldots,p\}$.
 We first notice that, if $\bv\cap \compset{\bu}=\emptyset$, therefore 
 \begin{eqnarray}
 \label{eq-integrgu2}
-\int_{[0,1]^{|\compset{\bu}|}} g_\bv(\bx_\bv) d\bx_{\compset{\bu}} 
-= g_\bv(\bx_\bv).
+\int_{[0,1]^{|\compset{\bu}|}} \sobolh_\bv(\bx_\bv) d\bx_{\compset{\bu}} 
+= \sobolh_\bv(\bx_\bv).
 \end{eqnarray}
 Indeed, if there is no indice both in $\bv$ and in $\compset{\bu}$, 
-then $g_\bv(\bx_\bv)$ is just a constant, which implies
+then $\sobolh_\bv(\bx_\bv)$ is just a constant, which implies
 \begin{eqnarray}
 \label{eq-integrgu2b}
-\int_{[0,1]^{|\compset{\bu}|}} g_\bv(\bx_\bv) d\bx_{\compset{\bu}} 
+\int_{[0,1]^{|\compset{\bu}|}} \sobolh_\bv(\bx_\bv) d\bx_{\compset{\bu}} 
 =
-g_\bv(\bx_\bv) \int_{[0,1]^{|\compset{\bu}|}} d\bx_{\compset{\bu}}.
+\sobolh_\bv(\bx_\bv) \int_{[0,1]^{|\compset{\bu}|}} d\bx_{\compset{\bu}}.
 \end{eqnarray}
 Furthermore, the volume of the hypercube $[0,1]^{|\compset{\bu}|}$ is 
 just one, which implies \ref{eq-integrgu2}. 
@@ -1895,7 +1912,7 @@ just one, which implies \ref{eq-integrgu2}.
 Secondly, we notice that, if $\bv\cap \compset{\bu}\neq \emptyset$, therefore 
 \begin{eqnarray}
 \label{eq-integrgu3}
-\int_{[0,1]^{|\compset{\bu}|}} g_\bv(\bx_\bv) d\bx_{\compset{\bu}} 
+\int_{[0,1]^{|\compset{\bu}|}} \sobolh_\bv(\bx_\bv) d\bx_{\compset{\bu}} 
 = 0.
 \end{eqnarray}
 This is a direct consequence of the equality \ref{eq-sobolmeanzero}: 
@@ -1906,23 +1923,23 @@ Thirdly, we integrate the equation \ref{eq-soboldecompcomp}
 for all indices except those in $\bu$, and get 
 \begin{eqnarray}
 \label{eq-integrgu4}
-\int_{[0,1]^{|\compset{\bu}|}} g(\bx) d\bx_{\compset{\bu}}
+\int_{[0,1]^{|\compset{\bu}|}} \modelg(\bx) d\bx_{\compset{\bu}}
 &=& \int_{[0,1]^{|\compset{\bu}|}} \sum_{\bv\subseteq \{1,2,\ldots,p\}} 
-     g_\bv(\bx_\bv) d\bx_{\compset{\bu}} \\
+     \sobolh_\bv(\bx_\bv) d\bx_{\compset{\bu}} \\
 &=& \sum_{\bv\subseteq \{1,2,\ldots,p\}} \int_{[0,1]^{|\compset{\bu}|}} 
-     g_\bv(\bx_\bv) d\bx_{\compset{\bu}} \\
+     \sobolh_\bv(\bx_\bv) d\bx_{\compset{\bu}} \\
 &=& \sum_{\bv \cap \compset{\bu} = \emptyset } \int_{[0,1]^{|\compset{\bu}|}} 
-     g_\bv(\bx_\bv) d\bx_{\compset{\bu}} \nonumber \\
+     \sobolh_\bv(\bx_\bv) d\bx_{\compset{\bu}} \nonumber \\
     && + \sum_{\bv \cap \compset{\bu} \neq \emptyset } \int_{[0,1]^{|\compset{\bu}|}} 
-         g_\bv(\bx_\bv) d\bx_{\compset{\bu}}.
+         \sobolh_\bv(\bx_\bv) d\bx_{\compset{\bu}}.
 \end{eqnarray}
 We plug the equations \ref{eq-integrgu2} and \ref{eq-integrgu3} 
 into the previous equation, and get
 \begin{eqnarray}
 \label{eq-integrgu5}
-\int_{[0,1]^{|\compset{\bu}|}} g(\bx) d\bx_{\compset{\bu}}
+\int_{[0,1]^{|\compset{\bu}|}} \modelg(\bx) d\bx_{\compset{\bu}}
 &=& \sum_{\bv \cap \compset{\bu} = \emptyset } 
-     g_\bv(\bx_\bv).
+     \sobolh_\bv(\bx_\bv).
 \end{eqnarray}
 Furthermore, we have $\bv \cap \compset{\bu} = \emptyset$ 
 if and only if $\bv\subseteq \bu$. 
@@ -1934,44 +1951,44 @@ which concludes the proof.
 
 As we already noticed in the equations \ref{eq-soboldecompf0} to \ref{eq-soboldecompfijk}, 
 the equation \ref{eq-integrgu1} can be used to define the 
-functions $g_\bu$ recursively. 
+functions $\sobolh_\bu$ recursively. 
 
 \begin{proposition}
 \label{prop-computedecomp}
 \emph{(Computing the decomposition)}
-The functions of the ANOVA decomposition of $g$ satisfy the equation:
+The functions of the ANOVA decomposition of $\modelg$ satisfy the equation:
 \begin{eqnarray}
 \label{eq-computedecomp}
-g_\bu(\bx_\bu)
-= \int_{[0,1]^{|\compset{\bu}|}} g(\bx_\bu,\bx_{\compset{\bu}}) d\bx_{\compset{\bu}} 
- -  \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
+\sobolh_\bu(\bx_\bu)
+= \int_{[0,1]^{|\compset{\bu}|}} \modelg(\bx_\bu,\bx_{\compset{\bu}}) d\bx_{\compset{\bu}} 
+ -  \sum_{\bv\subset \bu} \sobolh_\bv(\bx_\bv).
 \end{eqnarray}
 \end{proposition}
 
 The meaning of the previous equation is that the function 
-$g_\bu$ can be computed depending on the integral of $g$ 
+$\sobolh_\bu$ can be computed depending on the integral of $\modelg$ 
 for all indices except those in $\bu$ and all the functions 
-$g_\bv$ of lower dimensionality.
+$\sobolh_\bv$ of lower dimensionality.
 
 \begin{proof}
 The equation \ref{eq-integrgu1} implies 
 \begin{eqnarray}
 \label{eq-integrgu6}
-\int_{[0,1]^{|\compset{\bu}|}} g(\bx_\bu,\bx_{\compset{\bu}}) d\bx_{\compset{\bu}} 
-= g_\bu(\bx_\bu) + \sum_{\bv\subset \bu} g_\bv(\bx_\bv),
+\int_{[0,1]^{|\compset{\bu}|}} \modelg(\bx_\bu,\bx_{\compset{\bu}}) d\bx_{\compset{\bu}} 
+= \sobolh_\bu(\bx_\bu) + \sum_{\bv\subset \bu} \sobolh_\bv(\bx_\bv),
 \end{eqnarray}
-where we have written $g(\bx)=g(\bx_\bu,\bx_{\compset{\bu}})$ to 
+where we have written $\modelg(\bx)=\modelg(\bx_\bu,\bx_{\compset{\bu}})$ to 
 separate the components in $\bu$ and those not in $\bu$.
 \end{proof}
 
 \begin{example}
 \emph{(Sobol' decomposition for $p=2$)}
-The Sobol' decomposition of the function $g(x_1,x_2)$ is:
+The Sobol' decomposition of the function $\modelg(x_1,x_2)$ is:
 \begin{eqnarray}
-g_0 &=& \int_{[0,1]^2} g(x_1,x_2) dx_1 dx_2, \\
-g_1(x_1) &=& \int_0^1 g(x_1,x_2) dx_2 - g_0, \\
-g_2(x_2) &=& \int_0^1 g(x_1,x_2) dx_1 - g_0, \\
-g_{1,2}(x_1,x_2) &=& g(x_1,x_2)- g_0 - g_1(x_1) - x_2(x_2).
+\sobolh_0 &=& \int_{[0,1]^2} \modelg(x_1,x_2) dx_1 dx_2, \\
+\sobolh_1(x_1) &=& \int_0^1 \modelg(x_1,x_2) dx_2 - \sobolh_0, \\
+\sobolh_2(x_2) &=& \int_0^1 \modelg(x_1,x_2) dx_1 - \sobolh_0, \\
+\sobolh_{1,2}(x_1,x_2) &=& \modelg(x_1,x_2)- \sobolh_0 - \sobolh_1(x_1) - x_2(x_2).
 \end{eqnarray}
 \end{example}
 
@@ -1985,13 +2002,13 @@ proposition \ref{prop-fundecomp}.
 \begin{proof}
 The total number of functions is made of 
 \begin{itemize}
-\item the constant $g_0$: this is $1$ function,
-\item the functions $g_i$ which depend on one variable only : 
+\item the constant $\sobolh_0$: this is $1$ function,
+\item the functions $\sobolh_i$ which depend on one variable only : 
 there are $p=\choosefun{p}{1}$ such functions,
-\item the functions $g_{i,j}$ which depend on two variables only: 
+\item the functions $\sobolh_{i,j}$ which depend on two variables only: 
 there are $\choosefun{p}{2}$ such functions,
 \item etc...
-\item the function $g_{1,2,\ldots,p}$ which depend on $p$ variables: 
+\item the function $\sobolh_{1,2,\ldots,p}$ which depend on $p$ variables: 
 there is $\choosefun{p}{p}=1$ such function.
 \end{itemize}
 Therefore, the total number of functions is 
@@ -2014,8 +2031,8 @@ The functions of the decomposition of the proposition \ref{prop-fundecomp} are
 orthogonal, i.e. 
 \begin{eqnarray}
 \label{eq-sobolortho}
-\int_{[0,1]^p} g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) 
-  g_{j_1,\ldots,j_s}(x_{j_1},\ldots,x_{j_s}) dx_1 \ldots dx_p = 0,
+\int_{[0,1]^p} \sobolh_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) 
+  \sobolh_{j_1,\ldots,j_s}(x_{j_1},\ldots,x_{j_s}) dx_1 \ldots dx_p = 0,
 \end{eqnarray}
 if $(i_1,\ldots,i_s) \neq (j_1,\ldots,j_s)$. 
 \end{proposition}
@@ -2025,7 +2042,7 @@ compact way.
 For any $\bu$ and $\bv$, two subsets of $\{1,2,\ldots,p\}$, we have 
 \begin{eqnarray}
 \label{eq-sobolorthocompact}
-\int_{[0,1]^p} g_\bu(\bx_\bu) g_\bv(\bx_\bv)d\bx = 0,
+\int_{[0,1]^p} \sobolh_\bu(\bx_\bu) \sobolh_\bv(\bx_\bv)d\bx = 0,
 \end{eqnarray}
 if $\bu \neq \bv$. 
 
@@ -2039,18 +2056,18 @@ or in $\bv$ (or both).
 Without loss of generality, assume that $k$ is an indice in $\bv$. 
 Therefore, 
 \begin{eqnarray}
-\int_{[0,1]^p} g_\bu(\bx_\bu) g_\bv(\bx_\bv)d\bx 
-&=& \int_{[0,1]^{p-1}} g_\bu(\bx_\bu)  
-    \left( \int_0^1 g_\bv(\bx_\bv) dx_k \right) dx_1 \ldots dx_p \\
+\int_{[0,1]^p} \sobolh_\bu(\bx_\bu) \sobolh_\bv(\bx_\bv)d\bx 
+&=& \int_{[0,1]^{p-1}} \sobolh_\bu(\bx_\bu)  
+    \left( \int_0^1 \sobolh_\bv(\bx_\bv) dx_k \right) dx_1 \ldots dx_p \\
 &=& 0,
 \end{eqnarray}
 because of the equality \ref{eq-sobolmeanzero}.
 \end{proof}
 
 An interesting consequence of the orthogonality of the 
-functions $g_\bu$ is that the $L_2$ norm of the function 
-$g$ can be easily computed from the $L_2$ norm of the 
-functions $g_\bu$.
+functions $\sobolh_\bu$ is that the $L_2$ norm of the function 
+$\modelg$ can be easily computed from the $L_2$ norm of the 
+functions $\sobolh_\bu$.
 
 \begin{proposition}
 \label{prop-fundecl2}
@@ -2059,8 +2076,8 @@ The functions of the decomposition of the proposition \ref{prop-fundecomp} are
 so that 
 \begin{eqnarray}
 \label{eq-fundecl21}
-\int_{[0,1]^p} g(\bx)^2 d\bx = 
-\sum_{\bu\subseteq\{1,2,\ldots,p\}} \int_{[0,1]^{|\bu|}} g_\bu(\bx_\bu )^2 d\bx_\bu.
+\int_{[0,1]^p} \modelg(\bx)^2 d\bx = 
+\sum_{\bu\subseteq\{1,2,\ldots,p\}} \int_{[0,1]^{|\bu|}} \sobolh_\bu(\bx_\bu )^2 d\bx_\bu.
 \end{eqnarray}
 \end{proposition}
 
@@ -2068,47 +2085,47 @@ so that
 The equation \ref{eq-soboldecompcomp} implies 
 \begin{eqnarray}
 \label{eq-fundecl22}
-\int_{[0,1]^p} g(\bx)^2 d\bx 
-&=&  \int_{[0,1]^p} \left(\sum_{\bu\subseteq\{1,2,\ldots,p\}} g_\bu(\bx_\bu)\right)^2 d\bx.
+\int_{[0,1]^p} \modelg(\bx)^2 d\bx 
+&=&  \int_{[0,1]^p} \left(\sum_{\bu\subseteq\{1,2,\ldots,p\}} \sobolh_\bu(\bx_\bu)\right)^2 d\bx.
 \end{eqnarray}
 We can expand the square in the previous equality and get
 \begin{eqnarray}
-\int_{[0,1]^p} g(\bx)^2 d\bx 
-&=&  \int_{[0,1]^p} \left( \sum_{\bu\subseteq\{1,2,\ldots,p\}} g_\bu(\bx_\bu)^2d\bx \right. \nonumber \\
-  && + \left. \sum_{\bu,\bv\subseteq\{1,2,\ldots,p\}, \bu\neq \bv} 2 g_\bu(\bx_\bu) g_\bv(\bx_\bv) \right) d\bx .
+\int_{[0,1]^p} \modelg(\bx)^2 d\bx 
+&=&  \int_{[0,1]^p} \left( \sum_{\bu\subseteq\{1,2,\ldots,p\}} \sobolh_\bu(\bx_\bu)^2d\bx \right. \nonumber \\
+  && + \left. \sum_{\bu,\bv\subseteq\{1,2,\ldots,p\}, \bu\neq \bv} 2 \sobolh_\bu(\bx_\bu) \sobolh_\bv(\bx_\bv) \right) d\bx .
 \end{eqnarray}
 We now switch the sum and the integral and get 
 \begin{eqnarray}
-\int_{[0,1]^p} g(\bx)^2 d\bx 
-&=&  \sum_{\bu\subseteq \{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx_\bu)^2d\bx  \nonumber \\
+\int_{[0,1]^p} \modelg(\bx)^2 d\bx 
+&=&  \sum_{\bu\subseteq \{1,2,\ldots,p\}} \int_{[0,1]^p} \sobolh_\bu(\bx_\bu)^2d\bx  \nonumber \\
   && + \sum_{\bu,\bv\subseteq \{1,2,\ldots,p\}, \bu\neq \bv} 
-            2 \int_{[0,1]^p} g_\bu(\bx_\bu) g_\bv(\bx_\bv) d\bx .
+            2 \int_{[0,1]^p} \sobolh_\bu(\bx_\bu) \sobolh_\bv(\bx_\bv) d\bx .
 \label{eq-fundecl23}
 \end{eqnarray}
 By the proposition \ref{prop-fundecomporth}, the integral 
 $$
-\int_{[0,1]^p} g_\bu(\bx_\bu) g_\bv(\bx_\bv) d\bx
+\int_{[0,1]^p} \sobolh_\bu(\bx_\bu) \sobolh_\bv(\bx_\bv) d\bx
 $$
 is zero for any $\bu\neq \bv$. 
 Therefore, the second expression in the equation \ref{eq-fundecl23} is zero, 
 which implies 
 \begin{eqnarray}
-\int_{[0,1]^p} g(\bx)^2 d\bx 
-&=&  \sum_{\bu\subseteq \{1,2,\ldots,p\}} \int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx.
+\int_{[0,1]^p} \modelg(\bx)^2 d\bx 
+&=&  \sum_{\bu\subseteq \{1,2,\ldots,p\}} \int_{[0,1]^p} \sobolh_\bu(\bx_\bu)^2 d\bx.
 \end{eqnarray}
-Moreover, the function $g_\bu$ only depends on $\bx_\bu$, so that
+Moreover, the function $\sobolh_\bu$ only depends on $\bx_\bu$, so that
 \begin{eqnarray}
-\int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx
-= \int_{[0,1]^{|\bu|}} g_\bu(\bx_\bu)^2 d\bx_\bu,
+\int_{[0,1]^p} \sobolh_\bu(\bx_\bu)^2 d\bx
+= \int_{[0,1]^{|\bu|}} \sobolh_\bu(\bx_\bu)^2 d\bx_\bu,
 \end{eqnarray}
 which concludes the proof.
 \end{proof}
 
 \begin{proposition}
 \label{prop-fundecsqintegr}
-(\emph{Square integrability of $g_\bu$})
-If $g$ is square integrable, therefore  
-for any $\bu\subseteq \{1,2,\ldots,p\}$, the function $g_\bu$ 
+(\emph{Square integrability of $\sobolh_\bu$})
+If $\modelg$ is square integrable, therefore  
+for any $\bu\subseteq \{1,2,\ldots,p\}$, the function $\sobolh_\bu$ 
 of the decomposition of the proposition \ref{prop-fundecomp} is 
 also square integrable.
 \end{proposition}
@@ -2116,21 +2133,21 @@ also square integrable.
 \begin{proof}
 Let us assume that 
 $$
-\int_{[0,1]^p} g(\bx)^2 d\bx 
+\int_{[0,1]^p} \modelg(\bx)^2 d\bx 
 $$
 is finite. 
 Therefore, the equality \ref{eq-fundecl21} implies that 
 $$
-\int_{[0,1]^p} g_\bu(\bx)^2 d\bx 
+\int_{[0,1]^p} \sobolh_\bu(\bx)^2 d\bx 
 $$
 is finite, which concludes the proof.
 \end{proof}
 
 The orthogonality property has another consequence. 
-Indeed, the covariance of $g_\bu(\bX_\bu)$ and $g_\bv(X_\bv)$ is zero, 
+Indeed, the covariance of $\sobolh_\bu(\bX_\bu)$ and $\sobolh_\bv(\bX_\bv)$ is zero, 
 which is presented in the next section.
 
-We are now going to explicitely compute the decomposition functions $g_0$, $g_i$, $g_{i,j}$, etc... 
+We are now going to explicitely compute the decomposition functions $\sobolh_0$, $\sobolh_i$, $\sobolh_{i,j}$, etc... 
 by integrating the decomposition, using the orthogonality to simplify the results. 
 
 
@@ -2150,12 +2167,12 @@ $x_1,x_2,\ldots,x_p$ are the outcomes of random variables.
 (\emph{$X_i$ are independent and uniform})
 Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
 Moreover, assume that they are independent and uniform in $[0,1]^p$.
-Moreover, consider the function $g$ defined by 
+Moreover, consider the function $\modelg$ defined by 
 \begin{eqnarray}
 \label{prop-covgugv1}
-Y=g(X_1,\ldots,X_p)
+Y=\modelg(X_1,\ldots,X_p)
 \end{eqnarray}
-where $g$ is integrable in $[0,1]^p$.
+where $\modelg$ is integrable in $[0,1]^p$.
 \end{hypotheses}
 
 \begin{proposition}
@@ -2167,7 +2184,7 @@ Therefore,
 \label{eq-condexpunif2}
 E(Y|\bX_\bu=\bx_\bu) = 
 \int_{[0,1]^{|\compset{\bu}|}} 
-   g(\bx_\bu,\bx_{\compset{\bu}}) d\bx_{\compset{\bu}}.
+   \modelg(\bx_\bu,\bx_{\compset{\bu}}) d\bx_{\compset{\bu}}.
 \end{eqnarray}
 \end{proposition}
 
@@ -2177,36 +2194,36 @@ By definition of the conditional expectation, we have
 \label{eq-condexpunif3}
 E(Y|\bX_\bu=\bx_\bu) = 
 \int_{[0,1]^{|\compset{\bu}|}} 
-   g(\bx_\bu,\bx_{\compset{\bu}}) 
-   f_{\bX|\bX_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
+   \modelg(\bx_\bu,\bx_{\compset{\bu}}) 
+   \pdff_{\bX|\bX_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
    d\bx_{\compset{\bu}},
 \end{eqnarray}
-where $f_{\bX|\bX_\bu=x_\bu}$ is the conditional distribution 
+where $\pdff_{\bX|\bX_\bu=x_\bu}$ is the conditional distribution 
 of $\bX$ given that $\bX_\bu=\bx_\bu$. 
 From the definition of the conditional distribution, we have
 \begin{eqnarray}
 \label{eq-condexpunif4}
-f_{\bX|\bX_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
-&=& \frac{f_{\bX_\bu,X_{\compset{\bu}}}(\bx_\bu,\bx_{\compset{\bu}})}
-         {f_{\bX_{\compset{\bu}}(\bx_{\compset{\bu}})}},
+\pdff_{\bX|\bX_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
+&=& \frac{\pdff_{\bX_\bu,X_{\compset{\bu}}}(\bx_\bu,\bx_{\compset{\bu}})}
+         {\pdff_{\bX_{\compset{\bu}}(\bx_{\compset{\bu}})}},
 \end{eqnarray}
-where $f_{\bX_\bu,\bX_{\compset{\bu}}}=f_\bX$ is the 
+where $\pdff_{\bX_\bu,\bX_{\compset{\bu}}}=\pdff_\bX$ is the 
 joint distribution of $\bX_\bu$ and $\bX_{\compset{\bu}}$ and 
-$f_{\bX_{\compset{\bu}}}$ is the probability distribution 
+$\pdff_{\bX_{\compset{\bu}}}$ is the probability distribution 
 function of $\bX_{\compset{\bu}}$.
 The variables $X_i$ are independent, which implies 
 \begin{eqnarray}
 \label{eq-condexpunif5}
-f_{\bX_\bu,X_{\compset{\bu}}} (\bx_\bu,\bx_{\compset{\bu}}) = 
-f_{\bX_\bu}(\bx_\bu) 
-f_{\bX_{\compset{\bu}}}(\bx_{\compset{\bu}}).
+\pdff_{\bX_\bu,X_{\compset{\bu}}} (\bx_\bu,\bx_{\compset{\bu}}) = 
+\pdff_{\bX_\bu}(\bx_\bu) 
+\pdff_{\bX_{\compset{\bu}}}(\bx_{\compset{\bu}}).
 \end{eqnarray}
 We plug \ref{eq-condexpunif5} into \ref{eq-condexpunif4} and 
 get
 \begin{eqnarray}
 \label{eq-condexpunif6}
-f_{\bX|\bX_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
-&=& f_{\bX_\bu}(\bx_\bu).
+\pdff_{\bX|\bX_\bu=\bx_\bu}(\bx_\bu,\bx_{\compset{\bu}}) 
+&=& \pdff_{\bX_\bu}(\bx_\bu).
 \end{eqnarray}
 We now plug \ref{eq-condexpunif6} into \ref{eq-condexpunif3} 
 and get the equation \ref{eq-condexpunif2}, which concludes the proof.
@@ -2218,7 +2235,7 @@ and get the equation \ref{eq-condexpunif2}, which concludes the proof.
 Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
 Therefore, the functions 
 \begin{eqnarray}
-g_\bu(\bx_\bu) 
+\sobolh_\bu(\bx_\bu) 
 &=& E(Y|\bX_\bu=\bx_\bu) 
        - \sum_{\bv\subset \bu} E(Y|\bX_\bv=\bx_\bv), 
 \label{eq-fundecexp4ter}
@@ -2230,11 +2247,11 @@ satisfy the conditions of the proposition \ref{prop-fundecomp}.
 The equation \ref{eq-fundecexp4ter} can be expanded into the following 
 equations: 
 \begin{eqnarray}
-g_0 & = & E(Y), \label{prop-fundecexp2} \\
-g_i(x_i)&=& E(Y|X_i=x_i) - E(Y), \label{prop-fundecexp2bis} \\
-g_{i,j}(x_i,x_j) &=& E(Y|X_i=x_i,X_j=x_j) - E(Y) \nonumber \\
+\sobolh_0 & = & E(Y), \label{prop-fundecexp2} \\
+\sobolh_i(x_i)&=& E(Y|X_i=x_i) - E(Y), \label{prop-fundecexp2bis} \\
+\sobolh_{i,j}(x_i,x_j) &=& E(Y|X_i=x_i,X_j=x_j) - E(Y) \nonumber \\
     && - E(Y|X_i=x_i) - E(Y|X_j=x_j), \label{prop-fundecexp3} \\
-g_{i,j,k}(x_i,x_j,x_k) &=& E(Y|X_i=x_i,X_j=x_j,X_k=x_k) \nonumber \\
+\sobolh_{i,j,k}(x_i,x_j,x_k) &=& E(Y|X_i=x_i,X_j=x_j,X_k=x_k) \nonumber \\
     && - E(Y) - E(Y|X_i=x_i) - E(Y|X_j=x_j) - E(Y|X_k=x_k) \nonumber  \\
     && - E(Y|X_i=x_i,X_j=x_j) - E(Y|X_i=x_i,X_k=x_k) \nonumber  \\
     && - E(Y|X_j=x_j,X_k=x_k), \label{prop-fundecexp4} \\
@@ -2244,9 +2261,9 @@ for any $i,j,k=1,2,\ldots,p$, or, more generally,
 \begin{proof}
 We plug the equation \ref{eq-condexpunif2} into \ref{eq-computedecomp} and get
 \begin{eqnarray}
-g_\bu(\bx_\bu)
+\sobolh_\bu(\bx_\bu)
 = E(Y|\bX_\bu=\bx_\bu)
- -  \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
+ -  \sum_{\bv\subset \bu} \sobolh_\bv(\bx_\bv).
 \end{eqnarray}
 Then we get the equation \ref{eq-fundecexp4ter} by induction on $\bu$.
 \end{proof}
@@ -2256,27 +2273,27 @@ Then we get the equation \ref{eq-fundecexp4ter} by induction on $\bu$.
 \subsection{Decomposition of the variance}
 \label{section-decompvariance}
 
-In this section, we show how the variance of $Y=g(X)$ is 
-the sum of the variances of $g_\bu(X)$. 
+In this section, we show how the variance of $Y=\modelg(\bX)$ is 
+the sum of the variances of $\sobolh_\bu(\bX)$. 
 
 But before getting into this proposition, we prove a proposition 
-which simplifies the computation of $V(g_\bu(X))$. 
+which simplifies the computation of $V(\sobolh_\bu(\bX))$. 
 
 \begin{proposition}
 \label{prop-fundecvargu}
-(\emph{Expectation and variance of $g_\bu$})
+(\emph{Expectation and variance of $\sobolh_\bu$})
 Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
-Assume that $g_\bu$ are the functions defined in the proposition 
+Assume that $\sobolh_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore, 
 \begin{eqnarray}
 \label{eq-variancegu1}
-E(g_\bu(\bX_\bu)) = 0,
+E(\sobolh_\bu(\bX_\bu)) = 0,
 \end{eqnarray}
 and 
 \begin{eqnarray}
 \label{eq-variancegu2}
-V(g_\bu(\bX_\bu)) = \int_{[0,1]^p} g_\bu(\bx_\bu)^2 d\bx_\bu,
+V(\sobolh_\bu(\bX_\bu)) = \int_{[0,1]^p} \sobolh_\bu(\bx_\bu)^2 d\bx_\bu,
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$ such that $\bu\neq\emptyset$.
 \end{proposition}
@@ -2284,46 +2301,46 @@ for any $\bu\subseteq \{1,2,\ldots,p\}$ such that $\bu\neq\emptyset$.
 \begin{proof}
 First, for any nonempty $\bu$, we have 
 \begin{eqnarray}
-E( g_\bu(\bX_\bu) ) 
-&=& \int_{[0,1]^p} g_\bu(\bx_\bu) d\bx_\bu \\
+E( \sobolh_\bu(\bX_\bu) ) 
+&=& \int_{[0,1]^p} \sobolh_\bu(\bx_\bu) d\bx_\bu \\
 &=& 0,
 \end{eqnarray}
 because of the equation \ref{eq-sobolmeanzero}. 
 
 For $\bu=\emptyset$, the equation \ref{eq-variancegu1} is 
 not true in general. 
-Indeed, if $E(g(Y))=g_0$ is nonzero, then the equation \ref{eq-variancegu1} is 
+Indeed, if $E(\modelg(Y))=\sobolh_0$ is nonzero, then the equation \ref{eq-variancegu1} is 
 not satisfied.
 
 Secondly, by definition of the variance, we have
 \begin{eqnarray}
-V(g_\bu(\bX_\bu)) 
-&=& E\left( \left( g_\bu(\bX_\bu) - E(g_\bu(\bX_\bu)) \right)^2 \right) \\
-&=& E( g_\bu(\bX_\bu)^2 ) -  E( g_\bu(\bX_\bu) )^2,
+V(\sobolh_\bu(\bX_\bu)) 
+&=& E\left( \left( \sobolh_\bu(\bX_\bu) - E(\sobolh_\bu(\bX_\bu)) \right)^2 \right) \\
+&=& E( \sobolh_\bu(\bX_\bu)^2 ) -  E( \sobolh_\bu(\bX_\bu) )^2,
 \end{eqnarray}
 Hence, for any nonempty $\bu$, we have 
 \begin{eqnarray}
-V(g_\bu(\bX_\bu)) 
-&=& E( g_\bu(\bX_\bu)^2 )
+V(\sobolh_\bu(\bX_\bu)) 
+&=& E( \sobolh_\bu(\bX_\bu)^2 )
 \end{eqnarray}
 because of the equation \ref{eq-variancegu1}.
 \end{proof}
 
-We now prove that the covariance of the random variables $g_\bu(\bX_\bu)$ 
-and $g_\bu(\bX_\bu)$ is zero.
+We now prove that the covariance of the random variables $\sobolh_\bu(\bX_\bu)$ 
+and $\sobolh_\bu(\bX_\bu)$ is zero.
 
 \begin{proposition}
 \label{prop-covgugv}
-(\emph{Covariance of $g_\bu(\bX_\bu)$ and $g_\bv(X_\bv)$})
+(\emph{Covariance of $\sobolh_\bu(\bX_\bu)$ and $\sobolh_\bv(\bX_\bv)$})
 Under the hypotheses \ref{hypo-guniform}, consider 
-the functions $g_\bu$ from the proposition \ref{prop-fundecomp}. 
+the functions $\sobolh_\bu$ from the proposition \ref{prop-fundecomp}. 
 Assume that $\bu$ and $\bv$ are subsets of 
 $\{1,2,\ldots,p\}$ and assume that 
 $\bu\neq \bv$. 
 Therefore,
 \begin{eqnarray}
 \label{eq-covgugv1}
-Cov(g_\bu(\bX_\bu),g_\bv(X_\bv)) = 0.
+Cov(\sobolh_\bu(\bX_\bu),\sobolh_\bv(\bX_\bv)) = 0.
 \end{eqnarray}
 \end{proposition}
 
@@ -2331,17 +2348,17 @@ Cov(g_\bu(\bX_\bu),g_\bv(X_\bv)) = 0.
 By definition of the covariance, we have
 \begin{eqnarray}
 \label{eq-covgugv2}
-Cov(g_\bu(\bX_\bu),g_\bv(X_\bv)) 
-&=& E\left( (g_\bu(\bX_\bu) - \mu_\bu) (g_\bv(X_\bv) - \mu_\bv)\right) \\
+Cov(\sobolh_\bu(\bX_\bu),\sobolh_\bv(\bX_\bv)) 
+&=& E\left( (\sobolh_\bu(\bX_\bu) - \mu_\bu) (\sobolh_\bv(\bX_\bv) - \mu_\bv)\right) \\
 \end{eqnarray}
-where $\mu_\bu=E(g_\bu(\bX_\bu))$ and $\mu_\bv=E(g_\bu(X_\bv))$.
+where $\mu_\bu=E(\sobolh_\bu(\bX_\bu))$ and $\mu_\bv=E(\sobolh_\bu(\bX_\bv))$.
 From the proposition \ref{prop-fundecvargu}, we know that $\mu_\bu=\mu_\bv=0$. 
 Hence 
 \begin{eqnarray}
 \label{eq-covgugv3}
-Cov(g_\bu(\bX_\bu),g_\bv(X_\bv)) 
-&=& E\left( g_\bu(\bX_\bu) g_\bv(X_\bv) \right), \\
-&=& \int g_\bu(x_\bu) g_\bv(x_\bv) d\bx, \\
+Cov(\sobolh_\bu(\bX_\bu),\sobolh_\bv(\bX_\bv)) 
+&=& E\left( \sobolh_\bu(\bX_\bu) \sobolh_\bv(\bX_\bv) \right), \\
+&=& \int \sobolh_\bu(\bx_\bu) \sobolh_\bv(\bx_\bv) d\bx, \\
 &=& 0
 \end{eqnarray}
 where the last equality is a consequence of the orthogonality 
@@ -2349,19 +2366,19 @@ proved in the proposition \ref{prop-fundecomporth}.
 \end{proof}
 
 We now analyse the most important proposition of this document, 
-which decomposes the variance of $g$ in terms of the variance of 
-the functions $g_\bu$.
+which decomposes the variance of $\modelg$ in terms of the variance of 
+the functions $\sobolh_\bu$.
 
 \begin{proposition}
 \label{prop-fundecvarY}
 (\emph{Decomposition of the variance})
 Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
-Assume that $g_\bu$ are the functions defined in the proposition 
+Assume that $\sobolh_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore,
 \begin{eqnarray}
 \label{eq-fundecvarY2}
-V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(g_\bu(\bX_\bu)).
+V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(\sobolh_\bu(\bX_\bu)).
 \end{eqnarray}
 \end{proposition}
 
@@ -2372,16 +2389,16 @@ V(Y)=\sum_{i=1}^p V_i + \sum_{1\leq i < j\leq p} V_{i,j} + \ldots + V_{1,2,\ldot
 \end{eqnarray}
 where 
 \begin{eqnarray}
-V_i &=& V(g_i(X_i)), \label{eq-sde-varvi1-2} \\
-V_{i,j} &=& V(g_{i,j}(X_i,X_j)), \\
-V_{i,j,k} &=& V(g_{i,j,k}(X_i,X_j,k)), \\
+V_i &=& V(\sobolh_i(X_i)), \label{eq-sde-varvi1-2} \\
+V_{i,j} &=& V(\sobolh_{i,j}(X_i,X_j)), \\
+V_{i,j,k} &=& V(\sobolh_{i,j,k}(X_i,X_j,k)), \\
 \ldots&&\\
-V_{1,2,\ldots,p} &=& V(g_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)),
+V_{1,2,\ldots,p} &=& V(\sobolh_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)),
 \label{eq-sde-varv12p-2}
 \end{eqnarray}
 or, more generally, 
 \begin{eqnarray}
-V_\bu = V(g_\bu(\bX_\bu)),
+V_\bu = V(\sobolh_\bu(\bX_\bu)),
 \end{eqnarray}
 for any $\bu \subseteq \{1,2,\ldots,p\}$.
 
@@ -2389,29 +2406,29 @@ for any $\bu \subseteq \{1,2,\ldots,p\}$.
 By definition of the variance, we have
 \begin{eqnarray}
 \label{eq-fundecvarY3}
-V(Y) = E(g(X)^2) - E(g(X))^2.
+V(Y) = E(\modelg(\bX)^2) - E(\modelg(\bX))^2.
 \end{eqnarray}
-We have $E(g(X)) = g_0$,
+We have $E(\modelg(\bX)) = \sobolh_0$,
 which implies 
 \begin{eqnarray}
 \label{eq-fundecvarY4}
 V(Y) 
-&=& E(g(X)^2) - g_0^2 \\
-&=& \int_{[0,1]^p} g(\bx)^2 d\bx - g_0^2,
+&=& E(\modelg(\bX)^2) - \sobolh_0^2 \\
+&=& \int_{[0,1]^p} \modelg(\bx)^2 d\bx - \sobolh_0^2,
 \end{eqnarray}
 since the variables $X_i$ are independent and uniform. 
 From the proposition \ref{prop-fundecl2}, we have 
 \begin{eqnarray}
-\int_{[0,1]^p} g(\bx)^2 d\bx = g_0^2 + 
-\sum_{\bu\subseteq\{1,2,\ldots,p\},\bu\neq\emptyset} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
+\int_{[0,1]^p} \modelg(\bx)^2 d\bx = \sobolh_0^2 + 
+\sum_{\bu\subseteq\{1,2,\ldots,p\},\bu\neq\emptyset} \int_{[0,1]^p} \sobolh_\bu(\bx)^2d\bx.
 \end{eqnarray}
 We plug the previous equation into \ref{eq-fundecvarY4} and get
 \begin{eqnarray}
 V(Y) 
-&=& \sum_{\bu\subseteq\{1,2,\ldots,p\},\bu\neq\emptyset} \int_{[0,1]^p} g_\bu(\bx)^2d\bx.
+&=& \sum_{\bu\subseteq\{1,2,\ldots,p\},\bu\neq\emptyset} \int_{[0,1]^p} \sobolh_\bu(\bx)^2d\bx.
 \end{eqnarray}
 The equation \ref{eq-variancegu2} proves that the integral 
-in the right hand side is equal to $V(g_\bu(\bX_\bu))$.
+in the right hand side is equal to $V(\sobolh_\bu(\bX_\bu))$.
 This immediately leads to the equation \ref{eq-fundecvarY2} and concludes the proof.
 \end{proof}
 
@@ -2422,8 +2439,8 @@ variables.
 The previous proposition states that
 \begin{eqnarray}
 V(Y) 
-&=& V(g_1(X_1)) + V(g_2(X_2)) + V(g_3(X_3)) + V(g_{1,2}(X_1,X_2)) + \nonumber \\
- && V(g_{1,3}(X_1,X_3)) + V(g_{2,3}(X_2,X_3)) + V(g_{1,2,3}(X_1,X_2,X_3)).
+&=& V(\sobolh_1(X_1)) + V(\sobolh_2(X_2)) + V(\sobolh_3(X_3)) + V(\sobolh_{1,2}(X_1,X_2)) + \nonumber \\
+ && V(\sobolh_{1,3}(X_1,X_3)) + V(\sobolh_{2,3}(X_2,X_3)) + V(\sobolh_{1,2,3}(X_1,X_2,X_3)).
 \end{eqnarray}
 \end{example}
 
@@ -2431,12 +2448,12 @@ V(Y)
 \label{prop-fundecvarcegu}
 (\emph{Decomposition of the conditional variance})
 Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
-Assume that $g_\bu$ are the functions defined in the proposition 
+Assume that $\sobolh_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore,
 \begin{eqnarray}
 \label{eq-fundecvarcegu2}
-V(E(Y|\bX_\bu)) = \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
+V(E(Y|\bX_\bu)) = \sum_{\bv\subseteq \bu} V(\sobolh_\bv(\bX_\bv)).
 \end{eqnarray}
 \end{proposition}
 
@@ -2445,16 +2462,16 @@ From the proposition \ref{prop-integrgu},
 we have
 \begin{eqnarray}
 E(Y|\bX_\bu=\bx_\bu) 
-= \sum_{\bv\subseteq \bu} g_\bv(\bx_\bv),
+= \sum_{\bv\subseteq \bu} \sobolh_\bv(\bx_\bv),
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$. 
 We compute the variance of the previous equation and get :
 \begin{eqnarray}
 V(E(Y|\bX_\bu=\bx_\bu))
-&=& V\left(\sum_{\bv\subseteq \bu} g_\bv(\bx_\bv) \right).
+&=& V\left(\sum_{\bv\subseteq \bu} \sobolh_\bv(\bx_\bv) \right).
 \end{eqnarray}
 Finally, the proposition \ref{prop-covgugv} states that 
-the covariance of $g_\bu(\bX_\bu)$ and $g_\bv(X_\bv)$ is zero. 
+the covariance of $\sobolh_\bu(\bX_\bu)$ and $\sobolh_\bv(\bX_\bv)$ is zero. 
 Hence, the variance of the sum is the sum of the variances. 
 \end{proof}
 
@@ -2465,7 +2482,7 @@ variables.
 Assume that we are interested in $V(E(Y|X_1,X_3))$. 
 The previous proposition states that
 \begin{eqnarray}
-V(E(Y|X_1,X_3)) = V(g_1(X_1)) + V(g_3(X_3)) + V(g_{1,3}(X_1,X_3)).
+V(E(Y|X_1,X_3)) = V(\sobolh_1(X_1)) + V(\sobolh_3(X_3)) + V(\sobolh_{1,3}(X_1,X_3)).
 \end{eqnarray}
 \end{example}
 
@@ -2473,12 +2490,12 @@ V(E(Y|X_1,X_3)) = V(g_1(X_1)) + V(g_3(X_3)) + V(g_{1,3}(X_1,X_3)).
 The proposition \ref{prop-fundecvarcegu} implies
 \begin{eqnarray}
 \label{eq-fundecvarcegu3}
-V(E(Y|\bX_\bu)) = V(g_\bu(\bX_\bu)) + \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
+V(E(Y|\bX_\bu)) = V(\sobolh_\bu(\bX_\bu)) + \sum_{\bv\subseteq \bu} V(\sobolh_\bv(\bX_\bv)).
 \end{eqnarray}
 Hence,
 \begin{eqnarray}
 \label{eq-fundecvarcegu4}
-V(g_\bu(\bX_\bu)) = V(E(Y|\bX_\bu)) - \sum_{\bv\subseteq \bu} V(g_\bv(X_\bv)).
+V(\sobolh_\bu(\bX_\bu)) = V(E(Y|\bX_\bu)) - \sum_{\bv\subseteq \bu} V(\sobolh_\bv(\bX_\bv)).
 \end{eqnarray}
 In other words, the variances $V_\bu$ can be computed 
 recursively, with
@@ -2511,7 +2528,7 @@ to compute sensitivity indices beyond the first order indices.
 \label{prop-highersens}
 (\emph{Higher order sensitivity indices})
 Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
-Assume that $g_\bu$ are the functions defined in the proposition 
+Assume that $\sobolh_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore, the sensitivity indices are equal to 
 \begin{eqnarray}
@@ -2535,7 +2552,7 @@ of the inputs $X_i$, $X_j$ and $X_k$, which is not taken into account
 neither by the effect of the variables alone, nor by the interactions of 
 two variables.
 
-Consider for example a function $g$ with $p=3$ inputs. 
+Consider for example a function $\modelg$ with $p=3$ inputs. 
 There are three sensitivity indices of order 1, i.e. $S_1$, $S_2$ and $S_3$, 
 three sensitivity indices of order 2, i.e. $S_{1,2}$, $S_{1,3}$ and $S_{2,3}$, 
 and one sensitivity index of order 3, i.e. $S_{1,2,3}$.
@@ -2548,7 +2565,7 @@ The total number of sensitivity indices is $2^p-1$.
 \begin{proof}
 By the proposition \ref{prop-nfundecomp}, we know that there are 
 $2^p$ functions in the decomposition. 
-Obviously, the constant function $g_0$ has no associated sensitivity 
+Obviously, the constant function $\sobolh_0$ has no associated sensitivity 
 indice, which concludes the proof.
 \end{proof}
 
@@ -2556,7 +2573,7 @@ indice, which concludes the proof.
 \label{prop-sumsenindone}
 (\emph{Sum of sensitivity indices})
 Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
-Assume that $g_\bu$ are the functions defined in the proposition 
+Assume that $\sobolh_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore, 
 \begin{eqnarray}
@@ -2612,7 +2629,7 @@ S_i  = 1 - \frac{E(V(Y|X_i))}{V(Y)}.
 (\emph{Sensitivity indice of a group of variables})
 \label{def-sensgroup}
 Assume that the hypotheses \ref{hypo-guniform} are satisfied. 
-Assume that $g_\bu$ are the functions defined in the proposition 
+Assume that $\sobolh_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore, the sensitivity indice associated with the 
 group of variables $\bu$ is 
@@ -2627,7 +2644,7 @@ From the propositions \ref{prop-fundecvarY} and \ref{prop-fundecvarcegu},
 we immediately have
 \begin{eqnarray}
 \label{eq-sensindgroup3}
-S_\bu = \sum_{\bv\subseteq \bu} \frac{V(g_\bv(X_\bv))}{V(Y)},
+S_\bu = \sum_{\bv\subseteq \bu} \frac{V(\sobolh_\bv(\bX_\bv))}{V(Y)},
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$. 
 
@@ -2680,7 +2697,7 @@ ST_i = \sum_{\bu\ni i} S_\bu.
 The equation \ref{eq-sensindgroup3} then implies
 \begin{eqnarray}
 \label{eq-totalsensindi1}
-ST_i = \sum_{\bu\ni i} \frac{V(g_\bu(\bX_\bu))}{V(Y)}.
+ST_i = \sum_{\bu\ni i} \frac{V(\sobolh_\bu(\bX_\bu))}{V(Y)}.
 \end{eqnarray}
 
 \begin{example}
@@ -2782,7 +2799,7 @@ with respect to the variables in the group $\bu$ is the
 sum of all the sensitivity indices containing the indices in $\bu$, i.e. 
 \begin{eqnarray}
 \label{eq-totseingroup}
-ST_\bu = \frac{\sum_{\bv\cap\bu\neq\emptyset} V_\bv(g(X_\bv))}{V(Y)}.
+ST_\bu = \frac{\sum_{\bv\cap\bu\neq\emptyset} V_\bv(\modelg(\bX_\bv))}{V(Y)}.
 \end{eqnarray}
 \end{definition}
 
@@ -2815,7 +2832,7 @@ ST_\bu + S_{\compset{\bu}} = 1.
 From the proposition \ref{prop-fundecvarY}, we have 
 \begin{eqnarray}
 \label{eq-sumtotseingroup2}
-V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(g_\bu(\bX_\bu)).
+V(Y) = \sum_{\bu\subseteq \{1,2,\ldots,p\},\bu\neq\emptyset} V(\sobolh_\bu(\bX_\bu)).
 \end{eqnarray}
 Assume that $\bu\subset\{1,2,\ldots,p\}$ is nonempty. 
 For any $\bv\subset\{1,2,\ldots,p\}$, either $\bv\cap\bu=\emptyset$ 
@@ -2823,28 +2840,28 @@ or $\bv\cap\bu\neq\emptyset$.
 Hence, 
 \begin{eqnarray}
 \label{eq-sumtotseingroup3}
-V(Y) = \sum_{\bv\cap\bu=\emptyset} V(g_\bv(X_\bv)) 
-  + \sum_{\bv\cap\bu\neq\emptyset} V(g_\bv(X_\bv)).
+V(Y) = \sum_{\bv\cap\bu=\emptyset} V(\sobolh_\bv(\bX_\bv)) 
+  + \sum_{\bv\cap\bu\neq\emptyset} V(\sobolh_\bv(\bX_\bv)).
 \end{eqnarray}
 But $\bv\cap\bu=\emptyset$ is equivalent to $\bv\subseteq\compset{\bu}$. 
 Hence, 
 \begin{eqnarray}
 \label{eq-sumtotseingroup4}
-V(Y) = \sum_{\bv\subseteq\compset{\bu}} V(g_\bv(X_\bv)) 
-  + \sum_{\bv\cap\bu\neq\emptyset} V(g_\bv(X_\bv)).
+V(Y) = \sum_{\bv\subseteq\compset{\bu}} V(\sobolh_\bv(\bX_\bv)) 
+  + \sum_{\bv\cap\bu\neq\emptyset} V(\sobolh_\bv(\bX_\bv)).
 \end{eqnarray}
 We divide both sides of the previous equation by $V(Y)$ and get
 \begin{eqnarray}
 \label{eq-sumtotseingroup5}
-1 = \frac{\sum_{\bv\subseteq\compset{\bu}} V(g_\bv(X_\bv))}{V(Y)}
-  + \frac{\sum_{\bv\cap\bu\neq\emptyset} V(g_\bv(X_\bv))}{V(Y)}.
+1 = \frac{\sum_{\bv\subseteq\compset{\bu}} V(\sobolh_\bv(\bX_\bv))}{V(Y)}
+  + \frac{\sum_{\bv\cap\bu\neq\emptyset} V(\sobolh_\bv(\bX_\bv))}{V(Y)}.
 \end{eqnarray}
 We recognize $S_{\compset{\bu}}$ 
 as the first fraction of the previous equation. 
 Indeed, from the equation \ref{eq-sensindgroup3}, we have 
 \begin{eqnarray}
 \label{eq-sumtotseingroup6}
-S_{\compset{\bu}} = \frac{\sum_{\bv\subseteq\compset{\bu}} V(g_\bv(X_\bv))}{V(Y)}.
+S_{\compset{\bu}} = \frac{\sum_{\bv\subseteq\compset{\bu}} V(\sobolh_\bv(\bX_\bv))}{V(Y)}.
 \end{eqnarray}
 Moreover, the second fraction in \ref{eq-sumtotseingroup5} is 
 just $ST_{\bu}$, as defined by the equation \ref{eq-totseingroup}. 
@@ -2858,27 +2875,27 @@ just $ST_{\bu}$, as defined by the equation \ref{eq-totseingroup}.
 In this section, we consider the case where the inputs $X_i$ are independent, 
 non necessarily uniform, random variables. 
 We prove that all the previous results can be generalized, 
-by taking the probability distribution functions $f_{X_i}$ into account.
+by taking the probability distribution functions $\pdff_{X_i}$ into account.
 
 \begin{hypotheses}
 \label{hypo-gindependent}
 (\emph{$X_i$ are independent})
 Assume that $X_1$,$X_2$,\ldots,$X_p$ are jointly distributed random variables. 
-Assume that $f_X$ is the joint probability distribution function of $X$. 
-Moreover, assume that they are independent and that $f_i$ is the 
+Assume that $\pdff_X$ is the joint probability distribution function of $X$. 
+Moreover, assume that they are independent and that $\pdff_i$ is the 
 probability distribution function associated with the variable $X_i$.
-Moreover, consider the function $g$ defined by 
+Moreover, consider the function $\modelg$ defined by 
 \begin{eqnarray}
 \label{prop-gencovgugv1}
-Y=g(X_1,\ldots,X_p).
+Y=\modelg(X_1,\ldots,X_p).
 \end{eqnarray}
 \end{hypotheses}
 
 Since the $X_i$ variables are independent, the joint probability distribution 
-function $f_X$ is the product of the marginals, i.e. 
+function $\pdff_X$ is the product of the marginals, i.e. 
 \begin{eqnarray}
 \label{prop-genjointdens}
-f_X(\bx) = f_1(x_1) f_2(x_2) \ldots f_p(x_p),
+\pdff_X(\bx) = \pdff_1(x_1) \pdff_2(x_2) \ldots \pdff_p(x_p),
 \end{eqnarray}
 for any $\bx$.
 The previous equation simplifies most of the demonstrations and 
@@ -2888,17 +2905,17 @@ is at the core of the generalized ANOVA decomposition.
 \label{prop-genfundecomp}
 (\emph{General decomposition})
 Assume that the hypotheses \ref{hypo-gindependent} as satisfied. 
-If $g$ has a finite expectation, then there is a unique 
+If $\modelg$ has a finite expectation, then there is a unique 
 decomposition 
 \begin{eqnarray}
 \label{eq-gensoboldecomp}
-Y = g_0 + \sum_{i=1,2,\ldots,p} g_i(x_i) + \sum_{1\leq i < j \leq p} g_{i,j}(x_i,x_j) + \ldots + 
-g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
+Y = \sobolh_0 + \sum_{i=1,2,\ldots,p} \sobolh_i(x_i) + \sum_{1\leq i < j \leq p} \sobolh_{i,j}(x_i,x_j) + \ldots + 
+\sobolh_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p),
 \end{eqnarray}
-where $g_0$ is a constant and the functions of the decomposition satisfy the equalities 
+where $\sobolh_0$ is a constant and the functions of the decomposition satisfy the equalities 
 \begin{eqnarray}
 \label{eq-gensobolmeanzero}
-\int g_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) f_{i_k} (x_{i_k}) dx_{i_k} = 0,
+\int \sobolh_{i_1,\ldots,i_s}(x_{i_1},\ldots,x_{i_s}) \pdff_{i_k} (x_{i_k}) dx_{i_k} = 0,
 \end{eqnarray}
 for any $k=1,2,\ldots,s$ and any indices $1\leq i_1< i_2< \ldots< i_s\leq p$ and 
 $s=1,2,\ldots,p$.
@@ -2908,112 +2925,112 @@ $s=1,2,\ldots,p$.
 We are going to prove that the functions of the decomposition 
 of the proposition \ref{prop-fundecomp} satisfy the equations
 \begin{eqnarray}
-g_0 &=& \int g(\bx) f_X(\bx) d\bx \label{eq-gensoboldecompf0} \\
-g_i(x_i) &=& \int g(\bx) f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} - g_0 \label{eq-gensoboldecompfi} \\
-g_{i,j}(x_i,x_j) &=& \int g(\bx) f_{\compset{\{i,j\}}}(\bx_{\compset{\{i,j\}}}) d\bx_{\compset{\{i,j\}}} - g_0 - g_i(x_i) - g_j(x_j), \label{eq-gensoboldecompfij} \\
-g_{i,j,k}(x_i,x_j,x_k) 
-&=&\int g(\bx) f_{\compset{\{i,j,k\}}}(\bx_{\compset{\{i,j,k\}}}) d\bx_{\compset{\{i,j,k\}}} - g_0 - g_i(x_i) - g_j(x_j) - g_k(x_k)  \\
- && - g_{i,j}(x_i,x_j)- g_{i,k}(x_i,x_k) - g_{j,k}(x_j,x_k), \label{eq-gensoboldecompfijk}
+\sobolh_0 &=& \int \modelg(\bx) \pdff_X(\bx) d\bx \label{eq-gensoboldecompf0} \\
+\sobolh_i(x_i) &=& \int \modelg(\bx) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} - \sobolh_0 \label{eq-gensoboldecompfi} \\
+\sobolh_{i,j}(x_i,x_j) &=& \int \modelg(\bx) \pdff_{\compset{\{i,j\}}}(\bx_{\compset{\{i,j\}}}) d\bx_{\compset{\{i,j\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j), \label{eq-gensoboldecompfij} \\
+\sobolh_{i,j,k}(x_i,x_j,x_k) 
+&=&\int \modelg(\bx) \pdff_{\compset{\{i,j,k\}}}(\bx_{\compset{\{i,j,k\}}}) d\bx_{\compset{\{i,j,k\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j) - \sobolh_k(x_k)  \\
+ && - \sobolh_{i,j}(x_i,x_j)- \sobolh_{i,k}(x_i,x_k) - \sobolh_{j,k}(x_j,x_k), \label{eq-gensoboldecompfijk}
 \end{eqnarray}
 and
 \begin{eqnarray}
 \label{eq-gensoboldecompffinal}
-g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
-&=& g(\bx) - g_0 - \sum_{i=1,2,\ldots,p} g_i(x_i) - \ldots \\
-&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} g_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
+\sobolh_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) 
+&=& \modelg(\bx) - \sobolh_0 - \sum_{i=1,2,\ldots,p} \sobolh_i(x_i) - \ldots \\
+&& -  \sum_{1\leq i_1 < \ldots <i_{p-1} \leq p} \sobolh_{i_1,\ldots,i_{p-1}}(x_{i_1},\ldots,x_{i_{p-1}}).
 \end{eqnarray}
 
 We integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables, and get:
 \begin{eqnarray}
-\int g(\bx) f_X(\bx) d\bx 
-&=& \int g_0 f_X(\bx) d\bx + 
-    \sum_{i=1,2,\ldots,p} \int g_i(x_i) f_X(\bx) d\bx \nonumber \\
-  &&    + \sum_{1\leq i < j \leq p} \int g_{i,j}(x_i,x_j) f_X(\bx) d\bx + \ldots \nonumber \\
-  && + \int g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) f_X(\bx) d\bx.
+\int \modelg(\bx) \pdff_X(\bx) d\bx 
+&=& \int \sobolh_0 \pdff_X(\bx) d\bx + 
+    \sum_{i=1,2,\ldots,p} \int \sobolh_i(x_i) \pdff_X(\bx) d\bx \nonumber \\
+  &&    + \sum_{1\leq i < j \leq p} \int \sobolh_{i,j}(x_i,x_j) \pdff_X(\bx) d\bx + \ldots \nonumber \\
+  && + \int \sobolh_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) \pdff_X(\bx) d\bx.
 \label{eq-genfundecomp}
 \end{eqnarray}
 For any $i=1,2,\ldots,p$, the equation \ref{prop-genjointdens} implies 
 \begin{eqnarray}
-\int g_i(x_i) f_X(\bx) d\bx 
-&=& \int g_i(x_i) f_1(x_1) f_2(x_2) \ldots f_p(x_p) d\bx \\
-&=& \left(\int f_1 (x_1) dx_1\right) 
-    \left(\int f_2 (x_2) dx_2\right) 
+\int \sobolh_i(x_i) \pdff_X(\bx) d\bx 
+&=& \int \sobolh_i(x_i) \pdff_1(x_1) \pdff_2(x_2) \ldots \pdff_p(x_p) d\bx \\
+&=& \left(\int \pdff_1 (x_1) dx_1\right) 
+    \left(\int \pdff_2 (x_2) dx_2\right) 
     \ldots \nonumber \\
- && \left(\int f_{i-1} (x_{i-1}) dx_{i-1}\right) 
-    \left(\int g_i(x_i) f_i (x_i) dx_i\right) \nonumber \\
- && \left(\int f_{i+1} (x_{i+1}) dx_{i+1}\right) 
-    \left(\int f_p (x_1) dx_p\right).
+ && \left(\int \pdff_{i-1} (x_{i-1}) dx_{i-1}\right) 
+    \left(\int \sobolh_i(x_i) \pdff_i (x_i) dx_i\right) \nonumber \\
+ && \left(\int \pdff_{i+1} (x_{i+1}) dx_{i+1}\right) 
+    \left(\int \pdff_p (x_1) dx_p\right).
 \end{eqnarray}
 By definition of a probability distribution function, we have
 \begin{eqnarray}
-\int f_i (x_i) dx_i = 1,
+\int \pdff_i (x_i) dx_i = 1,
 \end{eqnarray}
 for any $i=1,2,\ldots,p$. 
 Hence, 
 \begin{eqnarray}
-\int g_i(x_i) f_X(\bx) d\bx 
-&=& \int g_i(x_i) f_i (x_i) dx_i.
+\int \sobolh_i(x_i) \pdff_X(\bx) d\bx 
+&=& \int \sobolh_i(x_i) \pdff_i (x_i) dx_i.
 \end{eqnarray}
 Therefore, the equation \ref{eq-gensobolmeanzero} implies 
 \begin{eqnarray}
-\int g_i(x_i) f_X(\bx) d\bx 
+\int \sobolh_i(x_i) \pdff_X(\bx) d\bx 
 &=& 0,
 \end{eqnarray}
 for any $i=1,2,\ldots,p$.
 Similarily, the equation \ref{eq-sobolmeanzero} implies
 \begin{eqnarray}
-\int g_{i,j}(x_i,x_j) f_X(\bx) d\bx = 0,
+\int \sobolh_{i,j}(x_i,x_j) \pdff_X(\bx) d\bx = 0,
 \end{eqnarray}
 for any $i,j=1,2,\ldots,p$.
 The other integrals in the equation \ref{eq-genfundecomp} are also zero 
 for the same reason, so that we have
 \begin{eqnarray}
-\int g(\bx) f_X(\bx) d\bx 
-&=& g_0,
+\int \modelg(\bx) \pdff_X(\bx) d\bx 
+&=& \sobolh_0,
 \end{eqnarray}
 The previous equation implies the equation \ref{eq-gensoboldecompf0}.
 Furthermore, we notice that the equation \ref{eq-gensoboldecompf0} uniquely 
-defines the constant $g_0$, which proves the unicity of $g_0$.
+defines the constant $\sobolh_0$, which proves the unicity of $\sobolh_0$.
 
 We integrate the equation \ref{eq-gensoboldecomp} with respect to all the 
 variables except $i$, and get
 \begin{eqnarray}
-\int g(\bx) f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} 
-&=& \int g_0 f_{\compset{i}} (\bx_{\compset{i}})d\bx_{\compset{i}} 
-+ \sum_{j=1,2,\ldots,p} \int g_j(x_j) f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} \nonumber \\
-  &&    + \sum_{1\leq j < k \leq p} \int g_{j,k}(x_j,x_k) f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} + \ldots \nonumber \\
-  && + \int g_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}}.
+\int \modelg(\bx) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} 
+&=& \int \sobolh_0 \pdff_{\compset{i}} (\bx_{\compset{i}})d\bx_{\compset{i}} 
++ \sum_{j=1,2,\ldots,p} \int \sobolh_j(x_j) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} \nonumber \\
+  &&    + \sum_{1\leq j < k \leq p} \int \sobolh_{j,k}(x_j,x_k) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} + \ldots \nonumber \\
+  && + \int \sobolh_{1,2,\ldots,p}(x_1,x_2,\ldots,x_p) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}}.
 \label{eq-gensoboldecompf3}
 \end{eqnarray}
 Obviously, we have
 \begin{eqnarray}
-\int g_0 f_{\compset{i}} (\bx_{\compset{i}})d\bx_{\compset{i}} 
-&=& g_0 \int f_{\compset{i}} (\bx_{\compset{i}})d\bx_{\compset{i}} \\
-&=& g_0.
+\int \sobolh_0 \pdff_{\compset{i}} (\bx_{\compset{i}})d\bx_{\compset{i}} 
+&=& \sobolh_0 \int \pdff_{\compset{i}} (\bx_{\compset{i}})d\bx_{\compset{i}} \\
+&=& \sobolh_0.
 \end{eqnarray}
 The equation \ref{eq-gensobolmeanzero} implies 
 \begin{eqnarray}
-\int g_j(x_j) f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} 
+\int \sobolh_j(x_j) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} 
 &=& 0
 \end{eqnarray}
 for any $j\neq i$. 
 Indeed, if $j\neq i$, then $d\bx_{\compset{i}}$ contains $dx_j$.
 Hence, 
 \begin{eqnarray}
-\sum_{j=1,2,\ldots,p} \int g_j(x_j) f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} 
-&=& \int g_i(x_i) f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} \\
-&=& g_i(x_i) \int f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} \\
-&=& g_i(x_i).
+\sum_{j=1,2,\ldots,p} \int \sobolh_j(x_j) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} 
+&=& \int \sobolh_i(x_i) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} \\
+&=& \sobolh_i(x_i) \int \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} \\
+&=& \sobolh_i(x_i).
 \end{eqnarray}
-The previous equality is because $g_i(x_i)$ is a constant 
+The previous equality is because $\sobolh_i(x_i)$ is a constant 
 when we integrate with respect to all indices except $i$. 
 Similarily, all the remaining integrals in \ref{eq-gensoboldecompf3} are 
 zero. 
 
 On the other hand, we have 
 \begin{eqnarray}
-\int g_{j,k}(x_j,x_k) f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} = 0,
+\int \sobolh_{j,k}(x_j,x_k) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} = 0,
 \end{eqnarray}
 for any $j$ and $k$ such that $j<k$. 
 Indeed, if $j\neq k$, then either $j$ or $k$ is in the set 
@@ -3021,27 +3038,27 @@ $\compset{i}$.
 
 Therefore, 
 \begin{eqnarray}
-\int g(\bx)  f_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} = g_0 + g_i(x_i).
+\int \modelg(\bx)  \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} = \sobolh_0 + \sobolh_i(x_i).
 \end{eqnarray}
 The previous equation implies the equation \ref{eq-gensoboldecompfi}.
 As before, the equation \ref{eq-gensoboldecompfi} uniquely defines the 
-functions $g_i$, which proves the unicity of $g_i$.
+functions $\sobolh_i$, which proves the unicity of $\sobolh_i$.
 
 We integrate the equation \ref{eq-gensoboldecomp} with respect to all the 
 variables except $i$ and $j$, and get
 \begin{eqnarray}
-\int g(\bx) f_{\compset{\{i,j\}}}(\bx_{\compset{\{i,j\}}}) d\bx_{\compset{\{i,j\}}} 
-= g_0 + g_i(x_i) + g_j(x_j) + g_{i,j}(x_i,x_j),
+\int \modelg(\bx) \pdff_{\compset{\{i,j\}}}(\bx_{\compset{\{i,j\}}}) d\bx_{\compset{\{i,j\}}} 
+= \sobolh_0 + \sobolh_i(x_i) + \sobolh_j(x_j) + \sobolh_{i,j}(x_i,x_j),
 \end{eqnarray}
 which implies the equation \ref{eq-gensoboldecompfij}.
 
 We integrate the equation \ref{eq-gensoboldecomp} with respect to all the 
 variables except $i$ and $j$ and $k$, we get
 \begin{eqnarray}
-\int g(\bx) f_{\compset{\{i,j,k\}}}(\bx_{\compset{\{i,j,k\}}}) d\bx_{\compset{\{i,j,k\}}} 
-&=& g_0 + g_i(x_i) + g_j(x_j) + g_k(x_k) + \nonumber \\
-& & g_{i,j}(x_i,x_j) + g_{i,k}(x_i,x_k) + g_{j,k}(x_j,x_k) + \nonumber \\
-& & g_{i,j,k}(x_i,x_j,x_k),
+\int \modelg(\bx) \pdff_{\compset{\{i,j,k\}}}(\bx_{\compset{\{i,j,k\}}}) d\bx_{\compset{\{i,j,k\}}} 
+&=& \sobolh_0 + \sobolh_i(x_i) + \sobolh_j(x_j) + \sobolh_k(x_k) + \nonumber \\
+& & \sobolh_{i,j}(x_i,x_j) + \sobolh_{i,k}(x_i,x_k) + \sobolh_{j,k}(x_j,x_k) + \nonumber \\
+& & \sobolh_{i,j,k}(x_i,x_j,x_k),
 \end{eqnarray}
 which implies the equation \ref{eq-gensoboldecompfijk}.
 The last equation \ref{eq-gensoboldecompffinal} is so that 
@@ -3065,57 +3082,57 @@ must be independent.
 Consider the function 
 \begin{eqnarray}
 \label{eq-productANOVA1}
-Y = g(X) = X_1 X_2,
+Y = \modelg(\bX) = X_1 X_2,
 \end{eqnarray}
 where $X_1$ and $X_2$ are two independent normal random variables 
 with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
 and $\sigma_2^2$. 
-Therefore, the ANOVA decomposition of $g$ is 
+Therefore, the ANOVA decomposition of $\modelg$ is 
 \begin{eqnarray}
-g_0 &=& \mu_1 \mu_2, \label{eq-productANOVA2} \\
-g_1(x_1) &=& x_1 \mu_2 - \mu_1 \mu_2, \label{eq-productANOVA3} \\
-g_2(x_2) &=& x_2 \mu_1 - \mu_1 \mu_2, \label{eq-productANOVA4} \\
-g_{1,2}(x_1,x_2) &=& x_1 x_2 - x_1 \mu_2  - x_2 \mu_1  + \mu_1 \mu_2 \label{eq-productANOVA5}
+\sobolh_0 &=& \mu_1 \mu_2, \label{eq-productANOVA2} \\
+\sobolh_1(x_1) &=& x_1 \mu_2 - \mu_1 \mu_2, \label{eq-productANOVA3} \\
+\sobolh_2(x_2) &=& x_2 \mu_1 - \mu_1 \mu_2, \label{eq-productANOVA4} \\
+\sobolh_{1,2}(x_1,x_2) &=& x_1 x_2 - x_1 \mu_2  - x_2 \mu_1  + \mu_1 \mu_2 \label{eq-productANOVA5}
 \end{eqnarray}
 \end{proposition}
 
 \begin{proof}
 We have 
 \begin{eqnarray}
-g_0 &=& E(Y) 
+\sobolh_0 &=& E(Y) 
 \end{eqnarray}
 from the proposition \ref{prop-fundecomp}. 
 This directly leads to the equation \ref{eq-productANOVA2}.
 
-We now compute the functions $g_1(x_1)$ and $g_2(x_2)$. 
+We now compute the functions $\sobolh_1(x_1)$ and $\sobolh_2(x_2)$. 
 By definition, of the conditional variance, and from the independency of the 
 random variables $X_i$, we have 
 \begin{eqnarray}
 E(Y|X_1=x_1) 
-&=& \int g(x_1,x_2) f_{X_2} (x_2) dx_2 \\
-&=& \int x_1 x_2 f_{X_2} (x_2) dx_2 \\
-&=& x_1  \int x_2 f_{X_2} (x_2) dx_2 \\
+&=& \int \modelg(x_1,x_2) \pdff_{X_2} (x_2) dx_2 \\
+&=& \int x_1 x_2 \pdff_{X_2} (x_2) dx_2 \\
+&=& x_1  \int x_2 \pdff_{X_2} (x_2) dx_2 \\
 &=& x_1 E(X_2) \\
 &=& x_1 \mu_2.
 \end{eqnarray}
 From the equation \ref{prop-fundecexp2bis}, we have
 \begin{eqnarray}
-g_1(x_1) 
+\sobolh_1(x_1) 
 &=& E(Y|X_1=x_1) - E(Y), 
 \end{eqnarray}
 which implies the equation \ref{eq-productANOVA3}.
 On the other hand, we have 
 \begin{eqnarray}
 E(Y|X_2=x_2) 
-&=& \int g(x_1,x_2) f_{X_1} (x_1) dx_1 \\
-&=& \int x_1 x_2 f_{X_1} (x_1) dx_1 \\
-&=& x_2  \int x_2 f_{X_1} (x_1) dx_1 \\
+&=& \int \modelg(x_1,x_2) \pdff_{X_1} (x_1) dx_1 \\
+&=& \int x_1 x_2 \pdff_{X_1} (x_1) dx_1 \\
+&=& x_2  \int x_2 \pdff_{X_1} (x_1) dx_1 \\
 &=& x_2 E(X_1) \\
 &=& x_2 \mu_1.
 \end{eqnarray}
 Therefore, 
 \begin{eqnarray}
-g_2(x_2) 
+\sobolh_2(x_2) 
 &=& E(Y|X_2=x_2) - E(Y), 
 \end{eqnarray}
 which implies the equation \ref{eq-productANOVA4}.
@@ -3123,10 +3140,10 @@ Finally,
 \begin{eqnarray}
 E(Y|X_1=x_1,X_2=x_2) = x_1 x_2. 
 \end{eqnarray}
-The function $g_{1,2}$ is therefore defined by 
+The function $\sobolh_{1,2}$ is therefore defined by 
 \begin{eqnarray}
-g_{1,2}(x_1,x_2) 
-&=& E(Y|X_1=x_1,X_2=x_2) - g_1(x_1) - g_2(x_2) - g_0 \\
+\sobolh_{1,2}(x_1,x_2) 
+&=& E(Y|X_1=x_1,X_2=x_2) - \sobolh_1(x_1) - \sobolh_2(x_2) - \sobolh_0 \\
 &=& x_1 x_2 - (x_1 \mu_2 - \mu_1 \mu_2) - (x_2 \mu_1 - \mu_1 \mu_2) - \mu_1 \mu_2, 
 \end{eqnarray}
 which implies the equation \ref{eq-productANOVA5}.
@@ -3137,13 +3154,13 @@ The following proposition is a direct consequence of the proposition \ref{prop-g
 
 \begin{proposition}
 \label{prop-genintegrgu}
-(\emph{Integrals of $g_\bu$})
-The functions $g_\bu$ defined in the proposition \ref{prop-genfundecomp} 
+(\emph{Integrals of $\sobolh_\bu$})
+The functions $\sobolh_\bu$ defined in the proposition \ref{prop-genfundecomp} 
 satisfy the equality 
 \begin{eqnarray}
 \label{eq-genintegrgu1}
-\int g(\bx) f_{\compset{\bu}}(\bx_{\compset{\bu}}) d\bx_{\compset{\bu}} 
-= \sum_{\bv\subseteq \bu} g_\bv(\bx_\bv),
+\int \modelg(\bx) \pdff_{\compset{\bu}}(\bx_{\compset{\bu}}) d\bx_{\compset{\bu}} 
+= \sum_{\bv\subseteq \bu} \sobolh_\bv(\bx_\bv),
 \end{eqnarray}
 for any $\bu\subseteq \{1,2,\ldots,p\}$.
 \end{proposition}
@@ -3157,12 +3174,12 @@ The proof is similar and this is why it will not be detailed here.
 \begin{proposition}
 \label{prop-gencomputedecomp}
 \emph{(Computing the decomposition)}
-The functions of the ANOVA decomposition of $g$ satisfy the equation:
+The functions of the ANOVA decomposition of $\modelg$ satisfy the equation:
 \begin{eqnarray}
 \label{eq-gencomputedecomp}
-g_\bu(\bx_\bu)
-= \int g(\bx_\bu,\bx_{\compset{\bu}}) f_{\compset{\bu}}(\bx_{\compset{\bu}}) d\bx_{\compset{\bu}} 
- -  \sum_{\bv\subset \bu} g_\bv(\bx_\bv).
+\sobolh_\bu(\bx_\bu)
+= \int \modelg(\bx_\bu,\bx_{\compset{\bu}}) \pdff_{\compset{\bu}}(\bx_{\compset{\bu}}) d\bx_{\compset{\bu}} 
+ -  \sum_{\bv\subset \bu} \sobolh_\bv(\bx_\bv).
 \end{eqnarray}
 \end{proposition}
 
@@ -3178,7 +3195,7 @@ orthogonal, i.e.
 for any $\bu$ and $\bv$, two subsets of $\{1,2,\ldots,p\}$, we have 
 \begin{eqnarray}
 \label{eq-gensobolorthocompact}
-\int g_\bu(\bx_\bu) g_\bv(\bx_\bv) f_X(\bx) d\bx = 0,
+\int \sobolh_\bu(\bx_\bu) \sobolh_\bv(\bx_\bv) \pdff_X(\bx) d\bx = 0,
 \end{eqnarray}
 if $\bu \neq \bv$. 
 \end{proposition}
@@ -3190,8 +3207,8 @@ The functions of the decomposition of the proposition \ref{prop-genfundecomp} ar
 so that 
 \begin{eqnarray}
 \label{eq-genfundecl21}
-\int g(\bx)^2 f_X(\bx) d\bx = 
-\sum_{\bu\subseteq\{1,2,\ldots,p\}} \int g_\bu(\bx_\bu)^2  f_\bu(\bx_\bu) d\bx_\bu.
+\int \modelg(\bx)^2 \pdff_X(\bx) d\bx = 
+\sum_{\bu\subseteq\{1,2,\ldots,p\}} \int \sobolh_\bu(\bx_\bu)^2  \pdff_\bu(\bx_\bu) d\bx_\bu.
 \end{eqnarray}
 \end{proposition}
 
@@ -3223,9 +3240,9 @@ algorithms which will be presented in the remaining sections.
 Let us compute the sensitivity indices associated with the independent random 
 variables $X_i$, for $i=1,2,\ldots,p$. 
 The analysis is based on the decomposition of the input variables 
-of the function $g$ 
+of the function $\modelg$ 
 \begin{eqnarray}
-g(X) = g(X_i,X_{\compset{i}}),
+\modelg(\bX) = \modelg(X_i,X_{\compset{i}}),
 \end{eqnarray}
 where the indices $\compset{i}$ are all the integers different from $i$. 
 
@@ -3247,7 +3264,7 @@ $X_{\compset{i}}$, based on $n$ Monte-Carlo simulations, where
 $n$ is a relatively large integer, say $n=1000$. 
 This leads to the experiments 
 \begin{eqnarray}
-{y_k}_{|X_i=x_j} = g(x_1^k,x_2^k,\ldots,x_j,\ldots,x_p^k),
+{y_k}_{|X_i=x_j} = \modelg(x_1^k,x_2^k,\ldots,x_j,\ldots,x_p^k),
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 
@@ -3280,7 +3297,7 @@ Finally, we estimate the first order sensitivity indices with
 &=& \frac{\tilde{V} (E(Y|X_i))}{\tilde{V}(Y)}.
 \end{eqnarray}
 
-This method requires a total of $n\cdot m$ evaluations of $g$, which might be  
+This method requires a total of $n\cdot m$ evaluations of $\modelg$, which might be  
 too large to be manageable in practice.
 For example, if $n=$1 000 and $m=$1 000, the previous method requires 
 1 000 000 function evaluations. 
@@ -3296,9 +3313,9 @@ sensitivity indices, using Monte-Carlo experiments.
 Let us compute the sensitivity indice associated with a uniform random 
 variable $X_i$, for $i=1,2,\ldots,p$. 
 The analysis is based on the decomposition of the input variables 
-of the function $g$ 
+of the function $\modelg$ 
 \begin{eqnarray}
-g(X) = g(X_i,X_{\compset{i}}),
+\modelg(\bX) = \modelg(X_i,X_{\compset{i}}),
 \end{eqnarray}
 where the indices $\compset{i}$ are all the integers different from $i$. 
 
@@ -3317,30 +3334,30 @@ V (E(Y|X_i))
 On the other hand, 
 \begin{eqnarray}
 E( E(Y|X_i)^2 )
-&=& E\left( \left( \int g(X_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right)^2 \right)\\
-&=& \int \left( \int g(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right)^2 dx_i  \label{eq-monster1} \\
-&=& \int \left( \int g(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int g(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) dx_i \\
-&=& \int \left( \int g(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int g(x_i,\bz_{\compset{i}}) d\bz_{\compset{i}} \right) dx_i \\
-&=& \int \int \int g(x_i,\bx_{\compset{i}}) g(x_i,\bz_{\compset{i}}) d\bx_{\compset{i}} d\bz_{\compset{i}} dx_i.  \label{eq-monster2}
+&=& E\left( \left( \int \modelg(X_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right)^2 \right)\\
+&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right)^2 dx_i  \label{eq-monster1} \\
+&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) dx_i \\
+&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int \modelg(x_i,\bz_{\compset{i}}) d\bz_{\compset{i}} \right) dx_i \\
+&=& \int \int \int \modelg(x_i,\bx_{\compset{i}}) \modelg(x_i,\bz_{\compset{i}}) d\bx_{\compset{i}} d\bz_{\compset{i}} dx_i.  \label{eq-monster2}
 \end{eqnarray}
 We plug the previous equation into \ref{eq-sobmeth1} and 
 get
 \begin{eqnarray}
 V (E(Y|X_i)) 
-&=& \int \int \int g(x_i,\bx_{\compset{i}}) g(x_i,\bz_{\compset{i}}) d\bx_{\compset{i}} d\bz_{\compset{i}} dx_i - E(Y)^2. \label{eq-sobmeth2}
+&=& \int \int \int \modelg(x_i,\bx_{\compset{i}}) \modelg(x_i,\bz_{\compset{i}}) d\bx_{\compset{i}} d\bz_{\compset{i}} dx_i - E(Y)^2. \label{eq-sobmeth2}
 \end{eqnarray}
 
 \begin{remark}
 Although the two previous computations seem difficult at first, 
 they are simply derived from the basic following result. 
-Assume that $g$ is a smooth integrable function of one variable $x\in[0,1]$. 
+Assume that $\modelg$ is a smooth integrable function of one variable $x\in[0,1]$. 
 Then, we have the following elementary result:
 \begin{eqnarray}
-\left(\int g(x) dx\right)^2
-&=& \left(\int g(x) dx\right) \left(\int g(x) dx\right) \\
-&=& \left(\int g(x) dx\right) \left(\int g(y) dy\right) \\
-&=&  \left(\int \left(\int g(x) dx\right) g(y) dy\right) \\
-&=&  \int \int g(x)  g(y) dx dy.
+\left(\int \modelg(x) dx\right)^2
+&=& \left(\int \modelg(x) dx\right) \left(\int \modelg(x) dx\right) \\
+&=& \left(\int \modelg(x) dx\right) \left(\int \modelg(y) dy\right) \\
+&=&  \left(\int \left(\int \modelg(x) dx\right) \modelg(y) dy\right) \\
+&=&  \int \int \modelg(x)  \modelg(y) dx dy.
 \end{eqnarray}
 \end{remark}
 
@@ -3348,7 +3365,7 @@ In \cite{Saltelli2002280}, Saltelli notices that the equation
 \ref{eq-monster2} is the expected value of the function $F$ of 
 $2p-1$ variables:
 \begin{eqnarray}
-F(X_i,X_{\compset{i}},Z_{\compset{i}})= g(X_i,X_{\compset{i}}) g(X_i,Z_{\compset{i}}).
+F(X_i,X_{\compset{i}},Z_{\compset{i}})= \modelg(X_i,X_{\compset{i}}) \modelg(X_i,Z_{\compset{i}}).
 \end{eqnarray}
 Hence, the integral \ref{eq-monster2} can be evaluated using a single 
 Monte-Carlo loop with the method of Sobol', Homma and Saltelli. 
@@ -3528,14 +3545,14 @@ is discussed in \cite{SaltelliTarantola2004}, Chapter 5. "Methods based on
 decomposing the variance of the output", section 5.9.
 We can think of $A$ as the "sample" matrix and of $B$ as the 
 "resample" matrix. 
-The term $\tilde{U}_i$ is obtained from the product of values of $g$ computed 
-from the sample matrix times values of $g$ computed from $C_i$, i.e. 
+The term $\tilde{U}_i$ is obtained from the product of values of $\modelg$ computed 
+from the sample matrix times values of $\modelg$ computed from $C_i$, i.e. 
 a matrix where all factors except $X_i$ are re-sampled. 
 \begin{itemize}
 \item If $X_i$ is an influential factor, then high values of $y_k^A$ 
 will be preferentially associated with high values of $y_k^{C_i}$.
 \item If $X_i$ is the only influential factor (all the others being 
-dummies), then the two values of $g$ will be identical.
+dummies), then the two values of $\modelg$ will be identical.
 \item If $X_i$ is a totally non-influential factor, then high and 
 low values of $y_k^A$ will be randomly associated with high and low 
 values of $y_k^{C_i}$.
@@ -3750,3 +3767,22 @@ The licence of Simlab is free for non-commercial purposes.
 The first figure of this chapter is taken from the slides 
 by Antoniadis \cite{Antoniadis2005}.
 
+\begin{small}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Notations}
+
+The notations used in this document were chosen for consistency reasons. 
+The random variable $\bX$ is a vector, and this is why it is in bold face font. 
+On the contrary, its $i$-th component $X_i$ is a scalar, and this is why it 
+is in the regular font. 
+The associated outcome $\bx$ is also a vector and is therefore, also 
+in bold face font. 
+Moreover, the outcome $\bx$ is in lower case, because it is 
+different from its associated random variable $\bX$, which is in upper case. 
+
+The symbol $\pdff_\bX$ is used for the joint distribution function of the 
+random variable $\bX$. 
+The symbol $\modelg$ is used for the function which uncertainty is analysed. 
+The symbol $\sobolh$ is used for the Sobol' decomposition. 
+
+\end{small}
