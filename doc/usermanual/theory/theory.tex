@@ -949,10 +949,10 @@ If we set $X_i$ to a particular value, say $x_i$ for example,
 then the variance of the output $Y$ may decrease or 
 increase, depending on the value of 
 $x_i$ : the variable $X_i$ is not random anymore. 
-We can then measure the conditionnal variance given $X_i=x_i$, 
+We can then measure the conditional variance given $X_i=x_i$, 
 denoted by $V(Y|X_i=x_i)$.
 
-Since $X_i$ is a random variable, then the conditionnal variance 
+Since $X_i$ is a random variable, then the conditional variance 
 $V(Y|X_i)$ is a random variable. 
 We have already emphasized that the variance $V(Y)$ can be 
 smaller or larger than $V(Y|X_i)$. 
@@ -1017,7 +1017,7 @@ This is an immediate consequence of the definition of $S_i$.
 Assume that $i$ is an integer in the set $\{1,2,\ldots,p\}$ and 
 assume that $Y$ and $X_i$ are independent. 
 Then the random variable $E(Y|X_i)$ does not depend on $X_i$. 
-Therefore, the conditionnal expectation $E(Y|X_i)$ is a constant. 
+Therefore, the conditional expectation $E(Y|X_i)$ is a constant. 
 Hence, its variance $V(E(Y|X_i))$ is zero, which implies that 
 $S_i=0$.
 \end{proof}
@@ -1486,7 +1486,7 @@ the value of $X_1$, the expectation value of $Y$ given $X_1=x_1$ is zero, i.e.
 $E(Y|X_1=x_1)=0$, for any $x_1$. 
 As a result, the variance $V(E(Y|X_1))=0$. 
 This can be seen in the figure \ref{fig-product-scatterzeros1}. 
-The conditionnal expectation $E(Y|X_1)$ is the mean of $Y$ given 
+The conditional expectation $E(Y|X_1)$ is the mean of $Y$ given 
 a value of $X_1$ and so can be computed by averaging the 
 values of $Y$ on a vertical line $X_1=x_1$. 
 Since the values of $Y$ are symetrically dispersed under and over 
@@ -3429,7 +3429,7 @@ We now perform the experiments given in $C_1$:
 y_k^{C_1}= g (x_1^{C_1,k} , x_2^{C_1,k} , \ldots , x_p^{C_1,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
-The conditionnal expectation $E( E(Y|X_1)^2 )$ can then be 
+The conditional expectation $E( E(Y|X_1)^2 )$ can then be 
 estimated by 
 \begin{eqnarray}
 \tilde{U}_1
@@ -3460,7 +3460,7 @@ We perform the experiments given in $C_i$:
 y_k^{C_i}= g (x_1^{C_i,k} , x_2^{C_i,k} , \ldots , x_p^{C_i,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
-The conditionnal expectation $E( E(Y|X_i)^2 )$ can then be 
+The conditional expectation $E( E(Y|X_i)^2 )$ can then be 
 estimated by 
 \begin{eqnarray}
 \label{eq-sobolsiUi}
@@ -3498,7 +3498,7 @@ We perform the experiments given in $C_i$:
 y_k^{C_{i,j}}= g (x_1^{C_{i,j},k} , x_2^{C_{i,j},k} , \ldots , x_p^{C_{i,j},k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
-The conditionnal expectation $E( E(Y|X_i,X_j)^2 )$ can then be 
+The conditional expectation $E( E(Y|X_i,X_j)^2 )$ can then be 
 estimated by 
 \begin{eqnarray}
 \tilde{U}_{i,j}
