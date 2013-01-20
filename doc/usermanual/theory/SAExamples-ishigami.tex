@@ -337,7 +337,7 @@ $h_2$ and $h_3$ and their associated variances $V_1$, $V_2$ and $V_3$.
 We have 
 \begin{eqnarray}
 h_1(x_1) 
-&=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\overline{1}} \\
+&=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\compset{1}} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_2 dx_3 \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(x_1) + a \sin^2(x_2) + b x_3^4 \sin(x_1) \right) dx_2 dx_3\\
 \end{eqnarray}
@@ -368,7 +368,7 @@ V_1
 Similarily, we have 
 \begin{eqnarray}
 h_2(x_2) 
-&=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\overline{2}} \\
+&=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\compset{2}} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_3 \\
 &=& - \frac{a}{2} + E(\sin(X_1)) + a \sin^2(x_2) + b E(X_3^4)E(\sin(X_1)) \\
 &=& - \frac{a}{2} + a \sin^2(x_2).
@@ -388,7 +388,7 @@ V_2
 Similarily, we have 
 \begin{eqnarray}
 h_3(x_3) 
-&=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\overline{3}} \\
+&=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\compset{3}} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_2 \\
 &=& - \frac{a}{2} + E(\sin(X_1)) + a E(\sin^2(X_2)) + b x_3^4 E(\sin(X_1)) \\
 &=& - \frac{a}{2} + \frac{a}{2} \\
@@ -416,7 +416,7 @@ $h_{1,3}$ and $h_{2,3}$.
 We have 
 \begin{eqnarray}
 h_{1,2}(x_1,x_2) 
-&=& - h_0 - h_1(x_1) - h_2(x_2) + \int_0^1 g(x)dx_{\overline{\{1,2\}}} \\
+&=& - h_0 - h_1(x_1) - h_2(x_2) + \int_0^1 g(x)dx_{\compset{\{1,2\}}} \\
 &=& - h_0 - h_1(x_1) - h_2(x_2) + \int_0^1  g(x) dx_3 \\
 \end{eqnarray}
 Hence, 
@@ -442,7 +442,7 @@ is no interaction between the variables $X_1$ and $X_2$.
 We have 
 \begin{eqnarray}
 h_{1,3}(x_1,x_3) 
-&=& - h_0 - h_1(x_1) - h_3(x_3) + \int_0^1 g(x) dx_{\overline{\{1,3\}}} \\
+&=& - h_0 - h_1(x_1) - h_3(x_3) + \int_0^1 g(x) dx_{\compset{\{1,3\}}} \\
 &=& - h_0 - h_1(x_1) - h_3(x_3) + \int_0^1 g(x) dx_2 \\
 &=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + \\
 && \sin(x_1) + aE(\sin^2(X_2)) + b x_3^4 \sin(x_1) \\
@@ -474,7 +474,7 @@ V_{1,3}
 We have 
 \begin{eqnarray}
 h_{2,3}(x_2,x_3) 
-&=& - h_0 - h_2(x_2) - h_3(x_3) + \int_0^1 g(x) dx_{\overline{\{2,3\}}} \\
+&=& - h_0 - h_2(x_2) - h_3(x_3) + \int_0^1 g(x) dx_{\compset{\{2,3\}}} \\
 &=& - h_0 - h_2(x_2) - h_3(x_3) + \int_0^1 g(x) dx_1 \\
 &=& - \frac{a}{2} - \left(- \frac{a}{2} + a \sin^2(x_2)\right) - 0 + \\
  && E(\sin(X_1)) + a\sin^2(x_2) + b x_3^4 E(\sin(X_1)) \\
