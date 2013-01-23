@@ -967,17 +967,23 @@ so that the result may not be interesting.
 It therefore sounds reasonable to average the measure $V(Y|X_i)$ 
 over all possible values of $X_i$. 
 We are then interested in $E(V(Y|X_i))$. 
-If $X_i$ has a large weight in the variance $V(Y)$, then 
-$E(V(Y|X_i))$ is small. 
+Assume that $X_i$ has a large weight in the variance $V(Y)$. 
+Then $E(V(Y|X_i))$ must be smaller than $V(Y)$. 
+Indeed, on the average, the variance $V(Y|X_i)$ should be smaller than $V(Y)$. 
+This reflects the fact that, when we set the value $X_i$ to a particular 
+outcome $x_i$, then the random changes of the output $Y|X_i=x_i$ 
+under and above its mean $E(Y|X_i=x_i)$ have a smaller magnitude than 
+when $X_i$ is free to change randomly.
 
-The theorem of the total variance \ref{prop-lawtotvar} states that 
+However, the theorem of the total variance \ref{prop-lawtotvar} states that 
 \begin{eqnarray}
 \label{eq-totalcondvar}
 V(Y) = V(E(Y|X_i)) + E(V(Y|X_i)).
 \end{eqnarray}
-
 Therefore, if $X_i$ has a large weight in the variance $V(Y)$, then 
 $V(E(Y|X_i))$ is large. 
+
+This leads to the following definition. 
 
 \begin{definition}
 (\emph{First order sensitivity indices})
@@ -1104,7 +1110,7 @@ Consider the function
 Y = \modelg(\bX) = X_1 X_2,
 \end{eqnarray}
 where $X_1$ and $X_2$ are two independent random variables 
-with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
+with means $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
 and $\sigma_2^2$. 
 Therefore, the expectation of $Y$ is 
 \begin{eqnarray}
@@ -1194,7 +1200,7 @@ Consider the function
 Y = \modelg(\bX) = X_1 X_2,
 \end{eqnarray}
 where $X_1$ and $X_2$ are two independent random variables 
-with mean $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
+with means $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
 and $\sigma_2^2$. 
 Therefore, the first order sensitivity indices are 
 \begin{eqnarray}
@@ -2501,7 +2507,7 @@ In other words, the variances $V_\bu$ can be computed
 recursively, with
 \begin{eqnarray}
 V_i &=& V(E(Y|X_i)), \label{eq-sde-varvi1-1} \\
-V_{i,j} &=& V(E(Y|X_i,X_j)) - V_i - V_j \\
+V_{i,j} &=& V(E(Y|X_i,X_j)) - V_i - V_j \label{eq-sde-varvi1-3}\\
 V_{i,j,k} &=& V(E(Y|X_i,X_j,X_k))  - V_{i,j} - V_{i,k} - V_{j,k} - V_i - V_j - V_k, \\
 \ldots &&\\
 V_{1,2,\ldots,p} &=& V(Y) - \sum_{i=1}^p V_i - \sum_{1\leq i,j\leq p} V_{i,j} 
@@ -3228,6 +3234,73 @@ In the last section, we present results with the Sobol' method for
 the Ishigami test function.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimating the mean, the variance}
+\label{sec-estimateEV}
+
+In the remaining sections, we will assume that 
+we have an estimate of the mean and the variance of $Y$. 
+In this section, we present the classical algorithms, based 
+on simple Monte-Carlo sampling.
+
+Let $\bx^{(i)}$ be independent random samples from the distribution $f_\bX$. 
+We can compute the output of $\modelg$ on these samples with
+\begin{eqnarray}
+y_i = \modelg(\bx^{(i)}). 
+\end{eqnarray}
+We can estimate $E(Y)$ with 
+\begin{eqnarray}
+\tilde{E}(Y) = \frac{1}{n} \sum_{i=1}^n y_i,
+\end{eqnarray}
+and we can estimate $V(Y)$ with
+\begin{eqnarray}
+\tilde{V}(Y) = \frac{1}{n-1} \sum_{i=1}^n \left( y_i - \tilde{E}(Y)\right)^2.
+\end{eqnarray}
+
+The algorithm \ref{alg:computeg} presents a straightforward 
+approach to compute the output of the function $\modelg$ 
+on a sample of inputs $\bx$, based on a simple random sampling. 
+
+\begin{algorithm}[ht]
+\caption{Compute the output $y$ of $\modelg$ with a simple random sampling.}
+\label{alg:computeg}
+\begin{algorithmic}[1]
+\REQUIRE $p$: the number of variables
+\REQUIRE $m$: the number of samples
+\REQUIRE $\modelg$: the model
+	\FOR{$i=0$ to $m$}
+		\FOR{$j=0$ to $p$}
+			\STATE $x(j)\leftarrow rand()$
+		\ENDFOR
+		\STATE $y(i)\leftarrow \modelg(x)$
+	\ENDFOR
+	\RETURN $y$
+\end{algorithmic}
+\end{algorithm}
+
+
+The algorithm \ref{alg:computeEV} presents the classical 
+algorithms to estimate the mean and the variance of $Y$. 
+
+\begin{algorithm}[ht]
+\caption{Estimate the mean $E$ and the variance $V$ of a vector $y$.}
+\label{alg:computeEV}
+\begin{algorithmic}[1]
+\REQUIRE $y$: a vector with $n$ entries
+    \STATE $E \leftarrow 0$
+	\FOR{$i=1$ to $n$}
+		\STATE $E \leftarrow E + y(i)$
+	\ENDFOR
+	\STATE $E\leftarrow E/nm$
+    \STATE $S \leftarrow  0$
+	\FOR{$i=1$ to $n$}
+		\STATE $S \leftarrow S + (y(i)-E)^2$
+	\ENDFOR
+	\STATE $V\leftarrow S/(n-1)$
+	\RETURN $E,V$
+\end{algorithmic}
+\end{algorithm}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{A straightforward approach}
 
 In this section, we present a straightforward approach for the 
@@ -3242,10 +3315,12 @@ variables $X_i$, for $i=1,2,\ldots,p$.
 The analysis is based on the decomposition of the input variables 
 of the function $\modelg$ 
 \begin{eqnarray}
-\modelg(\bX) = \modelg(X_i,X_{\compset{i}}),
+\modelg(\bX) = \modelg(X_i,\bX_{\compset{i}}),
 \end{eqnarray}
 where the indices $\compset{i}$ are all the integers different from $i$. 
 
+We assume that we already have an estimate of the expectation $\tilde{E}(Y)$ and 
+an estimate of the variance $\tilde{V}(Y)$. 
 In order to estimate the first order sensitivity indices, 
 we must estimate  
 $$
@@ -3256,7 +3331,7 @@ variance, based on two nested loops.
 
 For the outer loop, we consider $m$ samplings, where 
 $m$ is a relatively large integer, say $m=1000$. 
-First, we sample $m$ outcomes $x_j$ of the random variable $X_i$, 
+First, we sample $m$ outcomes $x_i^{(j)}$ of the random variable $X_i$, 
 for $j=1,2,\ldots,m$. 
 
 Secondly, we can create a sampling for the remaining parameters 
@@ -3264,31 +3339,21 @@ $X_{\compset{i}}$, based on $n$ Monte-Carlo simulations, where
 $n$ is a relatively large integer, say $n=1000$. 
 This leads to the experiments 
 \begin{eqnarray}
-{y_k}_{|X_i=x_j} = \modelg(x_1^k,x_2^k,\ldots,x_j,\ldots,x_p^k),
+{y_k}_{|X_i=x_i^{(j)}} = \modelg(x_1^{(k)},x_2^{(k)},\ldots,x_i^{(j)},\ldots,x_p^{(k)}),
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 
-Once done, we have a set of values $\{y_k|X_i=x_j\}_{k=1,2,\ldots,n}$ and can 
-estimate the  expectation $E(Y|X_i)$ with 
+Once done, we have a set of values $\{y_k|X_i=x_i^{(j)}\}_{k=1,2,\ldots,n}$ and can 
+estimate the  expectation $E(Y|X_i=x_i^{(j)})$ with 
 \begin{eqnarray}
-\tilde{E}(Y|X_i=x_j) = \frac{1}{n} \sum_{k=1,2,\ldots,n} {y_k}_{|X_i=x_j}.
-\end{eqnarray}
-and we estimate the variance $V(Y|X_i)$ with
-\begin{eqnarray}
-\tilde{V}(Y|X_i=x_j) = \frac{1}{n-1} \sum_{k=1,2,\ldots,n} \left({y_k}_{|X_i=x_j} - E(Y)\right)^2.
+\tilde{E}(Y|X_i=x_i^{(j)}) = \frac{1}{n} \sum_{k=1,2,\ldots,n} {y_k}_{|X_i=x_i^{(j)}}.
 \end{eqnarray}
 We can repeat this experiment $m$ times, so that we now 
-have the set of expectations $\tilde{E}(Y|X_i=x_j)$ for $j=1,2,\ldots,m$, 
-for $m$ different samples $x_j$ of the random variable $X_i$.
-We can then estimate the expectation and the variance of this random variable, with 
+have the set of expectations $\tilde{E}(Y|X_i=x_i^{(j)})$ for $j=1,2,\ldots,m$.
+We can then estimate the variance of the random variable $E(Y|X_i)$, with 
 \begin{eqnarray}
-\tilde{E}(Y) 
-&=& \frac{1}{m} \sum_{j=1,2,\ldots,m} \tilde{E}(Y|X_i=x_j), \\
 \tilde{V} (E(Y|X_i))
-&=& \frac{1}{m-1} \sum_{j=1,2,\ldots,m} (\tilde{E}(Y|X_i=x_j) - \tilde{E}(Y))^2, \\
-\tilde{E} (V(Y|X_i))
-&=& \frac{1}{m} \sum_{j=1,2,\ldots,m} \tilde{V}(Y|X_i=x_j), \\
-\tilde{V}(Y) &=& \tilde{V} (E(Y|X_i)) + \tilde{E} (V(Y|X_i)).
+&=& \frac{1}{m-1} \sum_{j=1,2,\ldots,m} \left(\tilde{E}(Y|X_i=x_i^{(j)}) - \tilde{E}(Y) \right)^2.
 \end{eqnarray}
 
 Finally, we estimate the first order sensitivity indices with 
@@ -3297,12 +3362,43 @@ Finally, we estimate the first order sensitivity indices with
 &=& \frac{\tilde{V} (E(Y|X_i))}{\tilde{V}(Y)}.
 \end{eqnarray}
 
+\begin{algorithm}[ht]
+\caption{Estimate the first order sensitivity indice $S_i$ with brute force method.}
+\label{alg:computeSBruteForce}
+\begin{algorithmic}[1]
+\REQUIRE $i$: the indice to be evaluate
+\REQUIRE $p$: the number of variables
+\REQUIRE $m$: the number of samples in the outer loop
+\REQUIRE $n$: the number of samples in the inner loop
+\REQUIRE $\modelg$: the model
+\REQUIRE $V$: an estimate of the variance
+		\FOR{$j=1$ to $m$}
+			\STATE $x(i) \leftarrow rand()$
+			\FOR{$k=1$ to $n$}
+				\FOR{$\ell=1$ to $p$}
+					\IF{$\ell\neq i$}
+						\STATE $x(\ell) \leftarrow rand()$
+					\ENDIF
+				\ENDFOR
+				\STATE $y(k)\leftarrow \modelg(x)$
+			\ENDFOR
+			\STATE Estimate the expectation $E(j)$ of $y$ using algorithm \ref{alg:computeEV}.
+		\ENDFOR
+		\STATE Estimate the variance $V_i$ of $E$ using algorithm \ref{alg:computeEV}.
+		\STATE $S_i \leftarrow V_i/V$.
+	\RETURN $S_i$
+\end{algorithmic}
+\end{algorithm}
+
+The algorithm \ref{alg:computeSBruteForce} presents this brute force approach 
+to estimate the first order indice $S_i$. 
+
 This method requires a total of $n\cdot m$ evaluations of $\modelg$, which might be  
 too large to be manageable in practice.
 For example, if $n=$1 000 and $m=$1 000, the previous method requires 
 1 000 000 function evaluations. 
-Given the accuracy of Monte-Carlo experiments, the result may be 
-unusable in practical cases.
+Depending on the cost of evaluation of $g$ and the accuracy of Monte-Carlo experiments, 
+this method may be unusable in practical cases.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{The Sobol' method for sensitivity analysis}
@@ -3312,10 +3408,14 @@ sensitivity indices, using Monte-Carlo experiments.
 
 Let us compute the sensitivity indice associated with a uniform random 
 variable $X_i$, for $i=1,2,\ldots,p$. 
+We assume that we are given an estimate of the expectation $\tilde{E}(Y)$ 
+and an estimate of the variance $\tilde{V}(Y)$ (see the section \ref{sec-estimateEV} 
+for details on this topic).
+
 The analysis is based on the decomposition of the input variables 
 of the function $\modelg$ 
 \begin{eqnarray}
-\modelg(\bX) = \modelg(X_i,X_{\compset{i}}),
+\modelg(\bX) = \modelg(X_i,\bX_{\compset{i}}),
 \end{eqnarray}
 where the indices $\compset{i}$ are all the integers different from $i$. 
 
@@ -3338,13 +3438,8 @@ E( E(Y|X_i)^2 )
 &=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right)^2 dx_i  \label{eq-monster1} \\
 &=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) dx_i \\
 &=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int \modelg(x_i,\bz_{\compset{i}}) d\bz_{\compset{i}} \right) dx_i \\
-&=& \int \int \int \modelg(x_i,\bx_{\compset{i}}) \modelg(x_i,\bz_{\compset{i}}) d\bx_{\compset{i}} d\bz_{\compset{i}} dx_i.  \label{eq-monster2}
-\end{eqnarray}
-We plug the previous equation into \ref{eq-sobmeth1} and 
-get
-\begin{eqnarray}
-V (E(Y|X_i)) 
-&=& \int \int \int \modelg(x_i,\bx_{\compset{i}}) \modelg(x_i,\bz_{\compset{i}}) d\bx_{\compset{i}} d\bz_{\compset{i}} dx_i - E(Y)^2. \label{eq-sobmeth2}
+&=& \int \modelg(x_i,\bx_{\compset{i}}) \modelg(x_i,\bz_{\compset{i}}) d\bx_{\compset{i}} d\bz_{\compset{i}} dx_i.  
+\label{eq-sobmeth3}
 \end{eqnarray}
 
 \begin{remark}
@@ -3362,13 +3457,14 @@ Then, we have the following elementary result:
 \end{remark}
 
 In \cite{Saltelli2002280}, Saltelli notices that the equation 
-\ref{eq-monster2} is the expected value of the function $F$ of 
+\ref{eq-sobmeth3} is the expected value of the function $F$ of 
 $2p-1$ variables:
 \begin{eqnarray}
-F(X_i,X_{\compset{i}},Z_{\compset{i}})= \modelg(X_i,X_{\compset{i}}) \modelg(X_i,Z_{\compset{i}}).
+F(X_i,\bX_{\compset{i}},\bZ_{\compset{i}})= \modelg(X_i,\bX_{\compset{i}}) \modelg(X_i,\bZ_{\compset{i}}).
 \end{eqnarray}
-Hence, the integral \ref{eq-monster2} can be evaluated using a single 
-Monte-Carlo loop with the method of Sobol', Homma and Saltelli. 
+Hence, the integral \ref{eq-sobmeth3} can be evaluated using a single 
+Monte-Carlo loop with the method of Sobol'. 
+
 This method is based on the use of two sampling $A$ and $B$, 
 made of $n$ experiments:
 \begin{eqnarray}
@@ -3393,25 +3489,15 @@ x_1^{B,n} & x_2^{B,n} & \ldots & x_p^{B,n} \\
 \end{eqnarray}
 The sampling can, for example, be based on a Monte-Carlo sampling. 
 
-We the first step of the algorithm, we perform the experiments 
-given in the matrix $A$ to estimate the expectation and 
-variances of $Y$. 
-Then, we store the result in the column vector $y^A$:
+To estimate the expression $\modelg(x_1,\bx_{\compset{1}})$ in the 
+integral \ref{eq-sobmeth3}, we perform the experiments 
+given in the matrix $A$ and store the result in the column vector $y^A$:
 \begin{eqnarray}
 y_k^A = g (x_1^{A,k} , x_2^{A,k} , \ldots , x_p^{A,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
-We can then estimate the expectation of $Y$ by 
-\begin{eqnarray}
-\tilde{E}(Y) = \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^A,
-\end{eqnarray}
-and the variance of $Y$ by 
-\begin{eqnarray}
-\tilde{V}(Y) = \frac{1}{n-1} \sum_{k=1,2,\ldots,n} (y_k^A - \tilde{E}(Y))^2.
-\end{eqnarray}
 
-In order to estimate the first order sensitivity index $S_1$, 
-we create a sampling $C_1$ by using the first column of $A$ and the 
+We create a sampling $C_1$ by using the first column of $A$ and the 
 remaining columns of $B$:
 \begin{eqnarray}
 C_1 = 
@@ -3424,24 +3510,37 @@ x_1^{A,n} & x_2^{B,n} & \ldots & x_p^{B,n} \\
 \end{array}
 \right).
 \end{eqnarray}
-We now perform the experiments given in $C_1$:
+To estimate the expression $\modelg(x_1,\bz_{\compset{1}})$ in the 
+integral \ref{eq-sobmeth3} and perform the experiments given in $C_1$:
 \begin{eqnarray}
 y_k^{C_1}= g (x_1^{C_1,k} , x_2^{C_1,k} , \ldots , x_p^{C_1,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
-The conditional expectation $E( E(Y|X_1)^2 )$ can then be 
-estimated by 
+
+In other words, the method approximates the integral with two different samplings 
+$A$ and $C_1$:
+\begin{eqnarray}
+E( E(Y|X_1)^2 )
+&=& \int \underbrace{\modelg(x_1,\bx_{\compset{1}})}_{A} 
+\underbrace{\modelg(x_1,\bz_{\compset{1}})}_{C_1} d\bx_{\compset{1}} d\bz_{\compset{1}} dx_1.  
+\label{eq-sobmeth4}
+\end{eqnarray}
+The two samplings $A$ and $C_1$ are two different random samplings which 
+have the component $x_1$ in common. 
+
+The conditional expectation $E( E(Y|X_1)^2 )$ (i.e. the integral \ref{eq-sobmeth3}) 
+can then be approximated by 
 \begin{eqnarray}
 \tilde{U}_1
 &=& \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_1}.
 \end{eqnarray}
-Finally, the sensitivity with respect to $X_1$ is 
+Finally, the sensitivity with respect to $X_1$ is approximated by
 \begin{eqnarray}
-S_1 = \frac{\tilde{U}_1 - \tilde{E}(Y)^2}{\tilde{V}(Y)}.
+\tilde{S}_1= \frac{\tilde{U}_1 - \tilde{E}(Y)^2}{\tilde{V}(Y)}.
 \end{eqnarray}
 
 More generally, we can estimate the first 
-order sensitivity index $S_i$, for $i=1,2,\ldots,p$.
+order sensitivity index $S_i$, for $i=1,2,\ldots,p$. 
 We create a sampling $C_i$ by using the i-th column of $A$ and the 
 remaining columns of $B$:
 \begin{eqnarray}
@@ -3455,13 +3554,14 @@ x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_p^{B,n} \\
 \end{array}
 \right).
 \end{eqnarray}
-We perform the experiments given in $C_i$:
+We estimate the expression $\modelg(x_1,\bz_{\compset{1}})$ and 
+perform the experiments given in $C_i$:
 \begin{eqnarray}
 y_k^{C_i}= g (x_1^{C_i,k} , x_2^{C_i,k} , \ldots , x_p^{C_i,k}), 
 \end{eqnarray}
 for $k=1,2,\ldots,n$.
 The conditional expectation $E( E(Y|X_i)^2 )$ can then be 
-estimated by 
+approximated by 
 \begin{eqnarray}
 \label{eq-sobolsiUi}
 \tilde{U}_i
@@ -3470,74 +3570,7 @@ estimated by
 Finally, the sensitivity with respect to $X_i$ is 
 \begin{eqnarray}
 \label{eq-sobolsi}
-S_i = \frac{\tilde{U}_i - \tilde{E}(Y)^2}{\tilde{V}(Y)}.
-\end{eqnarray}
-
-The initial $A$ sampling requires $n$ function evaluations, 
-which allows to compute the expectation and the variance. 
-From there, each sensitivity indice $S_i$ requires $n$ function evaluations. 
-All the first order sensitivity indices can therefore be 
-approximated with $n+pn$ function evaluations.
-
-The same procedure can be used to estimate the higher sensitivity indices. 
-For example, in order to compute the second order sensitivity 
-indice $S_{i,j}$, we use the sampling 
-\begin{eqnarray}
-C_{i,j} = 
-\left(
-\begin{array}{cccccccc}
-x_1^{B,1} & x_2^{B,1} & \ldots & x_i^{A,1} & \ldots & x_j^{A,1} & \ldots & x_p^{B,1} \\
-x_1^{B,2} & x_2^{B,2} & \ldots & x_i^{A,2} & \ldots & x_j^{A,1} & \ldots & x_p^{B,2} \\
-\vdots    & \vdots    &        & \vdots    &        & \vdots    &        & \vdots \\
-x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_j^{A,1} & \ldots & x_p^{B,n} \\
-\end{array}
-\right).
-\end{eqnarray}
-We perform the experiments given in $C_i$:
-\begin{eqnarray}
-y_k^{C_{i,j}}= g (x_1^{C_{i,j},k} , x_2^{C_{i,j},k} , \ldots , x_p^{C_{i,j},k}), 
-\end{eqnarray}
-for $k=1,2,\ldots,n$.
-The conditional expectation $E( E(Y|X_i,X_j)^2 )$ can then be 
-estimated by 
-\begin{eqnarray}
-\tilde{U}_{i,j}
-&=& \frac{1}{n-1} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_{i,j}}.
-\end{eqnarray}
-Finally, the sensitivity with respect to $X_i$ and $X_j$ is 
-\begin{eqnarray}
-S_{i,j} = \frac{\tilde{U}_{i,j} - \tilde{E}(Y)^2}{\tilde{V}(Y)} - S_i - S_j.
-\end{eqnarray}
-
-The procedure can be used to estimate the total sensitivity indices 
-$ST_i$, for $i=1,2,\ldots,p$. 
-We learnt in the section \ref{section-totalsensitivity} that 
-\begin{eqnarray}
-ST_i = 1 - \frac{V(E(Y|X_{\compset{i}}))}{V(Y)}.
-\end{eqnarray}
-We then have to approximate
-\begin{eqnarray}
-V_{\compset{i}} 
-&=& V(E(Y|X_{\compset{i}}))\\
-&=& E(E(Y|X_{\compset{i}})^2) - E(E(Y|X_{\compset{i}}))^2\\
-&=& E(E(Y|X_{\compset{i}})^2) - E(Y)^2.
-\end{eqnarray}
-Therefore, we have to compute 
-\begin{eqnarray}
-U_{\compset{i}} = E(E(Y|X_{\compset{i}})^2).
-\end{eqnarray}
-We perform the experiments from the $B$ sampling and store the result in the 
-column vector $y^B$:
-\begin{eqnarray}
-y_k^B = g (x_1^{B,k} , x_2^{B,k} , \ldots , x_p^{B,k}), 
-\end{eqnarray}
-for $k=1,2,\ldots,n$.
-Notice that the difference between the matrices $B$ and $C_i$, 
-only the column $i$ changes.
-We finally approximate $U_{\compset{i}}$ by
-\begin{eqnarray}
-U_{\compset{i}}
-&=& \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^B y_k^{C_i}.
+\tilde{S}_i = \frac{\tilde{U}_i - \tilde{E}(Y)^2}{\tilde{V}(Y)}.
 \end{eqnarray}
 
 The equation \ref{eq-sobolsiUi} for the computation of $\tilde{U}_i$ 
@@ -3560,6 +3593,137 @@ values of $y_k^{C_i}$.
 Therefore, the estimate $\tilde{U}_i$ of the sensitivity of $X_i$ 
 must be larger for an influential factor $X_i$ than for a non-influential 
 one.
+
+The initial $A$ sampling requires $n$ function evaluations, 
+which allows to compute the expectation and the variance. 
+From there, each sensitivity indice $S_i$ requires $n$ function evaluations. 
+All the first order sensitivity indices can therefore be 
+approximated with $n+pn$ function evaluations.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Higher order indices with Sobol' method}
+\label{sec-sobolmethhigher}
+
+In this section, we present the approximation of the higher order indices 
+with Sobol' method. 
+
+From the proposition \ref{prop-highersens}, we know that
+\begin{eqnarray}
+S_{i,j} = \frac{V_{i,j}}{V(Y)}
+\end{eqnarray}
+where $V_{i,j}$ can be computed from the equation \ref{eq-sde-varvi1-3}
+\begin{eqnarray}
+V_{i,j} &=& V(E(Y|X_i,X_j)) - V_i - V_j
+\end{eqnarray}
+We have shown in the previous section how to compute $V_i$ and $V_j$, 
+so that we now focus on the approximation of $V(E(Y|X_i,X_j))$. 
+We have
+\begin{eqnarray}
+V(E(Y|X_i,X_j)) = E(E(Y|X_i,X_j)^2) - E(Y)^2,
+\end{eqnarray}
+where we assume that we have an estimate of $E(Y)$. 
+In the end, all we have to do is to approximate $E(E(Y|X_i,X_j)^2)$. 
+
+We have
+\begin{eqnarray}
+E(E(Y|X_i,X_j)^2)
+&=& E\left( \left( \int \modelg(X_i,X_j,\bx_{\compset{i,j}}) d\bx_{\compset{i,j}}\right)^2 \right)  \\
+&=& \int \left( \left( \int \modelg(x_i,x_j,\bx_{\compset{i,j}}) d\bx_{\compset{i,j}}\right)^2 \right) dx_i dx_j \\
+&=& \int \left( \left( \int \modelg(x_i,x_j,\bx_{\compset{i,j}}) d\bx_{\compset{i,j}}\right) 
+ \left( \int \modelg(x_i,x_j,\bz_{\compset{i,j}}) d\bz_{\compset{i,j}}\right)\right) dx_i dx_j \\
+&=& \int \modelg(x_i,x_j,\bx_{\compset{i,j}}) \modelg(x_i,x_j,\bz_{\compset{i,j}}) 
+ d\bx_{\compset{i,j}} d\bz_{\compset{i,j}} dx_i dx_j
+\label{eq-sobolmethhigher1}
+\end{eqnarray}
+
+We notice that we have already evaluated the expression $\modelg(x_i,x_j,\bx_{\compset{i,j}})$ 
+in the previous integral, by computing the vector $y^A$.
+
+In order to compute the second order sensitivity 
+indice $S_{i,j}$, we use the sampling 
+\begin{eqnarray}
+C_{i,j} = 
+\left(
+\begin{array}{cccccccc}
+x_1^{B,1} & x_2^{B,1} & \ldots & x_i^{A,1} & \ldots & x_j^{A,1} & \ldots & x_p^{B,1} \\
+x_1^{B,2} & x_2^{B,2} & \ldots & x_i^{A,2} & \ldots & x_j^{A,1} & \ldots & x_p^{B,2} \\
+\vdots    & \vdots    &        & \vdots    &        & \vdots    &        & \vdots \\
+x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_j^{A,1} & \ldots & x_p^{B,n} \\
+\end{array}
+\right).
+\end{eqnarray}
+In order to estimate the expression $\modelg(x_i,x_j,\bz_{\compset{i,j}})$ in the 
+integral \ref{eq-sobolmethhigher1}, we perform the experiments given in $C_i$:
+\begin{eqnarray}
+y_k^{C_{i,j}}= g (x_1^{C_{i,j},k} , x_2^{C_{i,j},k} , \ldots , x_p^{C_{i,j},k}), 
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
+
+In other words, the method approximates the integral with two different samplings 
+$A$ and $C_{i,j}$:
+\begin{eqnarray}
+E( E(Y|X_i)^2 )
+&=& \int \underbrace{\modelg(x_i,x_j,\bx_{\compset{i,j}})}_{A}  
+\underbrace{\modelg(x_i,x_j,\bz_{\compset{i,j}})}_{C_{i,j}} 
+ d\bx_{\compset{i,j}} d\bz_{\compset{i,j}} dx_i dx_j
+\end{eqnarray}
+The two samplings $A$ and $C_1$ are two different random samplings which 
+have the components $x_i$ and $x_j$ in common. 
+
+The conditional expectation $E( E(Y|X_i,X_j)^2 )$ can then be 
+approximated by 
+\begin{eqnarray}
+\tilde{U}_{i,j}
+&=& \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_{i,j}}.
+\end{eqnarray}
+Finally, the sensitivity with respect to $X_i$ and $X_j$ is approximated by
+\begin{eqnarray}
+\tilde{S}_{i,j} = \frac{\tilde{U}_{i,j} - \tilde{E}(Y)^2}{\tilde{V}(Y)} - \tilde{S}_i - \tilde{S}_j.
+\end{eqnarray}
+
+The procedure can be used to estimate the total sensitivity indices 
+$ST_i$, for $i=1,2,\ldots,p$. 
+From the section \ref{section-totalsensitivity}, we know that 
+\begin{eqnarray}
+ST_i = 1 - \frac{V(E(Y|X_{\compset{i}}))}{V(Y)}.
+\end{eqnarray}
+We then have to approximate
+\begin{eqnarray}
+V(E(Y|X_{\compset{i}}))
+&=& E(E(Y|X_{\compset{i}})^2) - E(E(Y|X_{\compset{i}}))^2\\
+&=& E(E(Y|X_{\compset{i}})^2) - E(Y)^2.
+\end{eqnarray}
+Therefore, we have to compute $E(E(Y|X_{\compset{i}})^2)$.
+
+However, 
+\begin{eqnarray}
+E(E(Y|X_{\compset{i}})^2)
+&=& E\left( \left( \int \modelg(x_i,\bX_{\compset{i}}) dx_i\right)^2\right) \\
+&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) dx_i\right)^2 d\bx_{\compset{i}} \\
+&=& \int \modelg(x_i,\bx_{\compset{i}}) \modelg(z_i,\bx_{\compset{i}}) dx_i dz_i d\bx_{\compset{i}}.
+\end{eqnarray}
+
+Notice that, when we compare the differences between the matrices $B$ and $C_i$, 
+only the column $i$ changes.
+This is why we perform the experiments from the $B$ sampling and store the result in the 
+column vector $y^B$:
+\begin{eqnarray}
+y_k^B = g (x_1^{B,k} , x_2^{B,k} , \ldots , x_p^{B,k}), 
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
+The method approximates the integral with two different samplings 
+$B$ and $C_i$:
+\begin{eqnarray}
+E(E(Y|X_{\compset{i}})^2)
+&=& \int \underbrace{\modelg(x_i,\bx_{\compset{i}})}_{B} 
+\underbrace{\modelg(z_i,\bx_{\compset{i}})}_{C_i} dx_i dz_i d\bx_{\compset{i}}.
+\end{eqnarray}
+We finally approximate $U_{\compset{i}}$ by
+\begin{eqnarray}
+\tilde{U}_{\compset{i}}
+&=& \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^B y_k^{C_i}.
+\end{eqnarray}
 
 TODO : the accuracy issue of the variance
 
