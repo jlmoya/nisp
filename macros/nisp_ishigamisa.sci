@@ -42,8 +42,8 @@ function exact = nisp_ishigamisa ( a , b )
     exact.S23 = 0;
     exact.S13 = b^2*%pi^8/2*(1/9-1/25)/exact.var;
     exact.S123 = 0;
-    exact.ST1 = exact.S1 + exact.S12 + exact.S13 + exact.S123;
-    exact.ST2 = exact.S2 + exact.S12 + exact.S23 + exact.S123;
-    exact.ST3 = exact.S3 + exact.S13 + exact.S23 + exact.S123;
+    exact.ST1 = exact.S1 + exact.S13;
+    exact.ST2 = exact.S2;
+    exact.ST3 = exact.S3 + exact.S13;
 endfunction
 
