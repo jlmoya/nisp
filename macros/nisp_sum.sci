@@ -13,8 +13,8 @@ function y = nisp_sum ( x , a )
     //   y = nisp_sum ( x , a )
     //
     // Parameters
-    // a: a (p+1)-by-1 or 1-by-(p+1) matrix of doubles, where p is the number of parameters
-    // x: a np-by-p matrix of doubles, where np is the number of experiments.
+    // a: a (nx+1)-by-1 or 1-by-(nx+1) matrix of doubles, where nx is the number of parameters
+    // x: a np-by-nx matrix of doubles, where np is the number of experiments.
     // y: a np-by-1 matrix of doubles
     //
     // Description
@@ -24,13 +24,13 @@ function y = nisp_sum ( x , a )
     //
     // <latex>
     // \begin{eqnarray}
-    // Y = a_1 X_1 + ... + a_p X_p + a_{p+1}
+    // Y = a_1 X_1 + ... + a_{nx} X_{nx} + a_{nx+1}
     // \end{eqnarray}
     // </latex>
     //
     // where X(i) are random variables with mean 
     // mu(i) and standard variation sigma(i), 
-    // for i=1,2,...,p.
+    // for i=1,2,...,nx.
     //
     // Examples
 	// // With p=4 parameters and np=2 experiments.

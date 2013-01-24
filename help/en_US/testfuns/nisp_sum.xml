@@ -33,9 +33,9 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>a:</term>
-      <listitem><para> a (p+1)-by-1 or 1-by-(p+1) matrix of doubles, where p is the number of parameters</para></listitem></varlistentry>
+      <listitem><para> a (nx+1)-by-1 or 1-by-(nx+1) matrix of doubles, where nx is the number of parameters</para></listitem></varlistentry>
    <varlistentry><term>x:</term>
-      <listitem><para> a np-by-p matrix of doubles, where np is the number of experiments.</para></listitem></varlistentry>
+      <listitem><para> a np-by-nx matrix of doubles, where np is the number of experiments.</para></listitem></varlistentry>
    <varlistentry><term>y:</term>
       <listitem><para> a np-by-1 matrix of doubles</para></listitem></varlistentry>
    </variablelist>
@@ -52,14 +52,14 @@ This function is defined by
    <para>
 <latex>
 \begin{eqnarray}
-Y = a_1 X_1 + ... + a_p X_p + a_{p+1}
+Y = a_1 X_1 + ... + a_{nx} X_{nx} + a_{nx+1}
 \end{eqnarray}
 </latex>
    </para>
    <para>
 where X(i) are random variables with mean
 mu(i) and standard variation sigma(i),
-for i=1,2,...,p.
+for i=1,2,...,nx.
    </para>
    <para>
 </para>

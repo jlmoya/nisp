@@ -24,7 +24,7 @@ function exact = nisp_sumsa ( a , mu , sigma )
     //
     // <latex>
     // \begin{eqnarray}
-    // Y = a_1 X_1 + a_2 X_2 + ... + a_p X_p + a_{nx+1}
+    // Y = a_1 X_1 + a_2 X_2 + ... + a_{nx} X_{nx} + a_{nx+1}
     // \end{eqnarray}
     // </latex>
     //
@@ -36,7 +36,7 @@ function exact = nisp_sumsa ( a , mu , sigma )
     //
     // <latex>
     // \begin{eqnarray}
-    // E(Y)=a_1 \mu_1+...+a_p \mu_p+a_{nx+1}.
+    // E(Y)=a_1 \mu_1+...+a_{nx} \mu_p+a_{nx+1}.
     // \end{eqnarray}
     // </latex>
     // 
@@ -44,7 +44,7 @@ function exact = nisp_sumsa ( a , mu , sigma )
     //
     // <latex>
     // \begin{eqnarray}
-    // V(Y)=a_1^2 \sigma_1^2+...+a_p^2 \sigma_{nx}^2
+    // V(Y)=a_1^2 \sigma_1^2+...+a_{nx}^2 \sigma_{nx}^2
     // \end{eqnarray}
     // </latex>
 	//

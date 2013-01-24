@@ -13,14 +13,15 @@ function exact = nisp_productsa ( mu , sigma )
   //   exact = nisp_productsa ( mu , sigma )
   //
   // Parameters
-  // mu : a p-by-1 matrix of doubles, the means of X
-  // sigma : a p-by-1 or 1-by-p matrix of doubles, the standard deviation of X
+  // mu : a nx-by-1 matrix of doubles, the means of X
+  // sigma : a nx-by-1 or 1-by-nx matrix of doubles, the standard deviation of X
   // exact: a struct with the following fields: expectation, var, S, ST
   //
   // Description
   //   This function returns exact sensitivity indices of the Product function.
-  // We consider p random variables. 
-  // The random variable X(i) has mean mu(i) and standard deviation sigma(i).
+  // We consider nx random variables. 
+  // The random variable X(i) has mean mu(i) and standard deviation sigma(i), for 
+  // i=1,2,...,nx.
   //
   // Examples
   // mu1 = 1.5;
