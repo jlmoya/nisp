@@ -11,9 +11,9 @@ function exact = nisp_sumsa ( a , mu , sigma )
     //   exact = nisp_sumsa ( a , mu , sigma )
     //
     // Parameters
-    // a: a (p+1)-by-1 or 1-by-(p+1) matrix of doubles, where p is the number of parameters
-    // mu: a p-by-1 or 1-by-p matrix of doubles, the means.
-    // sigma: a p-by-1 or 1-by-p matrix of doubles, the standard deviations.
+    // a: a (nx+1)-by-1 or 1-by-(nx+1) matrix of doubles, where nx is the number of parameters
+    // mu: a nx-by-1 or 1-by-nx matrix of doubles, the means.
+    // sigma: a nx-by-1 or 1-by-nx matrix of doubles, the standard deviations.
     // exact: a struct with the following fields: expectation, var, S, ST.
     //
     // Description
@@ -24,19 +24,19 @@ function exact = nisp_sumsa ( a , mu , sigma )
     //
     // <latex>
     // \begin{eqnarray}
-    // Y = a_1 X_1 + a_2 X_2 + ... + a_p X_p + a_{p+1}
+    // Y = a_1 X_1 + a_2 X_2 + ... + a_p X_p + a_{nx+1}
     // \end{eqnarray}
     // </latex>
     //
-    // where Xi is a random variables with mean  
+    // where X(i) is a random variables with mean  
     // mu(i) and standard variation sigma(i), 
-    // for i=1,2,...,p.
+    // for i=1,2,...,nx.
     // 
 	// The expected value of Y is:
     //
     // <latex>
     // \begin{eqnarray}
-    // E(Y)=a_1 \mu_1+...+a_p \mu_p+a_{p+1}.
+    // E(Y)=a_1 \mu_1+...+a_p \mu_p+a_{nx+1}.
     // \end{eqnarray}
     // </latex>
     // 
@@ -44,7 +44,7 @@ function exact = nisp_sumsa ( a , mu , sigma )
     //
     // <latex>
     // \begin{eqnarray}
-    // V(Y)=a_1^2 \sigma_1^2+...+a_p^2 \sigma_p^2
+    // V(Y)=a_1^2 \sigma_1^2+...+a_p^2 \sigma_{nx}^2
     // \end{eqnarray}
     // </latex>
 	//
@@ -56,7 +56,7 @@ function exact = nisp_sumsa ( a , mu , sigma )
     // \end{eqnarray}
     // </latex>
     //
-    // for i=1,2,...,p.
+    // for i=1,2,...,nx.
     //
     //   Other higher order sensitivity indices are zero, 
 	//   since there is no interaction between the variables. 
@@ -70,7 +70,7 @@ function exact = nisp_sumsa ( a , mu , sigma )
     // \end{eqnarray}
     // </latex>
     //
-    // for i=1,2,...,p.
+    // for i=1,2,...,nx.
     //
     // Examples
     // mu=[0 0 0 0]';
@@ -116,10 +116,10 @@ function exact = nisp_sumsa ( a , mu , sigma )
     apifun_checktype ( "nisp_sumsa" , sigma ,   "sigma" ,  3 , "constant" )
     //
     // Check size
-    p=size(mu,"*")
-    apifun_checkvector ( "nisp_sumsa" , a ,     "a" ,     1 , (p+1) )
-    apifun_checkvector ( "nisp_sumsa" , mu ,    "mu" ,    2 , p )
-    apifun_checkvector ( "nisp_sumsa" , sigma , "sigma" , 3 , p )
+    nx=size(mu,"*")
+    apifun_checkvector ( "nisp_sumsa" , a ,     "a" ,     1 , (nx+1) )
+    apifun_checkvector ( "nisp_sumsa" , mu ,    "mu" ,    2 , nx )
+    apifun_checkvector ( "nisp_sumsa" , sigma , "sigma" , 3 , nx )
     //
     // Check content
     tiniest=number_properties("tiniest")
@@ -128,9 +128,9 @@ function exact = nisp_sumsa ( a , mu , sigma )
     a=a(:)
     mu=mu(:)
     sigma=sigma(:)
-    exact.expectation = sum(a(1:p).*mu)+a(p+1);
-    exact.var = sum((a(1:p).*sigma).^2);
-    exact.S = a(1:p).^2 .*sigma(1:p).^2 ./exact.var
+    exact.expectation = sum(a(1:nx).*mu)+a(nx+1);
+    exact.var = sum((a(1:nx).*sigma).^2);
+    exact.S = a(1:nx).^2 .*sigma(1:nx).^2 ./exact.var
     exact.ST=exact.S
 endfunction
 

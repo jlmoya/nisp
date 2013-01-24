@@ -28,7 +28,7 @@ function y = nisp_sum ( x , a )
     // \end{eqnarray}
     // </latex>
     //
-    // where Xi are random variables with mean 
+    // where X(i) are random variables with mean 
     // mu(i) and standard variation sigma(i), 
     // for i=1,2,...,p.
     //

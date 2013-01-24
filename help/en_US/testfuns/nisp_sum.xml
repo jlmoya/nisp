@@ -57,7 +57,7 @@ Y = a_1 X_1 + ... + a_p X_p + a_{p+1}
 </latex>
    </para>
    <para>
-where Xi are random variables with mean
+where X(i) are random variables with mean
 mu(i) and standard variation sigma(i),
 for i=1,2,...,p.
    </para>

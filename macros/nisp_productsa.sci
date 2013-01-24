@@ -13,15 +13,14 @@ function exact = nisp_productsa ( mu , sigma )
   //   exact = nisp_productsa ( mu , sigma )
   //
   // Parameters
-  // mu : a 2-by-1 matrix of doubles, the means of X1 and X2
-  // sigma : a 1-by-1 matrix of doubles, the standard deviation of X1 a,d X2
-  // exact: a struct with the following fields: expectation, var, S1, S2, S12, ST1, ST2.
+  // mu : a p-by-1 matrix of doubles, the means of X
+  // sigma : a p-by-1 or 1-by-p matrix of doubles, the standard deviation of X
+  // exact: a struct with the following fields: expectation, var, S, ST
   //
   // Description
   //   This function returns exact sensitivity indices of the Product function.
-  // We consider two random variables:
-  // * a normal random variable with mean mu1 and standard deviation sigma1.
-  // * a normal random variable with mean mu2 and standard deviation sigma2.
+  // We consider p random variables. 
+  // The random variable X(i) has mean mu(i) and standard deviation sigma(i).
   //
   // Examples
   // mu1 = 1.5;
@@ -50,19 +49,22 @@ function exact = nisp_productsa ( mu , sigma )
     apifun_checktype ( "nisp_productsa" , sigma ,   "sigma" ,  2 , "constant" )
     //
     // Check size
-    apifun_checkdims ( "nisp_productsa" , mu ,    "mu" ,    1 , [2 1] )
-    apifun_checkdims ( "nisp_productsa" , sigma ,    "sigma" ,    2 , [2 1] )
+    nx=size(mu,"*")
+    apifun_checkvector ( "nisp_productsa" , mu ,    "mu" ,    1 , nx )
+    apifun_checkvector ( "nisp_productsa" , sigma ,    "sigma" ,    2 , nx )
     //
     // Check content
-    apifun_checkgreq  ( "nisp_productsa" , sigma ,    "sigma" ,    2 , 0 )
+    tiniest=number_properties("tiniest")
+    apifun_checkgreq  ( "nisp_productsa" , sigma ,    "sigma" ,    2 , tiniest )
     //
-
-    exact.expectation = mu(1)*mu(2);
-    exact.var = mu(2)^2*sigma(1)^2 + mu(1)^2*sigma(2)^2 + sigma(1)^2*sigma(2)^2;
-    exact.S1 = ( mu(2)^2*sigma(1)^2 ) / exact.var;
-    exact.S2 = ( mu(1)^2*sigma(2)^2 ) / exact.var;
-    exact.S12 = ( sigma(1)^2 * sigma(2)^2 ) / exact.var;
-    exact.ST1 = exact.S1 + exact.S12;
-    exact.ST2 = exact.S2 + exact.S12;
+    mu=mu(:)
+    sigma=sigma(:)
+    exact.expectation = prod(mu)
+    exact.var = prod(mu.^2+sigma.^2)-prod(mu.^2)
+    V = prod(mu.^2)./(mu.^2)
+    exact.S = (sigma.^2).*V / exact.var
+    V = prod(mu.^2+sigma.^2)./(mu.^2+sigma.^2)
+    SU = ((mu.^2).*V-prod(mu.^2))/exact.var
+    exact.ST = 1-SU
 endfunction
 

@@ -38,7 +38,10 @@ NISP (not released yet)
    New feature : returns exact.ST (which is equal to exact.S).
    Fixed a bug in the computation of the expectation.
  * Fixed bug 997: The help page of nisp_sum had a bug.
- * Extended nisp_sum to manage p parameters instead of just p=4 before.
+ * Extended nisp_sum to manage p parameters (instead of just p=4 before).
+ * Extended nisp_sumsa to manage p parameters (instead of just p=4 before).
+ * Extended nisp_product to manage p parameters (instead of just p=2 before).
+ * Extended nisp_productsa to manage p parameters (instead of just p=2 before).
 
 NISP (v2.4 - August 2012)
  * Improved description of size of input and output arguments of 

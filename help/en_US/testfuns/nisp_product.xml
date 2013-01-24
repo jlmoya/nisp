@@ -33,7 +33,7 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>x:</term>
-      <listitem><para> a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.</para></listitem></varlistentry>
+      <listitem><para> a np-by-nx matrix of doubles, where np is the number of experiments.</para></listitem></varlistentry>
    <varlistentry><term>y:</term>
       <listitem><para> a np-by-1 matrix of doubles</para></listitem></varlistentry>
    </variablelist>
@@ -50,14 +50,12 @@ This function is defined by
    <para>
 <latex>
 \begin{eqnarray}
-Y = X_1 \cdot X_2
+Y = X_1 \cdot X_2 ... X_{nx}
 \end{eqnarray}
 </latex>
    </para>
    <para>
-where X1 and X2 are two normal random variables:
-* a normal random variable with mean mu1 and standard deviation sigma1.
-* a normal random variable with mean mu2 and standard deviation sigma2.
+where X(i) is a random variable, for i=1,2,...,nx.
    </para>
    <para>
 </para>
@@ -90,6 +88,7 @@ expected = mu1*mu2
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
+   <member>Copyright (C) 2013 - Michael Baudin</member>
    <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
    </simplelist>
 </refsection>

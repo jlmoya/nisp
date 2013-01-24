@@ -33,11 +33,11 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>mu :</term>
-      <listitem><para> a 2-by-1 matrix of doubles, the means of X1 and X2</para></listitem></varlistentry>
+      <listitem><para> a p-by-1 matrix of doubles, the means of X</para></listitem></varlistentry>
    <varlistentry><term>sigma :</term>
-      <listitem><para> a 1-by-1 matrix of doubles, the standard deviation of X1 a,d X2</para></listitem></varlistentry>
+      <listitem><para> a p-by-1 or 1-by-p matrix of doubles, the standard deviation of X</para></listitem></varlistentry>
    <varlistentry><term>exact:</term>
-      <listitem><para> a struct with the following fields: expectation, var, S1, S2, S12, ST1, ST2.</para></listitem></varlistentry>
+      <listitem><para> a struct with the following fields: expectation, var, S, ST</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -45,9 +45,8 @@
    <title>Description</title>
    <para>
 This function returns exact sensitivity indices of the Product function.
-We consider two random variables:
-* a normal random variable with mean mu1 and standard deviation sigma1.
-* a normal random variable with mean mu2 and standard deviation sigma2.
+We consider p random variables.
+The random variable X(i) has mean mu(i) and standard deviation sigma(i).
    </para>
    <para>
 </para>

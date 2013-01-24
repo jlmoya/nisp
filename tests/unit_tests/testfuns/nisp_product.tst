@@ -1,4 +1,4 @@
-
+// Copyright (C) 2013 - Michael Baudin
 // Copyright (C) 2011 - INRIA - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
@@ -9,8 +9,24 @@
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
+//
 y = nisp_product ([1 2]);
 assert_checkequal ( y , 2 );
+//
+x=[
+1 2 3
+4 5 6
+7 8 9
+10 11 12
+];
+y = nisp_product (x);
+expected = [
+6
+120
+504
+1320
+];
+assert_checkequal ( y , expected );
 //
 mu1 = 1.5;
 sigma1 = 0.5;
