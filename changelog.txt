@@ -1,6 +1,6 @@
 changelog of the NISP Scilab Toolbox
 
-NISP (not released yet)
+NISP (v2.5)
  * setrandvar help page: 
    Clarified the various samples we can build 
    with the setrandvar_buildsample function.
