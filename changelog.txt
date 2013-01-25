@@ -45,6 +45,8 @@ NISP (v2.5)
  * Fixed bug #858: http://forge.scilab.org/index.php/p/nisp/issues/858/
    The pseudo random number generator in NISP was of poor quality.
    The new RNG is now Mersenne-Twister.
+ * Fixed bug #1000: http://forge.scilab.org/index.php/p/nisp/issues/1000/
+   Some tests failed.
 
 NISP (v2.4 - August 2012)
  * Improved description of size of input and output arguments of 
