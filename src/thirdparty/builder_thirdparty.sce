@@ -1,6 +1,6 @@
+// Copyright (C) 2012 - 2013 - Michael Baudin
 // Copyright (C) 2008 - INRIA   - Michael Baudin
 // Copyright (C) 2009 - DIGITEO - Pierre MARECHAL
-// Copyright (C) 2012 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -13,6 +13,7 @@ function nispBuildThirdparty()
     src_path="c";
     linknames=["thirdparty"];
     files = [
+    "mt.cpp"
     "utils.cpp"
     "blas1_d.cpp"
     "dcdflib.cpp"

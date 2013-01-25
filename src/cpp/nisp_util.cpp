@@ -19,6 +19,7 @@
 #include "dcdflib.h"
 #include "smolyak.h"
 #include "linpack_d.h"
+#include "mt.h"
 
 // From NISP
 #include "nisp_gva.h"
@@ -52,7 +53,9 @@ double nisp_exponentielle(double lambda, double null) {
 // nisp_randuni --
 // Variable aleatoire nisp_uniforme entre 0 et 1
 double nisp_randuni () {
-  return(((double) rand()) / ((double) RAND_MAX));
+	double u;
+	u = mtrng_urand();
+	return u;
 }
 
 // Variable aleatoire nisp_exponentielle $exp(-x)$

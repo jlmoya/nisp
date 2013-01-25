@@ -42,6 +42,9 @@ NISP (v2.5)
  * Extended nisp_sumsa to manage p parameters (instead of just p=4 before).
  * Extended nisp_product to manage p parameters (instead of just p=2 before).
  * Extended nisp_productsa to manage p parameters (instead of just p=2 before).
+ * Fixed bug #858: http://forge.scilab.org/index.php/p/nisp/issues/858/
+   The pseudo random number generator in NISP was of poor quality.
+   The new RNG is now Mersenne-Twister.
 
 NISP (v2.4 - August 2012)
  * Improved description of size of input and output arguments of 

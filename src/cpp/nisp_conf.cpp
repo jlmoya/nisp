@@ -16,6 +16,7 @@ using namespace std;
 
 #include "nisp_conf.h"
 #include "nisp_msg.h"
+#include "mt.h"
 
 void nisp_msgsetfunction ( void (* f)(char * message) ) {
 	nisp_messagefunction = f;
@@ -47,6 +48,8 @@ int nisp_verboselevelget () {
 }
 
 void nisp_initseed ( int seed ) {
-  srand(seed);
+	double dseed;
+	dseed = seed;
+	mtrng_set_state_simple(dseed);
 }
 
