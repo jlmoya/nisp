@@ -1,4 +1,4 @@
-// Copyright (C) 2012 - Michael Baudin
+// Copyright (C) 2012-2013 - Michael Baudin
 // Copyright (C) 2008-2009 - INRIA - Michael Baudin
 // Copyright (C) 2010 - INRIA - Michael Baudin
 //
@@ -15,7 +15,7 @@ rv2 = randvar_new("Uniforme",1.0,2.5);
 setrandvar_addrandvar ( srv , rv1 );
 setrandvar_addrandvar ( srv , rv2 );
 instr = "s = setrandvar_getsample ( srv , 12 , 13 )";
-errmsg = "NISP: Error at the library level:NISP - ERRORNisp(SetRandomVariable::GetSample) : There is no sample in database ; np= 0";
+errmsg = "NISP: Error at the library level:";
 assert_checkerror ( instr, errmsg );
 setrandvar_destroy(srv);
 randvar_destroy(rv1);

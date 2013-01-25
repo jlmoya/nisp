@@ -13,9 +13,11 @@ polychaos_sasummary ( pc );
 Mean     = 1.75
 Variance = 1
 First order sensitivity indices
+  Output #1
     Variable X1 = 0.765625
     Variable X2 = 0.1875
 Total sensitivity indices
+  Output #1
     Variable X1 = 0.8125
     Variable X2 = 0.234375
 Functional ANOVA:

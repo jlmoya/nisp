@@ -11,7 +11,7 @@
 // Check Argument Checking
 //
 assert_checkerror ( "nisp_erfcinv()" , "nisp_erfcinv: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [1]." );
-assert_checkerror ( "nisp_erfcinv(1,2)" , "Wrong number of input arguments:" );
+assert_checkerror ( "nisp_erfcinv(1,2)" , "Wrong number of input arguments.");
 assert_checkerror ( "nisp_erfcinv(""a"")" , "nisp_erfcinv: Expected type [""constant""] for input argument x at input #1, but got ""string"" instead." );
 ////////////////////////////////////////////////////////////////////////
 // 
@@ -95,18 +95,18 @@ for i = 1 : ntests
   end
 end
 Test # 1/16, x=1.00000e-003, y=2.32675e+000, e=2.32675e+000, d=16.0
-Test # 2/16, x=1.00000e-006, y=3.45891e+000, e=3.45891e+000, d=15.9
+Test # 2/16, x=1.00000e-006, y=3.45891e+000, e=3.45891e+000, d=15.6
 Test # 3/16, x=1.00000e-009, y=4.32001e+000, e=4.32001e+000, d=16.0
 Test # 4/16, x=1.00000e-012, y=5.04203e+000, e=5.04203e+000, d=16.0
-Test # 5/16, x=1.00000e-020, y=6.60158e+000, e=6.60158e+000, d=15.9
-Test # 6/16, x=9.99990e-001, y=8.86227e-006, e=8.86227e-006, d=11.5
-Test # 7/16, x=1.00000e+000, y=8.86227e-011, e=8.86227e-011, d=6.4
-Test # 8/16, x=1.00000e+000, y=8.95118e-016, e=8.85519e-016, d=2.0
-Test # 9/16, x=1.00000e+000, y=-9.93509e-016, e=-9.83910e-016, d=2.0
-Test #10/16, x=1.00000e+000, y=-8.86227e-011, e=-8.86227e-011, d=6.4
-Test #11/16, x=1.00001e+000, y=-8.86227e-006, e=-8.86227e-006, d=11.0
+Test # 5/16, x=1.00000e-020, y=6.60158e+000, e=6.60158e+000, d=15.6
+Test # 6/16, x=9.99990e-001, y=8.86227e-006, e=8.86227e-006, d=11.2
+Test # 7/16, x=1.00000e+000, y=8.86227e-011, e=8.86227e-011, d=6.1
+Test # 8/16, x=1.00000e+000, y=8.95118e-016, e=8.85519e-016, d=1.7
+Test # 9/16, x=1.00000e+000, y=-9.93509e-016, e=-9.83910e-016, d=1.7
+Test #10/16, x=1.00000e+000, y=-8.86227e-011, e=-8.86227e-011, d=6.1
+Test #11/16, x=1.00001e+000, y=-8.86227e-006, e=-8.86227e-006, d=10.7
 Test #12/16, x=1.99900e+000, y=-2.32675e+000, e=-2.32675e+000, d=16.0
-Test #13/16, x=2.00000e+000, y=-3.45891e+000, e=-3.45891e+000, d=15.9
+Test #13/16, x=2.00000e+000, y=-3.45891e+000, e=-3.45891e+000, d=15.6
 Test #14/16, x=2.00000e+000, y=-4.32001e+000, e=-4.32001e+000, d=16.0
-Test #15/16, x=2.00000e+000, y=-5.04202e+000, e=-5.04202e+000, d=15.8
+Test #15/16, x=2.00000e+000, y=-5.04202e+000, e=-5.04202e+000, d=15.5
 Test #16/16, x=2.00000e+000, y=-Inf, e=-Inf, d=16.0

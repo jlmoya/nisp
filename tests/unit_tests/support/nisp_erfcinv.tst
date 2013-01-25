@@ -16,7 +16,7 @@
 // Check Argument Checking
 //
 assert_checkerror ( "nisp_erfcinv()" , "nisp_erfcinv: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [1]." );
-assert_checkerror ( "nisp_erfcinv(1,2)" , "Wrong number of input arguments:" );
+assert_checkerror ( "nisp_erfcinv(1,2)" , "Wrong number of input arguments.");
 assert_checkerror ( "nisp_erfcinv(""a"")" , "nisp_erfcinv: Expected type [""constant""] for input argument x at input #1, but got ""string"" instead." );
 ////////////////////////////////////////////////////////////////////////
 // 
