@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
- * Copyright (C) 2012 - Michael Baudin
+ * Copyright (C) 2012-2013 - Michael Baudin
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
  * Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 -->
@@ -1245,9 +1245,49 @@
         </listitem>
       </varlistentry>
 
-
     </variablelist>
 
+  </refsection>
+
+  <refsection>
+    <title>Orhogonal polynomials</title>
+    <para>
+      In this section, we present the orthogonal polynomials which are used
+      to create the model.
+      For each distribution associated to the random variable, we
+      use a different type of orthogonal polynomial.
+      The chosen family of polynomials has the property that they are
+      orthogonal with respect to the weight associated with the probability
+      distribution function of the variable.
+    </para>
+    <para>
+      <informaltable border="1">
+        <tr>
+          <td>Distribution</td>
+          <td>Polynomial</td>
+        </tr>
+        <tr>
+          <td>"Uniforme"</td>
+          <td>Legendre</td>
+        </tr>
+        <tr>
+          <td>"LogUniforme"</td>
+          <td>Legendre</td>
+        </tr>
+        <tr>
+          <td>"Normale"</td>
+          <td>Hermite</td>
+        </tr>
+        <tr>
+          <td>"LogNormale"</td>
+          <td>Hermite</td>
+        </tr>
+        <tr>
+          <td>"Exponentielle"</td>
+          <td>Laguerre</td>
+        </tr>
+      </informaltable>
+    </para>
   </refsection>
 
   <refsection>
@@ -1393,7 +1433,7 @@
     <title>Authors</title>
 
     <para>
-      Copyright (C) 2012 - Michael Baudin
+      Copyright (C) 2012-2013 - Michael Baudin
     </para>
     <para>
       Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez

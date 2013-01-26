@@ -1,6 +1,6 @@
 changelog of the NISP Scilab Toolbox
 
-NISP (v2.5)
+NISP (v2.5, January 2013)
  * setrandvar help page: 
    Clarified the various samples we can build 
    with the setrandvar_buildsample function.
@@ -77,6 +77,9 @@ rv = randvar_new("LogUniforme",a,b);
 aa=log(a)
 bb=log(b)
 rv = randvar_new("LogUniforme",aa,bb);
+
+ * Fixed bug #1007: http://forge.scilab.org/index.php/p/nisp/issues/1007/
+ The help did not mention the polynomials.
 
 NISP (v2.4 - August 2012)
  * Improved description of size of input and output arguments of 
