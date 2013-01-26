@@ -1,22 +1,284 @@
-% Copyright (C) 2008-2010 - INRIA - Michael Baudin
-% Copyright (C) 2012 - Michael Baudin
+% Copyright (C) 2013 - Michael Baudin
 %
 % This file must be used under the terms of the 
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
-\section{Definitions and examples}
+
+\section{Orthogonal polynomials}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Definitions and examples}
 
 \begin{definition}
 (\emph{Weight function})
 \label{def-weight}
-A weight function $w$ is a nonnegative differentiable function of $x\in\RR$. 
+Let $I$ be an interval in $\RR$. 
+A weight function $w$ is a nonnegative integrable function of $x\in I$. 
 \end{definition}
 
 \begin{example}
 (\emph{Weight function for Hermite polynomials})
+The weight function for Hermite polynomials is
+\begin{eqnarray}
+w(x)=\exp\left(-\frac{x^2}{2}\right),
+\end{eqnarray}
+for $x\in\RR$. 
+Clearly, this function is differentiable and nonnegative, since $\exp(-x^2)>0$, for 
+any finite $x$.
+The integral 
+\begin{eqnarray}
+\int_\RR \exp(-x^2/2)=\sqrt{2 \pi}
+\end{eqnarray}
+is called the Gaussian integral.
+The function $w(x)$ is presented in the figure \ref{fig-gaussw}.
 \end{example}
 
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=16cm]{figures/gaussw.pdf}
+\end{center}
+\caption{The Gaussian weight function $w(x)=\exp(-x^2/2)$.}
+\label{fig-gaussw}
+\end{figure}
+
+\begin{definition}
+(\emph{Weighted $L^2$ space})
+\label{def-weightedl2}
+Let $I$ be an interval in $\RR$ and let $L^2_w(I)$ be the set of 
+functions $f$ which are square integrable with respect to the weight 
+function $w$, i.e. such that the integral 
+\begin{eqnarray}
+\int_I f(x)^2 w(x) dx
+\end{eqnarray}
+is finite.
+In this case, the integral is denoted by $\|f\|_{L^2_w(i)}$.
+\end{definition}
+
+\begin{example}
+(\emph{Functions in $L^2_w(\RR)$})
+Consider the Gaussian weight $w(x)=\exp(-x^2/2)$, for $x\in\RR$. 
+Obviously, the function $f(x)=1$ is in $L^2_w(\RR)$. 
+
+Now consider the function
+\begin{eqnarray}
+f(x)=x
+\end{eqnarray}
+for $x\in\RR$. 
+It can be proved that
+\begin{eqnarray}
+\int_\RR x^2 \exp(-x^2/2)=\sqrt{2\pi}.
+\end{eqnarray}
+Therefore, $f\in L^2_w(\RR)$.
+\end{example}
+
+\begin{definition}
+(\emph{Inner product in $L^2_w(I)$ space})
+\label{def-scalprodl2w}
+For any $f,g\in L^2_w(I)$, the inner product of $f$ and $g$ is
+\begin{eqnarray}
+\lwdotprod{f}{g}=\int_I f(x) g(x) w(x) dx.
+\end{eqnarray}
+\end{definition}
+
+\begin{example}
+(\emph{Inner product in $L^2_w(\RR)$})
+Consider the Gaussian weight $w(x)=\exp(-x^2/2)$, for $x\in\RR$. 
+Then consider the function $f(x)=1$ and $g(x)=x$.
+We have
+\begin{eqnarray}
+\int_\RR f(x) g(x) w(x)
+&=& \int_\RR x \exp(-x^2/2) dx \\
+&=& \left(\int_{x\leq 0} x \exp(-x^2/2) dx + \int_{x\geq 0} x \exp(-x^2/2) dx\right).
+\end{eqnarray}
+However,
+\begin{eqnarray}
+\int_{x\leq 0} x \exp(-x^2/2) dx = - \int_{x\geq 0} x \exp(-x^2/2) dx.
+\end{eqnarray}
+Therefore,
+\begin{eqnarray}
+\int_\RR f(x) g(x) w(x)
+&=& 0,
+\end{eqnarray}
+which implies $\lwdotprod{f}{g}=0$.
+\end{example}
+
+The $L^2_w(I)$ space is a Hilbert space.
+
+\begin{definition}
+(\emph{Orthogonality in $L^2_w(I)$ space})
+\label{def-orthogonalityl2w}
+Let $f$ and $g$ be two functions in $L^2_w(I)$. 
+The functions $f$ and $g$ are orthogonal if 
+\begin{eqnarray}
+\lwdotprod{f}{g}=0.
+\end{eqnarray}
+\end{definition}
+
+\begin{definition}
+(\emph{Orthogonal polynomials})
+\label{def-orthopolyl2w}
+Let $P_n$ be the polynomials:
+\begin{eqnarray}
+P_n(x) = \sum_{k=0}^n \alpha_k x^k,
+\end{eqnarray}
+where $x\in I$ and $\alpha_k\in\RR$.
+The functions $P_n$ are orthogonal polynomials if:
+\begin{eqnarray}
+\lwdotprod{P_i}{P_j}=0
+\end{eqnarray}
+for $i\neq j$.
+\end{definition}
+
+In the next section, we review a few orthogonal polynomials 
+which are important in the context of polynomial chaos.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Hermite polynomials}
+
+In this section, we present Hermite polynomials and their properties. 
+
+Hermite polynomials are important because they are associated with the 
+Gaussian weight
+\begin{eqnarray}
+w(x)=\exp(-x^2/2).
+\end{eqnarray}
+
+Here, we consider the \emph{probabilist} polynomials $He_n$, 
+as opposed to the \emph{physicist} polynomials $H_n$ \cite{HermiteWikipedia}.
+
+The first Hermite polynomials are
+\begin{eqnarray}
+He_0(x)=1, \\
+He_1(x)=x
+\end{eqnarray}
+The remaining Hermite polynomials satisfy the recurrence:
+\begin{eqnarray}
+He_{n+1}(x) = xHe_n(x) - nHe_{n-1}(x),
+\end{eqnarray}
+for $n=1,2,...$.
+
+The first Hermite polynomials are presented in the figure \ref{fig-hermitepoly1-5}.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l}
+\hline
+$He_0(x)=1$\\
+$He_1(x)=x$\\
+$He_2(x)=x^2-1$\\
+$He_3(x)=x^3-3x$\\
+$He_4(x)=x^4-6x^2+3$\\
+$He_5(x)=x^5-10x^3+15x$\\
+\hline
+\end{tabular}
+\end{center}
+\caption{First Hermite polynomials}
+\label{fig-hermitepoly1-5}
+\end{figure}
+
+The figure \ref{fig-Hermite03} plots the Hermite polynomials $He_n$, for $n=0,1,2,3$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=16cm]{figures/hermite0-3.pdf}
+\end{center}
+\caption{The Hermite polynomials $He_n$, for $n=0,1,2,3$.}
+\label{fig-Hermite03}
+\end{figure}
+
+The Hermite polynomials satisfy the property:
+\begin{eqnarray}
+\int_\RR He_m(x) He_n(x) \exp(-x^2/2)dx = 0
+\end{eqnarray}
+if $m\neq n$. 
+Moreover, 
+\begin{eqnarray}
+\int_\RR He_n(x)^2 \exp(-x^2/2)dx = \sqrt{2\pi} n!.
+\end{eqnarray}
+
+
+
+The following \scifun{Hermite} Scilab function evaluates the Hermite polynomial 
+of order \scivar{n} at point \scivar{x}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=Hermite(x,n)
+    if (n==0) then
+        y=1
+    elseif (n==1) then
+        y=x
+    else
+        yyy=Hermite(x,n-2)
+        yy=Hermite(x,n-1)
+        y=x.*yy-(n-1)*yyy
+    end
+endfunction
+\end{lstlisting}
+
+The following \scifun{Hermite} Scilab function creates the Hermite polynomial 
+of order \scivar{n}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=HermitePoly(x,n)
+    if (n==0) then
+        y=poly(1,"x","coeff")
+    elseif (n==1) then
+        y=poly([0 1],"x","coeff")
+    else
+        polyx=poly([0 1],"x","coeff")
+        yyy=HermitePoly(x,n-2)
+        yy=HermitePoly(x,n-1)
+        y=polyx*yy-(n-1)*yyy
+    end
+endfunction
+\end{lstlisting}
+
+The script:
+\lstset{language=scilabscript}
+\begin{lstlisting}
+for n=0:10
+    y=HermitePoly(x,n);
+    disp(y)
+end
+\end{lstlisting}
+produces the following output:
+\lstset{language=scilabscript}
+\begin{lstlisting}
+    1   
+ 
+    x   
+ 
+         2  
+  - 1 + x   
+ 
+          3  
+  - 3x + x   
+ 
+          2   4  
+    3 - 6x + x   
+ 
+             3   5  
+    15x - 10x + x   
+\end{lstlisting}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Notes and references}
+
+The classic \cite{abramowitz+stegun} gives a brief overview of the 
+main results on orthogonal polynomials in the chapter 22 "Orthogonal polynomials". 
+More details on orthogonal polynomials are presented 
+in \cite{Arfken2005}, especially the chapter 12 "Legendre functions" and 
+chapter 13 "More special functions". 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Thanks}
 
 TODO
