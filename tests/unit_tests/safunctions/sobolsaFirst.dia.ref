@@ -1,5 +1,4 @@
-// Copyright (C) 2008-2009 - INRIA - Michael Baudin
-// Copyright (C) 2010 - INRIA - Michael Baudin
+// Copyright (C) 2011-2013 - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
@@ -95,7 +94,7 @@ assert_checkequal ( s(3) , 0 );
 //
 // Get confidence interval
 grand("setsd",0);
-[ s , nbevalf, smin, smax ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen, [], [], 0.95 );
+[ s , nbevalf, smin, smax ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen, [], [], 1-0.95 );
 assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 assert_checkalmostequal ( smin, [0.2873819  0.4287371  0.]', 1.e-1 , 1.e-2 );

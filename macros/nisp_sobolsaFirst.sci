@@ -23,7 +23,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //   randgen : a function or a list, the random number generator. (default = uniform random variables)
     //   n : a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index
     //   inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
-    //   c : a 1-by-1 matrix of doubles (default c = 0.95), the level for the confidence interval.
+    //   c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval.
     //   s : a nx-by-1 matrix of doubles, the first order sensitivity indices
     //   nbevalf : a nx-by-1 matrix of doubles, the actual number of function evaluations.
     //   smin : a nx-by-1 matrix of doubles, the lower bound of the confidence interval.
@@ -44,12 +44,12 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
 	// the estimate is negative. 
 	// The <literal>inrange</literal> option manages this situation.
 	//
-	// The confidence interval c is so that 
-    // 
-    // <screen>
-    // P(smin <= s <= smax) = c
-    // </screen>
+	// The confidence level 1-c is so that 
 	//
+	// <latex>
+	// P(smin \leq s \leq smax)=1-c.
+	// </latex>
+    // 
 	// This is done by the Fisher transformation of the sensitivity 
 	// indices, as published by Martinez, 2005 (see below).
     //
@@ -138,25 +138,26 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // exact = nisp_ishigamisa ( a , b )
     // n = 1000;
     // nx = 3;
-    // [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n )
+    // [s,nbevalf]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n)
 	//
 	// // See the confidence interval.
-    // [ s , nbevalf, smin, smax ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n )
+    // [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n)
 	//
 	// // Configure inrange
 	// grand("setsd",0);
 	// // s(3) is zero
-    // s = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , %t )
+    // s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%t)
 	// // s(3) is negative
-    // s = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , %f )
+    // s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%f)
 	//
-	// // Configure the confidence level
-    // [s, nbevalf, smin, smax] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , [] , 0.95 )
-    // [s, nbevalf, smin, smax] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , [] , 0.99 )
+	// // Configure the 95% confidence interval
+    // [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.95)
+	// // Configure the 99% confidence interval
+    // [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.99)
     //
     // // See the variability of the sensitivity indices.
     // for k = 1 : 100
-    //   [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , 1000 );
+    //   [s,nbevalf]=nisp_sobolsaFirst(ishigami,nx,myrandgen,1000);
     //   sall(k,:) = s';
     // end
     // scf();
@@ -175,7 +176,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // stacksize("max");
     // for k = 1 : 100
     //   tic();  
-    //   [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n );
+    //   [s,nbevalf]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n);
     //   sc(k,:) = s';
     //   t = toc();
     //   mprintf("Run #%d, n=%d, t=%.2f (s)\n",k,n,t);
@@ -189,13 +190,15 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // plot(1:k,sc(1:k,1),"bx-");
     // plot(1:k,sc(1:k,2),"ro-");
     // plot(1:k,sc(1:k,3),"g*-");
-    // xtitle("Convergence of the sensitivity indices","Number of simulations","S");
+	// mytitle="Convergence of the sensitivity indices";
+    // xtitle(mytitle,"Number of simulations","S");
     // legend(["S1","S2","S3"]);
     // subplot(1,2,2);
     // plot(1:k,abs(sc(1:k,1)-exact.S1),"bx-");
     // plot(1:k,abs(sc(1:k,2)-exact.S2),"ro-");
     // plot(1:k,abs(sc(1:k,3)-exact.S3),"g*-");
-    // xtitle("Convergence of the sensitivity indices","Number of simulations","|S-exact|");
+	// mytitle="Convergence of the sensitivity indices";
+    // xtitle(mytitle,"Number of simulations","|S-exact|");
     // legend(["S1","S2","S3"]);
     // h.children(1).log_flags="lnn";
     //
@@ -220,7 +223,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     __sobolfo_randgen__ = apifun_argindefault ( varargin , 3 , nisp_soboldefaultrgdef )
     n = apifun_argindefault ( varargin , 4 , 10000 )
     inrange = apifun_argindefault ( varargin , 5 , %t )
-    c = apifun_argindefault ( varargin , 6 , 0.95 )
+    c = apifun_argindefault ( varargin , 6 , 1-0.95 )
     //
     // Check input arguments
     //
@@ -241,7 +244,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // Check content
     apifun_checkgreq ( "nisp_sobolsaFirst" , nx ,  "nx" ,  2 , 1 )
     apifun_checkgreq ( "nisp_sobolsaFirst" , n ,   "n" ,   4 , 1 )
-    apifun_checkrange ( "nisp_sobolsaFirst", c ,  "c" ,  6, 0.5, 1. )
+    apifun_checkrange ( "nisp_sobolsaFirst", c ,  "c" ,  6, 0., 0.5 )
     //
     // Proceed...
     // Create a sampling A

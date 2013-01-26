@@ -1,3 +1,4 @@
+// Copyright (C) 2013 - Michael Baudin
 // Copyright (C) 2011 - DIGITEO - Michael Baudin
 // Copyright (C) 2011 - CEA - Jean-Marc Martinez
 //
@@ -8,7 +9,7 @@
 // Compute confidence interval for sensitivity indices by Sobol, Ishigami, Homma.
 function [ smin , smax ] = nisp_sobolsaInterval ( s, nx, n, c )
 
-    alpha = 1-c
+    alpha = c
     p = 1-alpha/2
     q = alpha/2
     x = cdfnor("X",0,1,p,q)

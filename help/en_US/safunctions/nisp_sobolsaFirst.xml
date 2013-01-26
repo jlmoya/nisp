@@ -50,7 +50,7 @@
    <varlistentry><term>inrange :</term>
       <listitem><para> a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].</para></listitem></varlistentry>
    <varlistentry><term>c :</term>
-      <listitem><para> a 1-by-1 matrix of doubles (default c = 0.95), the level for the confidence interval.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval.</para></listitem></varlistentry>
    <varlistentry><term>s :</term>
       <listitem><para> a nx-by-1 matrix of doubles, the first order sensitivity indices</para></listitem></varlistentry>
    <varlistentry><term>nbevalf :</term>
@@ -82,12 +82,12 @@ the estimate is negative.
 The <literal>inrange</literal> option manages this situation.
    </para>
    <para>
-The confidence interval c is so that
+The confidence level 1-c is so that
    </para>
    <para>
-<screen>
-P(smin &lt;= s &lt;= smax) = c
-</screen>
+<latex>
+P(smin \leq s \leq smax)=1-c.
+</latex>
    </para>
    <para>
 This is done by the Fisher transformation of the sensitivity
@@ -198,25 +198,26 @@ b=0.1;
 exact = nisp_ishigamisa ( a , b )
 n = 1000;
 nx = 3;
-[ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n )
+[s,nbevalf]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n)
 
 // See the confidence interval.
-[ s , nbevalf, smin, smax ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n )
+[s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n)
 
 // Configure inrange
 grand("setsd",0);
 // s(3) is zero
-s = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , %t )
+s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%t)
 // s(3) is negative
-s = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , %f )
+s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%f)
 
-// Configure the confidence level
-[s, nbevalf, smin, smax] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , [] , 0.95 )
-[s, nbevalf, smin, smax] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n , [] , 0.99 )
+// Configure the 95% confidence interval
+[s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.95)
+// Configure the 99% confidence interval
+[s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.99)
 
 // See the variability of the sensitivity indices.
 for k = 1 : 100
-[ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , 1000 );
+[s,nbevalf]=nisp_sobolsaFirst(ishigami,nx,myrandgen,1000);
 sall(k,:) = s';
 end
 scf();
@@ -235,7 +236,7 @@ n=10;
 stacksize("max");
 for k = 1 : 100
 tic();
-[ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n );
+[s,nbevalf]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n);
 sc(k,:) = s';
 t = toc();
 mprintf("Run #%d, n=%d, t=%.2f (s)\n",k,n,t);
@@ -249,13 +250,15 @@ subplot(1,2,1);
 plot(1:k,sc(1:k,1),"bx-");
 plot(1:k,sc(1:k,2),"ro-");
 plot(1:k,sc(1:k,3),"g*-");
-xtitle("Convergence of the sensitivity indices","Number of simulations","S");
+mytitle="Convergence of the sensitivity indices";
+xtitle(mytitle,"Number of simulations","S");
 legend(["S1","S2","S3"]);
 subplot(1,2,2);
 plot(1:k,abs(sc(1:k,1)-exact.S1),"bx-");
 plot(1:k,abs(sc(1:k,2)-exact.S2),"ro-");
 plot(1:k,abs(sc(1:k,3)-exact.S3),"g*-");
-xtitle("Convergence of the sensitivity indices","Number of simulations","|S-exact|");
+mytitle="Convergence of the sensitivity indices";
+xtitle(mytitle,"Number of simulations","|S-exact|");
 legend(["S1","S2","S3"]);
 h.children(1).log_flags="lnn";
 
