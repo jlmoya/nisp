@@ -47,6 +47,36 @@ NISP (v2.5)
    The new RNG is now Mersenne-Twister.
  * Fixed bug #1000: http://forge.scilab.org/index.php/p/nisp/issues/1000/
    Some tests failed.
+ * Updated the "LogNormale" distribution for clarity.
+   The parameter a is now the mean of log(X) (in earlier versions, 
+   a was the mean of X). 
+   Then a and b are now the parameters of the underlying normal distribution.
+   The old code:
+   
+// NISP <=v2.4
+rv = randvar_new("LogNormale",a,b);
+
+   must be updated to:
+
+// NISP >=v2.5
+mu=log(a)-b^2/2;
+rv = randvar_new("LogNormale",mu,b);
+
+ * Updated the "LogUniforme" distribution for clarity.
+   The parameter a and b are now the min and max of log(X) (in earlier versions, 
+   a and b were the min and max of X). 
+   Then a and b are now the parameters of the underlying uniform distribution.   
+   The old code:
+   
+// NISP <=v2.4
+rv = randvar_new("LogUniforme",a,b);
+
+   must be updated to:
+
+// NISP >=v2.5
+aa=log(a)
+bb=log(b)
+rv = randvar_new("LogUniforme",aa,bb);
 
 NISP (v2.4 - August 2012)
  * Improved description of size of input and output arguments of 

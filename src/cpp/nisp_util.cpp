@@ -32,34 +32,134 @@
 
 using namespace std;
 
-// PDF
-double nisp_normale(double mean, double std) {
-	return(mean + std * nisp_randnor ());
+double nisp_randuni ();
+double nisp_standardexprnd ();
+double nisp_standardnormrnd ();
+
+// Generate random numbers according to the given distribution.
+double nisp_normrnd(double mean, double std) {
+	double z;
+	z = nisp_standardnormrnd ();
+	return(mean + std * z);
 }
-double nisp_lognormale(double mean, double std) {
-	double mu=log(mean)-std*std/2.;
-	return(exp(nisp_normale(mu,std))); // mu = moyenne de la nisp_lognormale mais std = sigma de la nisp_normale
+double nisp_lognrnd(double mean, double std) {
+	double z;
+	z = nisp_normrnd(mean,std);
+	return(exp(z));
 }
-double nisp_uniforme(double min, double max) {
-	return(min + (max-min) * nisp_randuni ());
+double nisp_unifrnd(double a, double b) {
+	double u;
+	u=nisp_randuni ();
+	return(a + (b-a)*u );
 }
-double nisp_loguniforme(double min, double max) {
-	return(exp(nisp_uniforme(log(min),log(max)))); // min et max de la variable
+double nisp_logunifrnd(double a, double b) {
+	double u;
+	u=nisp_unifrnd(a,b);
+	return(exp(u));
 }
-double nisp_exponentielle(double lambda, double null) {
-	return( nisp_randexp ()/lambda);
+double nisp_exprnd(double rate)
+{
+	double r;
+	r = nisp_standardexprnd();
+	return(r/rate);
+}
+
+// Invert the given distribution
+double nisp_unifinv(double a, double b, double p)
+{
+	double x;
+	x=a+(b-a)*p;
+	return x;
+}
+double nisp_norminv(double mean, double std, double p)
+{
+	double x;
+	double z;
+	z=nisp_standardnorminv(p);
+	x=mean+std*z;
+	return x;
+}
+double nisp_expinv(double rate, double p)
+{
+	double x;
+	x=(-1./rate)*log(p);
+	return x;
+}
+double nisp_logninv(double mean, double std, double p)
+{
+	double x;
+	double z;
+	z=nisp_standardnorminv(p);
+	x=exp(mean+std*z);
+	return x;
+}
+double nisp_logunifinv(double a, double b, double p)
+{
+	double u;
+	double x;
+	u = nisp_unifinv(a, b, p);
+	x=exp(u);
+	return x;
+}
+
+// CDF of the given distribution
+double nisp_normcdf(double mean, double sigma, double x)
+{
+	double z;
+	double p;
+	int ind;
+	double xerf;
+	z = (x-mean)/sigma;
+	xerf = -z/sqrt(2.);
+	ind = 0;
+	p = error_fc( &ind , &xerf )/2.;
+	return p;
+}
+double nisp_logncdf(double mean, double sigma, double x)
+{
+	double p;
+	p=nisp_normcdf(mean, sigma, log(x));
+	return p;
+}
+double nisp_unifcdf(double a, double b, double x)
+{
+	double p;
+	p=(x-a)/(b-a);
+	return p;
+}
+double nisp_logunifcdf(double a, double b, double x)
+{
+	double p;
+	p = nisp_unifcdf(a, b, log(x));
+	return p;
+}
+double nisp_expcdf(double rate, double x)
+{
+	double p;
+	p=-nisp_expm1 ( -x*rate );
+	return p;
+}
+
+// Compute exp(x)-1 accurately for small x
+double nisp_expm1(double x)
+{
+	double u;
+	double y;
+	u = exp(x);
+	y = (u-1)*x/log(u);
+	return y;
 }
 
 // nisp_randuni --
-// Variable aleatoire nisp_uniforme entre 0 et 1
+// Generate a random variable in (0,1)
 double nisp_randuni () {
 	double u;
 	u = mtrng_urand();
 	return u;
 }
 
-// Variable aleatoire nisp_exponentielle $exp(-x)$
-double nisp_randexp () {
+// Standard exponential random variable
+double nisp_standardexprnd () {
   double dum;
   // TODO : why 1.e-100 ???
   do {
@@ -69,8 +169,9 @@ double nisp_randexp () {
   return -log(dum);
 }
 
-// Variable alatoire nisp_normale standardisee
-double nisp_randnor () {
+// Generate a standard normal random variable
+double nisp_standardnormrnd ()
+{
   static int    flip = 0;
   static double y;
   double fac, rho, x1 , x2;

@@ -56,14 +56,14 @@ static double d[]={0.,
   +2.445134137142996e+00,
   +3.754408661907416e+00};
 
-double nisp_invfcn ( double p ) {
+double nisp_standardnorminv ( double p ) {
   double x,q,r,e,u;
   int ind;
   double xerf;
 
   if( (p<0.) || ( p>1.) ) {
     ostringstream msg;
-    msg << "Nisp(nisp_invfcn) : value = " << p << " is not in [0,1]" << endl;
+    msg << "Nisp(nisp_standardnorminv) : value = " << p << " is not in [0,1]" << endl;
     nisp_error ( msg.str() );
     return(0);
   }

@@ -1322,7 +1322,7 @@ double PolynomialChaos::GetQuantileWilks(double alpha, double beta, int j) {
 		nisp_error ( msg.str() );
 		return(0.);
 	}
-	int r = (int) ceil(nisp_invfcn(beta)*sqrt(alpha*(1.-alpha)*n));
+	int r = (int) ceil(nisp_standardnorminv(beta)*sqrt(alpha*(1.-alpha)*n));
 	int k =  (int) floor(n*alpha) + r;
 	if(k<1) {
 		k=1;

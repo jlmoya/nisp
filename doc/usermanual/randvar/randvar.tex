@@ -1,4 +1,4 @@
-% Copyright (C) 2012 - Michael Baudin
+% Copyright (C) 2012-2013 - Michael Baudin
 % Copyright (C) 2008-2010 - INRIA - Michael Baudin
 %
 % This file must be used under the terms of the 
@@ -41,17 +41,21 @@ $ & $\frac{b+a}{2}$ & $\frac{(b-a)^2}{12}$\\
 \hline
 "Exponentielle" & $
 \left\{\begin{array}{ll}\lambda \exp\left(-\lambda x\right), &\textrm{ if } x>0 \\
-0 &\textrm{ if } x\leq 0\end{array}\right.
-$ & $\frac{1}{\lambda}$ & $\frac{1}{\lambda^2}$\\
+0 &\textrm{ if } x\leq 0\end{array}\right.$ 
+& $\frac{1}{a}$ 
+& $\frac{1}{a^2}$\\
 \hline
 "LogNormale" & $
-\left\{\begin{array}{ll}\frac{1}{\sigma x \sqrt{2 \pi}} \exp\left(-\frac{1}{2} \frac{(\ln(x) - \mu)^2}{\sigma^2}\right), &\textrm{ if } x>0 \\
-0 &\textrm{ if } x\leq 0\end{array}\right.
-$ & $\exp\left(\mu + \frac{1}{2} \sigma^2\right)$ & $\left(\exp(\sigma^2) - 1\right)\exp\left(2\mu + \sigma^2\right)$\\
+\left\{\begin{array}{ll}\frac{1}{\sigma x \sqrt{2 \pi}} \exp\left(-\frac{1}{2} \frac{(\ln(x) - \mu)^2}{\sigma^2}\right), 
+&\textrm{ if } x>0 \\
+0 &\textrm{ if } x\leq 0\end{array}\right.$ 
+& $\exp\left(\mu+\frac{\sigma^2}{2}\right)$ 
+& $\left(\exp(\sigma^2)-1\right)\exp\left(2\mu+\sigma^2\right)$\\
 \hline
 "LogUniforme" & $
-\left\{\begin{array}{ll}\frac{1}{x} \frac{1}{\ln(b)-\ln(a)}, &\textrm{ if } x\in[a,b[ \\
-0 &\textrm{ if } x\notin [a,b[\end{array}\right.
+\left\{\begin{array}{ll}\frac{1}{x} \frac{1}{b-a}, 
+&\textrm{ if } x\in[a,b[ \\
+0 &\textrm{ if } x\notin [\exp(a),\exp(b)[\end{array}\right.
 $ & $\frac{b-a}{\ln(b)-\ln(a)}$ & $\frac{1}{2} \frac{b^2-a^2}{\ln(b)-\ln(a)} - E(x)$ \\
 \hline
 \end{tabular}
@@ -76,15 +80,15 @@ the parameters.
 \hline
 Name & Parameter \#1 : $a$ & Parameter \#2 : $b$ & Conditions\\
 \hline
-"Normale" & $\mu = 0.$ & $\sigma = 1.$ & $\sigma>0$\\
+"Normale" & $\mu = 0$ & $\sigma = 1$ & $\sigma>0$\\
 \hline
-"Uniforme" & $a=0.$ & $b=1.$ & $a< b$\\
+"Uniforme" & $a=0$ & $b=1$ & $a< b$\\
 \hline
-"Exponentielle" & $\lambda = 1.$ & - & - \\
+"Exponentielle" & $a = 1$ & - & - \\
 \hline
-"LogNormale" & $\mu'=0.1$ & $\sigma=1.0$ & $\mu',\sigma>0$\\
+"LogNormale" & $\mu=0$ & $\sigma=1$ & $\sigma>0$\\
 \hline
-"LogUniforme" & $a=0.1$ & $b=1.0$ & $a,b>0$, $a<b$\\
+"LogUniforme" & $a=0$ & $b=1$ & $a<b$\\
 \hline
 \end{tabular}
 \end{center}
@@ -93,25 +97,23 @@ Name & Parameter \#1 : $a$ & Parameter \#2 : $b$ & Conditions\\
 \end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Parameters of the Log-normal distribution}
+\subsection{The Log-Normal distribution}
 
 A log-normal distribution is a probability distribution of a random variable 
 whose logarithm is normally distributed. 
 If $X$ is a random variable with a normal distribution, then $Y = exp(X)$ has a 
 log-normal distribution.
 
-For the "LogNormale" law, the distribution function is usually defined by the 
+The "LogNormale" law is defined by the 
 expected value $\mu$ and the standard deviation $\sigma$ of the underlying Normal 
-random variable.
-But, when we create a LogNormale \scifun{randvar}, the parameters to pass to the 
-constructor are the expected value of the LogNormal random variable $E(X)$ and 
-the standard deviation of the underlying Normale random variable $\sigma$. 
+random variable. 
+In other words, the random variable $\log(X)$ has mean $\mu$ 
+and variance $\sigma^2$.
 The expected value and the variance of the Log Normal law are given by 
 \begin{eqnarray}
 E(X) &=& \exp\left(\mu + \frac{1}{2} \sigma^2\right)\\
 V(X) &=& \left(\exp(\sigma^2) - 1\right)\exp\left(2\mu + \sigma^2\right).
 \end{eqnarray}
-In the figure \ref{fig-randvar-distributionsdefault}, we have $\mu^\prime=E(X)$. 
 
 It is possible to invert these formulas, in the situation where the 
 given parameters are the expected value and the variance of the Log Normal random variable.
@@ -125,43 +127,49 @@ In particular, the expected value $\mu$ of with the Normal random variable satis
 \mu = \ln(E(X)) - \sigma^2.
 \end{eqnarray}
 
+\emph{Caution !} These are the parameters for NISP v2.5. 
+Earlier versions of the toolbox used other parameters. 
+See the changelog.txt file in your toolbox to see how to update 
+your scripts.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{The Log-Uniform distribution}
+
+A log-uniform distribution is a probability distribution of a random variable 
+whose logarithm has a uniform distribution. 
+If $X$ is a random variable with a uniform distribution, then $Y = exp(X)$ has a 
+log-uniform distribution.
+
+The "LogUniforme" law is defined by the 
+minimum $a$ and the maximum $b$ of the underlying Uniform  
+random variable. 
+In other words, the random variable $\log(X)$ has minimum $a$ 
+and maximum $b$.
+
+If X is a LogUniforme random variable with minimum $A$ and maximum 
+$B$, then:
+\begin{eqnarray}
+a&=&\log(A) \\
+b&=&\log(B)
+\end{eqnarray}
+
+\emph{Caution !} These are the parameters for NISP v2.5. 
+Earlier versions of the toolbox used other parameters. 
+See the changelog.txt file in your toolbox to see how to update 
+your scripts.
+
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Uniform random number generation}
 
 In this section, we present the generation of uniform random numbers.
 
-The goal of this section is to warn users about a current 
-limitation of the library. 
-Indeed, the random number generator 
-is based on the compiler, so that its quality cannot be 
-guaranted.
-
-The Uniforme law is associated with the parameters $a,b\in\RR$ with 
-$a<b$. 
-It produces real values uniform in the interval $[a,b]$.
-
-To compute the uniform random number $X$ in the interval $[a,b]$, a uniform 
-random number $\underline{X}$ in the interval $[0,1]$ is generated and then scaled with
-\begin{eqnarray}
-X = a + (b-a) \underline{X}.
-\end{eqnarray}
-
-Let us now analyse how the uniform random number $\underline{X} \in [0,1]$ is computed.
-The uniform random generator is based on the C function \emph{rand}, which 
-returns an integer $n$ in the interval $[0,RAND\_MAX[$.
-The value of the $RAND\_MAX$ variable is defined in the file stdlib.h and 
-is compiler-dependent.
-For example, with the Visual Studio C++ 2008 compiler, the value is 
-\begin{eqnarray}
-RAND\_MAX = 2^{15} - 1 = 32767.
-\end{eqnarray}
-A uniform value $\underline{X}$ in the range $[0,1[$ is computed from 
-\begin{eqnarray}
-\underline{X} = \frac{n}{N},
-\end{eqnarray}
-where $N=RAND\_MAX$ and $n\in [0,RAND\_MAX[$.
-
+Since v2.5, the library uses the Mersenne-Twister pseudo-random number 
+generator. 
+This generator is from M. Matsumoto and T. Nishimura,
+"Mersenne Twister: A 623-dimensionally equidistributed uniform pseudorandom
+number generator", ACM Trans. on Modeling and Computer Simulation Vol. 8, No. 1, January, pp.3-30 1998.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -431,87 +439,23 @@ The previous script also produces the figure \ref{fig-randvar-demonormalpdf}.
 
 \subsection{Variable transformations}
 
-In this section, we present the transformation of uniform random variables 
-into other types of variables. 
-The transformations which are available in the \scifun{randvar} class are 
-presented in figure \ref{fig-randvar-transformationsavail}.
-We begin the analysis by a presentation of the theory required to perform
-transformations. Then we present some of the many the transformations which are provided by the 
+In this section, we present the transformation of a random variable 
+with given distribution into a variable with another distribution. 
+Then we present some of the many the transformations which are provided by the 
 library.
 
-\begin{figure}
-\begin{center}
-\begin{tabular}{|ll|}
-\hline
-\bf{Source} & \bf{Target} \\
-\hline
-	Normale & \\
-&Normale \\
-&Uniforme \\
-&Exponentielle \\
-&LogNormale \\
-&LogUniforme \\
-\hline
-\end{tabular}
-\begin{tabular}{|ll|}
-\hline
-\bf{Source} & \bf{Target} \\
-\hline
-	LogNormale & \\
-&Normale \\
-&Uniforme \\
-&Exponentielle \\
-&LogNormale \\
-&LogUniforme \\
-\hline
-\end{tabular}
-\end{center}
+Any outcome from a random variable $x$ can be transformed into the 
+outcome of another variable $y$. 
+This can be done by computing $u=F_X(x)$, where $F_X$ is 
+the cumulated distribution function of $X$. 
+This transforms the random variable $X$ into the random variable $U$, 
+which has a uniform distribution in $[0,1]$. 
+Then we invert the CDF, by computing $y=F_Y^{-1}(u)$, where 
+$F_Y$ is the cumulated distribution function of $Y$. 
 
-\begin{center}
-\begin{tabular}{|ll|}
-\hline
-\bf{Source} & \bf{Target} \\
-\hline
-	Uniforme & \\
-&Uniforme \\
-&Normale \\
-&Exponentielle \\
-&LogNormale \\
-&LogUniforme \\
-\hline
-\end{tabular}
-\begin{tabular}{|ll|}
-\hline
-\bf{Source} & \bf{Target} \\
-\hline
-	LogUniforme & \\
-&Uniforme \\
-&Normale \\
-&Exponentielle \\
-&LogNormale \\
-&LogUniforme \\
-\hline
-\end{tabular}
-\end{center}
-
-\begin{center}
-\begin{tabular}{|ll|}
-\hline
-\bf{Source} & \bf{Target} \\
-\hline
-	Exponentielle & \\
-&Exponentielle \\
-\hline
-\end{tabular}
-\end{center}
-\caption{Variable transformations available in the \scifun{randvar} class.}
-\label{fig-randvar-transformationsavail}
-\end{figure}
-
-We now present some additionnal details for the function
-\scifun{randvar\_getvalue ( rv , rv2 , value2 )}. 
-This method allows to transform a random variable sample 
-from one law to another.
+We now present some examples of the function
+\scifun{randvar\_getvalue ( rv , rv2 , value2 )}, which performs 
+this transformation. 
 The statement 
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -585,12 +529,4 @@ The previous script also produces the figures \ref{fig-randvar-uniform} and
 \caption{The histogram of a Log-Uniform random variable with 1000 samples.}
 \label{fig-randvar-loguniform}
 \end{figure}
-
-
-The transformation depends on the \emph{mother} random variable 
-\scivar{rv1} and on the \emph{daughter} random variable \scivar{rv}.
-Specific transformations are provided for all many combinations
-of the two distribution functions.
-These transformations will be analysed in the next sections.
-
 

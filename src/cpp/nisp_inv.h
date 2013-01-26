@@ -11,6 +11,6 @@
 
 // Returns x such that cumnorm(x) = p where cumnorm is the 
 // standard normal cumulative density function.
-double nisp_invfcn(double p);
+double nisp_standardnorminv(double p);
 
 #endif /* _NISP_INV_H_ */

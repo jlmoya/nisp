@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
- * Copyright (C) 2012 - Michael Baudin
+ * Copyright (C) 2012-2013 - Michael Baudin
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
  * Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 -->
-<refentry version="5.0-subset Scilab" 
-          xml:id="nisp_randvar" 
+<refentry version="5.0-subset Scilab"
+          xml:id="nisp_randvar"
           xml:lang="fr"
           xmlns="http://docbook.org/ns/docbook"
           xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -81,25 +81,6 @@
       current random variables.
     </para>
 
-    <para>
-      Here are brief informations extracted from NISP User's Manual.
-    </para>
-
-    <itemizedlist>
-      <listitem>
-        <para>
-          If X is a random variable with a normal distribution, then Y=exp(X) has a
-          log-normal distribution.
-        </para>
-      </listitem>
-      <listitem>
-        <para>
-          If X is a random variable with a uniform distribution, then Y=exp(X) has a
-          log-uniform distribution.
-        </para>
-      </listitem>
-    </itemizedlist>
-
   </refsection>
 
   <refsection>
@@ -171,12 +152,12 @@
               </listitem>
               <listitem>
                 <para>
-                  "LogNormale" with a=0.1 and b=1.
+                  "LogNormale" with a=0 and b=1
                 </para>
               </listitem>
               <listitem>
                 <para>
-                  "LogUniforme" with a=0.1 and b=1.
+                  "LogUniforme" with a=0 and b=1
                 </para>
               </listitem>
             </itemizedlist>
@@ -199,7 +180,7 @@
             <itemizedlist>
               <listitem>
                 <para>
-                  "Exponentielle" with lambda=a
+                  "Exponentielle" with scale parameter a (i.e. the mean of the random variable is 1/a).
                 </para>
               </listitem>
             </itemizedlist>
@@ -221,29 +202,24 @@
             <itemizedlist>
               <listitem>
                 <para>
-                  "Normale" with mean=a and standard deviation=b
+                  "Normale" where X is a normal random variable with mean a 
+                  and standard deviation b.
                 </para>
               </listitem>
               <listitem>
                 <para>
-                  "Uniforme" with min=a and max=b
+                  "Uniforme" where X i uniform in [a,b].
                 </para>
               </listitem>
               <listitem>
                 <para>
-                  "LogNormale" where a is the mean of the variable rv and b is the standard deviation of
-                  the underlying normal random variable.
-                  The underlying normal random variable has mean <literal>m = ln(a)-b^2/2</literal>
-                  and variance <literal>b^2</literal>.
-                  The log-normal random variable has mean <literal>a</literal>
-                  and variance <literal>(exp(b^2)-1)*exp(2*m+b^2)</literal>,
-                  where <literal>m</literal> is the mean of the underlying normal variable.
+                  "LogNormale" where log(X) is a normal random variable with mean a 
+                  and standard deviation b.
                 </para>
               </listitem>
               <listitem>
                 <para>
-                  "LogUniforme" with min=a and max=b. Natural logarithm of the random variable
-                  is an uniform variable between ln(a) and ln(b).
+                  "LogUniforme" where log(X) is uniform in [a,b].
                 </para>
               </listitem>
             </itemizedlist>
@@ -264,15 +240,12 @@
 
     </variablelist>
 
-
   </refsection>
 
   <refsection>
     <title>Methods</title>
 
     <variablelist>
-
-
       <varlistentry>
         <term>
           value = randvar getvalue(rv)
@@ -311,7 +284,109 @@
   </refsection>
 
   <refsection>
-    <title>Example</title>
+    <title>Distributions</title>
+    <para>
+      In this section, we present the mean <literal>M</literal> and variance <literal>V</literal>
+      of the random variables available in the <literal>randvar</literal> class.
+      We also present the suppport of the random variables, i.e. the interval which contains
+      the outcomes.
+    </para>
+    <variablelist>
+
+      <varlistentry>
+        <term>
+          "Normale"
+        </term>
+        <listitem>
+          <para>
+            The support is <literal>(-%inf,+%inf)</literal>.
+            <screen>
+              M=a
+              V=b^2
+            </screen>
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          "Uniforme"
+        </term>
+        <listitem>
+          <para>
+            The support is <literal>[a,b]</literal>.
+            <screen>
+              M=(a+b)/2
+              V=(b-a)^2/12
+            </screen>
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          "Exponentielle"
+        </term>
+        <listitem>
+          <para>
+            The support is <literal>[0,+%inf)</literal>.
+            <screen>
+              M=1/a
+              V=1/a^2
+            </screen>
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          "LogNormale"
+        </term>
+        <listitem>
+          <para>
+            The support is <literal>[0,+%inf)</literal>.
+            The mean and standard deviation of <literal>log(X)</literal> are <literal>a</literal>
+            and <literal>b</literal>.
+            <screen>
+              M=exp(a+b^2/2)
+              V=(exp(b^2)-1)*exp(2*a+b^2)
+            </screen>
+            If X is a LogNormale random variable with mean <literal>M</literal> and variance
+            <literal>V</literal>, then:
+            <screen>
+              a=log(E)-0.5*log(1+V/E^2)
+              b=sqrt(log(1+V/E^2))
+            </screen>
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          "LogUniforme"
+        </term>
+        <listitem>
+          <para>
+            The support is <literal>[exp(a),exp(b)]</literal>.
+            <screen>
+              M=(exp(b)-exp(a))/(b-a)
+              V=0.5*(exp(b)^2-exp(a)^2)/(b-a)-M
+            </screen>
+            If X is a LogUniforme random variable with minimum <literal>A</literal> and maximum 
+            <literal>B</literal>, then:
+            <screen>
+              a=log(A)
+              b=log(B)
+            </screen>
+          </para>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+  </refsection>
+
+  <refsection>
+    <title>Examples</title>
 
     <para>
       In the following example, we call the randvar_new function in order
@@ -397,39 +472,73 @@
 
     <programlisting role="example">
       nisp_initseed(0);
-      // Define a Normal variable.
-      mu = 1.0;
-      sigma = 0.5;
-      // Define the associated Log-Normal variable.
-      a = exp(mu+0.5*sigma^2);
-      b = sigma;
+      a = 1.0;
+      b = 0.5;
       rv=randvar_new("LogNormale",a,b);
-      // Perform Monte-Carlo simulations
       nbshots = 1000;
       values = zeros(nbshots);
       for i=1:nbshots
       values(i)=randvar_getvalue(rv);
       end
-      // Check the mean
-      mymean = mean (values)
+      // Check the mean of log(X)
+      mymean = mean (log(values))
       expected = a
-      // Check the variance
-      myvariance = variance (values)
-      expected = (exp(sigma^2)-1)*exp(2*mu+sigma^2)
+      // Check the variance of log(X)
+      myvariance = variance (log(values))
+      expected = b^2
       randvar_destroy(rv);
       // Draw the histogram
       scf();
       histplot(50,values);
-      xtitle("Histogram of X","X","P(x)");
+      xtitle("LogNormal","X","P(x)");
       // Compare with PDF
       x = linspace(0,10,100);
-      p = nisp_lognormalpdf(x,mu*ones(1,100),sigma*ones(1,100));
+      p = nisp_lognormalpdf(x,a,b);
       plot(x,p,"b-");
-      legend(["Empirical" "Theory"]);
+      legend(["Empirical" "PDF"]);
     </programlisting>
 
   </refsection>
 
+  <refsection>
+    <title>
+      Example of Log-Uniform variable.
+    </title>
+
+    <para>
+      In the following example, we create a Log-Uniform variable.
+      We compute the parameters from the parameters of the underlying
+      Uniform variable.
+    </para>
+
+    <programlisting role="example">
+      nisp_initseed(0);
+      a = 4;
+      b = 6;
+      rv=randvar_new("LogUniforme",a,b);
+      nbshots = 1000;
+      values = zeros(nbshots);
+      for i=1:nbshots
+      values(i)=randvar_getvalue(rv);
+      end
+      // Check the mean of log(X)
+      mymean = mean (log(values))
+      expected = (a+b)/2
+      // Check the variance of log(X)
+      myvariance = variance (log(values))
+      expected = (b-a)^2/12
+      randvar_destroy(rv);
+      // Draw the histogram
+      scf();
+      histplot(20,values);
+      xtitle("LogNormal","X","P(x)");
+      x=linspace(exp(a),exp(b),100);
+      p=1 ./(b-a)./x;
+      plot(x,p,"r-");
+      legend(["Empirical" "PDF"]);
+    </programlisting>
+
+  </refsection>
   <refsection>
     <title>
       Example of Exponential variable.
@@ -438,8 +547,8 @@
     <programlisting role="example">
       nisp_initseed(0);
       // Define a Exponential variable.
-      lambda = 12.0;
-      rv=randvar_new("Exponentielle",lambda);
+      scale = 12.0;
+      rv=randvar_new("Exponentielle",scale);
       // Perform Monte-Carlo simulations
       nbshots = 1000;
       values = zeros(nbshots);
@@ -448,10 +557,10 @@
       end
       // Check the mean
       mymean = mean (values)
-      expected = 1/lambda
+      expected = 1/scale
       // Check the variance
       myvariance = variance (values)
-      expected = 1/lambda^2
+      expected = 1/scale^2
       randvar_destroy(rv);
       // Draw the histogram
       scf();
@@ -459,9 +568,9 @@
       xtitle("Histogram of X","X","P(x)");
       // Compare with PDF
       x = linspace(0,1,100);
-      p = nisp_exppdf(x,lambda*ones(1,100));
+      p = nisp_exppdf(x,scale);
       plot(x,p,"b-");
-      legend(["Empirical" "Theory"]);
+      legend(["Empirical" "PDF"]);
     </programlisting>
 
   </refsection>
@@ -470,7 +579,7 @@
 
     <title>Authors</title>
     <para>
-      Copyright (C) 2012 - Michael Baudin
+      Copyright (C) 2012-2013 - Michael Baudin
     </para>
     <para>
       Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez

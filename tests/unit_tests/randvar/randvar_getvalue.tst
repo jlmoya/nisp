@@ -123,14 +123,12 @@ nbshots = 1000;
 for i=1:nbshots
   values(i) = randvar_getvalue(rv);
 end
+M=exp(mu+sigma^2/2);
+V=(exp(sigma^2)-1)*exp(2*mu+sigma^2);
 computed = mean (values);
-expected = mu;
-assert_checkalmostequal ( computed , expected , 2.e-1 );
+assert_checkalmostequal ( computed , M , 2.e-1 );
 computed = variance (values);
-// Compute the mun parameter of the Normal law : mu = exp(mun+0.5*sigma^2)
-mun = log(mu) - 0.5*sigma^2;
-expected = ( exp(sigma^2) - 1.0 ) * exp ( 2*mun + sigma^2 );
-assert_checkalmostequal ( computed , expected , 9.e-1 );
+assert_checkalmostequal ( computed , V , 9.e-1 );
 randvar_destroy(rv);
 
 // Test LogNormale with default parameters
@@ -140,16 +138,14 @@ nbshots = 1000;
 for i=1:nbshots
   values(i) = randvar_getvalue(rv);
 end
-mu = 0.1;
+mu = 0.;
 sigma = 1.0;
+M=exp(mu+sigma^2/2);
+V=(exp(sigma^2)-1)*exp(2*mu+sigma^2);
 computed = mean (values);
-expected = mu;
-assert_checkalmostequal ( computed , expected , 1.e-1 );
+assert_checkalmostequal ( computed , M , 1.e-1 );
 computed = variance (values);
-// Compute the mun parameter of the Normal law : mu = exp(mun+0.5*sigma^2)
-mun = log(mu) - 0.5*sigma^2;
-expected = ( exp(sigma^2) - 1.0 ) * exp ( 2*mun + sigma^2 );
-assert_checkalmostequal ( computed , expected , 2.e-1 );
+assert_checkalmostequal ( computed , V , 2.e-1 );
 randvar_destroy(rv);
 
 // Test LogUniforme with 2 parameters
@@ -161,12 +157,12 @@ nbshots = 1000;
 for i=1:nbshots
   values(i) = randvar_getvalue(rv);
 end
-computed = mean (values);
-mu = (b-a)/(log(b)-log(a));
+computed = mean (log(values));
+mu = (a+b)/2;
 expected = mu;
 assert_checkalmostequal ( computed , expected , 1.e-1 );
-computed = variance (values);
-expected = 0.5 * ( b^2 - a^2)/(log(b) - log(a)) - mu^2;
+computed = variance (log(values));
+expected = (b-a)^2/12;
 assert_checkalmostequal ( computed , expected , 1.e-1 );
 randvar_destroy(rv);
 
@@ -177,14 +173,14 @@ nbshots = 1000;
 for i=1:nbshots
   values(i) = randvar_getvalue(rv);
 end
-a = 0.1;
-b = 1.0;
-computed = mean (values);
-mu = (b-a)/(log(b)-log(a));
+a = 0.;
+b = 1.;
+computed = mean (log(values));
+mu = (a+b)/2;
 expected = mu;
 assert_checkalmostequal ( computed , expected , 1.e-1 );
-computed = variance (values);
-expected = 0.5 * ( b^2 - a^2)/(log(b) - log(a)) - mu^2;
+computed = variance (log(values));
+expected = (b-a)^2/12;
 assert_checkalmostequal ( computed , expected , 1.e-1 );
 randvar_destroy(rv);
 //

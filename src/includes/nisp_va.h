@@ -49,8 +49,6 @@ public :
 	double a;
 	//! Second parametre of the law
 	double b;
-	//! Function of the law
-	double (*function)(double,double);
 public:
 	//! Constructor from the law
 	RandomVariable(string type);

@@ -42,12 +42,12 @@ void RandomVariable::SetDefaultParameters() {
 	}
 	else if(type=="LogNormale")    
 	{
-		a=0.1; 
+		a=0.; 
 		b=1.;
 	}
 	else if(type=="LogUniforme")   
 	{
-		a=0.1; 
+		a=0.; 
 		b=1.;
 	}
 	else  
@@ -55,36 +55,6 @@ void RandomVariable::SetDefaultParameters() {
 		ostringstream msg;
 		msg<<"NISP - ERROR"<<endl;
 		msg << "Nisp(RandomVariable::RandomVariable) : law " << type << " unknown" << endl;
-		nisp_error ( msg.str() );
-	}
-}
-void RandomVariable::AssignFunction() {
-	ostringstream msg;
-	if (type=="Normale") 
-	{
-		function = nisp_normale;
-	}
-	else if(type=="Uniforme") 
-	{
-		function = nisp_uniforme;
-	}
-	else if(type=="LogNormale") 
-	{
-		function = nisp_lognormale;
-	}
-	else if(type=="LogUniforme")   
-	{
-		function = nisp_loguniforme;
-	}
-	else if (type=="Exponentielle") 
-	{
-		function = nisp_exponentielle;
-	}
-	else 
-	{
-		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(RandomVariable::RandomVariable) : unknown law " << type << " with 2 parameters" << endl;
 		nisp_error ( msg.str() );
 	}
 }
@@ -110,21 +80,15 @@ void RandomVariable::CheckParameters() {
 	}
 	else if(type=="LogNormale")
 	{
-		if((a<=0.) || (b<=0.)) 
+		if(b<=0.) 
 		{
 			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(RandomVariable::RandomVariable) : law " << type << " and one of parameters are " << a << " , " << b << " <=0" << endl;
+			msg << "Nisp(RandomVariable::RandomVariable) : law " << type << " and b= " << b << " <=0" << endl;
 			nisp_error ( msg.str() );
 		}
 	}
 	else if(type=="LogUniforme")   
 	{
-		if((a<=0.) || (b<=0.)) 
-		{
-			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(RandomVariable::RandomVariable) : law " << type << " and one of parameters are " << a << " , " << b << " <=0" << endl;
-			nisp_error ( msg.str() );
-		}
 		if(a>b) 
 		{
 			msg<<"NISP - ERROR"<<endl;
@@ -148,13 +112,11 @@ RandomVariable::RandomVariable(string name) {
 	type=name;
 	SetDefaultParameters();
 	CheckParameters();
-	AssignFunction();
 }
 RandomVariable::RandomVariable(char * name) {
 	type.assign(name);
 	SetDefaultParameters();
 	CheckParameters();
-	AssignFunction();
 }
 RandomVariable::~RandomVariable() {
 	// Nothing to do for now
@@ -164,31 +126,55 @@ RandomVariable::RandomVariable(string name, double x) {
 	a=x; 
 	b=0.;
 	CheckParameters();
-	AssignFunction();
 }
 RandomVariable::RandomVariable(char * name, double x) {
 	type.assign(name); 
 	a=x; 
 	b=0.;
 	CheckParameters();
-	AssignFunction();
 }
 RandomVariable::RandomVariable(string name, double x, double y) { 
 	type=name; 
 	a=x; 
 	b=y;
 	CheckParameters();
-	AssignFunction();
 }
 RandomVariable::RandomVariable(char * name, double x, double y) {
 	type.assign(name);
 	a=x; 
 	b=y;
 	CheckParameters();
-	AssignFunction();
 }
 double RandomVariable::GetValue() {
-	return(function(a,b));
+	double x;
+	if (type=="Normale") 
+	{
+		x = nisp_normrnd(a,b);
+	}
+	else if(type=="Uniforme") 
+	{
+		x = nisp_unifrnd(a,b);
+	}
+	else if(type=="LogNormale") 
+	{
+		x = nisp_lognrnd(a,b);
+	}
+	else if(type=="LogUniforme")   
+	{
+		x = nisp_logunifrnd(a,b);
+	}
+	else if (type=="Exponentielle") 
+	{
+		x = nisp_exprnd(a);
+	}
+	else 
+	{
+		ostringstream msg;
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(RandomVariable::RandomVariable) : unknown law " << type << " with 2 parameters" << endl;
+		nisp_error ( msg.str() );
+	}
+	return x;
 }
 double RandomVariable::GetValue(RandomVariable *mere, double x) {
 	double value;
@@ -221,22 +207,23 @@ double RandomVariable::pdfChange ( double z) {
 	}
 	if(typefils=="Uniforme") 
 	{
-		y=a+(b-a)*z;
+		y=nisp_unifinv(a, b, z);
 	}
 	else if(typefils=="Normale") 
 	{
-		y=a+b*nisp_invfcn(z);
+		y=nisp_norminv(a, b, z);
 	}
 	else if(typefils=="Exponentielle") 
 	{
-		y=(-1./a)*log(z);
+		y=nisp_expinv(a, z);
 	}
 	else if(typefils=="LogNormale") 
 	{
-		y=exp(log(a)-b*b/2.+b*nisp_invfcn(z));
+		y=nisp_logninv(a, b, z);
 	}
-	else if(typefils=="LogUniforme") {
-		y=exp(log(a)+log(b/a)*z);
+	else if(typefils=="LogUniforme") 
+	{
+		y=nisp_logunifinv(a, b, z);
 	}
 	else 
 	{
@@ -253,53 +240,21 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 	double y;
 	double a=this->a; 
 	double b=this->b;
-	int ind;
-	double xerf;
+	// u uniform in [0,1];
+	double u;
 	string typefils=this->type; 
 	string typemere=mere->type;
 	ostringstream msg;
+
+	// Compute u
 	if(typemere=="Normale") 
-	{            // Mere est Normale
+	{
 		double mean=mere->a; 
 		double sigma=mere->b;
-		double z=(x-mean)/sigma;           
-		// z suit une loi normale centree reduite
-		if(typefils=="Normale") 
-		{
-			y=a+b*z;
-		}
-		else if(typefils=="Uniforme") 
-		{
-			ind = 0;
-			xerf = -z/sqrt(2.);
-			y=a+(b-a)*(error_fc( &ind , &xerf )/2.);
-		}
-		else if(typefils=="Exponentielle") 
-		{
-			ind = 0;
-			xerf = -z/sqrt(2.);
-			y=-(1./a)*log((error_fc( &ind , &xerf )/2.));
-		}
-		else if(typefils=="LogNormale") 
-		{
-			y=exp(log(a)-b*b/2.+b*z);
-		}
-		else if(typefils=="LogUniforme") 
-		{
-			ind = 0;
-			xerf = -z/sqrt(2.);
-			y=exp(log(a)+log(b/a)*(error_fc( &ind , &xerf )/2.));
-		}
-		else 
-		{
-			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(pdfChange) : Transformation Normale -> " << typefils << " not available" << endl;
-			nisp_error ( msg.str() );
-			return(0.);
-		}
+		u = nisp_normcdf(mean, sigma, x);
 	}
 	else if(typemere=="LogNormale") 
-	{    // Mere est LogNormale
+	{
 		if(x<=0.) 
 		{
 			msg<<"NISP - ERROR"<<endl;
@@ -309,88 +264,25 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 		}
 		double mean=mere->a; 
 		double sigma=mere->b; 
-		double mu=log(mean)-sigma*sigma/2.;
-		double z=(log(x)-mu)/sigma;        
-		// z suit une loi normale centree reduite
-		if(typefils=="Normale") 
-		{
-			y=a+b*z;
-		}
-		else if(typefils=="Uniforme") 
-		{
-			ind = 0;
-			xerf = -z/sqrt(2.);
-			y=a+(b-a)*(error_fc( &ind , &xerf )/2.);
-		}
-		else if(typefils=="Exponentielle") 
-		{
-			ind = 0;
-			xerf = -z/sqrt(2.);
-			y=-(1./a)*log((error_fc( &ind , &xerf )/2.));
-		}
-		else if(typefils=="LogNormale") 
-		{
-			y=exp(log(a)-b*b/2.+b*z);
-		}
-		else if(typefils=="LogUniforme") 
-		{
-			ind = 0;
-			xerf = -z/sqrt(2.);
-			y=exp(log(a)+log(b/a)*(error_fc( &ind , &xerf )/2.));
-		}
-		else 
-		{
-			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(pdfChange) : Transformation LogNormale -> " << typefils << " not available" << endl;
-			nisp_error ( msg.str() );
-			return(0.);
-		}
+		u=nisp_logncdf(mean, sigma, x);
 	}
 	else if(typemere=="Uniforme") 
-	{      // Mere est Uniforme
-		double min=mere->a; 
-		double max=mere->b;
-		if((x<min) || (x>max)) 
+	{
+		double a=mere->a; 
+		double b=mere->b;
+		if((x<a) || (x>b)) 
 		{
 			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(pdfChange) : value " << x << " must be in ["<<min<<","<<max<<"]"<< endl;
+			msg << "Nisp(pdfChange) : value " << x << " must be in ["<<a<<","<<b<<"]"<< endl;
 			nisp_error ( msg.str() );
 			return(0.);
 		}
-		double z=(x-min)/(max-min);        
-		// z suit une loi uniforme [0,1]
-		if(typefils=="Uniforme") 
-		{
-			y=a+(b-a)*z;
-		}
-		else if(typefils=="Normale") 
-		{
-			y=a+b*nisp_invfcn(z);
-		}
-		else if(typefils=="Exponentielle") 
-		{
-			y=(-1./a)*log(z);
-		}
-		else if(typefils=="LogNormale") 
-		{
-			y=exp(log(a)-b*b/2.+b*nisp_invfcn(z));
-		}
-		else if(typefils=="LogUniforme") 
-		{
-			y=exp(log(a)+log(b/a)*z);
-		}
-		else 
-		{
-			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(pdfChange) : Transformation Uniform -> " << typefils << " not available" << endl;
-			nisp_error ( msg.str() );
-			return(0.);
-		}
+		u=nisp_unifcdf(a, b, x);
 	}
 	else if(typemere=="LogUniforme") 
-	{                // Mere est LogUniforme
-		double min=mere->a; 
-		double max=mere->b;
+	{
+		double a=mere->a;
+		double b=mere->b;
 		if(x<=0.) 
 		{
 			msg<<"NISP - ERROR"<<endl;
@@ -398,68 +290,58 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 			nisp_error ( msg.str() );
 			return(0.);
 		}
-		double z=(log(x)-log(min))/(log(max)-log(min)); // z suit une loi uniforme [0,1]
-		if((z<0.) || (z>1.)) 
-		{
-			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(pdfChange) : law (mother) is LogUniform and error on value " << x << endl;
-			nisp_error ( msg.str() );
-			return(0.);
-		}
-		if(typefils=="Uniforme") 
-		{
-			y=a+(b-a)*z;
-		}
-		else if(typefils=="Normale") 
-		{
-			y=a+b*nisp_invfcn(z);
-		}
-		else if(typefils=="Exponentielle") 
-		{
-			y=(-1./a)*log(z);
-		}
-		else if(typefils=="LogNormale") 
-		{
-			y=exp(log(a)-b*b/2.+b*nisp_invfcn(z));
-		}
-		else if(typefils=="LogUniforme") 
-		{
-			y=exp(log(a)+log(b/a)*z);
-		}
-		else 
-		{
-			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(pdfChange) : Transformation LogUniform -> " << typefils << " not available" << endl;
-			nisp_error ( msg.str() );
-			return(0.);
-		}
+		u=nisp_logunifcdf(a, b, x);
 	}
 	else if(typemere=="Exponentielle") 
-	{ // Mere est Exponentielle
-		double lambda=mere->a;
+	{ 
+		double rate=mere->a;
 		if(x<=0.) {
 			msg<<"NISP - ERROR"<<endl;
 			msg << "Nisp(pdfChange) : law (mother)is Exponential and value " << x << " <= 0" << endl;
 			nisp_error ( msg.str() );
 			return(0.);
 		}
-		double z=x/lambda;                 
-		// z suit une loi exponentielle lambda=1;
-		if(typefils=="Exponentielle") {
-			y=z/a;
-		}
-		else 
-		{
-			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(pdfChange) : Transformation Exponential -> " << typefils << " not available" << endl;
-			nisp_error ( msg.str() );
-			return(0.);
-		}
+		u=nisp_expcdf(rate, x);
 	}
 	else 
 	{
 		msg<<"NISP - ERROR"<<endl;
 		msg << "Nisp(pdfChange) : law " << typemere << " unknown" << endl;
+		nisp_error ( msg.str() );
+		return(0.);
+	}
+	// u uniform in [0,1]
+	if((u<0.) || (u>1.)) 
+	{
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(pdfChange) : law (mother) is LogUniform and error on value " << x << endl;
+		nisp_error ( msg.str() );
+		return(0.);
+	}
+	if(typefils=="Normale") 
+	{
+		y=nisp_norminv(a, b, u);
+	}
+	else if(typefils=="Uniforme") 
+	{
+		y=nisp_unifinv(a, b, u);
+	}
+	else if(typefils=="Exponentielle") 
+	{
+		y=nisp_expinv(a, u);
+	}
+	else if(typefils=="LogNormale") 
+	{
+		y=nisp_logninv(a, b, u);
+	}
+	else if(typefils=="LogUniforme") 
+	{
+		y=nisp_logunifinv(a, b, u);
+	}
+	else 
+	{
+		msg<<"NISP - ERROR"<<endl;
+		msg << "Nisp(pdfChange) : Transformation Normale -> " << typefils << " not available" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
