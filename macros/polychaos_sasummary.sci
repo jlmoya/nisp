@@ -24,10 +24,10 @@ function polychaos_sasummary(pc)
     // exec(fullfile(testpath,"createMyPolychaos.sci"));
     // exec(fullfile(testpath,"cleanupMyPolychaos.sci"));
     // 
-    // [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
+    // [pc,srvx,rvx1,rvx2,srvu,vu1,vu2]=createMyPolychaos();
     // polychaos_computeexp(pc,srvx,"Integration");
     // polychaos_sasummary ( pc );
-    // cleanupMyPolychaos ( pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 );
+    // cleanupMyPolychaos(pc,srvx,rvx1,rvx2,srvu,vu1,vu2);
     //
     // Authors
     //   Copyright (C) 2012 - Michael Baudin
