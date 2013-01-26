@@ -21,7 +21,7 @@ function y = nisp_product ( x )
     //
     // <latex>
     // \begin{eqnarray}
-    // Y = X_1 \cdot X_2 ... X_{nx}
+    // Y = X_1 \cdot X_2 \cdot ... \cdot X_{nx}
     // \end{eqnarray}
     // </latex>
     //
