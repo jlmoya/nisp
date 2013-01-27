@@ -143,8 +143,9 @@ In this section, we present Hermite polynomials and their properties.
 Hermite polynomials are important because they are associated with the 
 Gaussian weight
 \begin{eqnarray}
-w(x)=\exp(-x^2/2).
+w(x)=\exp(-x^2/2),
 \end{eqnarray}
+for $x\in\RR$.
 
 Here, we consider the \emph{probabilist} polynomials $He_n$, 
 as opposed to the \emph{physicist} polynomials $H_n$ \cite{HermiteWikipedia}.
@@ -159,6 +160,24 @@ The remaining Hermite polynomials satisfy the recurrence:
 He_{n+1}(x) = xHe_n(x) - nHe_{n-1}(x),
 \end{eqnarray}
 for $n=1,2,...$.
+
+\begin{example}
+(\emph{First Hermite polynomials})
+We have
+\begin{eqnarray}
+He_2(x) 
+&=& xHe_1(x) - He_0(x) \\
+&=& x\cdot x - 1 \\
+&=& x^2 - 1.
+\end{eqnarray}
+Similarily, 
+\begin{eqnarray}
+He_3(x) 
+&=& xHe_2(x) - 2 He_1(x) \\
+&=& x(x^2-1) - 2x \\
+&=& x^3 - 3x.
+\end{eqnarray}
+\end{example}
 
 The first Hermite polynomials are presented in the figure \ref{fig-hermitepoly1-5}.
 
@@ -199,8 +218,6 @@ Moreover,
 \int_\RR He_n(x)^2 \exp(-x^2/2)dx = \sqrt{2\pi} n!.
 \end{eqnarray}
 
-
-
 The following \scifun{Hermite} Scilab function evaluates the Hermite polynomial 
 of order \scivar{n} at point \scivar{x}.
 
@@ -212,9 +229,15 @@ function y=Hermite(x,n)
     elseif (n==1) then
         y=x
     else
-        yyy=Hermite(x,n-2)
-        yy=Hermite(x,n-1)
-        y=x.*yy-(n-1)*yyy
+        // y(n-2)
+        yn2=1
+        // y(n-1)
+        yn1=x
+        for k=2:n
+            y=x.*yn1-(k-1)*yn2
+            yn2=yn1
+            yn1=y
+        end
     end
 endfunction
 \end{lstlisting}
@@ -224,16 +247,22 @@ of order \scivar{n}.
 
 \lstset{language=scilabscript}
 \begin{lstlisting}
-function y=HermitePoly(x,n)
+function y=HermitePoly(n)
     if (n==0) then
         y=poly(1,"x","coeff")
     elseif (n==1) then
         y=poly([0 1],"x","coeff")
     else
         polyx=poly([0 1],"x","coeff")
-        yyy=HermitePoly(x,n-2)
-        yy=HermitePoly(x,n-1)
-        y=polyx*yy-(n-1)*yyy
+        // y(n-2)
+        yn2=poly(1,"x","coeff")
+        // y(n-1)
+        yn1=polyx
+        for k=2:n
+            y=polyx*yn1-(k-1)*yn2
+            yn2=yn1
+            yn1=y
+        end
     end
 endfunction
 \end{lstlisting}
@@ -266,6 +295,78 @@ produces the following output:
     15x - 10x + x   
 \end{lstlisting}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Legendre polynomials}
+
+In this section, we present Legendre polynomials and their properties. 
+
+Legendre polynomials are important because they are associated with the 
+unity weight
+\begin{eqnarray}
+w(x)=1,
+\end{eqnarray}
+for $x\in[-1,1]$.
+
+The first Legendre polynomials are
+\begin{eqnarray}
+P_0(x)=1, \\
+P_1(x)=x
+\end{eqnarray}
+The remaining Legendre polynomials satisfy the recurrence:
+\begin{eqnarray}
+(n+1) P_{n+1}(x) = (2n+1) x P_n(x) - n P_{n-1}(x),
+\end{eqnarray}
+for $n=1,2,...$.
+
+\begin{example}
+(\emph{First Legendre polynomials})
+We have
+\begin{eqnarray}
+2 P_2(x) 
+&=&3xP_1(x)-P_0(x)\\
+&=&3x^2-1,
+\end{eqnarray}
+which implies
+\begin{eqnarray}
+P_2(x) 
+&=&\frac{1}{2}(3x^2-1).
+\end{eqnarray}
+Similarily, 
+\begin{eqnarray}
+3 P_3(x) 
+&=& 5xP_2(x) -2P_1(x)\\
+&=& 5x\frac{1}{2}(3x^2-1) -2x\\
+&=& \frac{15}{2}x^3-\frac{5}{2}x - 2x \\
+&=& \frac{15}{2}x^3-\frac{9}{2}x \\
+&=& \frac{1}{2}(15x^3-9x).
+\end{eqnarray}
+Finally, we divide both sides of the equation by $3$ and 
+get
+\begin{eqnarray}
+P_3(x) 
+&=& \frac{1}{2}(5x^3-3x).
+\end{eqnarray}
+\end{example}
+
+The first Legendre polynomials are presented in the figure \ref{fig-legendrepoly1-5}.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l}
+\hline
+$P_0(x)=1$\\
+$P_1(x)=x$\\
+$P_2(x)=\frac{1}{2}(3x^2-1)$\\
+$P_3(x)=\frac{1}{2}(5x^3-3x)$\\
+$P_4(x)=\frac{1}{8}(35x^4-30x^2+3)$\\
+$P_5(x)=\frac{1}{8}(63x^5-70x^3+15x)$\\
+\hline
+\end{tabular}
+\end{center}
+\caption{First Legendre polynomials}
+\label{fig-legendrepoly1-5}
+\end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
