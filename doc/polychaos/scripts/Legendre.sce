@@ -41,7 +41,7 @@ plot(x,y0,"r-")
 plot(x,y1,"g-")
 plot(x,y2,"b-")
 plot(x,y3,"c:")
-xtitle("Legendre Polynomials","x","f(x)")
+xtitle("Legendre Polynomials","x","Pn(x)")
 legend(["n=0","n=1","n=2","n=3"]);
 h.children.data_bounds(1:2,2)=[-1.05;1.05];
 h.children.children(4).children.thickness=3;
@@ -71,4 +71,25 @@ endfunction
 for n=0:10
     y=LegendrePoly(n);
     disp(y)
+end
+
+///////////////////////////////////
+//
+// Check that int Pn(x)^2 w(x) dx=2/(2n+1)
+// for w(x)=1
+//
+
+function y=sqPw(x,n)
+    y=Legendre(x,n)^2
+endfunction
+
+function y=LegendreNorm(n)
+    // Returns Int Pn(x)^2 w(x) dx
+    y=2/(2*n+1)
+endfunction
+
+for n = 1:5
+    [v,err]=intg(-1,1,list(sqPw,n));
+    I=LegendreNorm(n);
+    disp([n,I,v])
 end

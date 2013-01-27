@@ -98,7 +98,7 @@ plot(x,y0,"r-")
 plot(x,y1,"g-")
 plot(x,y2,"b-")
 plot(x,y3,"c:")
-xtitle("Hermite Polynomials","x","f(x)")
+xtitle("Hermite Polynomials","x","He(x)")
 legend(["n=0","n=1","n=2","n=3"]);
 h.children.data_bounds(1:2,2)=[-5;5];
 h.children.children(4).children.thickness=3;
@@ -152,14 +152,20 @@ end
 ///////////////////////////////////
 //
 // Check that int Hn(x)^2 w(x) dx=sqrt(2pi) n!
+// for w(x)=exp(-x^2/2)
 //
 
 function y=sqHew(x,n)
     y=Hermite(x,n)^2*exp(-x^2/2)
 endfunction
 
+function y=HermiteNorm(n)
+    // Returns Int Hn(x)^2 w(x) dx
+    y=sqrt(2*%pi)*factorial(n)
+endfunction
+
 for n = 1:5
     [v,err]=intg(-10,10,list(sqHew,n));
-    I=sqrt(2*%pi)*factorial(n);
-    disp([n,I,v])
+    disp([n,HermiteNorm(n),v])
 end
+

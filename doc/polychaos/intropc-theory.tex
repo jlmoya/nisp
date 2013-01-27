@@ -208,41 +208,13 @@ The figure \ref{fig-Hermite03} plots the Hermite polynomials $He_n$, for $n=0,1,
 \label{fig-Hermite03}
 \end{figure}
 
-The Hermite polynomials satisfy the property:
-\begin{eqnarray}
-\int_\RR He_m(x) He_n(x) \exp(-x^2/2)dx = 0
-\end{eqnarray}
-if $m\neq n$. 
+The Hermite polynomials are orthogonal with respect to $w(x)=\exp(-x^2/2)$. 
 Moreover, 
 \begin{eqnarray}
-\int_\RR He_n(x)^2 \exp(-x^2/2)dx = \sqrt{2\pi} n!.
+\int_{-\infty}^{+\infty} He_n(x)^2 \exp(-x^2/2)dx = \sqrt{2\pi} n!.
 \end{eqnarray}
 
-The following \scifun{Hermite} Scilab function evaluates the Hermite polynomial 
-of order \scivar{n} at point \scivar{x}.
-
-\lstset{language=scilabscript}
-\begin{lstlisting}
-function y=Hermite(x,n)
-    if (n==0) then
-        y=1
-    elseif (n==1) then
-        y=x
-    else
-        // y(n-2)
-        yn2=1
-        // y(n-1)
-        yn1=x
-        for k=2:n
-            y=x.*yn1-(k-1)*yn2
-            yn2=yn1
-            yn1=y
-        end
-    end
-endfunction
-\end{lstlisting}
-
-The following \scifun{Hermite} Scilab function creates the Hermite polynomial 
+The following \scifun{HermitePoly} Scilab function creates the Hermite polynomial 
 of order \scivar{n}.
 
 \lstset{language=scilabscript}
@@ -367,6 +339,166 @@ $P_5(x)=\frac{1}{8}(63x^5-70x^3+15x)$\\
 \caption{First Legendre polynomials}
 \label{fig-legendrepoly1-5}
 \end{figure}
+
+The Legendre polynomials are orthogonal with respect to $w(x)=1$. 
+Moreover, 
+\begin{eqnarray}
+\int_{-\infty}^{+\infty} P_n(x)^2 dx = \frac{2}{2n+1}
+\end{eqnarray}
+
+The figure \ref{fig-Legendre03} plots the Legendre polynomials $P_n$, for $n=0,1,2,3$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=16cm]{figures/legendre0-3.pdf}
+\end{center}
+\caption{The Legendre polynomials $P_n$, for $n=0,1,2,3$.}
+\label{fig-Legendre03}
+\end{figure}
+
+The following \scifun{LegendrePoly} Scilab function creates the Legendre polynomial 
+of order \scivar{n}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=LegendrePoly(n)
+    if (n==0) then
+        y=poly(1,"x","coeff")
+    elseif (n==1) then
+        y=poly([0 1],"x","coeff")
+    else
+        polyx=poly([0 1],"x","coeff")
+        // y(n-2)
+        yn2=poly(1,"x","coeff")
+        // y(n-1)
+        yn1=polyx
+        for k=2:n
+            y=((2*k-1)*polyx*yn1-(k-1)*yn2)/k
+            yn2=yn1
+            yn1=y
+        end
+    end
+endfunction
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Laguerre polynomials}
+
+In this section, we present Laguerre polynomials and their properties. 
+
+Laguerre polynomials are important because they are associated with the 
+unity weight
+\begin{eqnarray}
+w(x)=\exp(-x),
+\end{eqnarray}
+for $x\geq 0$.
+
+The first Laguerre polynomials are
+\begin{eqnarray}
+L_0(x)=1, \\
+L_1(x)=-x+1
+\end{eqnarray}
+The remaining Laguerre polynomials satisfy the recurrence:
+\begin{eqnarray}
+(n+1) L_{n+1}(x) = (2n+1-x) L_n(x) - n L_{n-1}(x),
+\end{eqnarray}
+for $n=1,2,...$.
+
+The first Laguerre polynomials are presented in the figure \ref{fig-laguerrepoly1-5}.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l}
+\hline
+$L_0(x)=1$\\
+$L_1(x)=-x+1$\\
+$L_2(x)=\frac{1}{2!}(x^2-4x+2)$\\
+$L_3(x)=\frac{1}{3!}(-x^3+9x^2-18x+6)$\\
+$L_4(x)=\frac{1}{4!}(x^4-16x^3+72x^2-96x+24)$\\
+$L_5(x)=\frac{1}{5!}(-x^5-25x^4-200x^3+600x^2-600x+120)$\\
+\hline
+\end{tabular}
+\end{center}
+\caption{First Laguerre polynomials}
+\label{fig-laguerrepoly1-5}
+\end{figure}
+
+\begin{example}
+(\emph{First Laguerre polynomials})
+We have
+\begin{eqnarray}
+2 L_2(x) 
+&=&(3-x)L_1(x) - L_0(x) \\
+&=&(3-x)(1-x) - 1 \\
+&=&3-x-3x+x^2-1 \\
+&=&x^2-4x+2.
+\end{eqnarray}
+Hence, 
+\begin{eqnarray}
+L_2(x) 
+&=&\frac{1}{2}(x^2-4x+2).
+\end{eqnarray}
+Similarily, 
+\begin{eqnarray}
+3 L_3(x) 
+&=&(5-x)L_2(x)-2L_1(x)\\
+&=&(5-x) \frac{1}{2}(x^2-4x+2) - 2(1-x).
+\end{eqnarray}
+Therefore,
+\begin{eqnarray}
+6 L_3(x) 
+&=&(5-x) (x^2-4x+2) - 4(1-x) \\
+&=&5x^2-20x+10-x^3+4x^2-2x-4+4x\\
+&=&x^3+9x^2-18x+6,
+\end{eqnarray}
+which implies
+\begin{eqnarray}
+L_3(x) 
+&=&\frac{1}{6}(x^3+9x^2-18x+6).
+\end{eqnarray}
+\end{example}
+
+The figure \ref{fig-Laguerre03} plots the Laguerre polynomials $L_n$, for $n=0,1,2,3$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=16cm]{figures/laguerre0-3.pdf}
+\end{center}
+\caption{The Laguerre polynomials $L_n$, for $n=0,1,2,3$.}
+\label{fig-Laguerre03}
+\end{figure}
+
+The Laguerre polynomials are orthogonal with respect to $w(x)=\exp(-x)$. 
+Moreover, 
+\begin{eqnarray}
+\int_0^{+\infty} L_n(x)^2 \exp(-x)dx = 1.
+\end{eqnarray}
+
+The following \scifun{LaguerrePoly} Scilab function creates the Laguerre polynomial 
+of order \scivar{n}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=LaguerrePoly(n)
+    if (n==0) then
+        y=poly(1,"x","coeff")
+    elseif (n==1) then
+        y=poly([1 -1],"x","coeff")
+    else
+        polyx=poly([0 1],"x","coeff")
+        // y(n-2)
+        yn2=poly(1,"x","coeff")
+        // y(n-1)
+        yn1=1-polyx
+        for k=2:n
+            y=((2*k-1-polyx)*yn1-(k-1)*yn2)/k
+            yn2=yn1
+            yn1=y
+        end
+    end
+endfunction
+\end{lstlisting}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
