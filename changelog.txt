@@ -1,5 +1,9 @@
 changelog of the NISP Scilab Toolbox
 
+NISP (Not released yet)
+ * Updated the help page of polychaos.
+ Clarified the purpose of polychaos_buildsample
+
 NISP (v2.5, January 2013)
  * setrandvar help page: 
    Clarified the various samples we can build 

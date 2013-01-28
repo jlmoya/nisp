@@ -89,16 +89,6 @@
   </refsection>
 
   <refsection>
-    <title>Methods: Sampling</title>
-    <synopsis>
-      polychaos_buildsample(pc,type,np,order)
-      sampling=polychaos_getsample(pc,k,ovar)
-      sampling=polychaos_getsample(pc,k)
-      sampling=polychaos_getsample(pc)
-    </synopsis>
-  </refsection>
-
-  <refsection>
     <title>Methods: Groups of variables</title>
     <synopsis>
       polychaos_setgroupempty(pc)
@@ -128,9 +118,18 @@
   </refsection>
 
   <refsection>
+    <title>Methods: Sampling</title>
+    <synopsis>
+      polychaos_buildsample(pc,type,np,order)
+      sampling=polychaos_getsample(pc,k,ovar)
+      sampling=polychaos_getsample(pc,k)
+      sampling=polychaos_getsample(pc)
+    </synopsis>
+  </refsection>
+
+  <refsection>
     <title>Methods: Quantiles</title>
     <synopsis>
-      x=polychaos_getquantile(pc,k)
       x=polychaos_getquantile(pc,alpha,ovar)
       x=polychaos_getquantile(pc,alpha)
       x=polychaos_getquantwilks(pc,walpha,wbeta,ovar)
@@ -753,98 +752,6 @@
 
   <refsection>
 
-    <title>Methods: Sampling</title>
-
-    <variablelist>
-
-      <varlistentry>
-        <term>
-          polychaos_buildsample(pc,type,np,order)
-        </term>
-        <listitem>
-          <para>
-            Build an internal sampling of given type with size np, where
-            type is a 1-by-1 matrix of strings, np is a 1-by-1 matrix of doubles, positive
-            integer, and order is a 1-by-1 matrix of doubles, positive integer.
-            If order=0 sample is not ordered,
-            else sample is ordered to prepare its using for quantile calculation.
-          </para>
-          <para>
-            The list of possible values for the input argument "type" is the following.
-            <itemizedlist>
-              <listitem>
-                <para>
-                  "MonteCarlo"
-                </para>
-              </listitem>
-              <listitem>
-                <para>
-                  "Lhs"
-                </para>
-              </listitem>
-              <listitem>
-                <para>
-                  "QmcSobol"
-                </para>
-              </listitem>
-            </itemizedlist>
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          sampling=polychaos_getsample(pc,k,ovar)
-        </term>
-        <listitem>
-          <para>
-            Returns a 1-by-1 matrix of doubles,
-            the sample of experiment #k, where 1 &#8804; k &#8804; np,
-            for output variable #ovar, where 1 &#8804; ovar &#8804; ny, where
-            k is a 1-by-1 matrix of doubles, positive integer and
-            over is a 1-by-1 matrix of doubles, positive integer.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          sampling=polychaos_getsample(pc,k)
-        </term>
-        <listitem>
-          <para>
-            Returns a 1-by-ny matrix of doubles,
-            the sample of experiment #k, where 1 &#8804; k &#8804; np,
-            where ny is the number of output random variables, and
-            k is a 1-by-1 matrix of doubles, positive integer.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>
-          sampling=polychaos_getsample(pc)
-        </term>
-        <listitem>
-          <para>
-            Returns a np-by-ny matrix of doubles,
-            where np is the number of
-            experiments and ny is the number of output random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-    </variablelist>
-
-  </refsection>
-
-  <!-- 
-   * =================================================== 
-   -->
-
-
-  <refsection>
-
     <title>Methods: Groups of variables</title>
 
     <variablelist>
@@ -1045,8 +952,117 @@
 
   <refsection>
 
+    <title>Methods: Sampling</title>
+
+	<para>
+	The functions in this section allows to use the polynomial chaos 
+	meta-model to estimate some characteristic of the actual model. 
+	The <literal>polychaos_buildsample</literal> function builds an internal 
+	sample and evaluates the polynomial chaos on this sampling. 
+	Then, the <literal>polychaos_getquantile</literal>, for example, can be 
+	used, which approximates the quantile of the actual model, by estimating the 
+	quantile of the meta-model.
+	</para>
+	
+    <variablelist>
+
+      <varlistentry>
+        <term>
+          polychaos_buildsample(pc,type,np,order)
+        </term>
+        <listitem>
+          <para>
+            Build an internal sampling of given type with size np, where
+            type is a 1-by-1 matrix of strings, np is a 1-by-1 matrix of doubles, positive
+            integer, and order is a 1-by-1 matrix of doubles, positive integer.
+            If order=0 sample is not ordered,
+            else sample is ordered to prepare its using for quantile calculation.
+          </para>
+          <para>
+            The list of possible values for the input argument "type" is the following.
+            <itemizedlist>
+              <listitem>
+                <para>
+                  "MonteCarlo"
+                </para>
+              </listitem>
+              <listitem>
+                <para>
+                  "Lhs"
+                </para>
+              </listitem>
+              <listitem>
+                <para>
+                  "QmcSobol"
+                </para>
+              </listitem>
+            </itemizedlist>
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          sampling=polychaos_getsample(pc,k,ovar)
+        </term>
+        <listitem>
+          <para>
+            Returns a 1-by-1 matrix of doubles,
+            the sample of experiment #k, where 1 &#8804; k &#8804; np,
+            for output variable #ovar, where 1 &#8804; ovar &#8804; ny, where
+            k is a 1-by-1 matrix of doubles, positive integer and
+            over is a 1-by-1 matrix of doubles, positive integer.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          sampling=polychaos_getsample(pc,k)
+        </term>
+        <listitem>
+          <para>
+            Returns a 1-by-ny matrix of doubles,
+            the sample of experiment #k, where 1 &#8804; k &#8804; np,
+            where ny is the number of output random variables, and
+            k is a 1-by-1 matrix of doubles, positive integer.
+          </para>
+        </listitem>
+      </varlistentry>
+
+      <varlistentry>
+        <term>
+          sampling=polychaos_getsample(pc)
+        </term>
+        <listitem>
+          <para>
+            Returns a np-by-ny matrix of doubles,
+            where np is the number of
+            experiments and ny is the number of output random variables.
+          </para>
+        </listitem>
+      </varlistentry>
+
+    </variablelist>
+
+  </refsection>
+
+  <!-- 
+   * =================================================== 
+   -->
+
+
+  <refsection>
+
     <title>Methods: Quantiles</title>
 
+	<para>
+	The <literal>polychaos_buildsample</literal> method must be called 
+	at least once before calling the functions in this section. 
+	Then, the quantiles, for example, are computed based on the 
+	evaluation of the polynomial chaos on the sampling.
+	</para>
+	
     <variablelist>
 
       <varlistentry>
