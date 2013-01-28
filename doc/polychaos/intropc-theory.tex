@@ -194,7 +194,7 @@ $He_5(x)=x^5-10x^3+15x$\\
 \hline
 \end{tabular}
 \end{center}
-\caption{First Hermite polynomials}
+\caption{Hermite polynomials}
 \label{fig-hermitepoly1-5}
 \end{figure}
 
@@ -279,6 +279,7 @@ unity weight
 w(x)=1,
 \end{eqnarray}
 for $x\in[-1,1]$.
+This corresponds to the uniform distribution in probability theory.
 
 The first Legendre polynomials are
 \begin{eqnarray}
@@ -336,7 +337,7 @@ $P_5(x)=\frac{1}{8}(63x^5-70x^3+15x)$\\
 \hline
 \end{tabular}
 \end{center}
-\caption{First Legendre polynomials}
+\caption{Legendre polynomials}
 \label{fig-legendrepoly1-5}
 \end{figure}
 
@@ -388,11 +389,12 @@ endfunction
 In this section, we present Laguerre polynomials and their properties. 
 
 Laguerre polynomials are important because they are associated with the 
-unity weight
+weight
 \begin{eqnarray}
 w(x)=\exp(-x),
 \end{eqnarray}
-for $x\geq 0$.
+for $x\geq 0$. 
+This is the exponential distribution in probability theory.
 
 The first Laguerre polynomials are
 \begin{eqnarray}
@@ -420,7 +422,7 @@ $L_5(x)=\frac{1}{5!}(-x^5-25x^4-200x^3+600x^2-600x+120)$\\
 \hline
 \end{tabular}
 \end{center}
-\caption{First Laguerre polynomials}
+\caption{Laguerre polynomials}
 \label{fig-laguerrepoly1-5}
 \end{figure}
 
@@ -502,6 +504,108 @@ endfunction
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\subsection{Chebyshev polynomials of the first kind}
+
+In this section, we present Chebyshev polynomials of the first kind 
+and their properties. 
+
+It is important to mention that Chebyshev polynomials of the second kind 
+are not presented in this document.
+
+Chebyshev polynomials are associated with the 
+weight
+\begin{eqnarray}
+w(x)=\frac{1}{\sqrt{1-x^2}},
+\end{eqnarray}
+for $x\in[-1,1]$. 
+This weight does not correspond to a particular distribution in probability theory.
+
+The first Chebyshev polynomials are
+\begin{eqnarray}
+T_0(x)=1, \\
+T_1(x)=x
+\end{eqnarray}
+The remaining Chebyshev polynomials satisfy the recurrence:
+\begin{eqnarray}
+T_{n+1}(x) = 2x T_n(x) - T_{n-1}(x),
+\end{eqnarray}
+for $n=1,2,...$.
+
+The first Chebyshev polynomials are presented in the figure \ref{fig-Chebyshevpoly1-5}.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l}
+\hline
+$T_0(x)=1$\\
+$T_1(x)=x$\\
+$T_2(x)=2x^2-1$\\
+$T_3(x)=4x^3-3x$\\
+$T_4(x)=8x^4-8x^2+1$\\
+$T_5(x)=16x^5-20x^3+5x$\\
+\hline
+\end{tabular}
+\end{center}
+\caption{Chebyshev polynomials of the first kind}
+\label{fig-Chebyshevpoly1-5}
+\end{figure}
+
+\begin{example}
+(\emph{First Chebyshev polynomials})
+We have
+\begin{eqnarray}
+T_2(x)
+&=&2xT_1(x)-T_0(x)\\
+&=&2x^2-1.
+\end{eqnarray}
+Similarily, 
+\begin{eqnarray}
+T_3(x)
+&=&2xT_2(x)-T_1(x)\\
+&=&2x(2x^2-1)-x\\
+&=&4x^3-2x-x\\
+&=&4x^3-3x.
+\end{eqnarray}
+\end{example}
+
+The figure \ref{fig-Chebyshev03} plots the Chebyshev polynomials $T_n$, for $n=0,1,2,3$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=16cm]{figures/chebyshev0-3.pdf}
+\end{center}
+\caption{The Chebyshev polynomials $T_n$, for $n=0,1,2,3$.}
+\label{fig-Chebyshev03}
+\end{figure}
+
+The following \scifun{ChebyshevPoly} Scilab function creates the Chebyshev polynomial 
+of order \scivar{n}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=ChebyshevPoly(n)
+    if (n==0) then
+        y=poly(1,"x","coeff")
+    elseif (n==1) then
+        y=poly([0 1],"x","coeff")
+    else
+        polyx=poly([0 1],"x","coeff")
+        // y(n-2)
+        yn2=poly(1,"x","coeff")
+        // y(n-1)
+        yn1=polyx
+        for k=2:n
+            y=2*polyx*yn1-yn2
+            yn2=yn1
+            yn1=y
+        end
+    end
+endfunction
+\end{lstlisting}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \section{Notes and references}
 
 The classic \cite{abramowitz+stegun} gives a brief overview of the 
@@ -509,6 +613,12 @@ main results on orthogonal polynomials in the chapter 22 "Orthogonal polynomials
 More details on orthogonal polynomials are presented 
 in \cite{Arfken2005}, especially the chapter 12 "Legendre functions" and 
 chapter 13 "More special functions". 
+
+The book \cite{AnAsRo99} has three chapters on orthogonal polynomials, 
+including quadrature, and other advanced topics.
+
+One of the references on the topic is \cite{Szego1975}, which covers the 
+topic in depth.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%

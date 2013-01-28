@@ -4,13 +4,12 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 // Reference
-// http://en.wikipedia.org/wiki/Legendre_polynomials
+// http://en.wikipedia.org/wiki/Chebyshev_polynomials
 
 ///////////////////////////////////
 //
-// Evaluate Chebyshev Polynomials
+// Evaluate Chebyshev Polynomials of the first kind
 //
-
 
 function y=ChebyshevPoly(n)
     // Create a Chebyshev polynomial of degree n
