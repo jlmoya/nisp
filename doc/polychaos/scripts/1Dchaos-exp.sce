@@ -14,6 +14,16 @@
 //
 // where Pi are orthogonal polynomials.
 
+function y=LegendreWeight(x)
+    // Returns w(x)
+    y=1
+endfunction
+
+function y=LegendreWeightIntegral()
+    // Returns int_{-1}^1 w(x) dx
+    y=2
+endfunction
+
 function y=LegendrePoly(n)
     // Create a Legendre polynomial of degree n
     if (n==0) then
@@ -36,7 +46,8 @@ endfunction
 
 function y=LegendreNorm(n)
     // Returns Int Pn(x)^2 w(x) dx
-    y=2/(2*n+1)
+    n=n(:)
+    y=2 ./(2*n+1)
 endfunction
 
 function y=HermitePoly(n)
@@ -61,6 +72,7 @@ endfunction
 
 function y=HermiteNorm(n)
     // Returns Int Hn(x)^2 w(x) dx
+    n=n(:)
     y=sqrt(2*%pi)*factorial(n)
 endfunction
 
@@ -79,9 +91,20 @@ endfunction
 function y=integralForLegendrePC(x,myfunction,i)
     // Evaluates the numerator integral for 1D PC decomposition
     // on Legendre polynomials
+    // Computes 
+    // g(x)*Li(x)*f(x)
+    // where 
+    // g : the model to approximate
+    // Li : Legendre polynomial of order i
+    // f : Legendre probability distribution function
+    // In fact, f(x)=w(x)/I
+    // where I=integral_{-1}^1 w(x) dx
+    
     P = LegendrePoly(i)
     Px = horner(P,x)
-    y = Px.*myfunction(x)
+    gx = myfunction(x)
+    fx = LegendreWeight(x)
+    y = Px.*gx.*fx
 endfunction
 
 function y=evalPCLegendre(x,a)
@@ -98,7 +121,7 @@ endfunction
 d=7;
 for i=1:d+1
     a(i)=intg(-1,1,list(integralForLegendrePC,myg,i-1));
-    a(i)=a(i)/LegendreNorm(i-1);
+    a(i)=a(i)/LegendreNorm(i-1)
 end
 
 myg(0.5)
@@ -142,11 +165,13 @@ legend(["g(x)","d=3"]);
 x=grand(1000000,1,"unf",-1,1);
 y=myg(x);
 // Mean
-disp(mean(y))
-disp(a(1))
+disp(mean(y)) // 1.1750574
+mupc=a(1)
+disp(a(1))    // 1.1752012
 // Variance
-disp(variance(y))
-sum(a(2:8).^2 .*LegendreNorm(1:7)) // Does not work
+disp(variance(y)) // 0.4319607
+sigmapc=sqrt(sum(a(2:8).^2 .*LegendreNorm(1:7)))
+sigmapc^2 // 0.8646647 (Does not work = x2 coeff !!!)
 
 //////////////////////////////////
 // Check orthogonality
