@@ -35,8 +35,8 @@ Name & $f(x)$ & $E(X)$ & $V(X)$ \\
 "Normale" & $\frac{1}{2\sigma \sqrt{2 \pi}} \exp \left(-\frac{1}{2} \frac{(x-\mu)^2}{\sigma^2}\right)$ & $\mu$ & $\sigma^2$\\
 \hline
 "Uniforme" & $
-\left\{\begin{array}{ll}\frac{1}{b-a}, &\textrm{ if } x\in[a,b[ \\
-0 &\textrm{ if } x\notin [a,b[\end{array}\right.
+\left\{\begin{array}{ll}\frac{1}{b-a}, &\textrm{ if } x\in[a,b] \\
+0 &\textrm{ if } x\notin [a,b]\end{array}\right.
 $ & $\frac{b+a}{2}$ & $\frac{(b-a)^2}{12}$\\
 \hline
 "Exponentielle" & $
@@ -53,10 +53,13 @@ $ & $\frac{b+a}{2}$ & $\frac{(b-a)^2}{12}$\\
 & $\left(\exp(\sigma^2)-1\right)\exp\left(2\mu+\sigma^2\right)$\\
 \hline
 "LogUniforme" & $
-\left\{\begin{array}{ll}\frac{1}{x} \frac{1}{b-a}, 
-&\textrm{ if } x\in[a,b[ \\
-0 &\textrm{ if } x\notin [\exp(a),\exp(b)[\end{array}\right.
-$ & $\frac{b-a}{\ln(b)-\ln(a)}$ & $\frac{1}{2} \frac{b^2-a^2}{\ln(b)-\ln(a)} - E(x)$ \\
+\left\{
+\begin{array}{ll}
+\frac{1}{x} \frac{1}{b-a}, &\textrm{ if } x\in[\exp(a),\exp(b)] \\
+0 &\textrm{ otherwise.}
+\end{array}
+\right.
+$ & $\frac{\exp(b)-\exp(a)}{b-a}$ & $\frac{1}{2} \frac{\exp(b)^2-\exp(a)^2}{b-a} - E(x)^2$ \\
 \hline
 \end{tabular}
 \end{footnotesize}
