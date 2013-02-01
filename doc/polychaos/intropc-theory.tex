@@ -7,12 +7,27 @@
 
 \section{Orthogonal polynomials}
 
+In this section, we define the orthogonal polynomials which are 
+used in the context of polynomial chaos decomposition. 
+We first present the weight function which, when associated to an 
+inner product, defines the orthogonality of the square integrable functions. 
+Then we present the Hermite, Legendre, Laguerre and Chebyshev orthogonal 
+polynomials.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Definitions and examples}
 
+We will denote by $I$ an interval in $\RR$. 
+The interval $[a,b]$ is the set of real numbers such that $x\geq a$ and 
+$x\leq b$, for two real numbers $a$ and $b$. 
+The open interval $(-\infty,+\infty)$ is also considered as an interval, 
+although its boundaries are infinite. 
+The half-open intervals $(-\infty,b)$ and $(a,+\infty)$ are also valid intervals.
+
+\index{Weight function}
 \begin{definition}
-(\emph{Weight function})
+(\emph{Weight function of $\RR$})
 \label{def-weight}
 Let $I$ be an interval in $\RR$. 
 A weight function $w$ is a nonnegative integrable function of $x\in I$. 
@@ -44,16 +59,16 @@ The function $w(x)$ is presented in the figure \ref{fig-gaussw}.
 \end{figure}
 
 \begin{definition}
-(\emph{Weighted $L^2$ space})
+(\emph{Weighted $L^2$ space in $\RR$})
 \label{def-weightedl2}
 Let $I$ be an interval in $\RR$ and let $L^2_w(I)$ be the set of 
 functions $f$ which are square integrable with respect to the weight 
 function $w$, i.e. such that the integral 
 \begin{eqnarray}
-\int_I f(x)^2 w(x) dx
+\|f\|^2 = \int_I f(x)^2 w(x) dx
 \end{eqnarray}
-is finite.
-In this case, the integral is denoted by $\|f\|_{L^2_w(i)}$.
+is finite. 
+In this case, the norm of $f$ is $\|f\|$.
 \end{definition}
 
 \begin{example}
@@ -109,6 +124,7 @@ The $L^2_w(I)$ space is a Hilbert space.
 \begin{definition}
 (\emph{Orthogonality in $L^2_w(I)$ space})
 \label{def-orthogonalityl2w}
+Let $I$ be an interval of $\RR$. 
 Let $f$ and $g$ be two functions in $L^2_w(I)$. 
 The functions $f$ and $g$ are orthogonal if 
 \begin{eqnarray}
@@ -137,12 +153,15 @@ which are important in the context of polynomial chaos.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Hermite polynomials}
+\label{sec-hermitepoly}
 
+\index{Hermite}
 In this section, we present Hermite polynomials and their properties. 
 
 Hermite polynomials are important because they are associated with the 
 Gaussian weight
 \begin{eqnarray}
+\label{eq-weighthermite}
 w(x)=\exp(-x^2/2),
 \end{eqnarray}
 for $x\in\RR$.
@@ -211,6 +230,7 @@ The figure \ref{fig-Hermite03} plots the Hermite polynomials $He_n$, for $n=0,1,
 The Hermite polynomials are orthogonal with respect to $w(x)=\exp(-x^2/2)$. 
 Moreover, 
 \begin{eqnarray}
+\label{eq-hermitepolyorth}
 \int_{-\infty}^{+\infty} He_n(x)^2 \exp(-x^2/2)dx = \sqrt{2\pi} n!.
 \end{eqnarray}
 
@@ -271,6 +291,7 @@ produces the following output:
 
 \subsection{Legendre polynomials}
 
+\index{Legendre}
 In this section, we present Legendre polynomials and their properties. 
 
 Legendre polynomials are important because they are associated with the 
@@ -386,6 +407,7 @@ endfunction
 
 \subsection{Laguerre polynomials}
 
+\index{Laguerre}
 In this section, we present Laguerre polynomials and their properties. 
 
 Laguerre polynomials are important because they are associated with the 
@@ -506,6 +528,7 @@ endfunction
 
 \subsection{Chebyshev polynomials of the first kind}
 
+\index{Chebyshev}
 In this section, we present Chebyshev polynomials of the first kind 
 and their properties. 
 
@@ -606,7 +629,7 @@ endfunction
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Notes and references}
+\subsection{Notes and references}
 
 The classic \cite{abramowitz+stegun} gives a brief overview of the 
 main results on orthogonal polynomials in the chapter 22 "Orthogonal polynomials". 
@@ -620,6 +643,634 @@ including quadrature, and other advanced topics.
 One of the references on the topic is \cite{Szego1975}, which covers the 
 topic in depth.
 
+In the appendices of \cite{LeMaitreKnio2010}, we can find a 
+presentation of the most common orthogonal polynomials 
+used in uncertainty analysis.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Multivariate polynomials}
+
+In this section, we define the multivariate polynomials which are 
+used in the context of polynomial chaos decomposition.
+We consider the regular polynomials as well as multivariate orthogonal 
+polynomials.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Occupancy problems}
+\label{sec-occpbs}
+
+In the next section, we will count the number of monomials of degree $d$ with $p$ 
+variables. 
+This problems is equivalent as placing $d$ balls into $p$ cells, which is 
+the topic of the current section.
+
+Consider the problem of placing $d=3$ balls into $p=3$ cells. 
+The figure \ref{fig-ballsstars1} presents the 10 ways to place the balls. 
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{llclclcl}
+\hline
+ 1 & |&*** &|&~-~ &|&~-~&| \\
+ 2 & |&~-~ &|&*** &|&~-~&| \\
+ 3 & |&~-~ &|&~-~ &|&***&| \\
+ 4 & |&**~ &|&~*~ &|&~-~&| \\
+ 5 & |&**~ &|&~-~ &|&~*~&| \\
+ 6 & |&~*~ &|&**~ &|&~-~&| \\
+ 7 & |&~-~ &|&**~ &|&~*~&| \\
+ 8 & |&~*~ &|&~-~ &|&~**&| \\
+ 9 & |&~-~ &|&~*~ &|&~**&| \\
+10 & |&~*~ &|&~*~ &|&~*~&| \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Placing $d=3$ balls into $p=3$ cells.}
+\label{fig-ballsstars1}
+\end{figure}
+
+Let us denote by $\alpha_i\geq 0$ the number of balls in the $i$-th cell, 
+for $i=1,2,...,p$. 
+Let $\balpha=(\alpha_1,\alpha_2,...,\alpha_p)$ be the associated vector. 
+Each particular configuration is so that the total number of balls is $d$, 
+i.e. we have
+\begin{eqnarray}
+\alpha_1+\alpha_2+...+\alpha_p = d.
+\end{eqnarray}
+
+\begin{example}
+(\emph{Case where $d=8$ and $p=6$})
+Consider the case where there are $d=8$ balls to distribute into $p=6$ cells. 
+We represent the balls with stars "*" and the cells are represented 
+by the spaces between the $p+1$ bars "|". 
+For example, the string "|***|*|~|~|~|****|" represents the 
+configuration where $\balpha=(3,1,0,0,0,4)$. 
+\end{example}
+
+\begin{proposition}
+\label{prop-multisetnumber}
+(\emph{Occupancy problem})
+The number of ways to distribute $d$ balls into $p$ cells is:
+\begin{eqnarray}
+\label{eq-multisetnumber}
+\left(\choosefun{p}{d}\right) = \choosefun{p+d-1}{d}.
+\end{eqnarray}
+\end{proposition}
+
+The left hand side of the previous equation 
+is the \emph{multiset coefficient}.
+
+\begin{proof}
+Within the string, there is a total of $p+1$ bars : the first and last bars, 
+and the intermediate $p-1$ bars. 
+We are free to move only the $p-1$ bars and the $d$ stars, for a total 
+of $p+d-1$ symbols. 
+Therefore, the problem reduces to finding the place of the $d$ stars 
+in a string of $p+d-1$ symbols.
+\end{proof}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Multivariate monomials}
+\label{sec-multimonom}
+
+The four one-dimensional monomials $1$, $x$, $x^2$ can 
+be used to create a multivariate monomial, just by multiplying 
+the appropriate components. 
+Consider, for example, $p=3$ and let $\bx\in\RR^3$ be a point in the three-dimensional 
+space. 
+The function
+\begin{eqnarray}
+x_2 x_3^2
+\end{eqnarray}
+is the monomial associated to the vector $\balpha=(0,1,2)$, 
+which entries are the exponents of $\bx=(x_1,x_2,x_3)$.
+
+\index{Multivariate monomial}
+\begin{definition}
+\label{def-multimonom}
+(\emph{Multivariate monomial})
+Let $\bx\in\RR^p$. 
+The function $M_\balpha(\bx)$ is a multivariate monomial if there is a vector 
+$\balpha=(\alpha_1,\alpha_2,...,\alpha_p)$ of integers exponents, 
+where $\alpha_i\in\{0,1,...,p\}$, for $i=1,2,...,p$ such that
+\begin{eqnarray}
+\label{eq-multimonom}
+M_\balpha(\bx)=x_1^{\alpha_1} x_2^{\alpha_2} ... x_p^{\alpha_p},
+\end{eqnarray}
+for any $\bx\in\RR^p$.
+\end{definition}
+
+\index{multi-index}.
+The vector $\balpha$ is called a \emph{multi-index}.
+
+The previous equation can be rewritten in a more general way:
+\begin{eqnarray}
+M_\balpha(\bx)= \prod_{i=1}^p x_i^{\alpha_i},
+\end{eqnarray}
+for any $\bx\in\RR^p$.
+
+\begin{definition}
+(\emph{Degree of a multivariate monomial})
+Let $M(\bx)$ be a monomial associated with the exponents 
+$\balpha$, for any $\bx\in\RR^p$. 
+The degree of $M$ is 
+\begin{eqnarray}
+d=\alpha_1+\alpha_2+...+\alpha_p.
+\end{eqnarray}
+\end{definition}
+
+The degree $d$ of a multivariate monomial is also denoted by $|\balpha|$.
+
+The figure \ref{fig-monod2p4} presents the 10 monomials with degree 
+$d=2$ and $p=4$ variables. 
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{llll}
+$\alpha_1$&$\alpha_2$&$\alpha_3$&$\alpha_4$ \\
+\hline
+2 & 0 & 0 & 0 \\
+1 & 1 & 0 & 0 \\
+1 & 0 & 1 & 0 \\
+1 & 0 & 0 & 1 \\
+0 & 2 & 0 & 0 \\
+0 & 1 & 1 & 0 \\
+0 & 1 & 0 & 1 \\
+0 & 0 & 2 & 0 \\
+0 & 0 & 1 & 1 \\
+0 & 0 & 0 & 2 \\
+\hline
+\end{tabular}
+\end{center}
+\caption{The monomials with degree $d=2$ and $p=4$ variables.}
+\label{fig-monod2p4}
+\end{figure}
+
+\begin{proposition}
+\label{prop-multimonomnb}
+(\emph{Number of multivariate monomials})
+The number of degree $d$ multivariate monomials of $p$ variables is:
+\begin{eqnarray}
+\label{eq-numberofmonomials}
+\left(\choosefun{p}{d}\right) = \choosefun{p+d-1}{d}.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+The problem can be reduced to distributing $d$ balls into 
+$p$ cells: the $i$-th cell represents the variable $x_i$ 
+where we have to put $\alpha_i$ balls. 
+It is then straightforward to use the proposition \ref{prop-multisetnumber}. 
+\end{proof}
+
+The figure \ref{fig-monocount} presents the number of monomials 
+for various $d$ and $p$.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l|llllll}
+\hline
+p\textbackslash d & 0 & 1 & 2 & 3 & 4 & 5 \\
+\hline
+ 1&1&1&1&1&1&1      \\
+ 2&1&2&3&4&5&6      \\
+ 3&1&3&6&10&15&21   \\
+ 4&1&4&10&20&35&56  \\
+ 5&1&5&15&35&70&126 \\
+ \hline
+\end{tabular}
+\end{center}
+\caption{Number of degree $d$ monomials with $p$ variables.}
+\label{fig-monocount}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Multivariate polynomials}
+
+\index{Multivariate polynomial}
+\begin{definition}
+\label{def-multipoly}
+(\emph{Multivariate polynomial})
+Let $\bx\in\RR^p$. 
+The function $P(\bx)$ is a degree $d$ multivariate polynomial if there is a set of multivariate 
+monomials $M_\balpha(\bx)$ and a set of real numbers $\beta_\balpha$ such that
+\begin{eqnarray}
+\label{eq-multipoly}
+P(\bx) = \sum_{|\balpha|\leq d} \beta_\balpha M_\balpha(\bx),
+\end{eqnarray}
+for any $\bx\in\RR^p$.
+\end{definition}
+
+We can plug the equation \ref{eq-multimonom} into \ref{eq-multipoly} and get
+\begin{eqnarray}
+\label{eq-multipoly2}
+P(\bx) = \sum_{|\balpha|\leq d} \beta_\balpha \prod_{i=1}^p x_i^{\alpha_i},
+\end{eqnarray}
+for any $\bx\in\RR^p$.
+
+\begin{example}
+(\emph{Case where $d=2$ and $p=3$})
+Consider the degree $d=2$ multivariate polynomial with $p=3$ variables:
+\begin{eqnarray}
+\label{eq-multipoly3}
+P(x_1,x_2,x_3) = 4 + 2 x_3 + 5 x_1^2 - 3 x_1 x_2 x_3
+\end{eqnarray}
+for any $\bx\in\RR^3$.
+The relevant multivariate monomials exponents $\balpha$ are:
+\begin{eqnarray}
+(0,0,0),  \qquad (0,0,1), \\
+(1,0,0),  \qquad (1,1,1).
+\end{eqnarray}
+The only nonzero coefficients $\beta$ are:
+\begin{eqnarray}
+\beta_{(0,0,0)} = 4, \qquad \beta_{(0,0,1)} = 2, \\
+\beta_{(1,0,0)} = 5,  \qquad \beta_{(1,1,1)} = -3.
+\end{eqnarray}
+\end{example}
+
+\begin{proposition}
+\label{prop-multipolymnb}
+(\emph{Number of multivariate polynomials})
+The number of degree $d$ multivariate polynomials of $p$ variables is:
+\begin{eqnarray}
+\label{eq-multipolymnb1}
+P_d^p=\choosefun{p+d}{d}.
+\end{eqnarray}
+\end{proposition}
+
+
+\begin{proof}
+The proof is by recurrence on $d$. 
+The only polynomial of degree $d=0$ is:
+\begin{eqnarray}
+\label{eq-multipolymnb2}
+P_0(\bx) = 1.
+\end{eqnarray}
+Hence, there are:
+\begin{eqnarray}
+1=\choosefun{p}{0}
+\end{eqnarray}
+multivariate polynomials of degree $d=0$. 
+This proves that the equation \ref{eq-multipolymnb1} is true for $d=0$. 
+The polynomials of degree $d=1$ are:
+\begin{eqnarray}
+\label{eq-multipolymnb3}
+P_i(\bx) = x_i,
+\end{eqnarray}
+for $i=1,2,...,p$. 
+Hence, there are 
+\begin{eqnarray}
+p
+&=&(p+1)-1 \\
+&=&\choosefun{p+1}{1}-1
+\end{eqnarray}
+multivariate polynomials of degree $d=1$. 
+This proves that the equation \ref{eq-multipolymnb1} is true for $d=1$. 
+
+Now, assume that the equation \ref{eq-multipolymnb1} is true for $d$, 
+and let us prove that it is true for $d+1$.
+For a multivariate polynomial $P(\bx)$ of degree $d+1$, 
+the equation \ref{eq-multipoly} implies 
+\begin{eqnarray}
+P(\bx) 
+&=& \sum_{|\balpha|\leq d+1} \beta_\balpha M_\balpha(\bx), \\
+&=& \sum_{|\balpha|\leq d} \beta_\balpha M_\balpha(\bx) + \sum_{|\balpha|=d+1} \beta_\balpha M_\balpha(\bx),
+\end{eqnarray}
+for any $\bx\in\RR^p$.
+Hence, the number of multivariate polynomials of degree $d+1$ is the 
+sum of the number of multivariate polynomials of degree $d$ 
+and the number of multivariate \emph{monomials} of degree $d$. 
+From the equation \ref{eq-numberofmonomials}, we see that 
+the number of such monomials is
+\begin{eqnarray}
+\label{eq-multipolymnb5}
+\left(\choosefun{p}{d+1}\right) = \choosefun{p+d}{d+1}.
+\end{eqnarray}
+Hence, the number of multivative polynomials of degree $d+1$ is:
+\begin{eqnarray}
+\label{eq-multipolymnb6}
+\choosefun{p+d}{d} + \choosefun{p+d}{d+1}.
+\end{eqnarray}
+However, we know from combinatorics that
+\begin{eqnarray}
+\label{eq-multipolymnb7}
+\choosefun{n}{k} + \choosefun{n}{k-1} = \choosefun{n+1}{k},
+\end{eqnarray}
+for any nonnegative integers $n$ and $k$. 
+We apply the previous equality with $n=p+d$ and $k=d$ to the equation \ref{eq-multipolymnb6}, 
+and get
+\begin{eqnarray}
+\label{eq-multipolymnb8}
+\choosefun{p+d}{d} + \choosefun{p+d}{d+1} = \choosefun{p+d+1}{d+1},
+\end{eqnarray}
+which proves that the equation \ref{eq-multipolymnb1} is 
+also true for $d+1$, and concludes the proof.
+\end{proof}
+
+The figures \ref{fig-polycount1} and \ref{fig-polycount2} present the number of polynomials  
+for various $d$ and $p$.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l|lllllll}
+p\textbackslash d & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\hline
+ 1&1&2&3&4&5&6&7    \\
+ 2&1&3&6&10&15&21&28    \\
+ 3&1&4&10&20&35&56&84   \\
+ 4&1&5&15&35&70&126&210    \\
+ 5&1&6&21&56&126&252&462    \\
+ 6&1&7&28&84&210&462&924   \\
+\end{tabular}
+\end{center}
+\caption{Number of degree $d$ polynomials with $p$ variables.}
+\label{fig-polycount1}
+\end{figure}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=12cm]{figures/multidpoly-Cdp.pdf}
+\end{center}
+\caption{Number of degree $d$ polynomials with $p$ variables.}
+\label{fig-polycount2}
+\end{figure}
+
+One possible issue with the equation \ref{eq-multipoly} is that 
+it does not specify a way of ordering the $P_d^p$ monomials of degree 
+less or equal than $d$, where $P_d^p$ is defined by the equation \ref{eq-multipolymnb1}.
+However, we will present in the next section a constructive 
+way of ordering the multi-indices is such a way that 
+there is a one-to-one mapping from the single index $k$, 
+in the range from 1 to $P_d^p$, to the corresponding multi-index $\alpha^{(k)}$. 
+With this ordering, the equation \ref{eq-multipoly} becomes 
+\begin{eqnarray}
+\label{eq-multipoly9}
+P(\bx) = \sum_{k=1}^{P_d^p} \beta_k M_{\balpha^{(k)}}(\bx),
+\end{eqnarray}
+for any $\bx\in\RR^p$.
+
+\begin{example}
+(\emph{Case where $d=2$ and $p=2$})
+Consider the degree $d=2$ multivariate polynomial with $p=2$ variables:
+\begin{eqnarray}
+\label{eq-multipoly10}
+P(x_1,x_2) = \beta_{(0,0)} + \beta_{(1,0)} x_1 + \beta_{(0,1)} x_2 + \beta_{(2,0)} x_1^2 + \beta_{(1,1)} x_1 x_2 + \beta_{(0,2)} x_2^2
+\end{eqnarray}
+for any $x_1,x_2\in\RR^2$. 
+This corresponds to the equation
+\begin{eqnarray}
+\label{eq-multipoly11}
+P(x_1,x_2) = \beta_1 + \beta_2 x_1 + \beta_3 x_2 + \beta_4 x_1^2 + \beta_5 x_1 x_2 + \beta_6 x_2^2
+\end{eqnarray}
+for any $x_1,x_2\in\RR^2$. 
+\end{example}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Generating multi-indices}
+\label{sec-genmultiindices}
+
+In this section, we present an algorithm to generate 
+all the multi-indices $\balpha$ associated with a 
+degree $d$ multivariate polynomial of $p$ variables.
+
+The following \scivar{polymultiindex} function implements the algorithm suggested 
+by Lema\^itre and Knio in the appendix of \cite{LeMaitreKnio2010}. 
+The function returns a matrix $a$ with $p$ columns and $P_d^p$ rows. 
+Each row \scivar{a(i,:)} represents the \scivar{i}-th multivariate polynomial, 
+for $i=1,2,...,P_d^p$. 
+For each row \scivar{i}, the entry \scivar{a(i,j)} is the exponent 
+of the $j$-th variable $x_j$, for $i=1,2,...,P_d^p$ and $j=1,2,...,p$.
+The sum of exponents for each row is lower or equal to $d$. 
+The first row is the zero-degree polynomial, so that all entries in 
+\scivar{a(1,1:p)} are zero. 
+The rows \scivar{2} to \scivar{p+1} are the first degree polynomials: 
+all columns are zero, except one entry which is equal to 1.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function a=polymultiindex(p,d)
+    // Zero-th order polynomial
+    a(1,1:p)=zeros(1,p)
+    // First order polynomials
+    a(2:p+1,1:p)=eye(p,p)
+    P=p+1
+    pmat=[]
+    pmat(1:p,1)=1
+    for k=2:d
+        L=P
+        for i=1:p
+            pmat(i,k)=sum(pmat(i:p,k-1))
+        end
+        for j=1:p
+            for m=L-pmat(j,k)+1:L
+                P=P+1
+                a(P,1:p)=a(m,1:p)
+                a(P,j)=a(P,j)+1
+            end
+        end
+    end
+endfunction
+\end{lstlisting}
+
+For example, in the following session, we compute the list of multi-indices 
+corresponding to multivariate polynomials of degree $d=3$ with $p=3$ variables. 
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->p=3;
+-->d=3;
+-->a=polymultiindex(p,d)
+ a  =
+    0.    0.    0.  
+    1.    0.    0.  
+    0.    1.    0.  
+    0.    0.    1.  
+    2.    0.    0.  
+    1.    1.    0.  
+    1.    0.    1.  
+    0.    2.    0.  
+    0.    1.    1.  
+    0.    0.    2.  
+    3.    0.    0.  
+    2.    1.    0.  
+    2.    0.    1.  
+    1.    2.    0.  
+    1.    1.    1.  
+    1.    0.    2.  
+    0.    3.    0.  
+    0.    2.    1.  
+    0.    1.    2.  
+    0.    0.    3.  
+\end{lstlisting}
+
+There are 20 rows in the previous matrix \scivar{a}, which is consistent 
+with the table \ref{fig-polycount1}. 
+In the previous session, the first row correspond to the zero-th degree 
+polynomial, the rows 2 to 4 corresponds to the degree one monomials, 
+the rows from 5 to 10 corresponds 
+to the degree 2 monomials, whereas the rows from 11 to 20 corresponds to the 
+degree 3 monomials.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Multivariate orthogonal functions}
+\label{sec-orthomulti}
+
+In this section, we introduce the weighted space of square integrable functions in $\RR^p$, 
+so that we can define the orthogonality of multivariate functions.
+
+\begin{definition}
+(\emph{Interval of $\RR^p$})
+\label{def-tensorinterval}
+An interval $I$ of $\RR^p$ is a subspace of $\RR^p$, such that $\bx\in I$ if
+\begin{eqnarray}
+x_1 \in I_1, \quad x_2 \in I_2, ..., \quad x_p\in I_p,
+\end{eqnarray}
+where $I_1$, $I_2$,..., $I_p$ are intervals of $\RR$.
+We denote this tensor product by:
+\begin{eqnarray}
+I=I_1 \otimes I_2 \otimes ...\otimes I_p.
+\end{eqnarray}
+\end{definition}
+
+Now that we have multivariate intervals, we can consider a multivariate weight 
+function on such an interval.
+
+\begin{definition}
+(\emph{Multivariate weight function of $\RR^p$})
+\label{def-tensorweight}
+Let $I$ be an interval in $\RR^p$. 
+A weight function $w$ is a nonnegative integrable function of $\bx\in I$. 
+\end{definition}
+
+Such a weight can be created by making the tensor product of univariate 
+weights. 
+Assume that $w_1,w_2,...,w_p$ are univariate weights on $I_1,I_2,...,I_p$. 
+Therefore, the function 
+\begin{eqnarray}
+w(\bx)=w_1(x_1) w_2(x_2) ... w_p(x_p),
+\end{eqnarray}
+for any $\bx\in\RR$, is a weight function of $\bx\in I$. 
+Indeed, its integral is
+\begin{eqnarray}
+\int_{I} w(\bx) d\bx 
+&=& \int_{I} w_1(x_1) w_2(x_2) ... w_p(x_p) dx_1 dx_2 ... dx_p \\
+&=& \left(\int_{I_1} w_1(x_1) dx_1\right) \left(\int_{I_2} w_2(x_2) dx_2\right) ... \left(\int_{I_p} w_p(x_p) dx_p\right).
+\end{eqnarray}
+However, all the individual integrals are finite, since each function $w_i$ is, by 
+hypothesis, a weight on $I_i$, for $i=1,2,...,p$. 
+Hence, the product is finite, so that the function $w$ is, indeed, a weight on $I$.
+
+In the particular case where all weights are the same, 
+the expression simplifies further. 
+Consider, for example, the situation where we have the Gaussian weight:
+\begin{eqnarray}
+\label{eq-weighthermite1}
+w(x)=\exp(-x^2/2),
+\end{eqnarray}
+for $x\in\RR$.
+We can then consider the tensor product:
+\begin{eqnarray}
+\label{eq-weighthermite2}
+w(x_1) w(x_2) ... w(x_p),
+\end{eqnarray}
+for $x_1,x_2,...,x_p\in\RR$.
+This is a common situation, so that, in the remaining of this document, 
+we shall not make much difference between the univariate weight function $w(x)$ 
+and the multivariate weight $w(\bx)$.
+
+\begin{definition}
+(\emph{Multivariate weighted $L^2$ space in $\RR^p$})
+\label{def-tensorweightedl2}
+Let $I$ be an interval in $\RR^p$ and let $L^2_w(I)$ be the set of 
+functions $f$ which are square integrable with respect to the weight 
+function $w$, i.e. such that the integral 
+\begin{eqnarray}
+\|f\|^2 = \int_I f(\bx)^2 w(\bx) d\bx
+\end{eqnarray}
+is finite. 
+In this case, the norm of $f$ is $\|f\|$.
+\end{definition}
+
+\begin{definition}
+(\emph{Multivariate inner product in $L^2_w(I)$ space})
+\label{def-multiscalprodl2w}
+Let $I$ be an interval of $\RR^p$. 
+For any $f,g\in L^2_w(I)$, the inner product of $f$ and $g$ is
+\begin{eqnarray}
+\lwdotprod{f}{g}=\int_I f(\bx) g(\bx) w(\bx) d\bx.
+\end{eqnarray}
+\end{definition}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Tensor product of orthogonal polynomials}
+\label{sec-tensorpoly}
+
+In this section, we present a method to create multivariate 
+orthogonal polynomials. 
+
+Consider the cas where $p=2$ and let's try to create bivariate Hermite orthogonal 
+polynomials. 
+We can multiply them together, by associating the variables $x_1$ and $x_2$ to the terms of the product.
+Consider, for example, the two polynomials:
+\begin{eqnarray}
+\Psi_1(x_1,x_2)&=&He_1(x_1)^2 \\
+\Psi_2(x_1,x_2)&=&He_1(x_1) He_2(x_2),
+\end{eqnarray}
+associated with the multivariate Gaussian weight $w(\bx)$.
+These polynomials are of degree 2. 
+We may wonder if these two polynomials are orthogonal. 
+We have
+\begin{eqnarray}
+&&\lwdotprod{\Psi_1(x_1,x_2)}{\Psi_2(x_1,x_2)} \\
+&&=\int_{\RR^2} \Psi_1(x_1,x_2) \Psi_2(x_1,x_2) w(x_1)w(x_2) dx_1 dx_2 \\
+&&=\int_{\RR^2} He_1(x_1)^3 He_2(x_2) w(x_1)w(x_2) dx_1 dx_2 \\
+&&=\left(\int_\RR He_1(x_1)^3 w(x_1) dx_1\right)\left( \int_\RR  He_2(x_2) w(x_2)dx_2 \right).
+\label{eq-tensorpoly1}
+\end{eqnarray}
+By the orthogonality of Hermite polynomials, we have
+\begin{eqnarray}
+\int_\RR He_1(x_1)^3 w(x_1) dx_1
+&=&\int_\RR He_0(x_1) He_1(x_1)^3 w(x_1) dx_1 \\
+&=&0
+\end{eqnarray}
+and 
+\begin{eqnarray}
+\int_\RR  He_2(x_2) w(x_2) dx_2
+&=&\int_\RR  He_0(x_2) He_2(x_2) w(x_2) dx_2\\
+&=&0.
+\end{eqnarray}
+Hence, 
+\begin{eqnarray}
+\lwdotprod{\Psi_1(x_1,x_2)}{\Psi_2(x_1,x_2)} = 0.
+\end{eqnarray}
+However,
+\begin{eqnarray}
+\|\Psi_1\|^2
+&=&\int_{\RR^2} (He_1(x_1)^2)^2 w(x_1) w(x_2) dx_1 dx_2 \\
+&=&\left(\int_\RR He_1(x_1)^4 w(x_1) dx_1\right)\left( w(x_2) dx_2 \right)\\
+&=&\|He_1^2\|^2 \left( w(x) dx \right).
+\end{eqnarray}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Notes and references}
+
+The stars and bars proof used in section \ref{sec-occpbs} is 
+presented in Feller's book \cite{Feller68}, in the section 
+"Application to occupancy problems" of the chapter 2 "Elements 
+of combinatorial analysis". 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\section{Polynomial chaos}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Thanks}
