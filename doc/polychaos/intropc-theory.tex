@@ -52,71 +52,102 @@ The function $w(x)$ is presented in the figure \ref{fig-gaussw}.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=16cm]{figures/gaussw.pdf}
+\includegraphics[width=14cm]{figures/gaussw.pdf}
 \end{center}
 \caption{The Gaussian weight function $w(x)=\exp(-x^2/2)$.}
 \label{fig-gaussw}
+\end{figure}
+
+Since a weight function has a finite integral, we can make 
+a distribution function from it. 
+Indeed, consider the function:
+\begin{eqnarray}
+f(x) = \frac{w(x)}{\int_I w(x) dx},
+\end{eqnarray}
+for any $x\in I$.
+Obviously, its integral is equal to one:
+\begin{eqnarray}
+\int_I f(x) dx = 1.
+\end{eqnarray}
+
+\begin{example}
+(\emph{Distribution function for Hermite polynomials})
+The distribution function for Hermite polynomials is
+\begin{eqnarray}
+f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
+\end{eqnarray}
+for $x\in\RR$. 
+The function $f(x)$ is presented in the figure \ref{fig-gaussf}.
+\end{example}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=12cm]{figures/gaussf.pdf}
+\end{center}
+\caption{The Gaussian distribution function $f(x)=\frac{1}{\sqrt{2\pi}} \exp(-x^2/2)$.}
+\label{fig-gaussf}
 \end{figure}
 
 \begin{definition}
 (\emph{Weighted $L^2$ space in $\RR$})
 \label{def-weightedl2}
 Let $I$ be an interval in $\RR$ and let $L^2_w(I)$ be the set of 
-functions $f$ which are square integrable with respect to the weight 
+functions $g$ which are square integrable with respect to the weight 
 function $w$, i.e. such that the integral 
 \begin{eqnarray}
-\|f\|^2 = \int_I f(x)^2 w(x) dx
+\|g\|^2 = \int_I g(x)^2 w(x) dx
 \end{eqnarray}
 is finite. 
-In this case, the norm of $f$ is $\|f\|$.
+In this case, the norm of $g$ is $\|g\|$.
 \end{definition}
 
 \begin{example}
 (\emph{Functions in $L^2_w(\RR)$})
 Consider the Gaussian weight $w(x)=\exp(-x^2/2)$, for $x\in\RR$. 
-Obviously, the function $f(x)=1$ is in $L^2_w(\RR)$. 
+Obviously, the function $g(x)=1$ is in $L^2_w(\RR)$. 
 
 Now consider the function
 \begin{eqnarray}
-f(x)=x
+g(x)=x
 \end{eqnarray}
 for $x\in\RR$. 
 It can be proved that
 \begin{eqnarray}
 \int_\RR x^2 \exp(-x^2/2)=\sqrt{2\pi}.
 \end{eqnarray}
-Therefore, $f\in L^2_w(\RR)$.
+Therefore, $g\in L^2_w(\RR)$.
 \end{example}
 
 \begin{definition}
 (\emph{Inner product in $L^2_w(I)$ space})
 \label{def-scalprodl2w}
-For any $f,g\in L^2_w(I)$, the inner product of $f$ and $g$ is
+For any $g,h\in L^2_w(I)$, the inner product of $g$ and $h$ is
 \begin{eqnarray}
-\lwdotprod{f}{g}=\int_I f(x) g(x) w(x) dx.
+\lwdotprod{g}{h}=\int_I g(x) h(x) w(x) dx.
 \end{eqnarray}
 \end{definition}
 
 \begin{example}
 (\emph{Inner product in $L^2_w(\RR)$})
 Consider the Gaussian weight $w(x)=\exp(-x^2/2)$, for $x\in\RR$. 
-Then consider the function $f(x)=1$ and $g(x)=x$.
+Then consider the function $g(x)=1$ and $h(x)=x$.
 We have
 \begin{eqnarray}
-\int_\RR f(x) g(x) w(x)
+\int_\RR g(x) h(x) w(x) dx 
 &=& \int_\RR x \exp(-x^2/2) dx \\
 &=& \left(\int_{x\leq 0} x \exp(-x^2/2) dx + \int_{x\geq 0} x \exp(-x^2/2) dx\right).
 \end{eqnarray}
 However,
 \begin{eqnarray}
-\int_{x\leq 0} x \exp(-x^2/2) dx = - \int_{x\geq 0} x \exp(-x^2/2) dx.
+\int_{x\leq 0} x \exp(-x^2/2) dx = - \int_{x\geq 0} x \exp(-x^2/2) dx,
 \end{eqnarray}
+by symmetry.
 Therefore,
 \begin{eqnarray}
-\int_\RR f(x) g(x) w(x)
+\int_\RR g(x) h(x) w(x) dx 
 &=& 0,
 \end{eqnarray}
-which implies $\lwdotprod{f}{g}=0$.
+which implies $\lwdotprod{g}{h}=0$.
 \end{example}
 
 The $L^2_w(I)$ space is a Hilbert space.
@@ -125,10 +156,10 @@ The $L^2_w(I)$ space is a Hilbert space.
 (\emph{Orthogonality in $L^2_w(I)$ space})
 \label{def-orthogonalityl2w}
 Let $I$ be an interval of $\RR$. 
-Let $f$ and $g$ be two functions in $L^2_w(I)$. 
-The functions $f$ and $g$ are orthogonal if 
+Let $g$ and $h$ be two functions in $L^2_w(I)$. 
+The functions $g$ and $h$ are orthogonal if 
 \begin{eqnarray}
-\lwdotprod{f}{g}=0.
+\lwdotprod{g}{h}=0.
 \end{eqnarray}
 \end{definition}
 
@@ -139,13 +170,29 @@ Let $P_n$ be the polynomials:
 \begin{eqnarray}
 P_n(x) = \sum_{k=0}^n \alpha_k x^k,
 \end{eqnarray}
-where $x\in I$ and $\alpha_k\in\RR$.
+where $x\in I$ and $\alpha_k\in\RR$, 
+for $k=0,1,...,n$.
 The functions $P_n$ are orthogonal polynomials if:
 \begin{eqnarray}
 \lwdotprod{P_i}{P_j}=0
 \end{eqnarray}
 for $i\neq j$.
 \end{definition}
+
+For all the orthogonal polynomials, the degree zero polynomial $P_0$ is 
+equal to one:
+\begin{eqnarray}
+P_0(x) = 1,
+\end{eqnarray}
+where $x\in I$.
+Therefore,
+\begin{eqnarray}
+\int_I P_n(x) w(x) dx 
+&=& \int_I P_0(x) P_n(x) w(x) dx \\
+&=& \lwdotprod{P_0(x)}{P_n(x)} \\
+&=& 0,
+\end{eqnarray}
+by the orthogonality property.
 
 In the next section, we review a few orthogonal polynomials 
 which are important in the context of polynomial chaos.
@@ -158,13 +205,21 @@ which are important in the context of polynomial chaos.
 \index{Hermite}
 In this section, we present Hermite polynomials and their properties. 
 
-Hermite polynomials are important because they are associated with the 
-Gaussian weight
+Hermite polynomials are associated with the Gaussian weight:
 \begin{eqnarray}
 \label{eq-weighthermite}
 w(x)=\exp(-x^2/2),
 \end{eqnarray}
 for $x\in\RR$.
+The integral of this weight is:
+\begin{eqnarray}
+\int_\RR w(x) dx =\sqrt{2\pi}.
+\end{eqnarray}
+The distribution function for Hermite polynomials is the Normal distribution:
+\begin{eqnarray}
+f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
+\end{eqnarray}
+for $x\in\RR$. 
 
 Here, we consider the \emph{probabilist} polynomials $He_n$, 
 as opposed to the \emph{physicist} polynomials $H_n$ \cite{HermiteWikipedia}.
@@ -221,7 +276,7 @@ The figure \ref{fig-Hermite03} plots the Hermite polynomials $He_n$, for $n=0,1,
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=16cm]{figures/hermite0-3.pdf}
+\includegraphics[width=12cm]{figures/hermite0-3.pdf}
 \end{center}
 \caption{The Hermite polynomials $He_n$, for $n=0,1,2,3$.}
 \label{fig-Hermite03}
@@ -231,8 +286,17 @@ The Hermite polynomials are orthogonal with respect to $w(x)=\exp(-x^2/2)$.
 Moreover, 
 \begin{eqnarray}
 \label{eq-hermitepolyorth}
-\int_{-\infty}^{+\infty} He_n(x)^2 \exp(-x^2/2)dx = \sqrt{2\pi} n!.
+\|He_n\|^2
+&=&\int_{-\infty}^{+\infty} He_n(x)^2 \exp(-x^2/2)dx \\
+&=& \sqrt{2\pi} n!.
 \end{eqnarray}
+Furthermore, 
+\begin{eqnarray}
+\label{eq-hermitepolyorth2}
+\int_{-\infty}^{+\infty} He_n(x)^2 f(x) dx
+&=& n!,
+\end{eqnarray}
+where $f$ is the Gaussian distribution function.
 
 The following \scifun{HermitePoly} Scilab function creates the Hermite polynomial 
 of order \scivar{n}.
@@ -298,6 +362,15 @@ Legendre polynomials are important because they are associated with the
 unity weight
 \begin{eqnarray}
 w(x)=1,
+\end{eqnarray}
+for $x\in[-1,1]$.
+We have
+\begin{eqnarray}
+\int_{-1}^1 w(x) dx =2.
+\end{eqnarray}
+The associated probability distribution function is:
+\begin{eqnarray}
+f(x)=\frac{1}{2},
 \end{eqnarray}
 for $x\in[-1,1]$.
 This corresponds to the uniform distribution in probability theory.
@@ -372,7 +445,7 @@ The figure \ref{fig-Legendre03} plots the Legendre polynomials $P_n$, for $n=0,1
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=16cm]{figures/legendre0-3.pdf}
+\includegraphics[width=12cm]{figures/legendre0-3.pdf}
 \end{center}
 \caption{The Legendre polynomials $P_n$, for $n=0,1,2,3$.}
 \label{fig-Legendre03}
@@ -414,6 +487,15 @@ Laguerre polynomials are important because they are associated with the
 weight
 \begin{eqnarray}
 w(x)=\exp(-x),
+\end{eqnarray}
+for $x\geq 0$. 
+We have:
+\begin{eqnarray}
+\int_0^{+\infty} w(x) dx =1.
+\end{eqnarray}
+Hence, the associated probability distribution function is:
+\begin{eqnarray}
+f(x)=\exp(-x),
 \end{eqnarray}
 for $x\geq 0$. 
 This is the exponential distribution in probability theory.
@@ -487,7 +569,7 @@ The figure \ref{fig-Laguerre03} plots the Laguerre polynomials $L_n$, for $n=0,1
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=16cm]{figures/laguerre0-3.pdf}
+\includegraphics[width=12cm]{figures/laguerre0-3.pdf}
 \end{center}
 \caption{The Laguerre polynomials $L_n$, for $n=0,1,2,3$.}
 \label{fig-Laguerre03}
@@ -595,7 +677,7 @@ The figure \ref{fig-Chebyshev03} plots the Chebyshev polynomials $T_n$, for $n=0
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=16cm]{figures/chebyshev0-3.pdf}
+\includegraphics[width=12cm]{figures/chebyshev0-3.pdf}
 \end{center}
 \caption{The Chebyshev polynomials $T_n$, for $n=0,1,2,3$.}
 \label{fig-Chebyshev03}
@@ -1187,25 +1269,24 @@ and the multivariate weight $w(\bx)$.
 (\emph{Multivariate weighted $L^2$ space in $\RR^p$})
 \label{def-tensorweightedl2}
 Let $I$ be an interval in $\RR^p$ and let $L^2_w(I)$ be the set of 
-functions $f$ which are square integrable with respect to the weight 
+functions $g$ which are square integrable with respect to the weight 
 function $w$, i.e. such that the integral 
 \begin{eqnarray}
-\|f\|^2 = \int_I f(\bx)^2 w(\bx) d\bx
+\|g\|^2 = \int_I g(\bx)^2 w(\bx) d\bx
 \end{eqnarray}
 is finite. 
-In this case, the norm of $f$ is $\|f\|$.
+In this case, the norm of $g$ is $\|g\|$.
 \end{definition}
 
 \begin{definition}
 (\emph{Multivariate inner product in $L^2_w(I)$ space})
 \label{def-multiscalprodl2w}
 Let $I$ be an interval of $\RR^p$. 
-For any $f,g\in L^2_w(I)$, the inner product of $f$ and $g$ is
+For any $g,h\in L^2_w(I)$, the inner product of $g$ and $h$ is
 \begin{eqnarray}
-\lwdotprod{f}{g}=\int_I f(\bx) g(\bx) w(\bx) d\bx.
+\lwdotprod{g}{h}=\int_I g(\bx) h(\bx) w(\bx) d\bx.
 \end{eqnarray}
 \end{definition}
-
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1217,10 +1298,17 @@ orthogonal polynomials.
 
 Consider the cas where $p=2$ and let's try to create bivariate Hermite orthogonal 
 polynomials. 
-We can multiply them together, by associating the variables $x_1$ and $x_2$ to the terms of the product.
-Consider, for example, the two polynomials:
+Therefore, we consider the inner product:
 \begin{eqnarray}
-\Psi_1(x_1,x_2)&=&He_1(x_1)^2 \\
+\lwdotprod{g}{h}=\int_{\RR^2} g(x_1,x_2) h(x_1,x_2) w(x_1)w(x_2) dx_1 dx_2,
+\label{eq-tensorpoly0}
+\end{eqnarray}
+associated with the multivariate Gaussian weight $w(\bx)$.
+
+We can make the tensor product of some Hermite polynomials, which leads, 
+for example, to:
+\begin{eqnarray}
+\Psi_1(x_1,x_2)&=&He_1(x_1) \\
 \Psi_2(x_1,x_2)&=&He_1(x_1) He_2(x_2),
 \end{eqnarray}
 associated with the multivariate Gaussian weight $w(\bx)$.
@@ -1228,19 +1316,13 @@ These polynomials are of degree 2.
 We may wonder if these two polynomials are orthogonal. 
 We have
 \begin{eqnarray}
-&&\lwdotprod{\Psi_1(x_1,x_2)}{\Psi_2(x_1,x_2)} \\
+&&\lwdotprod{\Psi_1}{\Psi_2} \\
 &&=\int_{\RR^2} \Psi_1(x_1,x_2) \Psi_2(x_1,x_2) w(x_1)w(x_2) dx_1 dx_2 \\
-&&=\int_{\RR^2} He_1(x_1)^3 He_2(x_2) w(x_1)w(x_2) dx_1 dx_2 \\
-&&=\left(\int_\RR He_1(x_1)^3 w(x_1) dx_1\right)\left( \int_\RR  He_2(x_2) w(x_2)dx_2 \right).
+&&=\int_{\RR^2} He_1(x_1)^2 He_2(x_2) w(x_1)w(x_2) dx_1 dx_2 \\
+&&=\left(\int_\RR He_1(x_1)^2 w(x_1) dx_1\right)\left( \int_\RR  He_2(x_2) w(x_2)dx_2 \right).
 \label{eq-tensorpoly1}
 \end{eqnarray}
 By the orthogonality of Hermite polynomials, we have
-\begin{eqnarray}
-\int_\RR He_1(x_1)^3 w(x_1) dx_1
-&=&\int_\RR He_0(x_1) He_1(x_1)^3 w(x_1) dx_1 \\
-&=&0
-\end{eqnarray}
-and 
 \begin{eqnarray}
 \int_\RR  He_2(x_2) w(x_2) dx_2
 &=&\int_\RR  He_0(x_2) He_2(x_2) w(x_2) dx_2\\
@@ -1248,14 +1330,15 @@ and
 \end{eqnarray}
 Hence, 
 \begin{eqnarray}
-\lwdotprod{\Psi_1(x_1,x_2)}{\Psi_2(x_1,x_2)} = 0.
+\lwdotprod{\Psi_1}{\Psi_2} = 0,
 \end{eqnarray}
+which implies that $\Psi_1$ and $\Psi_2$ are orthogonal.
 However,
 \begin{eqnarray}
 \|\Psi_1\|^2
-&=&\int_{\RR^2} (He_1(x_1)^2)^2 w(x_1) w(x_2) dx_1 dx_2 \\
-&=&\left(\int_\RR He_1(x_1)^4 w(x_1) dx_1\right)\left( w(x_2) dx_2 \right)\\
-&=&\|He_1^2\|^2 \left( w(x) dx \right).
+&=&\int_{\RR^2} He_1(x_1)^2 w(x_1) w(x_2) dx_1 dx_2 \\
+&=&\left(\int_\RR He_1(x_1)^2 w(x_1) dx_1\right)\left(\int_\RR w(x_2) dx_2 \right)\\
+&=&\sqrt{2\pi} \|He_1\|^2.
 \end{eqnarray}
 
 

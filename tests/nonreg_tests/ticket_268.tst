@@ -1,4 +1,4 @@
-// Copyright (C) 2012 - Michael Baudin
+// Copyright (C) 2012 - 2013 - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
@@ -15,7 +15,12 @@ setrandvar_buildsample(srvx,"Petras",degre);
 filename=fullfile(TMPDIR,"file.txt");
 setrandvar_save(srvx,filename);
 path = nisp_getpath();
-reffile = fullfile(path,"tests","nonreg_tests","Petras2variables.txt");
+if ( getos() == "Linux" ) then
+    baseref="Petras2variables.linux.txt";
+else
+    baseref="Petras2variables.txt";
+end
+reffile = fullfile(path,"tests","nonreg_tests",baseref);
 assert_checkfilesequal(reffile,filename);
 setrandvar_destroy(srvx);
 

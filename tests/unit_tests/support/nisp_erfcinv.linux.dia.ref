@@ -1,0 +1,112 @@
+// Copyright (C) 2008-2009 - INRIA - Michael Baudin
+// Copyright (C) 2010 - INRIA - Michael Baudin
+//
+// This file must be used under the terms of the GNU Lesser General Public License license :
+// http://www.gnu.org/copyleft/lesser.html
+//
+// <-- JVM NOT MANDATORY -->
+// <-- ENGLISH IMPOSED -->
+////////////////////////////////////////////////////////////////////////
+// 
+// Check Argument Checking
+//
+assert_checkerror ( "nisp_erfcinv()" , "nisp_erfcinv: Unexpected number of input arguments : 0 provided while the number of expected input arguments should be in the set [1]." );
+assert_checkerror ( "nisp_erfcinv(1,2)" , "Wrong number of input arguments.");
+assert_checkerror ( "nisp_erfcinv(""a"")" , "nisp_erfcinv: Expected type [""constant""] for input argument x at input #1, but got ""string"" instead." );
+////////////////////////////////////////////////////////////////////////
+// 
+// Check robustness
+computed = nisp_erfcinv([]);
+assert_checkequal ( computed , [] );
+//
+// IEEE values
+computed = nisp_erfcinv([%inf -%inf]);
+assert_checkequal ( computed , [%nan %nan] );
+//
+// IEEE values
+computed = nisp_erfcinv([+0 -0 %nan]);
+assert_checkequal ( computed , [%inf %inf %nan] );
+//
+// Out-of-bounds
+computed = nisp_erfcinv([-1 -2 3 4]);
+assert_checkequal ( computed , [%nan %nan %nan %nan] );
+//
+// A complex
+assert_checkerror ( "nisp_erfcinv(1+%i)","nisp_erfcinv: Wrong type for input argument #1: Real matrix expected.");
+//
+// A row vector
+computed = nisp_erfcinv([0.1 0.2 0.3 0.9]);
+expected = [
+  1.163087153676674   
+  0.906193802436823   
+  0.732869077959217
+  0.088855990494258
+]';
+assert_checkalmostequal ( computed , expected , 100*%eps );
+//
+// A column vector
+computed = nisp_erfcinv([0.1 0.2 0.3 0.9]');
+expected = [
+  1.163087153676674   
+  0.906193802436823   
+  0.732869077959217
+  0.088855990494258
+];
+assert_checkalmostequal ( computed , expected , 100*%eps );
+//
+// A matrix
+computed = nisp_erfcinv(0.5*ones(2,3));
+expected = 0.476936276204470 * ones(2,3);
+assert_checkalmostequal ( computed , expected , 100*%eps );
+////////////////////////////////////////////////////////////
+//
+// Some simple accuracy tests
+// x = M*2^e
+// [x M e fexact digits]
+table = [
+1.e-3     4611686018427388 -62  2.32675376551352466      15
+1.e-6     4722366482869645 -72  3.45891073727950002      15
+1.e-9     4835703278458517 -82  4.32000538491344527      15
+1.e-12    4951760157141521 -92  5.04202974563905937      15
+1.e-20    6646139978924579 -119 6.60158062235514256      15
+1-1.e-5   9007109182748445 -53  8.86226925471926138e-6   10
+1-1.e-10  9007199253840272 -53  8.86226998779502614e-11   6
+1-1.e-15  9007199254740983 -53  8.85518583912372716e-16   0
+1+1.e-15  4503599627370501 -52 -9.83909537680414129e-16   0
+1+1.e-10  4503599627820856 -52 -8.86226998779502614e-11   6
+1+1.e-5   4503644663366770 -52 -8.86226925475959380e-6   10
+2-1.e-3   9002695655113622 -52 -2.32675376551354658      14
+2-1.e-6   9007194751141365 -52 -3.45891073729094712      11
+2-1.e-9   9007199250237392 -52 -4.32000537557531493       8
+2-1.e-12  9007199254736488 -52 -5.04202109411347248       5
+2         4503599627370496 -51 -%inf                     15
+];
+ntests = size(table,"r");
+x = table(:,1);
+computed = nisp_erfcinv(x);
+expected = table(:,4);
+digits = assert_computedigits ( computed , expected );
+requireddigits = table(:,5);
+assert_checktrue ( digits >= requireddigits );
+for i = 1 : ntests
+  if ( %t ) then
+    mprintf("Test #%2d/%2d, x=%.5e, y=%.5e, e=%.5e, d=%3.1f\n", ..
+      i, ntests, x(i), computed(i), expected(i) , digits(i));
+  end
+end
+Test # 1/16, x=1.00000e-03, y=2.32675e+00, e=2.32675e+00, d=16.0
+Test # 2/16, x=1.00000e-06, y=3.45891e+00, e=3.45891e+00, d=15.6
+Test # 3/16, x=1.00000e-09, y=4.32001e+00, e=4.32001e+00, d=16.0
+Test # 4/16, x=1.00000e-12, y=5.04203e+00, e=5.04203e+00, d=16.0
+Test # 5/16, x=1.00000e-20, y=6.60158e+00, e=6.60158e+00, d=15.6
+Test # 6/16, x=9.99990e-01, y=8.86227e-06, e=8.86227e-06, d=11.2
+Test # 7/16, x=1.00000e+00, y=8.86227e-11, e=8.86227e-11, d=6.1
+Test # 8/16, x=1.00000e+00, y=8.95118e-16, e=8.85519e-16, d=1.7
+Test # 9/16, x=1.00000e+00, y=-9.93509e-16, e=-9.83910e-16, d=1.7
+Test #10/16, x=1.00000e+00, y=-8.86227e-11, e=-8.86227e-11, d=6.1
+Test #11/16, x=1.00001e+00, y=-8.86227e-06, e=-8.86227e-06, d=10.7
+Test #12/16, x=1.99900e+00, y=-2.32675e+00, e=-2.32675e+00, d=16.0
+Test #13/16, x=2.00000e+00, y=-3.45891e+00, e=-3.45891e+00, d=15.6
+Test #14/16, x=2.00000e+00, y=-4.32001e+00, e=-4.32001e+00, d=16.0
+Test #15/16, x=2.00000e+00, y=-5.04202e+00, e=-5.04202e+00, d=15.5
+Test #16/16, x=2.00000e+00, y=-Inf, e=-Inf, d=16.0

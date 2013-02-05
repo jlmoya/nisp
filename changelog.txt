@@ -1,8 +1,9 @@
 changelog of the NISP Scilab Toolbox
 
-NISP (Not released yet)
+NISP (2.5.1, Feb. 2013)
  * Updated the help page of polychaos.
  Clarified the purpose of polychaos_buildsample
+ * Fixed compilation on Linux 32.
 
 NISP (v2.5, January 2013)
  * setrandvar help page: 

@@ -7,6 +7,9 @@
 // http://en.wikipedia.org/wiki/Gaussian_integral
 // http://en.wikipedia.org/wiki/Hermite_polynomials
 
+///////////////////////////////////
+// Gaussian weight function
+
 function y=mygauss(x)
     y=exp(-0.5*x.^2)
 endfunction
@@ -19,6 +22,19 @@ xtitle("Gaussian weight","x","w(x)")
 
 [v,err]=intg(-10,10,mygauss)
 sqrt(2*%pi)
+
+///////////////////////////////////
+// Gaussian distribution function
+
+function y=mygaussf(x)
+    y=exp(-0.5*x.^2)/sqrt(2*%pi)
+endfunction
+
+x=linspace(-4,4,1000);
+y=mygaussf(x);
+scf();
+plot(x,y)
+xtitle("Gaussian distribution","x","f(x)")
 
 ///////////////////////////////////
 

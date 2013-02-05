@@ -1,3 +1,4 @@
+// 2013 - Michael Baudin
 // 2009 - INRIA - Michael Baudin
 // 2009 - Digiteo - Michael Baudin
 /*!
@@ -120,7 +121,7 @@ private:
 	void nisp_BuildSampleQuadrature(int degre);
 	void nisp_BuildSampleMontecarlo(int np);
 	void nisp_BuildSampleSmolyak(string type, int degre);
-	int SetRandomVariable::CheckSampleType();
+	int CheckSampleType();
 };
 
 #endif /* _NISP_GVA_H_ */
