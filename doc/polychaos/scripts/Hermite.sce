@@ -51,6 +51,20 @@ xtitle("","x","$x^2w(x)$")
 [v,err]=intg(-10,10,Hermite1W)
 sqrt(2*%pi)
 
+function y=HermiteNW(x,n)
+    y=x.^n .*exp(-0.5*x.^2)
+endfunction
+I0=intg(-10,10,list(HermiteNW,0))
+I2=intg(-10,10,list(HermiteNW,2))
+I4=intg(-10,10,list(HermiteNW,4))
+I6=intg(-10,10,list(HermiteNW,6))
+
+x=linspace(-4,4,1000);
+y=HermiteNW(x,3);
+scf();
+plot(x,y)
+xtitle("","x","$x^3w(x)$")
+
 ///////////////////////////////////
 
 function y=Hermite2W(x)
@@ -88,7 +102,8 @@ endfunction
 function y=Hermite(x,n)
     // Evaluate a Hermite polynomial of degree n at x
     if (n==0) then
-        y=1
+        nrows=size(x,"r")
+        y=ones(nrows,1)
     elseif (n==1) then
         y=x
     else
