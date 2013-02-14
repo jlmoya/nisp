@@ -44,19 +44,11 @@ Clearly, this function is differentiable and nonnegative, since $\exp(-x^2)>0$, 
 any finite $x$.
 The integral 
 \begin{eqnarray}
-\int_\RR \exp(-x^2/2)=\sqrt{2 \pi}
+\int_\RR \exp(-x^2/2) dx =\sqrt{2 \pi}
 \end{eqnarray}
-is called the Gaussian integral.
-The function $w(x)$ is presented in the figure \ref{fig-gaussw}.
+is called the Gaussian integral (see the proposition \ref{prop-gaussinteg}
+for the proof).
 \end{example}
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=14cm]{figures/gaussw.pdf}
-\end{center}
-\caption{The Gaussian weight function $w(x)=\exp(-x^2/2)$.}
-\label{fig-gaussw}
-\end{figure}
 
 Since a weight function has a finite integral, we can make 
 a distribution function from it. 
@@ -82,7 +74,7 @@ The function $f(x)$ is presented in the figure \ref{fig-gaussf}.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/gaussf.pdf}
+\includegraphics[width=12cm]{figures/gausspdf.pdf}
 \end{center}
 \caption{The Gaussian distribution function $f(x)=\frac{1}{\sqrt{2\pi}} \exp(-x^2/2)$.}
 \label{fig-gaussf}
@@ -111,9 +103,10 @@ Now consider the function
 g(x)=x
 \end{eqnarray}
 for $x\in\RR$. 
-It can be proved that
+The proposition \ref{prop-wintineven} (see in appendix) 
+proves that
 \begin{eqnarray}
-\int_\RR x^2 \exp(-x^2/2)=\sqrt{2\pi}.
+\int_\RR x^2 \exp(-x^2/2) dx =\sqrt{2\pi}.
 \end{eqnarray}
 Therefore, $g\in L^2_w(\RR)$.
 \end{example}
@@ -185,7 +178,7 @@ equal to one:
 P_0(x) = 1,
 \end{eqnarray}
 where $x\in I$.
-Therefore,
+Therefore, for any $n>1$, we have
 \begin{eqnarray}
 \int_I P_n(x) w(x) dx 
 &=& \int_I P_0(x) P_n(x) w(x) dx \\
@@ -215,7 +208,8 @@ The integral of this weight is:
 \begin{eqnarray}
 \int_\RR w(x) dx =\sqrt{2\pi}.
 \end{eqnarray}
-The distribution function for Hermite polynomials is the Normal distribution:
+The distribution function for Hermite polynomials is the standard 
+Normal distribution:
 \begin{eqnarray}
 f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
 \end{eqnarray}
@@ -282,7 +276,7 @@ The figure \ref{fig-Hermite03} plots the Hermite polynomials $He_n$, for $n=0,1,
 \label{fig-Hermite03}
 \end{figure}
 
-The Hermite polynomials are orthogonal with respect to $w(x)=\exp(-x^2/2)$. 
+The Hermite polynomials are orthogonal with respect to the weight $w(x)$. 
 Moreover, 
 \begin{eqnarray}
 \label{eq-hermitepolyorth}
@@ -296,7 +290,7 @@ Furthermore,
 \int_{-\infty}^{+\infty} He_n(x)^2 f(x) dx
 &=& n!,
 \end{eqnarray}
-where $f$ is the Gaussian distribution function.
+where $f$ is the standard Normal distribution function.
 
 The following \scifun{HermitePoly} Scilab function creates the Hermite polynomial 
 of order \scivar{n}.
@@ -358,7 +352,7 @@ produces the following output:
 \index{Legendre}
 In this section, we present Legendre polynomials and their properties. 
 
-Legendre polynomials are important because they are associated with the 
+Legendre polynomials are associated with the 
 unity weight
 \begin{eqnarray}
 w(x)=1,
@@ -438,7 +432,14 @@ $P_5(x)=\frac{1}{8}(63x^5-70x^3+15x)$\\
 The Legendre polynomials are orthogonal with respect to $w(x)=1$. 
 Moreover, 
 \begin{eqnarray}
-\int_{-1}^1 P_n(x)^2 dx = \frac{2}{2n+1}
+\|P_n\|^2
+&=&\int_{-1}^1 P_n(x)^2 w(x) dx \\
+&=& \frac{2}{2n+1}
+\end{eqnarray}
+Furthermore, 
+\begin{eqnarray}
+\int_{-1}^1 P_n(x)^2 f(x) dx
+&=& \frac{1}{2n+1}.
 \end{eqnarray}
 
 The figure \ref{fig-Legendre03} plots the Legendre polynomials $P_n$, for $n=0,1,2,3$.
@@ -483,7 +484,7 @@ endfunction
 \index{Laguerre}
 In this section, we present Laguerre polynomials and their properties. 
 
-Laguerre polynomials are important because they are associated with the 
+Laguerre polynomials are associated with the 
 weight
 \begin{eqnarray}
 w(x)=\exp(-x),
@@ -556,12 +557,12 @@ Therefore,
 6 L_3(x) 
 &=&(5-x) (x^2-4x+2) - 4(1-x) \\
 &=&5x^2-20x+10-x^3+4x^2-2x-4+4x\\
-&=&x^3+9x^2-18x+6,
+&=&-x^3+9x^2-18x+6,
 \end{eqnarray}
 which implies
 \begin{eqnarray}
 L_3(x) 
-&=&\frac{1}{6}(x^3+9x^2-18x+6).
+&=&\frac{1}{6}(-x^3+9x^2-18x+6).
 \end{eqnarray}
 \end{example}
 
@@ -578,7 +579,14 @@ The figure \ref{fig-Laguerre03} plots the Laguerre polynomials $L_n$, for $n=0,1
 The Laguerre polynomials are orthogonal with respect to $w(x)=\exp(-x)$. 
 Moreover, 
 \begin{eqnarray}
-\int_0^{+\infty} L_n(x)^2 \exp(-x)dx = 1.
+\|L_n\|^2 
+&=&\int_0^{+\infty} L_n(x)^2 w(x) dx \\
+&=& 1.
+\end{eqnarray}
+Furthermore,
+\begin{eqnarray}
+\int_0^{+\infty} L_n(x)^2 f(x) dx
+&=& 1.
 \end{eqnarray}
 
 The following \scifun{LaguerrePoly} Scilab function creates the Laguerre polynomial 
@@ -745,7 +753,7 @@ polynomials.
 
 In the next section, we will count the number of monomials of degree $d$ with $p$ 
 variables. 
-This problems is equivalent as placing $d$ balls into $p$ cells, which is 
+This problems is the same as placing $d$ balls into $p$ cells, which is 
 the topic of the current section.
 
 Consider the problem of placing $d=3$ balls into $p=3$ cells. 
@@ -754,7 +762,8 @@ The figure \ref{fig-ballsstars1} presents the 10 ways to place the balls.
 \begin{figure}
 \begin{center}
 \begin{tabular}{llclclcl}
-\hline
+   & & Cell 1& &Cell 2& &Cell 3 &\\
+   \hline
  1 & |&*** &|&~-~ &|&~-~&| \\
  2 & |&~-~ &|&*** &|&~-~&| \\
  3 & |&~-~ &|&~-~ &|&***&| \\
@@ -768,7 +777,10 @@ The figure \ref{fig-ballsstars1} presents the 10 ways to place the balls.
 \hline
 \end{tabular}
 \end{center}
-\caption{Placing $d=3$ balls into $p=3$ cells.}
+\caption{
+Placing $d=3$ balls into $p=3$ cells. 
+The balls are represented by stars $*$.
+}
 \label{fig-ballsstars1}
 \end{figure}
 
@@ -809,7 +821,16 @@ and the intermediate $p-1$ bars.
 We are free to move only the $p-1$ bars and the $d$ stars, for a total 
 of $p+d-1$ symbols. 
 Therefore, the problem reduces to finding the place of the $d$ stars 
-in a string of $p+d-1$ symbols.
+in a string of $p+d-1$ symbols. 
+From combinatorics, we know that the number of ways to choose $k$ items 
+in a set of $n$ items is
+\begin{eqnarray}
+\label{eq-multisetnumber1}
+\choosefun{n}{k} = \frac{n!}{k! (n-k)!},
+\end{eqnarray}
+for any nonnegative integers $n$ and $k$, and $k\leq n$.
+Hence, the number of ways to choose the place of the $d$ stars 
+in a string of $p+d-1$ symbols is defined in the equation \ref{eq-multisetnumber}. 
 \end{proof}
 
 
@@ -845,11 +866,12 @@ M_\balpha(\bx)=x_1^{\alpha_1} x_2^{\alpha_2} ... x_p^{\alpha_p},
 for any $\bx\in\RR^p$.
 \end{definition}
 
-\index{multi-index}.
+\index{multi-index}
 The vector $\balpha$ is called a \emph{multi-index}.
 
 The previous equation can be rewritten in a more general way:
 \begin{eqnarray}
+\label{eq-multimonom1}
 M_\balpha(\bx)= \prod_{i=1}^p x_i^{\alpha_i},
 \end{eqnarray}
 for any $\bx\in\RR^p$.
@@ -947,7 +969,7 @@ P(\bx) = \sum_{|\balpha|\leq d} \beta_\balpha M_\balpha(\bx),
 for any $\bx\in\RR^p$.
 \end{definition}
 
-We can plug the equation \ref{eq-multimonom} into \ref{eq-multipoly} and get
+We can plug the equation \ref{eq-multimonom1} into \ref{eq-multipoly} and get
 \begin{eqnarray}
 \label{eq-multipoly2}
 P(\bx) = \sum_{|\balpha|\leq d} \beta_\balpha \prod_{i=1}^p x_i^{\alpha_i},
@@ -1004,13 +1026,11 @@ The polynomials of degree $d=1$ are:
 P_i(\bx) = x_i,
 \end{eqnarray}
 for $i=1,2,...,p$. 
-Hence, there are 
+Hence, there is a total of $1+p$ polynomials of degree $d=1$, which writes
 \begin{eqnarray}
-p
-&=&(p+1)-1 \\
-&=&\choosefun{p+1}{1}-1
+1+p
+&=&\choosefun{p+1}{1}.
 \end{eqnarray}
-multivariate polynomials of degree $d=1$. 
 This proves that the equation \ref{eq-multipolymnb1} is true for $d=1$. 
 
 Now, assume that the equation \ref{eq-multipolymnb1} is true for $d$, 
@@ -1025,8 +1045,8 @@ P(\bx)
 for any $\bx\in\RR^p$.
 Hence, the number of multivariate polynomials of degree $d+1$ is the 
 sum of the number of multivariate polynomials of degree $d$ 
-and the number of multivariate \emph{monomials} of degree $d$. 
-From the equation \ref{eq-numberofmonomials}, we see that 
+and the number of multivariate \emph{monomials} of degree $d+1$. 
+From the equation \ref{eq-numberofmonomials}, 
 the number of such monomials is
 \begin{eqnarray}
 \label{eq-multipolymnb5}
@@ -1035,7 +1055,7 @@ the number of such monomials is
 Hence, the number of multivative polynomials of degree $d+1$ is:
 \begin{eqnarray}
 \label{eq-multipolymnb6}
-\choosefun{p+d}{d} + \choosefun{p+d}{d+1}.
+\choosefun{p+d}{d+1} + \choosefun{p+d}{d}.
 \end{eqnarray}
 However, we know from combinatorics that
 \begin{eqnarray}
@@ -1082,12 +1102,12 @@ p\textbackslash d & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
 \end{figure}
 
 One possible issue with the equation \ref{eq-multipoly} is that 
-it does not specify a way of ordering the $P_d^p$ monomials of degree 
-less or equal than $d$, where $P_d^p$ is defined by the equation \ref{eq-multipolymnb1}.
+it does not specify a way of ordering the $P_d^p$ multivariate polynomials of degree 
+$d$.
 However, we will present in the next section a constructive 
 way of ordering the multi-indices is such a way that 
 there is a one-to-one mapping from the single index $k$, 
-in the range from 1 to $P_d^p$, to the corresponding multi-index $\alpha^{(k)}$. 
+in the range from 1 to $P_d^p$, to the corresponding multi-index $\balpha^{(k)}$. 
 With this ordering, the equation \ref{eq-multipoly} becomes 
 \begin{eqnarray}
 \label{eq-multipoly9}
@@ -1296,7 +1316,7 @@ For any $g,h\in L^2_w(I)$, the inner product of $g$ and $h$ is
 In this section, we present a method to create multivariate 
 orthogonal polynomials. 
 
-Consider the cas where $p=2$ and let's try to create bivariate Hermite orthogonal 
+Consider the cas where $p=2$ and let's try to create a bivariate Hermite orthogonal 
 polynomials. 
 Therefore, we consider the inner product:
 \begin{eqnarray}
@@ -1341,6 +1361,67 @@ However,
 &=&\sqrt{2\pi} \|He_1\|^2.
 \end{eqnarray}
 
+\begin{definition}
+(\emph{Multivariate orthogonal polynomials})
+\label{def-multiorthpoly}
+Let $I$ be an interval of $\RR^p$. 
+Let $\psi_{\alpha_i^{(k)}}(x_i)$ be a family of orthogonal 
+polynomials, associated with the multivariate weight function $w(\bx)$,
+for $\bx\in\RR^p$. 
+The associated multivariate polynomials are 
+\begin{eqnarray}
+\label{eq-multiorthpoly1}
+\Psi_k(\bx)=\prod_{i=1}^p \psi_{\alpha_i^{(k)}}(x_i)
+\end{eqnarray}
+for $k=1,2,...,P_d^p$, where the degree $d$ of the $k$-th polynomial is
+\begin{eqnarray}
+\label{eq-multiorthpoly2}
+d=\sum_{i=1}^p \alpha_i^{(k)}.
+\end{eqnarray}
+\end{definition}
+
+The figure \ref{fig-multiorthpoly3} presents the 
+Multivariate Hermite polynomials of $p=2$ variables and degree $d=3$. 
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{llll}
+\hline
+$d$ & Multi-Index & Polynomial \\
+\hline
+0 & $\balpha_1=[0,0]   $&$\Psi_1(\bx)=He_0(x_1)He_0(x_2)=1$    \\
+1 & $\balpha_2=[1,0]   $&$\Psi_2(\bx)=He_1(x_1)He_0(x_2)=x_1$    \\
+1 & $\balpha_3=[0,1]   $&$\Psi_3(\bx)=He_0(x_1)He_1(x_2)=x_2$    \\
+2 & $\balpha_4=[2,0]   $&$\Psi_4(\bx)=He_2(x_1)He_0(x_2)=x_1^2-1$    \\
+2 & $\balpha_5=[1,1]   $&$\Psi_5(\bx)=He_1(x_1)He_1(x_2)=x_1x_2$    \\
+2 & $\balpha_6=[0,2]   $&$\Psi_6(\bx)=He_0(x_1)He_2(x_2)=x_2^2-1$    \\
+3 & $\balpha_7=[3,0]   $&$\Psi_7(\bx)=He_3(x_1)He_0(x_2)=x_1^3-3x_1$    \\
+3 & $\balpha_8=[2,1]   $&$\Psi_8(\bx)=He_2(x_1)He_1(x_2)=(x_1^2-1)x_2$    \\
+3 & $\balpha_9=[1,2]   $&$\Psi_9(\bx)=He_1(x_1)He_2(x_2)=x_1(x_2^2-1)$    \\
+3 & $\balpha_{10}=[0,3]$&$\Psi_{10}(\bx)=He_0(x_1)He_3(x_2)=x_2^3-3x_2$
+\end{tabular}
+\end{center}
+\caption{
+Multivariate Hermite polynomials of $p=2$ variables and degree $d=3$. 
+}
+\label{fig-multiorthpoly3}
+\end{figure}
+
+The figure \ref{fig-multipoly2D} presents the multivariate Hermite polynomials, 
+with degree $d=2$ and $p=2$ variables.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=12cm]{figures/multipoly2D}
+\end{center}
+\caption{
+The multivariate Hermite polynomials, with degree $d=2$ and $p=2$ 
+variables.
+}
+\label{fig-multipoly2D}
+\end{figure}
+
+Lucor2008
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1359,3 +1440,150 @@ of combinatorial analysis".
 \section{Thanks}
 
 TODO
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix 
+\section{Gaussian integrals}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Gaussian integral}
+\label{sec-gaussinteg}
+
+\begin{proposition}
+(\emph{Gaussian integral})
+\label{prop-gaussinteg}
+\begin{eqnarray}
+\label{eq-gaussinteg0}
+\int_{-\infty}^{+\infty} \exp(-x^2/2) dx =\sqrt{2 \pi}.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+We have,
+\begin{eqnarray}
+\left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right)^2
+&=&\left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right) \left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right) \\
+&=&\left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right) \left( \int_{-\infty}^{+\infty} \exp(-y^2) dy \right) \\
+&=&\int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} \exp\left(-x^2-y^2\right) dxdy.
+\end{eqnarray}
+Let us consider the polar change of variable:
+\begin{eqnarray}
+x&=&r\cos(\theta),\\
+y&=&r\sin(\theta)
+\end{eqnarray}
+where $r\in\RR$ and $\theta\in[0,2\pi]$.
+Its Jacobian is $J(r,\theta)=r$ (see, e.g. \cite{DAVIS84a}). 
+Hence, 
+\begin{eqnarray}
+\left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right)^2
+&=&\int_0^{+\infty} \int_{0}^{2\pi} \exp\left(-r^2\right) r drd\theta \\
+&=&2\pi \int_0^{+\infty} r \exp\left(-r^2\right) dr.
+\end{eqnarray}
+Consider the change of variable $s=-r^2$. 
+We have $ds=-2r dr$, which implies 
+\begin{eqnarray}
+\left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right)^2
+&=&\pi \int_{-\infty}^0 \exp\left(-s\right) ds \\
+&=&\pi (\exp(0)-0) \\
+&=&\pi.
+\end{eqnarray}
+Hence, 
+\begin{eqnarray}
+\label{eq-gaussinteg1}
+\int_\RR \exp(-x^2) dx =\sqrt{\pi}.
+\end{eqnarray}
+Now consider the change of variable $y=\sqrt{2} x$. 
+We have $dx=dy/\sqrt{2}$, which implies
+\begin{eqnarray}
+\int_\RR \exp(-x^2) dx = \frac{1}{\sqrt{2}} \int_\RR \exp(-y^2/2) dy.
+\end{eqnarray}
+We plug the equation \ref{eq-gaussinteg1} into the previous equality 
+and get \ref{eq-gaussinteg0}.
+\end{proof}
+
+The previous proof does not take into account the improper integrals 
+which appear during the computation. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Weighted integral of $x^n$}
+\label{sec-wintx2}
+
+\begin{proposition}
+\label{prop-wintinodd}
+For any odd $n$, 
+\begin{eqnarray}
+\label{eq-wintx}
+\int_{-\infty}^{+\infty} x^n \exp(-x^2/2) dx =0,
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+If $n$ is odd, the function $x^n$ is antysymmetric, since 
+$(-x)^n=-x^n$ for any $x\in\RR$. 
+On the other hand, the function $\exp(-x^2/2)$ is symmetric, since 
+$\exp(-(-x)^2/2)=\exp(-x^2/2)$. 
+We consider the change of variable $y=-x$ and get:
+All in all,
+\begin{eqnarray}
+\int_{-\infty}^0 x^n \exp(-x^2/2) dx 
+= \int_{-\infty}^0 (-y)^n \exp(-(-y)^2/2) dy \\
+= - \int_{-\infty}^0 y^n \exp(-y^2/2) dy.
+\end{eqnarray}
+This implies
+\begin{eqnarray}
+\label{eq-wintx2}
+\int_{-\infty}^{+\infty} x^n \exp(-x^2/2) dx 
+&=& \int_{-\infty}^0 x^n \exp(-x^2/2) dx +\int_0^{+\infty} x^n \exp(-x^2/2) dx  \\
+&=& 0.
+\end{eqnarray}
+and concludes the proof.
+\end{proof}
+
+\begin{proposition}
+\label{prop-wintineven}
+For any even $n$, we have
+\begin{eqnarray}
+\label{eq-wintin}
+\int_{-\infty}^{+\infty} x^n \exp(-x^2/2) dx
+=1\cdot 3\cdot 5 \cdot ... \cdot (n-1) \sqrt{2\pi}.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+Let us denote by $I_n$ the integral
+\begin{eqnarray}
+\label{eq-wintin0}
+I_n = \int_{-\infty}^{+\infty} x^n \exp(-x^2/2) dx.
+\end{eqnarray}
+We are going to prove the equality
+\begin{eqnarray}
+\label{eq-wintin2}
+I_{n+2} = (n+1) I_n.
+\end{eqnarray}
+Integrating by part, we get
+\begin{eqnarray}
+I_n&=& \left[\frac{x^{n+1}}{n+1} \exp(-x^2/2)\right]_{-\infty}^{+\infty} 
+    + \int_{-\infty}^{+\infty} \frac{x^{n+1}}{n+1} x \exp(-x^2/2) dx.
+\end{eqnarray}
+On the other hand, 
+\begin{eqnarray}
+\lim_{x\rightarrow +\infty} x^n \exp(-x^2/2) = 0,
+\end{eqnarray}
+for any integer $n$.
+Hence, 
+\begin{eqnarray}
+\left[\frac{x^{n+1}}{n+1} \exp(-x^2/2)\right]_{-\infty}^{+\infty} = 0.
+\end{eqnarray}
+This implies
+\begin{eqnarray}
+I_n 
+&=& \int_{-\infty}^{+\infty} x^n \exp(-x^2/2) dx \\
+&=& \int_{-\infty}^{+\infty} \frac{x^{n+2}}{n+1} \exp(-x^2/2) dx \\
+&=& \frac{1}{n+1} I_{n+2},
+\end{eqnarray}
+which concludes the proof.
+\end{proof}
+
+Consider the Gaussian weight function $w(x)=\exp(-x^2/2)$. 
+The consequence of the propositions \ref{prop-wintinodd} and {prop-wintineven} 
+is that a monomial $x^n$ is in $L_w^2(\RR)$, for any integer $n$. 
