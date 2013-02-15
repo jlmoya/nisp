@@ -54,11 +54,13 @@ Since a weight function has a finite integral, we can make
 a distribution function from it. 
 Indeed, consider the function:
 \begin{eqnarray}
+\label{eq-unifw}
 f(x) = \frac{w(x)}{\int_I w(x) dx},
 \end{eqnarray}
 for any $x\in I$.
 Obviously, its integral is equal to one:
 \begin{eqnarray}
+\label{eq-unifinteg}
 \int_I f(x) dx = 1.
 \end{eqnarray}
 
@@ -87,6 +89,7 @@ Let $I$ be an interval in $\RR$ and let $L^2_w(I)$ be the set of
 functions $g$ which are square integrable with respect to the weight 
 function $w$, i.e. such that the integral 
 \begin{eqnarray}
+\label{eq-weightedl2}
 \|g\|^2 = \int_I g(x)^2 w(x) dx
 \end{eqnarray}
 is finite. 
@@ -116,9 +119,18 @@ Therefore, $g\in L^2_w(\RR)$.
 \label{def-scalprodl2w}
 For any $g,h\in L^2_w(I)$, the inner product of $g$ and $h$ is
 \begin{eqnarray}
+\label{eq-scalprodl2w}
 \lwdotprod{g}{h}=\int_I g(x) h(x) w(x) dx.
 \end{eqnarray}
 \end{definition}
+
+Assume that $g\in L^2_w(I)$.
+We can combine the equations \ref{eq-weightedl2} and \ref{eq-scalprodl2w}, which 
+implies that the $L^2_w(I)$ norm of $g$ can be expressed as an inner product:
+\begin{eqnarray}
+\label{eq-scalprodl2w2}
+\|g\|^2 = \lwdotprod{g}{g}.
+\end{eqnarray}
 
 \begin{example}
 (\emph{Inner product in $L^2_w(\RR)$})
@@ -157,28 +169,56 @@ The functions $g$ and $h$ are orthogonal if
 \end{definition}
 
 \begin{definition}
-(\emph{Orthogonal polynomials})
+(\emph{Polynomials})
 \label{def-orthopolyl2w}
-Let $P_n$ be the polynomials:
+The function $P_n$ is a polynomial if there is a sequence of 
+real numbers $\alpha_i\in\RR$, for $i=1,2,...,n$ such that :
 \begin{eqnarray}
-P_n(x) = \sum_{k=0}^n \alpha_k x^k,
+P_n(x) = \sum_{i=0}^n \alpha_i x^i,
 \end{eqnarray}
-where $x\in I$ and $\alpha_k\in\RR$, 
-for $k=0,1,...,n$.
-The functions $P_n$ are orthogonal polynomials if:
+where $x\in I$. 
+In this case, the degree of the polynomial is $n$.
+\end{definition}
+
+\begin{definition}
+(\emph{Orthogonal polynomials})
+The set of polynomials $\{P_n\}_{n\geq 0}$ are orthogonal polynomials if 
+$P_n$ is a polynomial of degree $n$ and:
 \begin{eqnarray}
 \lwdotprod{P_i}{P_j}=0
 \end{eqnarray}
 for $i\neq j$.
 \end{definition}
 
-For all the orthogonal polynomials, the degree zero polynomial $P_0$ is 
+We assume that, for all orthogonal polynomials, the degree zero polynomial $P_0$ is 
 equal to one:
 \begin{eqnarray}
+\label{eq-integpoly0}
 P_0(x) = 1,
 \end{eqnarray}
-where $x\in I$.
-Therefore, for any $n>1$, we have
+for any $x\in I$. 
+
+\begin{proposition}
+(\emph{Integral of orthogonal polynomials})
+\label{prop-integpoly}
+Let $\{P_n\}_{n\geq 0}$ be orthogonal polynomials. 
+We have 
+\begin{eqnarray}
+\label{eq-integpoly}
+\int_I P_0(x) w(x) dx 
+&=& \int_I w(x) dx 
+\end{eqnarray}
+Moreover, for $n>1$, we have
+\begin{eqnarray}
+\label{eq-integpoly2}
+\int_I P_n(x) w(x) dx 
+&=& 0
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+The equation \ref{eq-integpoly} is the straightforward consequence of \ref{eq-integpoly0}. 
+Moreover, for any $n>1$, we have
 \begin{eqnarray}
 \int_I P_n(x) w(x) dx 
 &=& \int_I P_0(x) P_n(x) w(x) dx \\
@@ -186,6 +226,45 @@ Therefore, for any $n>1$, we have
 &=& 0,
 \end{eqnarray}
 by the orthogonality property.
+\end{proof}
+
+\begin{proposition}
+(\emph{Expectation of orthogonal polynomials})
+\label{prop-expecpoly}
+Let $\{P_n\}_{n\geq 0}$ be orthogonal polynomials. 
+Assume that $x$ is a random variable associated with the probability distribution 
+function $f$, derived from the weight function $w$. 
+We have 
+\begin{eqnarray}
+\label{eq-expecpoly1}
+E(P_0)=1
+\end{eqnarray}
+Moreover, for $n>1$, we have
+\begin{eqnarray}
+\label{eq-expecpoly2}
+E(P_n(x))&=& 0
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+By definition of the expectation, 
+\begin{eqnarray}
+E(P_0) 
+&=& \int_I P_0(x) f(x) dx \\
+&=& \int_I f(x) dx \\
+&=&1,
+\end{eqnarray}
+by the equation \ref{eq-unifinteg}.
+Moreover, 
+\begin{eqnarray}
+E(P_n(x))
+&=& \int_I P_n(x) f(x) dx \\
+&=& \frac{1}{\int_I x(x) dx} \int_I P_n(x) w(x) dx \\
+&=& 0,
+\end{eqnarray}
+where the first equation derives from the equation \ref{eq-unifw}, 
+and the second equality is implied by \ref{eq-integpoly2}.
+\end{proof}
 
 In the next section, we review a few orthogonal polynomials 
 which are important in the context of polynomial chaos.
@@ -279,10 +358,10 @@ The figure \ref{fig-Hermite03} plots the Hermite polynomials $He_n$, for $n=0,1,
 The Hermite polynomials are orthogonal with respect to the weight $w(x)$. 
 Moreover, 
 \begin{eqnarray}
-\label{eq-hermitepolyorth}
 \|He_n\|^2
 &=&\int_{-\infty}^{+\infty} He_n(x)^2 \exp(-x^2/2)dx \\
 &=& \sqrt{2\pi} n!.
+\label{eq-hermitepolyorth}
 \end{eqnarray}
 Furthermore, 
 \begin{eqnarray}
@@ -1067,7 +1146,7 @@ We apply the previous equality with $n=p+d$ and $k=d$ to the equation \ref{eq-mu
 and get
 \begin{eqnarray}
 \label{eq-multipolymnb8}
-\choosefun{p+d}{d} + \choosefun{p+d}{d+1} = \choosefun{p+d+1}{d+1},
+\choosefun{p+d}{d+1} + \choosefun{p+d}{d} = \choosefun{p+d+1}{d+1},
 \end{eqnarray}
 which proves that the equation \ref{eq-multipolymnb1} is 
 also true for $d+1$, and concludes the proof.
@@ -1244,19 +1323,28 @@ function on such an interval.
 
 \begin{definition}
 (\emph{Multivariate weight function of $\RR^p$})
-\label{def-tensorweight}
+\label{def-multiweight}
 Let $I$ be an interval in $\RR^p$. 
-A weight function $w$ is a nonnegative integrable function of $\bx\in I$. 
+A weight function $w$ on $I$ is a nonnegative integrable function of $\bx\in I$. 
 \end{definition}
 
 Such a weight can be created by making the tensor product of univariate 
 weights. 
+
+\begin{proposition}
+(\emph{Tensor product of univariate weights})
+\label{def-tensorweight}
+Let $I_1,I_2,...,I_p$ be intervals of 
+$R$. 
 Assume that $w_1,w_2,...,w_p$ are univariate weights on $I_1,I_2,...,I_p$. 
-Therefore, the function 
+Therefore, the tensor product function 
 \begin{eqnarray}
 w(\bx)=w_1(x_1) w_2(x_2) ... w_p(x_p),
 \end{eqnarray}
 for any $\bx\in\RR$, is a weight function of $\bx\in I$. 
+\end{proposition}
+
+\begin{proof}
 Indeed, its integral is
 \begin{eqnarray}
 \int_{I} w(\bx) d\bx 
@@ -1266,6 +1354,7 @@ Indeed, its integral is
 However, all the individual integrals are finite, since each function $w_i$ is, by 
 hypothesis, a weight on $I_i$, for $i=1,2,...,p$. 
 Hence, the product is finite, so that the function $w$ is, indeed, a weight on $I$.
+\end{proof}
 
 In the particular case where all weights are the same, 
 the expression simplifies further. 
@@ -1281,17 +1370,21 @@ We can then consider the tensor product:
 w(x_1) w(x_2) ... w(x_p),
 \end{eqnarray}
 for $x_1,x_2,...,x_p\in\RR$.
-This is a common situation, so that, in the remaining of this document, 
-we shall not make much difference between the univariate weight function $w(x)$ 
-and the multivariate weight $w(\bx)$.
+
+In the remaining of this document, we will not make a notation difference between the 
+univariate weight function $w(x)$ and the multivariate weight $w(\bx)$, 
+assuming that it is based on a tensor product if needed.
 
 \begin{definition}
 (\emph{Multivariate weighted $L^2$ space in $\RR^p$})
 \label{def-tensorweightedl2}
-Let $I$ be an interval in $\RR^p$ and let $L^2_w(I)$ be the set of 
+Let $I$ be an interval in $\RR^p$. 
+Let $w$ be a multivariate weight function on $I$.
+Let $L^2_w(I)$ be the set of 
 functions $g$ which are square integrable with respect to the weight 
 function $w$, i.e. such that the integral 
 \begin{eqnarray}
+\label{eq-tensorweightedl21}
 \|g\|^2 = \int_I g(\bx)^2 w(\bx) d\bx
 \end{eqnarray}
 is finite. 
@@ -1302,11 +1395,21 @@ In this case, the norm of $g$ is $\|g\|$.
 (\emph{Multivariate inner product in $L^2_w(I)$ space})
 \label{def-multiscalprodl2w}
 Let $I$ be an interval of $\RR^p$. 
+Let $w$ be a multivariate weight function on $I$. 
 For any $g,h\in L^2_w(I)$, the inner product of $g$ and $h$ is
 \begin{eqnarray}
+\label{eq-multiscalprodl2w1}
 \lwdotprod{g}{h}=\int_I g(\bx) h(\bx) w(\bx) d\bx.
 \end{eqnarray}
 \end{definition}
+
+Let $I$ be an interval of $\RR^p$ and assume that $g\in L^2_w(I)$.
+We can combine the equations \ref{eq-tensorweightedl21} and \ref{eq-multiscalprodl2w1}, which 
+implies that the $L^2_w(I)$ norm of $g$ can be expressed as an inner product:
+\begin{eqnarray}
+\label{eq-multiscalprodl2w2}
+\|g\|^2 = \lwdotprod{g}{g}.
+\end{eqnarray}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1364,7 +1467,8 @@ However,
 \begin{definition}
 (\emph{Multivariate orthogonal polynomials})
 \label{def-multiorthpoly}
-Let $I$ be an interval of $\RR^p$. 
+Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multivariate 
+tensor product weight function. 
 Let $\psi_{\alpha_i^{(k)}}(x_i)$ be a family of orthogonal 
 polynomials, associated with the multivariate weight function $w(\bx)$,
 for $\bx\in\RR^p$. 
@@ -1380,8 +1484,14 @@ d=\sum_{i=1}^p \alpha_i^{(k)}.
 \end{eqnarray}
 \end{definition}
 
+\begin{example}
+(\emph{Multivariate Hermite polynomials})
 The figure \ref{fig-multiorthpoly3} presents the 
-Multivariate Hermite polynomials of $p=2$ variables and degree $d=3$. 
+multivariate Hermite polynomials of $p=2$ variables and degree $d=3$. 
+The figure \ref{fig-multipoly2D} presents the multivariate Hermite polynomials, 
+with degree $d=2$ and $p=2$ variables.
+\end{example}
+
 
 \begin{figure}
 \begin{center}
@@ -1407,12 +1517,9 @@ Multivariate Hermite polynomials of $p=2$ variables and degree $d=3$.
 \label{fig-multiorthpoly3}
 \end{figure}
 
-The figure \ref{fig-multipoly2D} presents the multivariate Hermite polynomials, 
-with degree $d=2$ and $p=2$ variables.
-
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/multipoly2D}
+\includegraphics[width=16cm]{figures/multipoly2D}
 \end{center}
 \caption{
 The multivariate Hermite polynomials, with degree $d=2$ and $p=2$ 
@@ -1421,7 +1528,102 @@ variables.
 \label{fig-multipoly2D}
 \end{figure}
 
-Lucor2008
+\begin{proposition}
+\label{prop-multipolymorth}
+(\emph{Multivariate orthogonal polynomials})
+The multivariate orthogonal polynomials defined in \ref{def-multiorthpoly} 
+are orthogonal.
+\end{proposition}
+
+\begin{proof}
+We must proove that, for two different integers $k$ and $k'$, we have
+\begin{eqnarray}
+\lwdotprod{\Psi_k}{\Psi_{k'}}=0.
+\end{eqnarray}
+By the definition of the inner product on $L^2_w(I)$, we have
+\begin{eqnarray}
+\lwdotprod{\Psi_k}{\Psi_{k'}}
+&=&\int_I \Psi_k(\bx) \Psi_{k'}(\bx) w(\bx) d\bx \\
+\end{eqnarray}
+By assumption, the multivariate weight function $w$ on $I$ is the tensor product of 
+univariate weigth functions $w_i$ on $I_i$. 
+Hence, 
+\begin{eqnarray}
+\lwdotprod{\Psi_k}{\Psi_{k'}}
+&=&\int_I \prod_{i=1}^p \psi_{\alpha_i^{(k)}}(x_i) \prod_{i=1}^p \psi_{\alpha_i^{(k')}}(x_i) \prod_{i=1}^p w_i(x_i) d\bx \\
+&=&\prod_{i=1}^p \int_{I_i} \psi_{\alpha_i^{(k)}}(x_i) \psi_{\alpha_i^{(k')}}(x_i) w_i(x_i) dx_i.
+\end{eqnarray}
+In other words, 
+\begin{eqnarray}
+\label{prop-multipolymorth2}
+\lwdotprod{\Psi_k}{\Psi_{k'}}
+&=&\prod_{i=1}^p \lwdotprod{\psi_{\alpha_i^{(k)}}}{\psi_{\alpha_i^{(k')}}}.
+\end{eqnarray}
+However, the multi-indice ordering implies that, 
+if $k\neq k'$, then there exists an integer $i\in\{1,2,...,p\}$, such that 
+\begin{eqnarray}
+\alpha_i^{(k)} \neq \alpha_i^{(k')}.
+\end{eqnarray}
+By assumption, the $\psi_{\alpha_i^{(k)}}(x_i)$ polynomials are orthogonal. 
+This is implies that
+\begin{eqnarray}
+\lwdotprod{\psi_{\alpha_i^{(k)}}}{\psi_{\alpha_i^{(k')}}} = 0,
+\end{eqnarray}
+which concludes the proof.
+\end{proof}
+
+We can use the equation \ref{prop-multipolymorth2} to compute the 
+$L^2_w(I)$ norm of $\Psi_k$. 
+Indeed, 
+\begin{eqnarray}
+\label{prop-multipolymorth3}
+\|\Psi_k\|^2
+&=& \lwdotprod{\Psi_k}{\Psi_k} \\
+&=& \prod_{i=1}^p \lwdotprod{\psi_{\alpha_i^{(k)}}}{\psi_{\alpha_i^{(k)}}} \\
+&=& \prod_{i=1}^p \|\psi_{\alpha_i^{(k)}}\|^2.
+\end{eqnarray}
+This proves the following proposition.
+
+\begin{proposition}
+\label{prop-mulorthpolnorm}
+(\emph{Norm of multivariate orthogonal polynomials})
+The $L^2_w(I)$ norm of the multivariate orthogonal polynomials defined in \ref{def-multiorthpoly} 
+is:
+\begin{eqnarray}
+\label{eq-mulorthpolnorm1}
+\|\Psi_k\|^2
+&=& \prod_{i=1}^p \|\psi_{\alpha_i^{(k)}}\|^2.
+\end{eqnarray}
+\end{proposition}
+
+\begin{example}
+(\emph{Norm of the multivariate Hermite polynomials})
+Consider the multivariate Hermite polynomials in the case where $p=2$. 
+The figure \ref{fig-multiorthpoly3} indicates that 
+\begin{eqnarray}
+\label{eq-normmulherm}
+\Psi_8(\bx)=He_2(x_1)He_1(x_2),
+\end{eqnarray}
+for $x_1,x_2\in\RR$.
+Hence, the equation \ref{eq-mulorthpolnorm1} implies:
+\begin{eqnarray}
+\|\Psi_8\|^2=\|He_2\|^2\|He_1\|^2.
+\end{eqnarray}
+The norm of the univariate Hermite polynomial is given by the 
+equation \ref{eq-hermitepolyorth}. 
+Hence, 
+\begin{eqnarray}
+\|\Psi_8\|^2
+&=&\sqrt{2\pi} 2! \sqrt{2\pi} 1!\\
+&=&4\pi.
+\end{eqnarray}
+More generally, for a general $p$, 
+\begin{eqnarray}
+\|\Psi_k\|^2
+&=& \prod_{i=1}^p \sqrt{2\pi} \alpha_i^{(k)}! \\
+&=& (2\pi)^{2/p} \prod_{i=1}^p \alpha_i^{(k)}!.
+\end{eqnarray}
+\end{example}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1431,10 +1633,128 @@ The stars and bars proof used in section \ref{sec-occpbs} is
 presented in Feller's book \cite{Feller68}, in the section 
 "Application to occupancy problems" of the chapter 2 "Elements 
 of combinatorial analysis". 
+The book \cite{LeMaitreKnio2010} and the thesis \cite{LeMaitre2005} 
+present spectral methods, including the multivariate orthogonal polynomials 
+involved in polynomial chaos. 
+The figures \ref{fig-multiorthpoly3} and \ref{fig-multipoly2D} are 
+presented in several papers and slides related to multivariate 
+orthogonal polynomials, 
+including \cite{Lucor2008}, for example.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \section{Polynomial chaos}
+\label{sec-pc}
+
+Denote \cite{BranickiMajda2012} the set of multi-indices with finite number of nonzero components as 
+\begin{eqnarray}
+\label{eq-inftymulind}
+\nJ=\left\{\balpha=(\alpha_i)_{i\geq 1}, \alpha_i\in\{0,1,2,...\}, |\balpha|<\infty\right\},
+\end{eqnarray}
+where
+\begin{eqnarray}
+\label{eq-inftydegree}
+|\balpha|=\sum_{i=1}^\infty \alpha_i.
+\end{eqnarray}
+If $\balpha\in\nJ$, then there is only a finite number of 
+nonzero components (otherwise $|\balpha|$ would be infinite).
+
+For any $\balpha\in \nJ$, the Wick polynomial associated with $\balpha$ is
+\begin{eqnarray}
+\label{eq-wickpoly}
+\Psi_\balpha(\bxi) = \prod_{i=1}^\infty He_{\alpha_i}(\xi_i),
+\end{eqnarray}
+where $He_{\alpha_i}$ is the Hermite polynomial of degree $\alpha_i$. 
+In this case, the degree of the polynomial $T_\balpha$ is $|\balpha|$.
+Notice that, since there is only a finite number of nonzero components in $\balpha$, 
+the right hand side of the expression \ref{eq-wickpoly} has a finite 
+number of factors.
+
+We consider the inner product
+\begin{eqnarray}
+\label{eq-wickpoly2}
+\lwdotprod{\theta}{\Psi_\balpha} = \int \theta(\bxi) \Psi_\balpha(\bxi) f(\bxi) d\bxi,
+\end{eqnarray}
+where $\theta$ is a random vaiable with finite variance and 
+$f$ is the multivariate tensor product normal distribution function. 
+We use the norm
+\begin{eqnarray}
+\label{eq-wickpoly3}
+\|\Psi_\balpha\|^2 = \int \Psi_\balpha(\bxi)^2 f(\bxi) d\bxi.
+\end{eqnarray}
+The expectation of $\theta$ is
+\begin{eqnarray}
+\label{eq-wickpoly4}
+E(\theta) = \int \theta(\bxi) f(\bxi) d\bxi,
+\end{eqnarray}
+and its variance is:
+\begin{eqnarray}
+\label{eq-wickpoly5}
+V(\theta) = E\left( (\theta-E(\theta))^2\right).
+\end{eqnarray}
+
+\begin{theorem}
+\label{prop-pcdecom}
+(\emph{Decomposition of a random variable})
+Let $\{\xi\}_{i=1}^\infty$ be an infinite set of independent 
+standard normal random variables. 
+Let $\theta(\bxi)$ be a random variable with finite variance. 
+Then $\theta(\bxi)$ has the decomposition
+\begin{eqnarray}
+\label{eq-pcdecom}
+\theta(\bxi) = \sum_{\alpha\in\nJ} a_\balpha \Psi_\balpha(\bxi)
+\end{eqnarray}
+where $\bxi=(\xi_1,\xi_2,...)$ and
+\begin{eqnarray}
+\label{eq-pcdecom1}
+a_\balpha=\frac{\lwdotprod{\theta(\bxi)}{\Psi_\balpha(\bxi)}}{\|\Psi_\balpha\|^2}.
+\end{eqnarray}
+Moreover, 
+\begin{eqnarray}
+\label{eq-pcdecom2}
+E(\theta)&=& a_0,\\
+V(\theta)&=&\sum_{\alpha\in\nJ} a_\balpha^2 \|\Psi_\balpha\|^2.
+\end{eqnarray}
+\end{theorem}
+
+The previous theorem is due to \cite{CameronMartin1947} and will not be proved here.
+
+In the previous decomposition, there is an infinite number of random variables 
+$\xi_i$ and an unrestricted polynomial degree $|\alpha|$. 
+In order to use such an expansion in practice, we have to perform 
+a double truncation. 
+This is why we keep only $p$ independent normal random variables and 
+only order $p$ multivariate polynomials.
+Define the truncated index set \cite{Hou06wienerchaos}
+\begin{eqnarray}
+\label{eq-inftymulind2}
+\nJ_{p,d}=\left\{\balpha=(\alpha_1,\alpha_2,...,\alpha_p), |\balpha|\leq p\right\}.
+\end{eqnarray}
+The finite decomposition is
+\begin{eqnarray}
+\label{eq-pcdecom4}
+\theta(\bxi) = \sum_{\alpha\in\nJ_{p,d}} a_\balpha \Psi_\balpha(\bxi),
+\end{eqnarray}
+where $\bxi=(\xi_1,\xi_2,...,\xi_p)$.
+There is a one-to-one mapping from the multi-indices of $\balpha$ of 
+the set $\nJ_{p,d}$ and the indices $k=1,2,...,P_d^p$ defined in the 
+section \ref{sec-genmultiindices}.
+Therefore, the decomposition \ref{eq-pcdecom} can be written:
+\begin{eqnarray}
+\label{eq-pcdecom3}
+\theta(\bxi) = \sum_{k=0}^{P_d^p} a_k \Psi_k(\bxi),
+\end{eqnarray}
+where $\bxi=(\xi_1,\xi_2,...,\xi_p)$.
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Notes and references}
+
+The book \cite{LeMaitreKnio2010} and the thesis \cite{LeMaitre2005} 
+present spectral methods, including polynomial chaos. 
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Thanks}
