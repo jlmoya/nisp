@@ -40,6 +40,7 @@ The weight function for Hermite polynomials is
 w(x)=\exp\left(-\frac{x^2}{2}\right),
 \end{eqnarray}
 for $x\in\RR$. 
+This function is presented in the figure \ref{fig-gaussw}.
 Clearly, this function is differentiable and nonnegative, since $\exp(-x^2)>0$, for 
 any finite $x$.
 The integral 
@@ -50,36 +51,12 @@ is called the Gaussian integral (see the proposition \ref{prop-gaussinteg}
 for the proof).
 \end{example}
 
-Since a weight function has a finite integral, we can make 
-a distribution function from it. 
-Indeed, consider the function:
-\begin{eqnarray}
-\label{eq-unifw}
-f(x) = \frac{w(x)}{\int_I w(x) dx},
-\end{eqnarray}
-for any $x\in I$.
-Obviously, its integral is equal to one:
-\begin{eqnarray}
-\label{eq-unifinteg}
-\int_I f(x) dx = 1.
-\end{eqnarray}
-
-\begin{example}
-(\emph{Distribution function for Hermite polynomials})
-The distribution function for Hermite polynomials is
-\begin{eqnarray}
-f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
-\end{eqnarray}
-for $x\in\RR$. 
-The function $f(x)$ is presented in the figure \ref{fig-gaussf}.
-\end{example}
-
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/gausspdf.pdf}
+\includegraphics[width=12cm]{figures/gaussw.pdf}
 \end{center}
-\caption{The Gaussian distribution function $f(x)=\frac{1}{\sqrt{2\pi}} \exp(-x^2/2)$.}
-\label{fig-gaussf}
+\caption{The Gaussian weight function $f(x)=\exp(-x^2/2)$.}
+\label{fig-gaussw}
 \end{figure}
 
 \begin{definition}
@@ -208,7 +185,7 @@ We have
 \int_I P_0(x) w(x) dx 
 &=& \int_I w(x) dx 
 \end{eqnarray}
-Moreover, for $n>1$, we have
+Moreover, for $n\geq 1$, we have
 \begin{eqnarray}
 \label{eq-integpoly2}
 \int_I P_n(x) w(x) dx 
@@ -218,7 +195,7 @@ Moreover, for $n>1$, we have
 
 \begin{proof}
 The equation \ref{eq-integpoly} is the straightforward consequence of \ref{eq-integpoly0}. 
-Moreover, for any $n>1$, we have
+Moreover, for any $n\geq 1$, we have
 \begin{eqnarray}
 \int_I P_n(x) w(x) dx 
 &=& \int_I P_0(x) P_n(x) w(x) dx \\
@@ -228,42 +205,124 @@ Moreover, for any $n>1$, we have
 by the orthogonality property.
 \end{proof}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Orthogonal polynomials for probabilities}
+\label{sec-probaorth}
+
+In this section, we present the properties of $P_n(X)$, 
+when $X$ is a random variable associated with the orthogonal polynomials 
+$\{P_n\}_{n\geq 0}$.
+
+\index{Distribution function}
+\begin{proposition}
+(\emph{Distribution from a weight})
+\label{def-distrw}
+Let $I$ be an interval in $\RR$ and let $w$ be a weight function on $I$. 
+The function:
+\begin{eqnarray}
+\label{eq-unifw}
+f(x) = \frac{w(x)}{\int_I w(x) dx},
+\end{eqnarray}
+for any $x\in I$, is a distribution function.
+\end{proposition}
+
+\begin{proof}
+Indeed, its integral is equal to one:
+\begin{eqnarray}
+\label{eq-unifinteg}
+\int_I f(x) dx 
+&=& \frac{1}{\int_I w(x) dx} \int_I w(x) dx \\
+&=& 1,
+\end{eqnarray}
+which concludes the proof.
+\end{proof}
+
+\begin{example}
+(\emph{Distribution function for Hermite polynomials})
+The distribution function for Hermite polynomials is
+\begin{eqnarray}
+f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
+\end{eqnarray}
+for $x\in\RR$. 
+The function $f(x)$ is presented in the figure \ref{fig-gaussf}.
+\end{example}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=12cm]{figures/gausspdf.pdf}
+\end{center}
+\caption{The Gaussian distribution function $f(x)=\frac{1}{\sqrt{2\pi}} \exp(-x^2/2)$.}
+\label{fig-gaussf}
+\end{figure}
+
 \begin{proposition}
 (\emph{Expectation of orthogonal polynomials})
 \label{prop-expecpoly}
 Let $\{P_n\}_{n\geq 0}$ be orthogonal polynomials. 
-Assume that $x$ is a random variable associated with the probability distribution 
+Assume that $X$ is a random variable associated with the probability distribution 
 function $f$, derived from the weight function $w$. 
 We have 
 \begin{eqnarray}
 \label{eq-expecpoly1}
-E(P_0)=1
+E(P_0(X))=1
 \end{eqnarray}
-Moreover, for $n>1$, we have
+Moreover, for $n\geq 1$, we have
 \begin{eqnarray}
 \label{eq-expecpoly2}
-E(P_n(x))&=& 0
+E(P_n(X))&=& 0
 \end{eqnarray}
 \end{proposition}
 
 \begin{proof}
 By definition of the expectation, 
 \begin{eqnarray}
-E(P_0) 
+E(P_0(X)) 
 &=& \int_I P_0(x) f(x) dx \\
 &=& \int_I f(x) dx \\
 &=&1,
 \end{eqnarray}
 by the equation \ref{eq-unifinteg}.
-Moreover, 
+Moreover, for any $n\geq 1$, we have
 \begin{eqnarray}
-E(P_n(x))
+E(P_n(X))
 &=& \int_I P_n(x) f(x) dx \\
 &=& \frac{1}{\int_I x(x) dx} \int_I P_n(x) w(x) dx \\
 &=& 0,
 \end{eqnarray}
 where the first equation derives from the equation \ref{eq-unifw}, 
 and the second equality is implied by \ref{eq-integpoly2}.
+\end{proof}
+
+\begin{proposition}
+(\emph{Variance of orthogonal polynomials})
+\label{prop-varpoly}
+Let $\{P_n\}_{n\geq 0}$ be orthogonal polynomials. 
+Assume that $x$ is a random variable associated with the probability distribution 
+function $f$, derived from the weight function $w$. 
+We have 
+\begin{eqnarray}
+\label{eq-varpoly1}
+V(P_0)=0.
+\end{eqnarray}
+Moreover, for $n\geq 1$, we have
+\begin{eqnarray}
+\label{eq-varpoly2}
+V(P_n(x))&=& \frac{\|P_n\|^2}{\int_I w(x) dx}.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+The equation \ref{eq-varpoly1} is implied by the fact that $P_0$ is a constant. 
+Moreover, for $n\geq 1$, we have:
+\begin{eqnarray}
+V(P_n(x))
+&=& E\left(\left(P_n(x)-E(Pn)\right)^2\right) \\
+&=& E\left(P_n(x)^2\right) \\
+&=& \int_I P_n(x)^2 f(x) dx \\
+&=& \frac{1}{\int_I w(x)dx} \int_I P_n(x)^2 w(x) dx,
+\end{eqnarray}
+where the first equality is implied by the equation \ref{eq-expecpoly2}. 
 \end{proof}
 
 In the next section, we review a few orthogonal polynomials 
@@ -1469,13 +1528,13 @@ However,
 \label{def-multiorthpoly}
 Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multivariate 
 tensor product weight function. 
-Let $\psi_{\alpha_i^{(k)}}(x_i)$ be a family of orthogonal 
+Let $\phi_{\alpha_i^{(k)}}(x_i)$ be a family of orthogonal 
 polynomials, associated with the multivariate weight function $w(\bx)$,
 for $\bx\in\RR^p$. 
 The associated multivariate polynomials are 
 \begin{eqnarray}
 \label{eq-multiorthpoly1}
-\Psi_k(\bx)=\prod_{i=1}^p \psi_{\alpha_i^{(k)}}(x_i)
+\Psi_k(\bx)=\prod_{i=1}^p \phi_{\alpha_i^{(k)}}(x_i)
 \end{eqnarray}
 for $k=1,2,...,P_d^p$, where the degree $d$ of the $k$-th polynomial is
 \begin{eqnarray}
@@ -1550,24 +1609,24 @@ univariate weigth functions $w_i$ on $I_i$.
 Hence, 
 \begin{eqnarray}
 \lwdotprod{\Psi_k}{\Psi_{k'}}
-&=&\int_I \prod_{i=1}^p \psi_{\alpha_i^{(k)}}(x_i) \prod_{i=1}^p \psi_{\alpha_i^{(k')}}(x_i) \prod_{i=1}^p w_i(x_i) d\bx \\
-&=&\prod_{i=1}^p \int_{I_i} \psi_{\alpha_i^{(k)}}(x_i) \psi_{\alpha_i^{(k')}}(x_i) w_i(x_i) dx_i.
+&=&\int_I \prod_{i=1}^p \phi_{\alpha_i^{(k)}}(x_i) \prod_{i=1}^p \phi_{\alpha_i^{(k')}}(x_i) \prod_{i=1}^p w_i(x_i) d\bx \\
+&=&\prod_{i=1}^p \int_{I_i} \phi_{\alpha_i^{(k)}}(x_i) \phi_{\alpha_i^{(k')}}(x_i) w_i(x_i) dx_i.
 \end{eqnarray}
 In other words, 
 \begin{eqnarray}
 \label{prop-multipolymorth2}
 \lwdotprod{\Psi_k}{\Psi_{k'}}
-&=&\prod_{i=1}^p \lwdotprod{\psi_{\alpha_i^{(k)}}}{\psi_{\alpha_i^{(k')}}}.
+&=&\prod_{i=1}^p \lwdotprod{\phi_{\alpha_i^{(k)}}}{\phi_{\alpha_i^{(k')}}}.
 \end{eqnarray}
 However, the multi-indice ordering implies that, 
 if $k\neq k'$, then there exists an integer $i\in\{1,2,...,p\}$, such that 
 \begin{eqnarray}
 \alpha_i^{(k)} \neq \alpha_i^{(k')}.
 \end{eqnarray}
-By assumption, the $\psi_{\alpha_i^{(k)}}(x_i)$ polynomials are orthogonal. 
+By assumption, the $\phi_{\alpha_i^{(k)}}(x_i)$ polynomials are orthogonal. 
 This is implies that
 \begin{eqnarray}
-\lwdotprod{\psi_{\alpha_i^{(k)}}}{\psi_{\alpha_i^{(k')}}} = 0,
+\lwdotprod{\phi_{\alpha_i^{(k)}}}{\phi_{\alpha_i^{(k')}}} = 0,
 \end{eqnarray}
 which concludes the proof.
 \end{proof}
@@ -1579,8 +1638,8 @@ Indeed,
 \label{prop-multipolymorth3}
 \|\Psi_k\|^2
 &=& \lwdotprod{\Psi_k}{\Psi_k} \\
-&=& \prod_{i=1}^p \lwdotprod{\psi_{\alpha_i^{(k)}}}{\psi_{\alpha_i^{(k)}}} \\
-&=& \prod_{i=1}^p \|\psi_{\alpha_i^{(k)}}\|^2.
+&=& \prod_{i=1}^p \lwdotprod{\phi_{\alpha_i^{(k)}}}{\phi_{\alpha_i^{(k)}}} \\
+&=& \prod_{i=1}^p \|\phi_{\alpha_i^{(k)}}\|^2.
 \end{eqnarray}
 This proves the following proposition.
 
@@ -1592,7 +1651,7 @@ is:
 \begin{eqnarray}
 \label{eq-mulorthpolnorm1}
 \|\Psi_k\|^2
-&=& \prod_{i=1}^p \|\psi_{\alpha_i^{(k)}}\|^2.
+&=& \prod_{i=1}^p \|\phi_{\alpha_i^{(k)}}\|^2.
 \end{eqnarray}
 \end{proposition}
 
@@ -1624,6 +1683,139 @@ More generally, for a general $p$,
 &=& (2\pi)^{2/p} \prod_{i=1}^p \alpha_i^{(k)}!.
 \end{eqnarray}
 \end{example}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Multivariate orthogonal polynomials and probabilities}
+
+In this section, we present the properties of $\Psi_k(\bX)$, 
+where $\bX$ is a multivariate random variable associated with multivariate 
+orthogonal polynomials $\{\Psi_k\}_{k\geq 1}$.
+
+\begin{proposition}
+(\emph{Expectation of multivariate orthogonal polynomials})
+\label{def-expmop}
+Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multivariate 
+tensor product weight function. 
+Let $\Psi_k$ be the family of tensor product orthogonal multivariate polynomials, 
+associated with the multivariate weight function $w(\bx)$, for $\bx\in\RR^p$, 
+defined in the definition \ref{def-multiorthpoly}. 
+Let $\bX$ be a multivariate random variable associated with 
+the $f$ multivariate probability distribution function.
+Therefore, 
+\begin{eqnarray}
+\label{def-expmop1}
+E(\Psi_1(\bX))=1
+\end{eqnarray}
+and
+\begin{eqnarray}
+\label{def-expmop2}
+E(\Psi_k(\bX))=0,
+\end{eqnarray}
+for $k>1$.
+\end{proposition}
+
+\begin{proof}
+Indeed, 
+\begin{eqnarray}
+E(\Psi_1(\bX))
+&=&\int_I \Psi_1(\bx)f(\bx)d\bx \\
+&=&\int_I f(\bx)d\bx \\
+&=&1,
+\end{eqnarray}
+since $\Psi_1(\bx)=1$, for any $\bx\in I$.
+Moreover, for any $k>1$, we have
+\begin{eqnarray}
+E(\Psi_k(\bX))
+&=&\int_I \Psi_k(\bx)f(\bx)d\bx \\
+&=&\int_I \prod_{i=1}^p \phi_{\alpha_i^{(k)}} (x_i) \prod_{i=1}^p f_i(x_i)dx_1 dx_2 ... dx_p \\
+&=&\prod_{i=1}^p \int_{I_i} \phi_{\alpha_i^{(k)}} (x_i) f_i(x_i)dx_i \\
+&=&\prod_{i=1}^p E\left(\phi_{\alpha_i^{(k)}} (x_i)\right).
+\label{def-expmop3}
+\end{eqnarray}
+However, the proposition \ref{prop-expecpoly} implies:
+\begin{eqnarray}
+E(\phi_{\alpha_i^{(k)}}(\bX))=1
+\end{eqnarray}
+if $\alpha_i^{(k)}=0$ and 
+\begin{eqnarray}
+E(\phi_{\alpha_i^{(k)}}(\bX))&=& 0
+\end{eqnarray}
+if $\alpha_i^{(k)}\geq 1$. 
+
+Since $k>1$, there is at least one integer $i\in\{1,2,...,p\}$ such that $\alpha_i^{(k)}\geq 1$. 
+Otherwise, this would imply that $\alpha_i^{(k)}=0$, for $i=1,2,...,p$.  
+This implies that $k=1$, which contradicts the hypothesis.
+
+Therefore, there is at least one integer $i$ such that the expectation is zero, 
+so that the product of the equation \ref{def-expmop3} is also zero.
+\end{proof}
+
+\begin{proposition}
+(\emph{Variance of multivariate orthogonal polynomials})
+\label{def-varmop}
+Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multivariate 
+tensor product weight function. 
+Let $\Psi_k$ be the family of tensor product orthogonal multivariate polynomials, 
+associated with the multivariate weight function $w(\bx)$, for $\bx\in\RR^p$, 
+defined in the definition \ref{def-multiorthpoly}. 
+Let $\bX$ be a multivariate random variable associated with 
+the $f$ multivariate probability distribution function.
+Therefore, 
+\begin{eqnarray}
+\label{def-varmop1}
+V(\Psi_1(\bX))=0
+\end{eqnarray}
+and
+\begin{eqnarray}
+\label{def-varmop2}
+V(\Psi_k(\bX))=\prod_{i=1}^p E\left(\phi_{\alpha_i^{(k)}}(X_i)^2\right),
+\end{eqnarray}
+for $k>1$.
+\end{proposition}
+
+\begin{proof}
+Obviously, the random variable $\Psi_1(\bX)=1$ has a zero variance. 
+Furthermore, for $k>1$, we have 
+\begin{eqnarray}
+V(\Psi_k(\bX))
+&=&E\left(\left(\Psi_k(\bX)-E(\Psi_k(\bX))\right)^2\right) \\
+&=&E\left(\Psi_k(\bX)^2\right),
+\end{eqnarray}
+since $E(\Psi_k(\bX))=0$. 
+By using the tensor product definition of both $\Psi_k$ and $f$, 
+we finally get to the equation \ref{def-varmop2}.
+\end{proof}
+
+For $k>1$, we have
+\begin{eqnarray}
+E\left(\phi_{\alpha_i^{(k)}}(X_i)^2\right) 
+&=& V\left(\phi_{\alpha_i^{(k)}}(X_i)\right) + E\left(\phi_{\alpha_i^{(k)}}(X_i)\right)^2.
+\end{eqnarray}
+Therefore, based on the propositions \ref{prop-expecpoly} and \ref{prop-varpoly}, we 
+can use the equation \ref{def-varmop2} to evaluate the variance of $\Psi_k$. 
+
+\begin{proposition}
+(\emph{Covariance of multivariate orthogonal polynomials})
+\label{def-covarmop}
+Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multivariate 
+tensor product weight function. 
+Let $\Psi_k$ be the family of tensor product orthogonal multivariate polynomials, 
+associated with the multivariate weight function $w(\bx)$, for $\bx\in\RR^p$, 
+defined in the definition \ref{def-multiorthpoly}. 
+Let $\bX$ be a multivariate random variable associated with 
+the $f$ multivariate probability distribution function.
+Therefore, for any two integers $k$ and $k'$, 
+\begin{eqnarray}
+\label{def-covarmop1}
+Cov(\Psi_k(\bX),\Psi_{k'}(\bX))=0,
+\end{eqnarray}
+if $k\neq k'$.
+\end{proposition}
+
+\begin{proof}
+TODO : use the orthogonality.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1745,6 +1937,7 @@ Therefore, the decomposition \ref{eq-pcdecom} can be written:
 \theta(\bxi) = \sum_{k=0}^{P_d^p} a_k \Psi_k(\bxi),
 \end{eqnarray}
 where $\bxi=(\xi_1,\xi_2,...,\xi_p)$.
+
 
 
 
