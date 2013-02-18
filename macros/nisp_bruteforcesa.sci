@@ -1,3 +1,4 @@
+// Copyright (C) 2013 - Michael Baudin
 // Copyright (C) 2011 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
@@ -8,10 +9,10 @@ function varargout = nisp_bruteforcesa ( varargin )
     // Compute sensitivity indices by brute force.
     //
     // Calling Sequence
-    //   s = nisp_bruteforcesa ( func , nx )
-    //   s = nisp_bruteforcesa ( func , nx , randgen )
-    //   s = nisp_bruteforcesa ( func , nx , randgen , n )
-    //   [ s , nbevalf ] = nisp_bruteforcesa ( ... )
+    //   s=nisp_bruteforcesa(func,nx)
+    //   s=nisp_bruteforcesa(func,nx,randgen)
+    //   s=nisp_bruteforcesa(func,nx,randgen,n)
+    //   [s,nbevalf]=nisp_bruteforcesa(...)
     //
     // Parameters
     //   func : a function or a list, the name of the function to be evaluated. 
@@ -24,69 +25,85 @@ function varargout = nisp_bruteforcesa ( varargin )
     // Description
     // The algorithm uses the Sobol method to compute the first order 
     // sensitivity indices.
-    //
-    // This function does not make any hypothesis about the dependency 
-    // structure of the input random variables, i.e. it can 
-    // also work if the input random variables are dependent.
+    // This function assumes that the input variables are independent. 
+    // By design, the algorithm produces sensitivity indices which are 
+    // positive.
+    // If a computed indice is greater than 1, it is set to 1.
     //
     // Any optional input argument equal to the empty matrix will be set to its 
     // default value.
     //
-    // The function should have header y = func ( x ) where x is a m-by-nx matrix of doubles, 
-    // where m is the number of experiments to perform, nx is the number of input 
+    // The function should have header 
+    //
+    // <screen>
+    // y = func ( x ) 
+    // </screen>
+    //
+    // where x is a m-by-nx matrix of doubles, 
+    // where m is the number of experiments to perform, 
+    // nx is the number of input 
     // random variables, and y is a m-by-1 matrix of doubles.
     //
     // It might happen that the function requires additionnal 
     // arguments to be evaluated.
     // In this case, we can use the following feature.
-    // The function func can also be a list, with header y = f ( x , a1 , a2 , ... ).
-    // In this case the func variable should hold the list (f,a1,a2,...) and the 
+    // The argument <literal>func</literal> can also be a list, with header 
+    //
+    // <screen>
+    // y = f ( x , a1 , a2 , ... ).
+    // </screen>
+    //
+    // In this case the <literal>func</literal> variable should hold the list (f,a1,a2,...) and the 
     // input arguments a1, a2, will be automatically be appended at the 
-    // end of the calling sequence of rg.
+    // end of the calling sequence of <literal>f</literal>.
     //
-    // The random number generator must have header x = randgen ( nx , n , step , i ) where 
-    //   <itemizedlist>
-    // <listitem>nx is a 1-by-1 matrix of floating point integers, the number of input random variables</listitem>
-    // <listitem>n is a 1-by-1 matrix of floating point integers, the number of basic Monte-Carlo experiments</listitem>
-    // <listitem>step is a 1-by-1 matrix of floating point integers, the step during the 
-    // algorithm. We have either step=1, or step=2. </listitem>
-    // <listitem>i is a 1-by-1 matrix of floating point integers representing the index of the
-    // input variable, where i is in the set {1,2,...,nx}.
-    // If step=1, the value of i is [].
-    // The variable i is set only if step=2.
+    // The random number generator must have header 
+    //
+    // <screen>
+    // x = randgen ( nx , n , i ) 
+    // </screen>
+    //
+    // where 
+    //
+    // <itemizedlist>
+    // <listitem><para>nx is a 1-by-1 matrix of floating point integers, 
+    // the number of input random variables</para></listitem>
+    // <listitem><para>n is a 1-by-1 matrix of floating point integers, 
+    // the number of basic Monte-Carlo experiments</para></listitem>
+    // <listitem><para>i is a 1-by-1 matrix of floating point integers 
+    // representing the index of the input variable, where i is in 
+    // the set {1,2,...,nx}.
+    // </para>
     // </listitem>
-    // <listitem>x is a n-by-nx matrix of doubles. </listitem>
-    //   </itemizedlist>
-    // On output, x(:,j) must contain random numbers sampled from the distribution 
-    // function associated with the input variable #j, where j is in the set {1,2,...,nx}.
-    //
-    // There are two phases in the algorithm.
-    // During step=1, a basic Monte-Carlo sampling must be generated.
-    // During step=2, the values associated with variable #i must be replicated,
-    // so that there are only sqrt(n) different values in x(:,i).
-    // This allows to compute E(Y|Xi), with sqrt(n) different values of 
-    // Xi.
-    //
-    // In the case where all the input variables are independent, it is 
-    // straightforward to generate independent samples.
-    // In the case where the input variables are dependent, the 
-    // creation of the sampling must be done according to the 
-    // dependency structure.
+    // <listitem>
+    // <para>
+    // x is a n-by-nx matrix of doubles.
+    // </para>
+    // </listitem>
+    // </itemizedlist>
+    // On output, x must contain random numbers sampled 
+    // from the distribution function associated with the 
+    // input variable #i.
     //
     // It might happen that the random number generator requires additionnal 
     // arguments to be evaluated.
     // In this case, we can use the following feature.
-    // The function randgen can also be a list, with header x = rg ( n , step , i , a1 , a2 , ... ).
-    // In this case the randgen variable should hold the list (rg,a1,a2,...) and the 
-    // input arguments a1, a2, will be automatically be appended at the 
-    // end of the calling sequence of rg.
-    // 
-    // TODO : test it on a 4 input variables test case.
+    // The argument <literal>randgen</literal> can also be a list, with header 
     //
+    // <screen>
+    // x = rg ( n , step , i , a1 , a2 , ... ).
+    // </screen>
+    //
+    // In this case the randgen variable should hold the 
+    // list <literal>(rg,a1,a2,...)</literal> and the 
+    // input arguments a1, a2, will be automatically be appended at the 
+    // end of the calling sequence of <literal>rg</literal>.
+    // 
     // TODO : compute the total sensitivity indices.
     //
     // Examples
-    // // Compute the first order sensitivity indices of the ishigami function.
+    // // Compute the first order sensitivity indices 
+    // // of the ishigami function.
     // // Three random variables uniform in [-pi,pi].
     // function y=ishigami(x)
     //     a=7.
@@ -96,78 +113,91 @@ function varargout = nisp_bruteforcesa ( varargin )
     //     x34 = x(:,3).^4
     //     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
     // endfunction
-    // function x = myrandgen ( nx, n, step, i)
-    //     if ( step == 1 ) then
-    //         x = grand(n,nx,"unf",-%pi,%pi)
-    //     else
-    //         sn = sqrt(n)
-    //         xi = grand(sn,1,"unf",-%pi,%pi)
-    //         xr = grand(n,nx-1,"unf",-%pi,%pi)
-    //         x = [xr(:,1:i-1),xi.*.ones(sn,1),xr(:,i:nx-1)]
-    //     end
+    // function x = myrandgen ( nx, n, i)
+    //     x = grand(n,1,"unf",-%pi,%pi)
     // endfunction
     // a=7.;
     // b=0.1;
     // exact = nisp_ishigamisa(a,b);
     // n = 500;
     // nx = 3;
-    // // See the sampling in step 1
-    // step = 1;
-    // x = myrandgen ( nx, 4, step, [])
-    // // See the sampling in step 2.
-    // // See how the variable #3 is replicated.
-    // step = 2;
-    // x = myrandgen ( nx, 16, step, 3)
-    // [ s , nbevalf ] = nisp_bruteforcesa ( ishigami , nx , myrandgen , n );
-    // mprintf("S1 : %f (expected = %f)\n", s(1), exact.S1);
-    // mprintf("S2 : %f (expected = %f)\n", s(2), exact.S2);
-    // mprintf("S3 : %f (expected = %f)\n", s(3), exact.S3);
+    // [s,nbevalf]=nisp_bruteforcesa(ishigami,nx,myrandgen,n);
+    // [s(1),exact.S1]
+    // [s(2),exact.S2]
+    // [s(3),exact.S3]
+    //
+    // // See the number of significant digits
+    // // when N increases
+    //stacksize("max");
+    //imax=11;
+    //for i=2:11
+    //    n=2^i;
+    //    s=nisp_bruteforcesa(ishigami,nx,myrandgen,n);
+    //    d(i-1,1)=assert_computedigits(s(1),exact.S1);
+    //    d(i-1,2)=assert_computedigits(s(2),exact.S2);
+    //end
+    //scf();
+    //plot(1:imax-1,d(:,1)',"r-");
+    //plot(1:imax-1,d(:,2)',"b-");
+    //legend(["S1","S2"]);
+    //xtitle("","Log2(N)","Digits");
+    //
+    // // Repeat the computation N times
+    // // See the histogram
+    // stacksize("max");
+    // n=2^7;
+    // nsamples=100;
+    // smat=zeros(3,nsamples);
+    // for i=1:nsamples
+    //     s(:,i)=nisp_bruteforcesa(ishigami,nx,myrandgen,n);
+    // end
+    // scf();
+    // //
+    // subplot(1,3,1);
+    // histplot(20,s(1,:))
+    // plot([exact.S1,exact.S1],[0,10],"r-");
+    // xtitle("","S1","Frequency");
+    // legend(["Data","Exact"]);
+    // //
+    // subplot(1,3,2);
+    // histplot(20,s(2,:))
+    // plot([exact.S2,exact.S2],[0,10],"r-");
+    // xtitle("","S2","Frequency");
+    // legend(["Data","Exact"]);
+    // //
+    // subplot(1,3,3);
+    // histplot(20,s(3,:))
+    // plot([exact.S3,exact.S3],[0,200],"r-");
+    // xtitle("","S3","Frequency");
+    // legend(["Data","Exact"]);
     //
     // Authors
-    //   Michael Baudin - 2011 - DIGITEO
+    // Copyright (C) 2011 - DIGITEO - Michael Baudin
+    // Copyright (C) 2013 - Michael Baudin
 
-
-    function x = getsampling ( nx , n , step , i , __brute_randgen__ )
+    function x = getsampling ( nx , n , i , __brute_randgen__ )
         if ( typeof( __brute_randgen__ ) == "list" ) then
             // List
             __brute_randgen__f = __brute_randgen__ (1);
         end
         if ( typeof( __brute_randgen__ ) == "list" ) then
             // List
-            x = __brute_randgen__f ( nx , n , step , i  , __brute_randgen__ (2:$));
+            x = __brute_randgen__f ( nx , n , i  , __brute_randgen__ (2:$));
         else
             // Macro or compiled macro
-            x = __brute_randgen__ ( nx , n , step , i );
+            x = __brute_randgen__ ( nx , n , i );
         end
 
         if ( size(x)<>[n nx] ) then
             errmsg = msprintf(gettext("%s: The size of the output xi of randgen is [%d,%d], which is different from [%d,%d]."), "nisp_bruteforcesa" , size(x,"r") , size(x,"c") , n , nx );
             error(errmsg)
         end
-        // Check that, during step=2, only sqrt(n) different values 
-        // are present in x(:,i) can be checked
-        // to avoid wrongly using the function.
-        if ( step == 2 ) then
-            nxi = length(unique(x(:,i)))
-            if ( nxi<>sqrt(n) ) then
-                errmsg = msprintf(gettext("%s: The number of unique values in x(:,%d) out of of randgen is %d, which is different from %d."), "nisp_bruteforcesa" , i, nbxi, n );
-                error(errmsg)
-            end
-        end
-
     endfunction
 
     function x = __nisp_sobol_rgdef__ ( nx , n , step , i )
-        // x = __nisp_sobol_rgdef__ ( 3 , 16 , 1 , [] ) // Step 1
-        // x = __nisp_sobol_rgdef__ ( 3 , 16 , 2 , 3 ) // Step 2, replicate i=3.
-        if ( step == 1 ) then
-            x = grand(n,nx,"def")
-        else
-            sn = sqrt(n)
-            xi = grand(sn,1,"def")
-            xr = grand(n,nx-1,"def")
-            x = [xr(:,1:i-1),xi.*.ones(sn,1),xr(:,i:nx-1)]
-        end
+        // x = __nisp_sobol_rgdef__ ( 3 , 16 , 2 )
+        x = grand(n,nx,"def")
+        // x = [xr(:,1:i-1),xi.*.ones(sn,1),xr(:,i:nx-1)]
     endfunction
 
     function y = getfvalue ( x , __brute_func__ )
@@ -209,20 +239,28 @@ function varargout = nisp_bruteforcesa ( varargin )
     // Proceed...
     // 1. Compute the variance of y.
     // Define a sampling for x
-    step = 1;
-    x = getsampling ( nx , n , step , [] , __brute_randgen__ );
+    x=zeros(n,nx)
+    for i=1:nx
+        x(1:n,i) = getsampling ( nx , n , i, __brute_randgen__ )
+    end
     // Perform the experiments
     y = getfvalue ( x , __brute_func__ );
     Ey= mean(y);
     Vy= variance(y);
     //
     // 2. Compute E(y|xi) for several values of xi.
-    step = 2
     for i = 1 : nx
-        // Get the sampling for xi.
-        // Replicate the sampling of x1, so that
-        // 1 sample of x1 correspond to np samples of x2.
-        x = getsampling ( nx , n^2 , step , i , __brute_randgen__ );
+        // Get the sampling for i
+        x=zeros(n^2,nx)
+        for j=1:nx
+            if (j==i) then
+                xj = getsampling ( nx , n , j, __brute_randgen__ )
+                xj=xj.*.ones(n,1)
+            else
+                xj = getsampling ( nx , n^2 , j, __brute_randgen__ )
+            end
+            x(1:n^2,j)=xj
+        end
         // Perform the experiments
         y = getfvalue ( x , __brute_func__ );
         // Store E(y|xi) in Ey_all(k), for k=1,2,...,n.
@@ -233,9 +271,9 @@ function varargout = nisp_bruteforcesa ( varargin )
         //
         // Compute Si
         s(i) = variance(Ey_all)/Vy;
+        s(i)=min(s(i),1)
     end
     nbevalf = n + nx*n^2
-
     //
     // Set outputs
     varargout(1) = s

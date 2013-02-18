@@ -1,5 +1,12 @@
 changelog of the NISP Scilab Toolbox
 
+NISP (Not released yet)
+ * Fixed bug #1008
+   The sampling function of nisp_bruteforcesa was 
+   too complicated.
+   There is no step argument anymore in the calling 
+   sequence of randgen.
+
 NISP (2.5.1, Feb. 2013)
  * Updated the help page of polychaos.
  Clarified the purpose of polychaos_buildsample
