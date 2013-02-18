@@ -968,15 +968,13 @@
 
       <varlistentry>
         <term>
-          polychaos_buildsample(pc,type,np,order)
+          polychaos_buildsample(pc,type,np)
         </term>
         <listitem>
           <para>
             Build an internal sampling of given type with size np, where
             type is a 1-by-1 matrix of strings, np is a 1-by-1 matrix of doubles, positive
-            integer, and order is a 1-by-1 matrix of doubles, positive integer.
-            If order=0 sample is not ordered,
-            else sample is ordered to prepare its using for quantile calculation.
+            integer.
           </para>
           <para>
             The list of possible values for the input argument "type" is the following.
@@ -1067,24 +1065,26 @@
 
       <varlistentry>
         <term>
-          x=polychaos_getquantile(pc,alpha,ovar)
+          y=polychaos_getquantile(pc,alpha,ovar)
         </term>
         <listitem>
           <para>
             Returns a 1-by-1 matrix of doubles,
             the quantile of order alpha for output random variable #ovar, where 1 &#8804; ovar &#8804; ny,
             where ny is the number of output random variables.
+			I.e. returns y such that P(Y&#60; y)=alpha, where Y is the output of the 
+			model.
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          x=polychaos_getquantile(pc,alpha)
+          y=polychaos_getquantile(pc,alpha)
         </term>
         <listitem>
           <para>
-            Returns a 1-by-y matrix of doubles,
+            Returns a 1-by-ny matrix of doubles,
             the quantiles of order alpha for all output variables,
             where ny is the number of output random variables.
           </para>
@@ -1092,23 +1092,24 @@
       </varlistentry>
       <varlistentry>
         <term>
-          x=polychaos_getquantwilks(pc,alpha,beta,ovar)
+          y=polychaos_getquantwilks(pc,alpha,beta,ovar)
         </term>
         <listitem>
           <para>
             Returns a 1-by-1 matrix of doubles,
-            the Wilks quantile of order alpha with confidence beta for output variable #ovar, where 1 &#8804; ovar &#8804; ny
+            the Wilks quantile of order alpha with confidence beta for output 
+			variable #ovar, where 1 &#8804; ovar &#8804; ny
           </para>
         </listitem>
       </varlistentry>
 
       <varlistentry>
         <term>
-          x=polychaos_getquantwilks(pc,alpha,beta)
+          y=polychaos_getquantwilks(pc,alpha,beta)
         </term>
         <listitem>
           <para>
-            Returns a 1-by-y matrix of doubles,
+            Returns a 1-by-ny matrix of doubles,
             the Wilks quantiles of order alpha with confidence beta for all output variables,
             where ny is the number of output random variables.
           </para>
@@ -1122,8 +1123,10 @@
         <listitem>
           <para>
             Returns a 1-by-1 matrix of doubles,
-            the probability of having an output variable ovar over a given threshold,
+            the probability of having an output variable ovar lower than threshold,
             where 1 &#8804; ovar &#8804; ny with ny the number of output random variables.
+			I.e. returns p=P(Y&#60; threshold), where Y is the output of the 
+			model.
           </para>
         </listitem>
       </varlistentry>
@@ -1136,7 +1139,7 @@
           <para>
             Returns a 1-by-ny matrix of doubles,
             the probability of having an output variable
-            over a given threshold, with ny the
+            lower than threshold, with ny the
             number of output random variables.
           </para>
         </listitem>

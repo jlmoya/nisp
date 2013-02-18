@@ -6,6 +6,12 @@ NISP (Not released yet)
    too complicated.
    There is no step argument anymore in the calling 
    sequence of randgen.
+ * Fixed bug #1021: 
+   polychaos_getinvquantile had wrong name and help.
+   Simplified polychaos_buildsample for simplicity:
+   the "order" argument is not required anymore, 
+   which avoids errors from the user.
+   The sample is now always ordered.
 
 NISP (2.5.1, Feb. 2013)
  * Updated the help page of polychaos.

@@ -14,9 +14,8 @@ exec(fullfile(testpath,"cleanupMyPolychaos.sci"));
 nisp_initseed ( 0 );
 [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos();
 polychaos_computeexp(pc,srvx,"Integration");
-order = 1;
 np = 100;
-polychaos_buildsample ( pc , "MonteCarlo" , np , order );
+polychaos_buildsample ( pc , "MonteCarlo" , np );
 for k=1:np
   ovar = 1;
   sampling(k) = polychaos_getsample ( pc , k , 1 );

@@ -1,4 +1,4 @@
-
+// Copyright (C) 2013 - Michael Baudin
 // Copyright (C) 2008 - INRIA - Michael Baudin
 // Copyright (C) 2009 - Digiteo - Michael Baudin
 //
@@ -18,12 +18,10 @@ extern "C" {
 #include "nisp_gwsupport.hxx" 
 #include "nisp_PolynomialChaos_map.hxx" 
 
-
 /* ==================================================================== */
 // 
-// polychaos_buildsample ( token , type , np , order )
+// polychaos_buildsample ( token , type , np )
 //   build an internal sampling of given type, with np simulations with order
-// TODO : what is order ?
 //
 int sci_polychaos_buildsample (char *fname)
 {
@@ -34,13 +32,15 @@ int sci_polychaos_buildsample (char *fname)
 	char * type = NULL;
 	int order;
 
-	CheckRhs(4,4) ;
+	CheckRhs(3,3) ;
 	CheckLhs(0,1) ;
 	nispgw_gettoken ( fname , 1 , &token );
 	nispgw_GetOneChar ( fname , 2 , &type );
 	nispgw_GetOneInteger ( fname , 3 , &np );
-	nispgw_GetOneInteger ( fname , 4 , &order );
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
+	// Always order the sample.
+	// This avoids errors from the user.
+	order=1;
 	pc-> BuildSample ( type , np , order );
 	nispgw_CreateLhsInteger ( 1 , token );
 	return 0;
