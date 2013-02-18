@@ -205,6 +205,26 @@ Moreover, for any $n\geq 1$, we have
 by the orthogonality property.
 \end{proof}
 
+The figure \ref{fig-hermitew} presents the function $He_n(x)w(w)$, for $n=0,1,...,5$, 
+where $w$ is the Gaussian weight $w(x)=\exp(-x^2/2)$.
+The proposition \ref{prop-integpoly} states that the only $n$ for which the integral 
+is nonzero is $n=0$. 
+Indeed, for $n=2,4$, i.e. for $n$ even, we can see that the area of the segments above zero is equal to the 
+area of the segments below zero.
+This is more obvious for $n=1,3,5$, i.e. for $n$ oddd, 
+because the function $He_n(x)$ is antysymmetric, i.e. $He_n(-x)=-He_n(x)$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=18cm]{figures/HermiteW05}
+\end{center}
+\caption{
+The function $He_n(x)w(w)$, for $n=0,1,...,5$, 
+and the Gaussian weight $w(x)=\exp(-x^2/2)$.
+}
+\label{fig-hermitew}
+\end{figure}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Orthogonal polynomials for probabilities}
@@ -324,6 +344,45 @@ V(P_n(x))
 \end{eqnarray}
 where the first equality is implied by the equation \ref{eq-expecpoly2}. 
 \end{proof}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=18cm]{figures/HermiteHisto}
+\end{center}
+\caption{
+Histogram of $N=10000$ outcomes of $He_n(X)$, 
+where $X$ is a standard normal random variable, 
+for $n=0,1,...,5$.
+}
+\label{fig-HermiteHisto}
+\end{figure}
+
+\begin{example}
+In order to experimentally check the propositions \ref{prop-expecpoly} 
+and \ref{prop-varpoly}, we consider Hermite polynomials. 
+We generate 10000 pseudo random outcomes of a standard normal variable $X$, 
+and compute $He_n(X)$. 
+The figure \ref{fig-HermiteHisto} presents the empirical histograms 
+of $He_n(X)$, for $n=0,1,...,5$.
+The histogram for $n=0$ is centered on $X=1$, since $He_0(x)=1$. 
+This confirms that $E(He_0(X))=1$ and $V(He_0(X))=0$. 
+The histograms for $n=1,3,5$ are symmetric, which is consistent with the 
+fact that $E(He_n(X))=0$, for $n\geq 1$. 
+The following Scilab session presents more detailed numerical results. 
+The first column prints $n$, the second column prints the empirical mean, 
+the third column prints the empirical variance and the last 
+column prints $n!$, which is the exact value of the variance.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+    n     mean(X)      variance(X)  n!
+    0.    1.           0.           1.  
+    1.    0.0041817    0.9978115    1.  
+    2.  - 0.0021810    2.0144023    2.  
+    3.    0.0179225    6.1480027    6.  
+    4.    0.0231110    24.483042    24.  
+    5.  - 0.0114358    112.13277    120.  
+\end{lstlisting}
+\end{example}
 
 In the next section, we review a few orthogonal polynomials 
 which are important in the context of polynomial chaos.
@@ -1524,14 +1583,14 @@ However,
 \end{eqnarray}
 
 \begin{definition}
-(\emph{Multivariate orthogonal polynomials})
+(\emph{Tensor product of orthogonal polynomials})
 \label{def-multiorthpoly}
 Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multivariate 
 tensor product weight function. 
-Let $\phi_{\alpha_i^{(k)}}(x_i)$ be a family of orthogonal 
-polynomials, associated with the multivariate weight function $w(\bx)$,
-for $\bx\in\RR^p$. 
-The associated multivariate polynomials are 
+Let $\phi_{\alpha_i^{(k)}}(x_i)$ be a family of univariate orthogonal 
+polynomials.
+Consider the multivariate tensor product weight function $w(\bx)$, for $\bx\in\RR^p$. 
+The associated multivariate tensor product polynomials are 
 \begin{eqnarray}
 \label{eq-multiorthpoly1}
 \Psi_k(\bx)=\prod_{i=1}^p \phi_{\alpha_i^{(k)}}(x_i)
@@ -1590,43 +1649,43 @@ variables.
 \begin{proposition}
 \label{prop-multipolymorth}
 (\emph{Multivariate orthogonal polynomials})
-The multivariate orthogonal polynomials defined in \ref{def-multiorthpoly} 
+The multivariate tensor product polynomials defined in \ref{def-multiorthpoly} 
 are orthogonal.
 \end{proposition}
 
 \begin{proof}
-We must proove that, for two different integers $k$ and $k'$, we have
+We must proove that, for two different integers $k$ and $\ell$, we have
 \begin{eqnarray}
-\lwdotprod{\Psi_k}{\Psi_{k'}}=0.
+\lwdotprod{\Psi_k}{\Psi_{\ell}}=0.
 \end{eqnarray}
 By the definition of the inner product on $L^2_w(I)$, we have
 \begin{eqnarray}
-\lwdotprod{\Psi_k}{\Psi_{k'}}
-&=&\int_I \Psi_k(\bx) \Psi_{k'}(\bx) w(\bx) d\bx \\
+\lwdotprod{\Psi_k}{\Psi_{\ell}}
+&=&\int_I \Psi_k(\bx) \Psi_{\ell}(\bx) w(\bx) d\bx \\
 \end{eqnarray}
 By assumption, the multivariate weight function $w$ on $I$ is the tensor product of 
-univariate weigth functions $w_i$ on $I_i$. 
+univariate weight functions $w_i$ on $I_i$. 
 Hence, 
 \begin{eqnarray}
-\lwdotprod{\Psi_k}{\Psi_{k'}}
-&=&\int_I \prod_{i=1}^p \phi_{\alpha_i^{(k)}}(x_i) \prod_{i=1}^p \phi_{\alpha_i^{(k')}}(x_i) \prod_{i=1}^p w_i(x_i) d\bx \\
-&=&\prod_{i=1}^p \int_{I_i} \phi_{\alpha_i^{(k)}}(x_i) \phi_{\alpha_i^{(k')}}(x_i) w_i(x_i) dx_i.
+\lwdotprod{\Psi_k}{\Psi_{\ell}}
+&=&\int_I \prod_{i=1}^p \phi_{\alpha_i^{(k)}}(x_i) \prod_{i=1}^p \phi_{\alpha_i^{(\ell)}}(x_i) \prod_{i=1}^p w_i(x_i) d\bx \\
+&=&\prod_{i=1}^p \int_{I_i} \phi_{\alpha_i^{(k)}}(x_i) \phi_{\alpha_i^{(\ell)}}(x_i) w_i(x_i) dx_i.
 \end{eqnarray}
 In other words, 
 \begin{eqnarray}
 \label{prop-multipolymorth2}
-\lwdotprod{\Psi_k}{\Psi_{k'}}
-&=&\prod_{i=1}^p \lwdotprod{\phi_{\alpha_i^{(k)}}}{\phi_{\alpha_i^{(k')}}}.
+\lwdotprod{\Psi_k}{\Psi_{\ell}}
+&=&\prod_{i=1}^p \lwdotprod{\phi_{\alpha_i^{(k)}}}{\phi_{\alpha_i^{(\ell)}}}.
 \end{eqnarray}
 However, the multi-indice ordering implies that, 
-if $k\neq k'$, then there exists an integer $i\in\{1,2,...,p\}$, such that 
+if $k\neq \ell$, then there exists an integer $i\in\{1,2,...,p\}$, such that 
 \begin{eqnarray}
-\alpha_i^{(k)} \neq \alpha_i^{(k')}.
+\alpha_i^{(k)} \neq \alpha_i^{(\ell)}.
 \end{eqnarray}
 By assumption, the $\phi_{\alpha_i^{(k)}}(x_i)$ polynomials are orthogonal. 
-This is implies that
+This implies 
 \begin{eqnarray}
-\lwdotprod{\phi_{\alpha_i^{(k)}}}{\phi_{\alpha_i^{(k')}}} = 0,
+\lwdotprod{\phi_{\alpha_i^{(k)}}}{\phi_{\alpha_i^{(\ell)}}} = 0,
 \end{eqnarray}
 which concludes the proof.
 \end{proof}
@@ -1673,7 +1732,7 @@ equation \ref{eq-hermitepolyorth}.
 Hence, 
 \begin{eqnarray}
 \|\Psi_8\|^2
-&=&\sqrt{2\pi} 2! \sqrt{2\pi} 1!\\
+&=&\sqrt{2\pi} \cdot 2! \cdot \sqrt{2\pi} \cdot 1!\\
 &=&4\pi.
 \end{eqnarray}
 More generally, for a general $p$, 
@@ -1735,11 +1794,11 @@ E(\Psi_k(\bX))
 \end{eqnarray}
 However, the proposition \ref{prop-expecpoly} implies:
 \begin{eqnarray}
-E(\phi_{\alpha_i^{(k)}}(\bX))=1
+E\left(\phi_{\alpha_i^{(k)}}(\bX)\right)=1
 \end{eqnarray}
 if $\alpha_i^{(k)}=0$ and 
 \begin{eqnarray}
-E(\phi_{\alpha_i^{(k)}}(\bX))&=& 0
+E\left(\phi_{\alpha_i^{(k)}}(\bX)\right)&=& 0
 \end{eqnarray}
 if $\alpha_i^{(k)}\geq 1$. 
 
@@ -1805,16 +1864,55 @@ associated with the multivariate weight function $w(\bx)$, for $\bx\in\RR^p$,
 defined in the definition \ref{def-multiorthpoly}. 
 Let $\bX$ be a multivariate random variable associated with 
 the $f$ multivariate probability distribution function.
-Therefore, for any two integers $k$ and $k'$, 
+Therefore, for any two integers $k$ and $\ell$, 
 \begin{eqnarray}
 \label{def-covarmop1}
-Cov(\Psi_k(\bX),\Psi_{k'}(\bX))=0,
+Cov(\Psi_k(\bX),\Psi_\ell(\bX))=0,
 \end{eqnarray}
-if $k\neq k'$.
+if $k\neq \ell$.
 \end{proposition}
 
 \begin{proof}
-TODO : use the orthogonality.
+Assume that $k>1$. 
+Therefore,
+\begin{eqnarray}
+Cov(\Psi_1(\bX),\Psi_k(\bX))
+&=&E\left(\left(\Psi_1(\bX)-\mu_1\right)\left(\Psi_k(\bX)-\mu_k\right)\right),
+\end{eqnarray}
+where $\mu_1=E(\Psi_1(\bX))$ and $\mu_k=E(\Psi_k(\bX))$.
+However, we have $\Psi_1(\bX)=E(\Psi_1(\bX))=1$. 
+Hence, 
+\begin{eqnarray}
+Cov(\Psi_1(\bX),\Psi_k(\bX))
+&=&0.
+\end{eqnarray}
+
+The same is true if we consider
+\begin{eqnarray}
+Cov(\Psi_k(\bX),\Psi_1(\bX))
+&=&Cov(\Psi_1(\bX),\Psi_k(\bX)) \\
+&=& 0,
+\end{eqnarray}
+by the symmetry property of the covariance.
+
+Assume now that $k$ and $\ell$ are two integers such that $k,\ell>1$. 
+We have,
+\begin{eqnarray}
+Cov(\Psi_k(\bX),\Psi_\ell(\bX))
+&=&E\left(\left(\Psi_k(\bX)-\mu_k\right)\left(\Psi_\ell(\bX)-\mu_\ell\right)\right) \\
+&=&E\left(\Psi_k(\bX)\Psi_\ell(\bX)\right),
+\end{eqnarray}
+since, by the proposition \ref{def-expmop}, we have $\mu_k=\mu_\ell=0$.
+Moreover, 
+\begin{eqnarray}
+Cov(\Psi_k(\bX),\Psi_\ell(\bX))
+&=&\int_I \Psi_k(\bX)\Psi_\ell(\bX) f(\bX) d\bX \\
+&=&\frac{1}{\int_I w(\bx)d\bx}\int_I \Psi_k(\bX)\Psi_\ell(\bX) w(\bX) d\bX \\
+&=&\frac{1}{\int_I w(\bx)d\bx} \lwdotprod{\Psi_k}{\Psi_{\ell}}
+\end{eqnarray}
+by the definition of the weight function $w$.
+By the proposition \ref{prop-multipolymorth}, the polynomials $\Psi_k$ 
+and $\Psi_\ell$ are orthogonal, which concludes the proof.
 \end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1865,25 +1963,26 @@ number of factors.
 We consider the inner product
 \begin{eqnarray}
 \label{eq-wickpoly2}
-\lwdotprod{\theta}{\Psi_\balpha} = \int \theta(\bxi) \Psi_\balpha(\bxi) f(\bxi) d\bxi,
+\lwdotprod{\theta(\bxi)}{\Psi_\balpha} = \int \theta(\bxi) \Psi_\balpha(\bxi) f(\bxi) d\bxi,
 \end{eqnarray}
-where $\theta$ is a random vaiable with finite variance and 
+where $\theta(\bxi)$ is a random vaiable with finite variance and 
 $f$ is the multivariate tensor product normal distribution function. 
 We use the norm
 \begin{eqnarray}
 \label{eq-wickpoly3}
 \|\Psi_\balpha\|^2 = \int \Psi_\balpha(\bxi)^2 f(\bxi) d\bxi.
 \end{eqnarray}
-The expectation of $\theta$ is
+The expectation of $\theta(\bxi)$ is
 \begin{eqnarray}
 \label{eq-wickpoly4}
-E(\theta) = \int \theta(\bxi) f(\bxi) d\bxi,
+E(\theta(\bxi)) = \int \theta(\bxi) f(\bxi) d\bxi,
 \end{eqnarray}
 and its variance is:
 \begin{eqnarray}
 \label{eq-wickpoly5}
-V(\theta) = E\left( (\theta-E(\theta))^2\right).
+V(\theta(\bxi)) = E\left( (\theta(\bxi)-\mu)^2\right),
 \end{eqnarray}
+where $\mu=E(\theta(\bxi))$.
 
 \begin{theorem}
 \label{prop-pcdecom}
@@ -1904,12 +2003,13 @@ a_\balpha=\frac{\lwdotprod{\theta(\bxi)}{\Psi_\balpha(\bxi)}}{\|\Psi_\balpha\|^2
 Moreover, 
 \begin{eqnarray}
 \label{eq-pcdecom2}
-E(\theta)&=& a_0,\\
-V(\theta)&=&\sum_{\alpha\in\nJ} a_\balpha^2 \|\Psi_\balpha\|^2.
+E(\theta(\bxi))&=& a_0,\\
+V(\theta(\bxi))&=&\sum_{\alpha\in\nJ} a_\balpha^2 \|\Psi_\balpha\|^2.
 \end{eqnarray}
 \end{theorem}
 
-The previous theorem is due to \cite{CameronMartin1947} and will not be proved here.
+The previous theorem is due to \cite{CameronMartin1947} and will not be proved 
+here.
 
 In the previous decomposition, there is an infinite number of random variables 
 $\xi_i$ and an unrestricted polynomial degree $|\alpha|$. 
@@ -1934,12 +2034,52 @@ section \ref{sec-genmultiindices}.
 Therefore, the decomposition \ref{eq-pcdecom} can be written:
 \begin{eqnarray}
 \label{eq-pcdecom3}
-\theta(\bxi) = \sum_{k=0}^{P_d^p} a_k \Psi_k(\bxi),
+\theta(\bxi) = \sum_{k=1}^{P_d^p} a_k \Psi_k(\bxi),
 \end{eqnarray}
 where $\bxi=(\xi_1,\xi_2,...,\xi_p)$.
 
+\begin{proposition}
+(\emph{Expectation and variance of the truncated PC expansion})
+\label{prop-expvartrpc}
+The truncated expansion \ref{eq-pcdecom3} is such that
+\begin{eqnarray}
+\label{eq-expvartrpc1}
+E(\theta(\bxi))&=&a_1 \\
+V(\theta(\bxi))&=&\sum_{k=1}^{P_d^p} a_k^2 V(\Psi_k(\bxi)).
+\label{eq-expvartrpc2}
+\end{eqnarray}
+\end{proposition}
 
+Since the expansion \ref{eq-pcdecom3} involves only a finite 
+number of terms, it is relatively easy to prove the previous proposition.
 
+\begin{proof}
+The expectation of $\theta(\bxi)$ is
+\begin{eqnarray}
+E(\theta(\bxi))
+&=&E\left( \sum_{k=1}^{P_d^p} a_k \Psi_k(\bxi) \right) \\
+&=&\sum_{k=1}^{P_d^p} E(a_k \Psi_k(\bxi)) \\
+&=&\sum_{k=1}^{P_d^p} a_k E(\Psi_k(\bxi)),
+\end{eqnarray}
+since the expectation of a sum is the sum of expectations 
+(even in the case where the variables are dependent). 
+Then, the equation \ref{eq-expvartrpc1} is a straightforward 
+consequence of the proposition \ref{def-expmop}. 
+
+The variance of $\theta(\bxi)$ is
+\begin{eqnarray}
+V(\theta(\bxi))
+&=&V\left(\sum_{k=1}^{P_d^p} a_k \Psi_k(\bxi) \right) \\
+&=&\sum_{k=1}^{P_d^p} V\left(a_k \Psi_k(\bxi) \right) 
+ + \sum_{\substack{k,\ell=1\\ k\neq \ell}}^{P_d^p}
+    Cov(a_k \Psi_k(\bxi),a_\ell \Psi_\ell(\bxi)) \\
+&=&\sum_{k=1}^{P_d^p} a_k^2 V\left(\Psi_k(\bxi) \right) 
+ + \sum_{\substack{k,\ell=1\\ k\neq \ell}}^{P_d^p}
+    a_k a_\ell Cov(\Psi_k(\bxi),\Psi_\ell(\bxi)).
+\end{eqnarray}
+However, the proposition \ref{def-covarmop} states that the 
+covariances are zero, which leads to the equation \ref{eq-expvartrpc2}.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

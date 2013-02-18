@@ -1,6 +1,7 @@
 // Copyright (C) 2013 - Michael Baudin
 //
-// This file must be used under the terms of the GNU Lesser General Public License license :
+// This file must be used under the terms of the 
+// GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
 // Reference
@@ -200,3 +201,78 @@ for n = 1:5
     disp([n,HermiteNorm(n),v])
 end
 
+///////////////////////////////////
+//
+// Check that int Hn(x) w(x) dx=0
+// for n>0
+//
+function y=myf(x,n)
+    Hx=Hermite(x,n)
+    wx=mygaussf(x)
+    y=Hx*wx
+endfunction
+scf();
+k=1;
+for n=0:5
+    x=linspace(-10,10,100);
+    y=[];
+    for i=1:100
+        y(i)=myf(x(i),n);
+    end
+    subplot(2,3,k);
+    plot(x,y,"r-");
+    str=msprintf("n=%d",n);
+    xtitle(str,"x","He(x)w(x)");
+    k=k+1;
+end
+//
+atol=1.e-4;
+for n=1:10
+    v=intg(-20,20,list(myf,n),atol);
+    disp([n,v])
+end
+
+///////////////////////////////////
+//
+// Check that E(Hn(X))=1 if n=0, 
+// and E(Hn(X))=0, for n>0.
+//
+N=10000;
+X = distfun_normrnd(0,1,N,1);
+n=2;
+Hx=Hermite(X,n);
+scf();
+histplot(linspace(-1,6,20),Hx);
+xtitle("N=10000, n=2","He(X)","Frequency");
+//
+n=3;
+Hx=Hermite(X,n);
+scf();
+histplot(linspace(-10,10,20),Hx);
+xtitle("N=10000, n=3","He(X)","Frequency");
+
+//
+N=100000;
+X = distfun_normrnd(0,1,N,1);
+k=1;
+scf();
+for n=0:5
+    Hx=Hermite(X,n);
+    v=perctl(Hx,1);
+    xmin=v(1);
+    v=perctl(Hx,99);
+    xmax=v(1);
+    subplot(2,3,k);
+    if (n==0) then
+        histplot(20,Hx);
+    else
+        histplot(linspace(xmin,xmax,20),Hx);
+    end
+    str=msprintf("n=%d",n);
+    xtitle(str,"He(X)","Frequency");
+    k=k+1;
+    //
+    m=mean(Hx);
+    v=variance(Hx);
+    disp([n,m,v,factorial(n)])
+end
