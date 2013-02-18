@@ -16,7 +16,7 @@ function y=ishigami(x)
     x34 = x(:,3).^4
     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
-function x = myrandgen ( nx, n, i)
+function x=myrandgen(n,i)
     x = grand(n,1,"unf",-%pi,%pi)
 endfunction
 grand("setsd",0);
@@ -25,10 +25,6 @@ b=0.1;
 exact = nisp_ishigamisa(a,b);
 n = 500;
 nx = 3;
-// Check myrandgen
-x = myrandgen ( nx, 4, 1);
-assert_checkequal ( size(x) , [4,1] );
-//
 [ s , nbevalf ] = nisp_bruteforcesa ( ishigami , nx , myrandgen , n );
 assert_checkalmostequal ( s(1), exact.S1 , 1.e-1 );
 assert_checkalmostequal ( s(2), exact.S2 , 1.e-1 );
@@ -36,7 +32,7 @@ assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-1 );
 assert_checkequal ( nbevalf , 750500 );
 //
 // Test on product function
-function x = myrandgen2 ( nx, n, i)
+function x = myrandgen2 ( n, i)
     if (i==1) then
         x = grand(n,1,"nor",4,1)
     elseif (i==2) then
@@ -55,7 +51,7 @@ s=nisp_bruteforcesa(nisp_product,nx,myrandgen2,n);
 assert_checkalmostequal(s,exact.S,[],0.2);
 //
 // Test on sum function
-function x = myrandgen3 ( nx, n, i, mu, sigma)
+function x = myrandgen3 ( n, i, mu, sigma)
     x = grand(n,1,"nor",mu(i),sigma(i))
 endfunction
 grand("setsd",0);

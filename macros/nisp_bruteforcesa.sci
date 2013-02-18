@@ -29,6 +29,8 @@ function varargout = nisp_bruteforcesa ( varargin )
     // By design, the algorithm produces sensitivity indices which are 
     // positive.
     // If a computed indice is greater than 1, it is set to 1.
+    // It is not guaranteed that the sum of indices in s is 1: 
+    // in fact this is rarely the case.
     //
     // Any optional input argument equal to the empty matrix will be set to its 
     // default value.
@@ -60,14 +62,12 @@ function varargout = nisp_bruteforcesa ( varargin )
     // The random number generator must have header 
     //
     // <screen>
-    // x = randgen ( nx , n , i ) 
+    // x = randgen ( n , i ) 
     // </screen>
     //
     // where 
     //
     // <itemizedlist>
-    // <listitem><para>nx is a 1-by-1 matrix of floating point integers, 
-    // the number of input random variables</para></listitem>
     // <listitem><para>n is a 1-by-1 matrix of floating point integers, 
     // the number of basic Monte-Carlo experiments</para></listitem>
     // <listitem><para>i is a 1-by-1 matrix of floating point integers 
@@ -77,7 +77,7 @@ function varargout = nisp_bruteforcesa ( varargin )
     // </listitem>
     // <listitem>
     // <para>
-    // x is a n-by-nx matrix of doubles.
+    // x is a n-by-1 matrix of doubles.
     // </para>
     // </listitem>
     // </itemizedlist>
@@ -91,7 +91,7 @@ function varargout = nisp_bruteforcesa ( varargin )
     // The argument <literal>randgen</literal> can also be a list, with header 
     //
     // <screen>
-    // x = rg ( n , step , i , a1 , a2 , ... ).
+    // x = rg ( n , i , a1 , a2 , ... ).
     // </screen>
     //
     // In this case the randgen variable should hold the 
@@ -99,8 +99,6 @@ function varargout = nisp_bruteforcesa ( varargin )
     // input arguments a1, a2, will be automatically be appended at the 
     // end of the calling sequence of <literal>rg</literal>.
     // 
-    // TODO : compute the total sensitivity indices.
-    //
     // Examples
     // // Compute the first order sensitivity indices 
     // // of the ishigami function.
@@ -113,7 +111,7 @@ function varargout = nisp_bruteforcesa ( varargin )
     //     x34 = x(:,3).^4
     //     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
     // endfunction
-    // function x = myrandgen ( nx, n, i)
+    // function x = myrandgen ( n, i)
     //     x = grand(n,1,"unf",-%pi,%pi)
     // endfunction
     // a=7.;
@@ -182,10 +180,10 @@ function varargout = nisp_bruteforcesa ( varargin )
         end
         if ( typeof( __brute_randgen__ ) == "list" ) then
             // List
-            x = __brute_randgen__f ( nx , n , i  , __brute_randgen__ (2:$));
+            x = __brute_randgen__f ( n , i  , __brute_randgen__ (2:$));
         else
             // Macro or compiled macro
-            x = __brute_randgen__ ( nx , n , i );
+            x = __brute_randgen__ ( n , i );
         end
 
         if ( size(x)<>[n nx] ) then
@@ -194,10 +192,8 @@ function varargout = nisp_bruteforcesa ( varargin )
         end
     endfunction
 
-    function x = __nisp_sobol_rgdef__ ( nx , n , step , i )
-        // x = __nisp_sobol_rgdef__ ( 3 , 16 , 2 )
-        x = grand(n,nx,"def")
-        // x = [xr(:,1:i-1),xi.*.ones(sn,1),xr(:,i:nx-1)]
+    function x = __nisp_sobol_rgdef__ ( n , i )
+        x = grand(n,1,"def")
     endfunction
 
     function y = getfvalue ( x , __brute_func__ )

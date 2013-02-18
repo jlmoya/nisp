@@ -59,6 +59,8 @@ This function assumes that the input variables are independent.
 By design, the algorithm produces sensitivity indices which are
 positive.
 If a computed indice is greater than 1, it is set to 1.
+It is not guaranteed that the sum of indices in s is 1:
+in fact this is rarely the case.
    </para>
    <para>
 Any optional input argument equal to the empty matrix will be set to its
@@ -99,7 +101,7 @@ The random number generator must have header
    </para>
    <para>
 <screen>
-x = randgen ( nx , n , i )
+x = randgen ( n , i )
 </screen>
    </para>
    <para>
@@ -107,8 +109,6 @@ where
    </para>
    <para>
 <itemizedlist>
-<listitem><para>nx is a 1-by-1 matrix of floating point integers,
-the number of input random variables</para></listitem>
 <listitem><para>n is a 1-by-1 matrix of floating point integers,
 the number of basic Monte-Carlo experiments</para></listitem>
 <listitem><para>i is a 1-by-1 matrix of floating point integers
@@ -118,7 +118,7 @@ the set {1,2,...,nx}.
 </listitem>
 <listitem>
 <para>
-x is a n-by-nx matrix of doubles.
+x is a n-by-1 matrix of doubles.
 </para>
 </listitem>
 </itemizedlist>
@@ -134,7 +134,7 @@ The argument <literal>randgen</literal> can also be a list, with header
    </para>
    <para>
 <screen>
-x = rg ( n , step , i , a1 , a2 , ... ).
+x = rg ( n , i , a1 , a2 , ... ).
 </screen>
    </para>
    <para>
@@ -142,9 +142,6 @@ In this case the randgen variable should hold the
 list <literal>(rg,a1,a2,...)</literal> and the
 input arguments a1, a2, will be automatically be appended at the
 end of the calling sequence of <literal>rg</literal>.
-   </para>
-   <para>
-TODO : compute the total sensitivity indices.
    </para>
    <para>
 </para>
@@ -164,7 +161,7 @@ s2=sin(x(:,2))
 x34 = x(:,3).^4
 y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
-function x = myrandgen ( nx, n, i)
+function x = myrandgen ( n, i)
 x = grand(n,1,"unf",-%pi,%pi)
 endfunction
 a=7.;
