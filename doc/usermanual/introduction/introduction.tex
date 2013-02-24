@@ -183,8 +183,102 @@ Scilab console.
 Finally, the unit tests provided with the toolbox cover all the features of the 
 toolbox. When we want to know how to use a particular feature and do not 
 find the information, we can search in the unit tests which often provide the 
-answer.
+answer. 
+See in the section \ref{sec-archi} for details on the internal structure of the toolbox.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Installing the toolbox from ATOMS}
+
+There are two possible ways of installing the NISP toolbox 
+in Scilab:
+\begin{itemize}
+\item use the ATOMS system and get a binary version of the toolbox,
+\item build the toolbox from the sources.
+\end{itemize}
+
+In this section, we present the method to install NISP from ATOMS. 
+The installation of the toolbox from the sources in presented in appendix, 
+in section \ref{sec-installsrc}.
+
+The ATOMS component is the Scilab tool which allows to search,
+download, install and load toolboxes. ATOMS comes with Scilab v5.2. 
+The Scilab-NISP toolbox has been packaged and is provided mainly by the ATOMS component.
+The toolbox is provided in binary form, depending on the user's 
+operating system. 
+The Scilab-NISP toolbox is available for the following platforms:
+\begin{itemize}
+\item Windows 32 bits, 64 bits,
+\item Linux 32 bits, 64 bits,
+\item Mac OS X.
+\end{itemize}
+The ATOMS component allows to use a toolbox based on compiled 
+source code, without having a compiler installed in the system.
+
+Installing the Scilab-NISP toolbox from ATOMS requires to 
+run the \scifun{atomsInstall} function, then to restart Scilab.
+
+In the following Scilab session, we use the \scifun{atomsInstall()}
+function to download and install the binary version of the toolbox 
+corresponding to the current operating system. 
+\lstset{language=scilabsession}
+\begin{lstlisting}
+-->atomsInstall ( "NISP" )
+ans  =
+!NISP  2.1  allusers  D:\Programs\SC3623~1\contrib\NISP\2.1  I  !
+\end{lstlisting}
+The \scivar{"allusers"} option of the \scifun{atomsInstall} function can be 
+used to install the toolbox for all the users of this computer.
+Then we restart Scilab, and the NISP toolbox is automaticall loaded.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Configuration functions}
+
+In this section, we present functions which allow to configure the NISP
+toolbox. 
+
+The \scifun{nisp\_*} functions allows to configure the global behaviour
+of the toolbox. These functions allows to startup and shutdown the toolbox
+and initialize the seed of the random number generator.
+They are presented in the figure \ref{fig-nisp-methodsoutline}.
+
+\begin{figure}[h]
+\begin{center}
+\begin{tabular}{|ll|}
+\hline
+\textbf{Public functions} &\\
+\hline
+\scifun{level=nisp\_verboselevelget()} & Returns the current verbose level. \\
+\scifun{nisp\_verboselevelset(level)} & Sets the value of the verbose level. \\
+\scifun{nisp\_initseed(seed)} & Sets the seed of the uniform \\
+                              & NISP random number generator. \\
+\scifun{nisp\_destroyall} & Destroy all current NISP objects. \\
+\scifun{nisp\_getpath} & Returns the path to the current module. \\
+\scifun{nisp\_printall} & Prints all current NISP objects. \\
+\hline
+\textbf{Private functions} &\\
+\hline
+\scifun{nisp\_startup()} & Starts up the NISP toolbox. \\
+\scifun{nisp\_shutdown()} & Shuts down the NISP toolbox. \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Outline of the configuration methods.}
+\label{fig-nisp-methodsoutline}
+\end{figure}
+
+The \scifun{nisp\_initseed ( seed )} is useful when we want to 
+have reproductible results. 
+It allows to set the seed of the generator at 
+a particular value, so that the sequence of uniform pseudo-random numbers is 
+deterministic. 
+When the toolbox is started up, the seed is automatically 
+set to 0, which allows to get the same results from session to session.
+
+The user has no need to explicitely call the \scifun{nisp\_startup()}
+and \scifun{nisp\_shutdown()} functions. Indeed, these functions are 
+called automatically by the \emph{etc/NISP.start} and \emph{etc/NISP.quit}
+scripts, located in the toolbox directory structure.
+See the section \ref{sec-archi} for details on this topic.
 
 
 

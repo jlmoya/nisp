@@ -1,3 +1,4 @@
+% Copyright (C) 2012-2013 - Michael Baudin
 % Copyright (C) 2008-2010 - INRIA - Michael Baudin
 % Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 %
@@ -165,14 +166,14 @@ The prevous script also produces the figures \ref{fig-setrandvar-demoMC2var-x1} 
 
 We may now want to add the exact distribution to these histograms and compare. 
 The Normal distribution function is not provided by Scilab, but is provided 
-by the Stixbox module. 
-Indeed, the \scifun{dnorm} function of the Stixbox module computes the 
+by the Distfun module. 
+Indeed, the \scifun{distfun\_normpdf} function of the Distfun module computes the 
 Normal probability distribution function. 
 In order to install this module, we can run the \scifun{atomsInstall} function, 
 as in the following script.
 \lstset{language=scilabscript}
 \begin{lstlisting}
-atomsInstall("stixbox")
+atomsInstall("distfun")
 \end{lstlisting}
 The following script compares the empirical and theoretical distributions. 
 \lstset{language=scilabscript}
@@ -574,8 +575,8 @@ setrandvar_destroy(srv);
 \label{fig-setrandvar-mc_2D_var2}
 \end{figure}
 
-We can change the type of sampling by modifying the 
-second argument of the \scifun{setrandvar\_buildsample} function.
+With the \scifun{setrandvar\_buildsample} function, we can change the 
+type of sampling by changing the second argument.
 This way, we can create the Petras, Quadrature and Sobol sampling presented
 in figures \ref{fig-setrandvar-petras_2D}, \ref{fig-setrandvar-quadrature_2D} and 
 \ref{fig-setrandvar-sobol_2D}.

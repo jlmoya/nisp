@@ -27,16 +27,23 @@ changelog of the NISP Toolbox Manual
  * "Introduction to sensitivity analysis with NISP":
    Clarified that SRC=Corr(Y,Xi)^2 for an affine model.
 
-NISP (not released yet)
+NISP User Manual (v0.4 - January 2012)
+ * Updated the Log-Normal distribution parameters according 
+   to the changes in NISP v2.5.
+ * Added a section on Log-Uniform distribution.
+ * Updated the section "Uniform random number generation" 
+   according to the changes in the library (Mersenne-Twister).
+ * Moved internal details at the end of the report. 
+
+NISP User Manual (v0.3 - January 2012)
  * Fixed typos in Section 7.1 Sensitivity analysis
  * Fixed overfull hbox in many places
 
 
-NISP (v0.2)
+NISP User Manual (v0.2)
  * TODO
  * Michael Baudin, January 2011
 
-NISP (v0.1)
- * TODO
+NISP User Manual (v0.1)
  * Michael Baudin, July 2009
 
