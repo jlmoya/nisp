@@ -9,8 +9,8 @@
 
 In this section, we define the orthogonal polynomials which are 
 used in the context of polynomial chaos decomposition. 
-We first present the weight function which, when associated to an 
-inner product, defines the orthogonality of the square integrable functions. 
+We first present the weight function which defines the orthogonality of 
+the square integrable functions. 
 Then we present the Hermite, Legendre, Laguerre and Chebyshev orthogonal 
 polynomials.
 
@@ -477,17 +477,16 @@ The Hermite polynomials are orthogonal with respect to the weight $w(x)$.
 Moreover, 
 \begin{eqnarray}
 \|He_n\|^2
-&=&\int_{-\infty}^{+\infty} He_n(x)^2 \exp(-x^2/2)dx \\
 &=& \sqrt{2\pi} n!.
 \label{eq-hermitepolyorth}
 \end{eqnarray}
-Furthermore, 
+Hence, 
 \begin{eqnarray}
-\label{eq-hermitepolyorth2}
-\int_{-\infty}^{+\infty} He_n(x)^2 f(x) dx
+\label{eq-hermitepolyorth3}
+V(He_n(X))
 &=& n!,
 \end{eqnarray}
-where $f$ is the standard Normal distribution function.
+for $n\geq 1$, where $X$ is a standard normal random variable. 
 
 The following \scifun{HermitePoly} Scilab function creates the Hermite polynomial 
 of order \scivar{n}.
@@ -630,14 +629,14 @@ The Legendre polynomials are orthogonal with respect to $w(x)=1$.
 Moreover, 
 \begin{eqnarray}
 \|P_n\|^2
-&=&\int_{-1}^1 P_n(x)^2 w(x) dx \\
 &=& \frac{2}{2n+1}
 \end{eqnarray}
 Furthermore, 
 \begin{eqnarray}
-\int_{-1}^1 P_n(x)^2 f(x) dx
-&=& \frac{1}{2n+1}.
+V(P_n(X))
+&=& \frac{1}{2n+1},
 \end{eqnarray}
+for $n\geq 1$, where $X$ is a random variable uniform in the interval $[-1,1]$.
 
 The figure \ref{fig-Legendre03} plots the Legendre polynomials $P_n$, for $n=0,1,2,3$.
 
@@ -696,7 +695,7 @@ Hence, the associated probability distribution function is:
 f(x)=\exp(-x),
 \end{eqnarray}
 for $x\geq 0$. 
-This is the exponential distribution in probability theory.
+This is the standard exponential distribution in probability theory.
 
 The first Laguerre polynomials are
 \begin{eqnarray}
@@ -777,14 +776,14 @@ The Laguerre polynomials are orthogonal with respect to $w(x)=\exp(-x)$.
 Moreover, 
 \begin{eqnarray}
 \|L_n\|^2 
-&=&\int_0^{+\infty} L_n(x)^2 w(x) dx \\
 &=& 1.
 \end{eqnarray}
 Furthermore,
 \begin{eqnarray}
-\int_0^{+\infty} L_n(x)^2 f(x) dx
-&=& 1.
+V(L_n(X))
+&=& 1,
 \end{eqnarray}
+for $n\geq 1$, where $X$ is a standard exponential random variable.
 
 The following \scifun{LaguerrePoly} Scilab function creates the Laguerre polynomial 
 of order \scivar{n}.
@@ -1260,7 +1259,7 @@ However, we know from combinatorics that
 \choosefun{n}{k} + \choosefun{n}{k-1} = \choosefun{n+1}{k},
 \end{eqnarray}
 for any nonnegative integers $n$ and $k$. 
-We apply the previous equality with $n=p+d$ and $k=d$ to the equation \ref{eq-multipolymnb6}, 
+We apply the previous equality with $n=p+d$ and $k=d+1$, 
 and get
 \begin{eqnarray}
 \label{eq-multipolymnb8}
@@ -1474,20 +1473,34 @@ hypothesis, a weight on $I_i$, for $i=1,2,...,p$.
 Hence, the product is finite, so that the function $w$ is, indeed, a weight on $I$.
 \end{proof}
 
+\begin{example}
+(\emph{Multivariate Gaussian weight})
 In the particular case where all weights are the same, 
 the expression simplifies further. 
-Consider, for example, the situation where we have the Gaussian weight:
+Consider, for example, the Gaussian weight 
 \begin{eqnarray}
 \label{eq-weighthermite1}
-w(x)=\exp(-x^2/2),
+\exp(-x^2/2),
 \end{eqnarray}
 for $x\in\RR$.
 We can then consider the tensor product:
 \begin{eqnarray}
 \label{eq-weighthermite2}
-w(x_1) w(x_2) ... w(x_p),
+w(\bx)= w(x_1) w(x_2) ... w(x_p),
 \end{eqnarray}
 for $x_1,x_2,...,x_p\in\RR$.
+\end{example}
+
+\begin{example}
+(\emph{Multivariate Hermite-Legendre weight})
+Consider the weight for Hermite polynomials $w_1(x_1)=\exp(-x_1^2/2)$ for $x_1\in \RR$, 
+and consider the weight for Legendre polynomials $w_2(x_2)=1$ for $x_2\in [-1,1]$. 
+Therefore, 
+\begin{eqnarray}
+w(\bx)=w_1(x_1) w_2(x_2)
+\end{eqnarray}
+for $\bx\in I$ is a weight on $I=\RR\otimes [-1,1]$.
+\end{example}
 
 In the remaining of this document, we will not make a notation difference between the 
 univariate weight function $w(x)$ and the multivariate weight $w(\bx)$, 
