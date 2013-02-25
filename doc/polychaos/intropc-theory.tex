@@ -219,7 +219,7 @@ because the function $He_n(x)$ is antysymmetric, i.e. $He_n(-x)=-He_n(x)$.
 \includegraphics[width=18cm]{figures/HermiteW05}
 \end{center}
 \caption{
-The function $He_n(x)w(w)$, for $n=0,1,...,5$, 
+The function $He_n(x)w(x)$, for $n=0,1,...,5$, 
 and the Gaussian weight $w(x)=\exp(-x^2/2)$.
 }
 \label{fig-hermitew}
@@ -337,7 +337,7 @@ The equation \ref{eq-varpoly1} is implied by the fact that $P_0$ is a constant.
 Moreover, for $n\geq 1$, we have:
 \begin{eqnarray}
 V(P_n(x))
-&=& E\left(\left(P_n(x)-E(Pn)\right)^2\right) \\
+&=& E\left(\left(P_n(x)-E(P_n)\right)^2\right) \\
 &=& E\left(P_n(x)^2\right) \\
 &=& \int_I P_n(x)^2 f(x) dx \\
 &=& \frac{1}{\int_I w(x)dx} \int_I P_n(x)^2 w(x) dx,
@@ -1542,6 +1542,36 @@ implies that the $L^2_w(I)$ norm of $g$ can be expressed as an inner product:
 \|g\|^2 = \lwdotprod{g}{g}.
 \end{eqnarray}
 
+\begin{proposition}
+(\emph{Multivariate probability distribution function})
+\label{def-multipdf}
+Let $I$ be an interval of $\RR^p$. 
+Let $w$ be a multivariate weight function on $I$. 
+Assume $\{X_i\}_{i=1,2,...,p}$ are independent random variables 
+associated with the probability distribution functions $f_i$, derived from the 
+weight functions $w_i$, for $i=1,2,...,p$.
+Therefore, the function 
+\begin{eqnarray}
+\label{eq-multipdf1}
+f(\bx)=f_1(x_1)f_2(x_2)...f_p(x_p),
+\end{eqnarray}
+for $\bx\in I$ is a probability distribution function.
+\end{proposition}
+
+\begin{proof}
+We must prove that the integral of $f$ is equal to one. 
+Indeed, 
+\begin{eqnarray}
+\int_I f(\bx) d\bx
+&=& \int_I f_1(x_1)f_2(x_2)...f_p(x_p) dx_1 dx_2 ... dx_p \\
+&=& \left(\int_{I_1} f_1(x_1)dx_1\right) \left(\int_{I_2} f_2(x_2)dx_2\right) ... 
+    \left(\int_{I_p} f_p(x_p)dx_p\right) \\
+&=& 1,
+\end{eqnarray}
+where each integral is equal to one since, by hypothesis, $f_i$ is a probability 
+distribution function for $i=1,2,...,p$.
+\end{proof}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Tensor product of orthogonal polynomials}
@@ -1602,13 +1632,12 @@ Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multi
 tensor product weight function. 
 Let $\phi_{\alpha_i^{(k)}}(x_i)$ be a family of univariate orthogonal 
 polynomials.
-Consider the multivariate tensor product weight function $w(\bx)$, for $\bx\in\RR^p$. 
 The associated multivariate tensor product polynomials are 
 \begin{eqnarray}
 \label{eq-multiorthpoly1}
 \Psi_k(\bx)=\prod_{i=1}^p \phi_{\alpha_i^{(k)}}(x_i)
 \end{eqnarray}
-for $k=1,2,...,P_d^p$, where the degree $d$ of the $k$-th polynomial is
+for $k=1,2,...,P_d^p$, where the degree of $\Psi_k$ is
 \begin{eqnarray}
 \label{eq-multiorthpoly2}
 d=\sum_{i=1}^p \alpha_i^{(k)}.
@@ -1667,14 +1696,14 @@ are orthogonal.
 \end{proposition}
 
 \begin{proof}
-We must proove that, for two different integers $k$ and $\ell$, we have
+We must prove that, for two different integers $k$ and $\ell$, we have
 \begin{eqnarray}
 \lwdotprod{\Psi_k}{\Psi_{\ell}}=0.
 \end{eqnarray}
 By the definition of the inner product on $L^2_w(I)$, we have
 \begin{eqnarray}
 \lwdotprod{\Psi_k}{\Psi_{\ell}}
-&=&\int_I \Psi_k(\bx) \Psi_{\ell}(\bx) w(\bx) d\bx \\
+&=&\int_I \Psi_k(\bx) \Psi_{\ell}(\bx) w(\bx) d\bx
 \end{eqnarray}
 By assumption, the multivariate weight function $w$ on $I$ is the tensor product of 
 univariate weight functions $w_i$ on $I_i$. 
@@ -1748,7 +1777,7 @@ Hence,
 &=&\sqrt{2\pi} \cdot 2! \cdot \sqrt{2\pi} \cdot 1!\\
 &=&4\pi.
 \end{eqnarray}
-More generally, for a general $p$, 
+For any $p\geq 1$, we have
 \begin{eqnarray}
 \|\Psi_k\|^2
 &=& \prod_{i=1}^p \sqrt{2\pi} \alpha_i^{(k)}! \\
@@ -1770,10 +1799,10 @@ orthogonal polynomials $\{\Psi_k\}_{k\geq 1}$.
 Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multivariate 
 tensor product weight function. 
 Let $\Psi_k$ be the family of tensor product orthogonal multivariate polynomials, 
-associated with the multivariate weight function $w(\bx)$, for $\bx\in\RR^p$, 
-defined in the definition \ref{def-multiorthpoly}. 
+associated with the weight $w$. 
 Let $\bX$ be a multivariate random variable associated with 
-the $f$ multivariate probability distribution function.
+the $f$ multivariate probability distribution function, 
+where $\{X_i\}_{i=1,2,...,p}$ are independent random variables.
 Therefore, 
 \begin{eqnarray}
 \label{def-expmop1}
@@ -1816,24 +1845,17 @@ E\left(\phi_{\alpha_i^{(k)}}(\bX)\right)&=& 0
 if $\alpha_i^{(k)}\geq 1$. 
 
 Since $k>1$, there is at least one integer $i\in\{1,2,...,p\}$ such that $\alpha_i^{(k)}\geq 1$. 
-Otherwise, this would imply that $\alpha_i^{(k)}=0$, for $i=1,2,...,p$.  
+If this was not true, this would imply that $\alpha_i^{(k)}=0$, for $i=1,2,...,p$.  
 This implies that $k=1$, which contradicts the hypothesis.
 
 Therefore, there is at least one integer $i$ such that the expectation is zero, 
-so that the product of the equation \ref{def-expmop3} is also zero.
+so that the product in the equation \ref{def-expmop3} is also zero.
 \end{proof}
 
 \begin{proposition}
 (\emph{Variance of multivariate orthogonal polynomials})
 \label{def-varmop}
-Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multivariate 
-tensor product weight function. 
-Let $\Psi_k$ be the family of tensor product orthogonal multivariate polynomials, 
-associated with the multivariate weight function $w(\bx)$, for $\bx\in\RR^p$, 
-defined in the definition \ref{def-multiorthpoly}. 
-Let $\bX$ be a multivariate random variable associated with 
-the $f$ multivariate probability distribution function.
-Therefore, 
+Under the same hypotheses as in proposition \ref{def-expmop}, we have
 \begin{eqnarray}
 \label{def-varmop1}
 V(\Psi_1(\bX))=0
@@ -1855,8 +1877,8 @@ V(\Psi_k(\bX))
 &=&E\left(\Psi_k(\bX)^2\right),
 \end{eqnarray}
 since $E(\Psi_k(\bX))=0$. 
-By using the tensor product definition of both $\Psi_k$ and $f$, 
-we finally get to the equation \ref{def-varmop2}.
+We then use the tensor product definition of both $\Psi_k$ and $f$, 
+and finally get to the equation \ref{def-varmop2}.
 \end{proof}
 
 For $k>1$, we have
@@ -1870,14 +1892,8 @@ can use the equation \ref{def-varmop2} to evaluate the variance of $\Psi_k$.
 \begin{proposition}
 (\emph{Covariance of multivariate orthogonal polynomials})
 \label{def-covarmop}
-Let $I$ be a tensor product interval of $\RR^p$ and let $w$ the associated multivariate 
-tensor product weight function. 
-Let $\Psi_k$ be the family of tensor product orthogonal multivariate polynomials, 
-associated with the multivariate weight function $w(\bx)$, for $\bx\in\RR^p$, 
-defined in the definition \ref{def-multiorthpoly}. 
-Let $\bX$ be a multivariate random variable associated with 
-the $f$ multivariate probability distribution function.
-Therefore, for any two integers $k$ and $\ell$, 
+Under the same hypotheses as in proposition \ref{def-expmop}, 
+for any two integers $k$ and $\ell$, we have
 \begin{eqnarray}
 \label{def-covarmop1}
 Cov(\Psi_k(\bX),\Psi_\ell(\bX))=0,
@@ -1916,11 +1932,11 @@ Cov(\Psi_k(\bX),\Psi_\ell(\bX))
 &=&E\left(\Psi_k(\bX)\Psi_\ell(\bX)\right),
 \end{eqnarray}
 since, by the proposition \ref{def-expmop}, we have $\mu_k=\mu_\ell=0$.
-Moreover, 
+Hence, 
 \begin{eqnarray}
 Cov(\Psi_k(\bX),\Psi_\ell(\bX))
-&=&\int_I \Psi_k(\bX)\Psi_\ell(\bX) f(\bX) d\bX \\
-&=&\frac{1}{\int_I w(\bx)d\bx}\int_I \Psi_k(\bX)\Psi_\ell(\bX) w(\bX) d\bX \\
+&=&\int_I \Psi_k(\bx)\Psi_\ell(\bx) f(\bx) d\bx \\
+&=&\frac{1}{\int_I w(\bx)d\bx}\int_I \Psi_k(\bx)\Psi_\ell(\bx) w(\bx) d\bx \\
 &=&\frac{1}{\int_I w(\bx)d\bx} \lwdotprod{\Psi_k}{\Psi_{\ell}}
 \end{eqnarray}
 by the definition of the weight function $w$.
@@ -1962,13 +1978,13 @@ where
 If $\balpha\in\nJ$, then there is only a finite number of 
 nonzero components (otherwise $|\balpha|$ would be infinite).
 
-For any $\balpha\in \nJ$, the Wick polynomial associated with $\balpha$ is
+For any $\balpha\in \nJ$, the Wick polynomial is
 \begin{eqnarray}
 \label{eq-wickpoly}
 \Psi_\balpha(\bxi) = \prod_{i=1}^\infty He_{\alpha_i}(\xi_i),
 \end{eqnarray}
 where $He_{\alpha_i}$ is the Hermite polynomial of degree $\alpha_i$. 
-In this case, the degree of the polynomial $T_\balpha$ is $|\balpha|$.
+The degree of the polynomial $T_\balpha$ is $|\balpha|$.
 Notice that, since there is only a finite number of nonzero components in $\balpha$, 
 the right hand side of the expression \ref{eq-wickpoly} has a finite 
 number of factors.
@@ -1976,7 +1992,7 @@ number of factors.
 We consider the inner product
 \begin{eqnarray}
 \label{eq-wickpoly2}
-\lwdotprod{\theta(\bxi)}{\Psi_\balpha} = \int \theta(\bxi) \Psi_\balpha(\bxi) f(\bxi) d\bxi,
+\lwdotprod{\theta}{\Psi_\balpha} = \int \theta(\bxi) \Psi_\balpha(\bxi) f(\bxi) d\bxi,
 \end{eqnarray}
 where $\theta(\bxi)$ is a random vaiable with finite variance and 
 $f$ is the multivariate tensor product normal distribution function. 
@@ -2000,25 +2016,26 @@ where $\mu=E(\theta(\bxi))$.
 \begin{theorem}
 \label{prop-pcdecom}
 (\emph{Decomposition of a random variable})
-Let $\{\xi\}_{i=1}^\infty$ be an infinite set of independent 
+Let $\{\xi_i\}_{i=1}^\infty$ be an infinite set of independent 
 standard normal random variables. 
 Let $\theta(\bxi)$ be a random variable with finite variance. 
 Then $\theta(\bxi)$ has the decomposition
 \begin{eqnarray}
 \label{eq-pcdecom}
-\theta(\bxi) = \sum_{\alpha\in\nJ} a_\balpha \Psi_\balpha(\bxi)
+\theta(\bxi) = \sum_{\balpha\in\nJ} a_\balpha \Psi_\balpha(\bxi)
 \end{eqnarray}
 where $\bxi=(\xi_1,\xi_2,...)$ and
 \begin{eqnarray}
 \label{eq-pcdecom1}
-a_\balpha=\frac{\lwdotprod{\theta(\bxi)}{\Psi_\balpha(\bxi)}}{\|\Psi_\balpha\|^2}.
+a_\balpha=\frac{\lwdotprod{\theta}{\Psi_\balpha}}{\|\Psi_\balpha\|^2}.
 \end{eqnarray}
 Moreover, 
 \begin{eqnarray}
 \label{eq-pcdecom2}
-E(\theta(\bxi))&=& a_0,\\
-V(\theta(\bxi))&=&\sum_{\alpha\in\nJ} a_\balpha^2 \|\Psi_\balpha\|^2.
+E(\theta(\bxi))&=& a_{\balpha_0},\\
+V(\theta(\bxi))&=&\sum_{\balpha\in\nJ} a_\balpha^2 \|\Psi_\balpha\|^2,
 \end{eqnarray}
+where $\alpha_0=(0,0,...)$.
 \end{theorem}
 
 The previous theorem is due to \cite{CameronMartin1947} and will not be proved 
@@ -2029,16 +2046,16 @@ $\xi_i$ and an unrestricted polynomial degree $|\alpha|$.
 In order to use such an expansion in practice, we have to perform 
 a double truncation. 
 This is why we keep only $p$ independent normal random variables and 
-only order $p$ multivariate polynomials.
+only the order $d$ multivariate polynomials.
 Define the truncated index set \cite{Hou06wienerchaos}
 \begin{eqnarray}
 \label{eq-inftymulind2}
-\nJ_{p,d}=\left\{\balpha=(\alpha_1,\alpha_2,...,\alpha_p), |\balpha|\leq p\right\}.
+\nJ_{p,d}=\left\{\balpha=(\alpha_1,\alpha_2,...,\alpha_p), |\balpha|\leq d\right\}.
 \end{eqnarray}
 The finite decomposition is
 \begin{eqnarray}
 \label{eq-pcdecom4}
-\theta(\bxi) = \sum_{\alpha\in\nJ_{p,d}} a_\balpha \Psi_\balpha(\bxi),
+\theta(\bxi) = \sum_{\balpha\in\nJ_{p,d}} a_\balpha \Psi_\balpha(\bxi),
 \end{eqnarray}
 where $\bxi=(\xi_1,\xi_2,...,\xi_p)$.
 There is a one-to-one mapping from the multi-indices of $\balpha$ of 
@@ -2049,7 +2066,8 @@ Therefore, the decomposition \ref{eq-pcdecom} can be written:
 \label{eq-pcdecom3}
 \theta(\bxi) = \sum_{k=1}^{P_d^p} a_k \Psi_k(\bxi),
 \end{eqnarray}
-where $\bxi=(\xi_1,\xi_2,...,\xi_p)$.
+where $\bxi=(\xi_1,\xi_2,...,\xi_p)$ and $\Psi_k$ is defined 
+by the equation \ref{eq-multiorthpoly1}.
 
 \begin{proposition}
 (\emph{Expectation and variance of the truncated PC expansion})
@@ -2074,8 +2092,7 @@ E(\theta(\bxi))
 &=&\sum_{k=1}^{P_d^p} E(a_k \Psi_k(\bxi)) \\
 &=&\sum_{k=1}^{P_d^p} a_k E(\Psi_k(\bxi)),
 \end{eqnarray}
-since the expectation of a sum is the sum of expectations 
-(even in the case where the variables are dependent). 
+since the expectation of a sum is the sum of expectations. 
 Then, the equation \ref{eq-expvartrpc1} is a straightforward 
 consequence of the proposition \ref{def-expmop}. 
 
@@ -2094,6 +2111,32 @@ However, the proposition \ref{def-covarmop} states that the
 covariances are zero, which leads to the equation \ref{eq-expvartrpc2}.
 \end{proof}
 
+In the following proposition, we prove the 
+equation \ref{eq-pcdecom1} in the case of the truncated decomposition.
+
+\begin{proposition}
+\label{prop-pcak}
+(\emph{Coefficients of the truncated decomposition})
+The truncated expansion \ref{eq-pcdecom3} is such that
+\begin{eqnarray}
+\label{eq-pcak1}
+a_k=\frac{\lwdotprod{\theta}{\Psi_k}}{\|\Psi_k\|^2}.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+Indeed, 
+\begin{eqnarray}
+\lwdotprod{\theta}{\Psi_k} 
+&=& \int_I \theta(\bxi) \Psi_k(\bxi) w(\bxi)d\bxi\\
+&=& \sum_{\ell=1}^{P_d^p} a_\ell \int_I \Psi_\ell(\bxi) \Psi_k(\bxi) w(\bxi)d\bxi\\
+&=& \sum_{\ell=1}^{P_d^p} a_\ell \lwdotprod{\Psi_\ell}{\Psi_k} \\
+&=& a_k \lwdotprod{\Psi_k}{\Psi_k} \label{eq-pcak2} \\
+&=& a_k \|\Psi_k\|^2,
+\end{eqnarray}
+where the equation \ref{eq-pcak2} is implied by the 
+orthogonality of the functions $\{\Psi_k\}_{k\geq 1}$.
+\end{proof}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Notes and references}
@@ -2146,7 +2189,7 @@ Hence,
 &=&2\pi \int_0^{+\infty} r \exp\left(-r^2\right) dr.
 \end{eqnarray}
 Consider the change of variable $s=-r^2$. 
-We have $ds=-2r dr$, which implies 
+We have $ds=2r dr$, which implies 
 \begin{eqnarray}
 \left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right)^2
 &=&\pi \int_{-\infty}^0 \exp\left(-s\right) ds \\
@@ -2189,11 +2232,10 @@ $(-x)^n=-x^n$ for any $x\in\RR$.
 On the other hand, the function $\exp(-x^2/2)$ is symmetric, since 
 $\exp(-(-x)^2/2)=\exp(-x^2/2)$. 
 We consider the change of variable $y=-x$ and get:
-All in all,
 \begin{eqnarray}
 \int_{-\infty}^0 x^n \exp(-x^2/2) dx 
-= \int_{-\infty}^0 (-y)^n \exp(-(-y)^2/2) dy \\
-= - \int_{-\infty}^0 y^n \exp(-y^2/2) dy.
+= \int_{0}^{+\infty} (-y)^n \exp(-(-y)^2/2) dy \\
+= - \int_{0}^{+\infty} y^n \exp(-y^2/2) dy.
 \end{eqnarray}
 This implies
 \begin{eqnarray}
@@ -2243,13 +2285,13 @@ Hence,
 This implies
 \begin{eqnarray}
 I_n 
-&=& \int_{-\infty}^{+\infty} x^n \exp(-x^2/2) dx \\
 &=& \int_{-\infty}^{+\infty} \frac{x^{n+2}}{n+1} \exp(-x^2/2) dx \\
-&=& \frac{1}{n+1} I_{n+2},
+&=& \frac{1}{n+1} I_{n+2}.
 \end{eqnarray}
-which concludes the proof.
+Moreover, we from from proposition \ref{prop-gaussinteg} that 
+$I_0=\sqrt{2\pi}$, which concludes the proof.
 \end{proof}
 
 Consider the Gaussian weight function $w(x)=\exp(-x^2/2)$. 
-The consequence of the propositions \ref{prop-wintinodd} and {prop-wintineven} 
+The consequence of the propositions \ref{prop-wintinodd} and \ref{prop-wintineven} 
 is that a monomial $x^n$ is in $L_w^2(\RR)$, for any integer $n$. 
