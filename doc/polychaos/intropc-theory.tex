@@ -686,6 +686,17 @@ weight
 w(x)=\exp(-x),
 \end{eqnarray}
 for $x\geq 0$. 
+
+The figure \ref{fig-LaguerreW} plots the exponential weight function.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=8cm]{figures/ExpW.pdf}
+\end{center}
+\caption{The Exponential weight.}
+\label{fig-LaguerreW}
+\end{figure}
+
 We have:
 \begin{eqnarray}
 \int_0^{+\infty} w(x) dx =1.
@@ -719,7 +730,7 @@ $L_1(x)=-x+1$\\
 $L_2(x)=\frac{1}{2!}(x^2-4x+2)$\\
 $L_3(x)=\frac{1}{3!}(-x^3+9x^2-18x+6)$\\
 $L_4(x)=\frac{1}{4!}(x^4-16x^3+72x^2-96x+24)$\\
-$L_5(x)=\frac{1}{5!}(-x^5-25x^4-200x^3+600x^2-600x+120)$\\
+$L_5(x)=\frac{1}{5!}(-x^5+25x^4-200x^3+600x^2-600x+120)$\\
 \hline
 \end{tabular}
 \end{center}
@@ -912,6 +923,145 @@ function y=ChebyshevPoly(n)
 endfunction
 \end{lstlisting}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Accuracy of evaluation}
+
+In this section, we present the accuracy issues which 
+appear when we evaluate the orthogonal polynomials with 
+large values of the polynomial degree $n$.
+More precisely, we present a fundamental limitation in the 
+accuracy that can be achieved by the polynomial representation 
+of the orthogonal polynomials, while a sufficient accuracy can 
+be achieved with a different evaluation algorithm. 
+
+The following \scifun{LaguerreEval} function evaluates the 
+Laguerre polynomial of degree \scivar{n} at point \scivar{x}. 
+One one hand, the \scifun{LaguerrePoly} function creates a polynomial 
+which can be evaluated with the \scifun{horner} function, while, on 
+the other hand, the function \scifun{LaguerreEval} directly evaluates 
+the polynomial. 
+As we are going to see soon, although the recurrence is the same, 
+the numerical performances of these two functions is rather different. 
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=LaguerreEval(x,n)
+    if (n==0) then
+        nrows=size(x,"r")
+        y=ones(nrows,1)
+    elseif (n==1) then
+        y=1-x
+    else
+        // y(n-2)
+        yn2=1
+        // y(n-1)
+        yn1=1-x
+        for k=2:n
+            y=((2*k-1-x).*yn1-(k-1)*yn2)/k
+            yn2=yn1
+            yn1=y
+        end
+    end
+endfunction
+\end{lstlisting}
+
+Consider the value of the polynomial $L_{100}$ at the point $x=10$. 
+From Wolfram Alpha, which uses an arbitrary precision computer system, 
+the exact value of $L_{100}(10)$ is
+$$
+13.277662844303454137789892644070318985922997400185621...
+$$
+In the following session, we compare the accuracies of \scifun{LaguerrePoly} 
+and \scifun{LaguerreEval}. 
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->n=100;
+-->x=10;
+-->L=LaguerrePoly(n);
+-->y1=horner(L,x)
+ y1  =
+    3.695D+08  
+-->y2=LaguerreEval(x,n)
+ y2  =
+    13.277663  
+\end{lstlisting}
+We see that the polynomial created by \scifun{LaguerrePoly} 
+does not produce a sufficient accuracy, while \scifun{LaguerreEval} 
+seems to be accurate. 
+In fact, the value produced by \scifun{LaguerreEval} has more than 15 
+correct decimal digits.
+
+In order to see the trend when $x$ and $n$ increases, we compute the 
+number of common digits, in base 2, in the evaluation of $L_n(x)$, 
+computed from \scifun{LaguerrePoly} and \scifun{LaguerreEval}. 
+Since Scilab uses double precision floating point numbers with 64 
+bits and 53 bits of precision, this number varies from 53 (when 
+the two functions return exactly the same value) 
+to 0 (when the two functions return two value which have no 
+digit in common).
+The figure \ref{fig-LaguerreD} plots the number of common digits, 
+when $n$ ranges from 1 to 100 and $x$ ranges from 1 to 21.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=10cm]{figures/laguerredigits.pdf}
+\end{center}
+\caption{
+The number of common digits in the evaluation of Laguerre polynomials, 
+for increasing $n$ and $x$.
+}
+\label{fig-LaguerreD}
+\end{figure}
+
+We see that the number of correct digits produced by \scifun{LaguerrePoly} 
+decreases when $x$ and $n$ increase. 
+
+The explanation for this fact is that the polynomial representation of 
+the Laguerre polynomial forces to use $n=100$ additions 
+of positive and negative powers of $x$. 
+This computation is ill-conditionned, because it involves large numbers 
+with different signs.
+
+For example, the following session presents some of the coefficients 
+of $L_{100}$.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->L
+ L  =
+                    2        3            4         5            6       
+    1 - 100x + 2475x - 26950x + 163384.37x - 627396x + 1655628.3x        
+                        7            8             9           10        
+            - 3176103.3x + 4615275.2x - 5242040.9x + 4770257.2x          
+[...]
+                        95           96           97           98        
+            - 7.28D-141x + 3.95D-144x - 1.68D-147x + 5.25D-151x          
+                         99          100                                 
+            - 1.07D-154x + 1.07D-158x                                    
+\end{lstlisting}
+We see that the coefficients signs alternate. 
+
+Consider $n$ real numbers $y_i$, for $i=1,2,...,n$, representing the 
+monomial values which appear in the polynomial representation. 
+We are interested in the sum 
+$$
+S=y_1+y_2+...+y_n.
+$$
+We know from numerical analysis \cite{Higham:2002:ASN} that the 
+condition number of a sum is
+$$
+\frac{|y_1|+|y_2|+...|y_n|}{|y_1+y_2+...y_n|}.
+$$
+Hence, when the sum $S$ is small in magnitude, but involves 
+large terms $y_i$, the condition number is large. 
+In other words, small relative errors in $y_i$ are converted into 
+large relative errors in $S$, and this is what happens for polynomials. 
+
+Hence, the polynomial representation should be avoided in practice to 
+evaluate the orthogonal polynomial, although they are a convenient 
+way of using them in Scilab. 
+On the other hand, a straightforward evaluation of the polynomial 
+value based on the recurrence formula can produce a good accuracy.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

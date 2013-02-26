@@ -14,6 +14,7 @@
 // hermite_pdf : Gaussian PDF
 // hermite_eval : Evaluate Hermite polynomial
 // hermite_poly : Create Hermite polynomial
+// hermite_variance : Variance of Hermite polynomials
     
 ///////////////////////////////////
 // Gaussian weight function
@@ -224,7 +225,7 @@ end
 
 ///////////////////////////////////
 //
-// Evaluate Hermite Polynomials
+// Create Hermite Polynomials
 //
 
 function y=hermite_poly(n)
