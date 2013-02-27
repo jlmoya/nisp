@@ -323,12 +323,12 @@ function $f$, derived from the weight function $w$.
 We have 
 \begin{eqnarray}
 \label{eq-varpoly1}
-V(P_0)=0.
+V(P_0(X))=0.
 \end{eqnarray}
 Moreover, for $n\geq 1$, we have
 \begin{eqnarray}
 \label{eq-varpoly2}
-V(P_n(x))&=& \frac{\|P_n\|^2}{\int_I w(x) dx}.
+V(P_n(X))&=& \frac{\|P_n\|^2}{\int_I w(x) dx}.
 \end{eqnarray}
 \end{proposition}
 
@@ -336,9 +336,9 @@ V(P_n(x))&=& \frac{\|P_n\|^2}{\int_I w(x) dx}.
 The equation \ref{eq-varpoly1} is implied by the fact that $P_0$ is a constant. 
 Moreover, for $n\geq 1$, we have:
 \begin{eqnarray}
-V(P_n(x))
-&=& E\left(\left(P_n(x)-E(P_n)\right)^2\right) \\
-&=& E\left(P_n(x)^2\right) \\
+V(P_n(X))
+&=& E\left(\left(P_n(X)-E(P_n(X))\right)^2\right) \\
+&=& E\left(P_n(X)^2\right) \\
 &=& \int_I P_n(x)^2 f(x) dx \\
 &=& \frac{1}{\int_I w(x)dx} \int_I P_n(x)^2 w(x) dx,
 \end{eqnarray}
@@ -384,6 +384,41 @@ column prints $n!$, which is the exact value of the variance.
 \end{lstlisting}
 \end{example}
 
+\begin{proposition}
+\label{prop-exppipj}
+Let $\{P_n\}_{n\geq 0}$ be orthogonal polynomials. 
+Assume that $x$ is a random variable associated with the probability distribution 
+function $f$, derived from the weight function $w$. 
+For two integers $i,j\geq 0$, we have 
+\begin{eqnarray}
+\label{eq-exppipj1}
+E(P_i(X)P_j(X))=0
+\end{eqnarray}
+if $i\neq j$, and 
+\begin{eqnarray}
+\label{eq-exppipj2}
+E(P_i(X)^2) = V(P_i(X)).
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+We have 
+\begin{eqnarray}
+E(P_i(X)P_j(X))
+&=& \int_I P_i(x) P_j(x) f(x) dx \\
+&=& \frac{1}{\int_I w(x)dx} \int_I P_i(x) P_j(x) w(x) dx \\
+&=& \frac{\lwdotprod{P_i}{P_j}}{\int_I w(x)dx}. 
+\end{eqnarray}
+If $i\neq j$, the orthogonality of the polynomials implies \ref{eq-exppipj1}. 
+If, on the other hand, we have $i=j$, then 
+\begin{eqnarray}
+E(P_i(X)^2) 
+&=& \frac{\lwdotprod{P_i}{P_i}}{\int_I w(x)dx} \\
+&=& \frac{\|P_i\|^2}{\int_I w(x)dx}. 
+\end{eqnarray}
+We then use the equation \ref{eq-varpoly2}, which leads to 
+the equation \ref{eq-exppipj2}.
+\end{proof}
 
 
 In the next sections, we review a few orthogonal polynomials 
@@ -2320,6 +2355,26 @@ where the equation \ref{eq-pcak2} is implied by the
 orthogonality of the functions $\{\Psi_k\}_{k\geq 1}$.
 \end{proof}
 
+An immediate consequence of the equation \ref{prop-pcak} is 
+that the decomposition \ref{eq-pcdecom3} is unique. 
+Indeed, assume that $a_k$ and $b_k$ are real numbers and 
+consider the decompositions  
+\begin{eqnarray}
+\theta(\bxi) \approx \sum_{k=1}^{P_d^p} a_k \Psi_k(\bxi),
+\end{eqnarray}
+and
+\begin{eqnarray}
+\theta(\bxi) \approx \sum_{k=1}^{P_d^p} b_k \Psi_k(\bxi).
+\end{eqnarray}
+The equation \ref{eq-pcak1} is satisfied both by the coefficients $a_k$ 
+and $b_k$, so that 
+\begin{eqnarray}
+a_k=b_k.
+\end{eqnarray}
+
+The following decomposition shows how the coefficients 
+be be expressed in termes of expectations and variances. 
+
 \begin{proposition}
 \label{prop-pcakE}
 (\emph{Coefficients of the truncated decomposition (2)})
@@ -2379,7 +2434,7 @@ and consider the random variable $g(X)$ where $g$ is a square integrable functio
 Its truncated polynomial chaos decomposition is
 \begin{eqnarray}
 \label{eq-pcexamples1}
-g(X) \approx \sum_{k=1}^{P_d^1} a_k \Psi_k(\bxi),
+g(X) \approx \sum_{k=1}^{P_d^1} a_k \Psi_k(X),
 \end{eqnarray}
 where $\Psi_k$ are the univariate Hermite polynomials.
 The number of univariate polynomials is given by the proposition \ref{prop-multipolymnb}, 
@@ -2418,17 +2473,19 @@ where $d\geq 1$ is an integer and $\{He_i\}_{i=0,1,...,d}$ are Hermite polynomia
 The proposition \ref{prop-pcakE} states that the coefficients are 
 \begin{eqnarray}
 \label{eq-pcexamples7}
-a_1=E(g(x))
+a_1=E(g(X))
 \end{eqnarray}
 and
 \begin{eqnarray}
+a_k
+&=&\frac{E\left(g(X) He_{k-1}(X)\right)}{V(He_{k-1}(X))} \\
+&=&\frac{E\left(g(X) He_{k-1}(X)\right)}{(k-1)!}
 \label{eq-pcexamples8}
-a_k=\frac{E\left(g(x) He_{k-1}(x)\right)}{V(He_{k-1}(x))}
 \end{eqnarray}
 for $k>1$.
 In general, this requires to compute the integral
 \begin{eqnarray}
-E\left(g(x) He_{k-1}(x)\right)
+E\left(g(X) He_{k-1}(X)\right)
 &=&\int_\RR g(x) He_{k-1}(x) f(x) dx,
 \end{eqnarray}
 for $k\geq 1$, where $f$ is the Gaussian probability distribution function defined 
@@ -2442,36 +2499,108 @@ present the associated coefficients $a_i$, for $i=1,2,...,d+1$.
 (\emph{Constant})
 Assume that 
 \begin{eqnarray}
-g(X) = c,
+g(x) = c,
 \end{eqnarray}
 for some real constant $c$. 
+A possible exact decomposition is:
+\begin{eqnarray}
+g(X) = c He_0(X).
+\label{eq-pcexampleC4}
+\end{eqnarray}
+Since the polynomial chaos decomposition is unique, this 
+is the decomposition. 
+But it is interesting to see how the coefficients can be computed 
+in this particular case.
 We have 
 \begin{eqnarray}
 \label{ex-pcexampleC2}
-a_1=E(c)=c.
+a_1
+&=&E(c)\\
+&=&c.
 \end{eqnarray}
-Moreover, the proposition \ref{prop-expecpoly} 
-states that $E\left(He_{k-1}(x)\right)=0$ for $k>1$. 
-The equation \ref{eq-pcexamples8} then implies
+Moreover, 
+\begin{eqnarray}
+a_k
+&=&\frac{E\left(c He_{k-1}(X)\right)}{(k-1)!} \\
+&=&c \frac{E\left(He_{k-1}(X)\right)}{(k-1)!}
+\end{eqnarray}
+However, the proposition \ref{prop-expecpoly} 
+states that $E\left(He_{k-1}(X)\right)=0$ for $k>1$. 
+This implies
 \begin{eqnarray}
 \label{eq-pcexampleC3}
 a_k=0
 \end{eqnarray}
 for $k>1$. 
-The decomposition then writes:
-\begin{eqnarray}
-g(X) = c He_0(X).
-\label{eq-pcexampleC4}
-\end{eqnarray}
-and is exact.
 \end{example}
 
 \begin{example}
 (\emph{Standard normal random variable}) 
-TODO
+Assume that 
+\begin{eqnarray}
+g(x) = x,
+\end{eqnarray}
+for any $x\in\RR$. 
+Consider the random variable $g(X)=X$, where 
+$X$ is a standard normal random variable. 
+The exact polynomial chaos decomposition is 
+\begin{eqnarray}
+\label{eq-examplepcdecompX}
+g(X) = He_1(X),
+\end{eqnarray}
+since $He_1(X)=X$. 
+Again, it is interesting to see how the coefficients 
+can be computed in this particular case. 
+We have 
+\begin{eqnarray}
+a_1 
+&=& E(X) \\
+&=&0,
+\end{eqnarray}
+since, by assumption, $X$ has a mean equal to zero. 
+Moreover, 
+\begin{eqnarray}
+a_k 
+&=&\frac{E\left(X He_{k-1}(X)\right)}{(k-1)!} \\
+&=&\frac{E\left(He_1(X) He_{k-1}(X)\right)}{(k-1)!},
+\end{eqnarray}
+since the first Hermite polynomial is $He_1(x)=x$. 
+The equation \ref{eq-exppipj1} then implies $a_k=0$, 
+for $k>2$. 
+Moreover,
+\begin{eqnarray}
+a_2
+&=&\frac{E\left(He_1(X)^2\right)}{V(He_1(X))} \\
+&=&\frac{V(He_1(X))}{0!} \\
+&=&\frac{0!}{1} \\
+&=&1,
+\end{eqnarray}
+where the previous equation comes from the equation \ref{eq-exppipj2}. 
+This immediately leads to the equation \ref{eq-examplepcdecompX}.
 \end{example}
 
-% $X^2$, where X est une variable normale sur une base de polynomals de  Hermite ?
+\begin{example}
+(\emph{The square function}) 
+Consider the function 
+\begin{eqnarray}
+g(x) = x^2,
+\end{eqnarray}
+for any $x\in\RR$. 
+Consider the random variable $g(X)=X$, where 
+$X$ is a standard normal random variable. 
+From the table \ref{fig-hermitepoly1-5}, we see that
+\begin{eqnarray}
+x^2
+&=&x^2-1+1 \\
+&=&He_2(x)+He_0(x).
+\end{eqnarray}
+Therefore, the exact polynomial chaos decomposition of 
+$g$ is 
+\begin{eqnarray}
+g(x) = He_0(x)+He_2(x).
+\end{eqnarray}
+\end{example}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
