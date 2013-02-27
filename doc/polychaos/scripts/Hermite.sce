@@ -174,11 +174,26 @@ function y=hermite_eval(x,n)
     //
     // Argument
     // x : a matrix of doubles
-    // n : a 1-by-1 matrix of doubles, integer value, positive
+    // n : a 1-by-1 matrix of doubles, integer value, n>=0.
     // y : a matrix of doubles, the function value
     //
     // Description.
     // Evaluates a Hermite polynomial of degree n at point x.
+    //
+    // The first Hermite polynomials are
+    // <latex>
+    // \begin{eqnarray}
+    // He_0(x)=1, \\
+    // He_1(x)=x
+    // \end{eqnarray}
+    // </latex>
+    // The remaining Hermite polynomials satisfy the recurrence:
+    // <latex>
+    // \begin{eqnarray}
+    // He_{n+1}(x) = xHe_n(x) - nHe_{n-1}(x),
+    // \end{eqnarray}
+    // </latex>
+    // for n=1,2,...
     //
     // Authors
     // Copyright (C) 2013 - Michael Baudin
@@ -235,8 +250,8 @@ function y=hermite_poly(n)
     // y=hermite_poly(n)
     //
     // Argument
-    // n : a 1-by-1 matrix of doubles, integer value, positive
-    // y : a matrix of doubles, the function value
+    // n : a 1-by-1 matrix of doubles, integer value, n>=0.
+    // y : a polynomial
     //
     // Description.
     // Create a Hermite polynomial of degree n at point x. 
@@ -246,8 +261,8 @@ function y=hermite_poly(n)
     // Authors
     // Copyright (C) 2013 - Michael Baudin
 
-    apifun_checkgreq("hermite_poly",n,"n",2,0)
-    apifun_checkflint("hermite_poly",n,"n",2)
+    apifun_checkgreq("hermite_poly",n,"n",1,0)
+    apifun_checkflint("hermite_poly",n,"n",1)
 
     if (n==0) then
         y=poly(1,"x","coeff")
@@ -287,7 +302,7 @@ function y=hermite_norm(n)
     // y=hermite_norm(n)
     //
     // Argument
-    // n : a 1-by-1 matrix of doubles, integer value, positive
+    // n : a 1-by-1 matrix of doubles, integer value, n>=0.
     // y : a matrix of doubles, the norm
     //
     // Description.
@@ -410,7 +425,7 @@ function y=hermite_norm(n)
     // y=hermite_norm(n)
     //
     // Argument
-    // n : a 1-by-1 matrix of doubles, integer value, positive
+    // n : a 1-by-1 matrix of doubles, integer value, n>=0.
     // y : a matrix of doubles, the norm
     //
     // Description.
@@ -453,7 +468,7 @@ function y=hermite_variance(n)
     // y=hermite_variance(n)
     //
     // Argument
-    // n : a 1-by-1 matrix of doubles, integer value, positive
+    // n : a 1-by-1 matrix of doubles, integer value, n>=0.
     // y : a matrix of doubles, the variance
     //
     // Description.
