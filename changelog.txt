@@ -12,6 +12,10 @@ NISP (Not released yet)
    the "order" argument is not required anymore, 
    which avoids errors from the user.
    The sample is now always ordered.
+ * Fixed bug #1041: 
+   The help for maximin LHS design was unclear.
+   Added a tutorial for the various designs 
+   from the setrandvar class.
 
 NISP (2.5.1, Feb. 2013)
  * Updated the help page of polychaos.

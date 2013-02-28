@@ -355,7 +355,7 @@
                 </para>
                 <para>
                   In that case, <literal>np</literal> is the number of experiments.
-                  This sampling is a centered Latin Hypercube Sampling, which
+                  This sampling is a Centered Latin Hypercube Sampling, which
                   is well suited for numerical integration.
                   This is different from the classical Lating Hypercube Sampling,
                   which can be produced with <literal>nisp_buildlhs</literal>.
@@ -379,7 +379,9 @@
                 </para>
                 <para>
                   This sampling is a multi-dimensional tensor product quadrature
-                  of 1-dimensional quadrature formulas defined on the unit interval [0,1].
+                  of 1-dimensional quadrature formulas defined on the unit interval [0,1]. 
+				  In that case, the number of experiments is <literal>(np+1)^nx</literal>, 
+				  where nx is the number of input arguments.
                 </para>
                 <para>
                   The random variables must be normalized.
@@ -440,7 +442,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_buildsample(srv,name,np,ntry)</term>
+        <term>setrandvar_buildsample(srv,"LhsMaxMin",np,ntry)</term>
 
         <listitem>
           <para>
@@ -448,8 +450,9 @@
             with <literal>np</literal> simulations.
             The sampling requires to generate <literal>ntry</literal>
             intermediate centered "Lhs" samplings.
-            This function attempts to maximize the minium
-            distance between design points.
+            The sampling which maximizes the minium
+            distance between design points is kept, and the others 
+			are ignored.
           </para>
         </listitem>
       </varlistentry>
@@ -595,7 +598,7 @@
       sampling=setrandvar_getsample(srv);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
-      xtitle("LHS Max Min Design","X1,"X2");
+      xtitle("LHS Max Min Design","X1","X2");
       setrandvar_destroy(srv)
     </programlisting>
   </refsection>
