@@ -182,7 +182,6 @@
 
   </refsection>
 
-
   <!-- 
    * =================================================== 
    -->
@@ -1266,47 +1265,6 @@
 
     </variablelist>
 
-  </refsection>
-
-  <refsection>
-    <title>Orhogonal polynomials</title>
-    <para>
-      In this section, we present the orthogonal polynomials which are used
-      to create the model.
-      For each distribution associated to the random variable, we
-      use a different type of orthogonal polynomial.
-      The chosen family of polynomials has the property that they are
-      orthogonal with respect to the weight associated with the probability
-      distribution function of the variable.
-    </para>
-    <para>
-      <informaltable border="1">
-        <tr>
-          <td>Distribution</td>
-          <td>Polynomial</td>
-        </tr>
-        <tr>
-          <td>"Uniforme"</td>
-          <td>Legendre</td>
-        </tr>
-        <tr>
-          <td>"LogUniforme"</td>
-          <td>Legendre</td>
-        </tr>
-        <tr>
-          <td>"Normale"</td>
-          <td>Hermite</td>
-        </tr>
-        <tr>
-          <td>"LogNormale"</td>
-          <td>Hermite</td>
-        </tr>
-        <tr>
-          <td>"Exponentielle"</td>
-          <td>Laguerre</td>
-        </tr>
-      </informaltable>
-    </para>
   </refsection>
 
   <refsection>

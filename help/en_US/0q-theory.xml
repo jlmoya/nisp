@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!--
+ * Copyright (C) 2013 - Michael Baudin
+-->
+<refentry version="5.0-subset Scilab" 
+xml:id="nisp_theory" 
+xml:lang="fr"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns4="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>Theory</refname>
+
+    <refpurpose>Introduction to PC decomposition.</refpurpose>
+  </refnamediv>
+
+  <refsection>
+    <title>Abstract</title>
+    <para>
+      In this document, we present the theory of PC decomposition.
+      We present the two methods available in this toolbox to compute the
+      coefficients of the PC decomposition : integration and regression.
+      We present the mapping from the univariate random variables to the 
+      corresponding univariate orthogonal polynomials.
+      Moreover, we present the available combinations between the
+      sampling method and the method used to compute the coefficients.
+    </para>
+  </refsection>
+  
+  <refsection>
+    <title>The PC decomposition</title>
+    <para>
+      Assume that X is a multivariate random variable, with probability 
+      distribution function f.
+      Consider the nonlinear function Y=g(X), where 
+      g is a square integrable nonlinear function.
+    </para>
+    <para>
+      The polynomial chaos decomposition of g is
+    </para>
+    <para>
+      <latex>
+        g(X) \approx \sum_{i=1}^P a_k \Psi_k(X)
+      </latex>
+    </para>
+    <para>
+      where P is the number of multivariate chaos polynomials 
+      and <latex>\Psi_k</latex> is the k-th multivariate chaos polynomial. 
+      These multivariate polynomials are constructed from tensorisation of univariate 
+      orthogonal polynomials.
+  </para>
+    <para>
+      The coefficients of the PC decomposition satisfy the equation:
+    </para>
+    <para>
+      <latex>
+        a_k = \frac{\int_I g(x) \Psi_k(x) f(x) dx}{\int_I \Psi_k(x)^2 f(x) dx}
+      </latex>
+    </para>
+    <para>
+      The denominator of the previous equation can be computed in advance, 
+      since the associated integrals only depend on the chaos polynomials, 
+      which have known integrals. 
+      Therefore, only the numerator has to be computed. 
+      There are two different methods to do this: integration or regression.
+    </para>
+  </refsection>
+
+  <refsection>
+    <title>Orhogonal polynomials</title>
+    <para>
+      In this section, we present the orthogonal polynomials which are used
+      to create the model.
+      For each distribution associated to the random variable, we
+      use a different type of orthogonal polynomial.
+      The chosen family of polynomials has the property that they are
+      orthogonal with respect to the weight associated with the probability
+      distribution function of the variable.
+    </para>
+    <para>
+      <informaltable border="1">
+        <tr>
+          <td>Distribution</td>
+          <td>Polynomial</td>
+        </tr>
+        <tr>
+          <td>"Uniforme"</td>
+          <td>Legendre</td>
+        </tr>
+        <tr>
+          <td>"LogUniforme"</td>
+          <td>Legendre</td>
+        </tr>
+        <tr>
+          <td>"Normale"</td>
+          <td>Hermite</td>
+        </tr>
+        <tr>
+          <td>"LogNormale"</td>
+          <td>Hermite</td>
+        </tr>
+        <tr>
+          <td>"Exponentielle"</td>
+          <td>Laguerre</td>
+        </tr>
+      </informaltable>
+    </para>
+    <para>
+      Let us denote by <latex>\{P_n\}_{n\geq 0}</latex> a family of 
+      univariate orthogonal polynomials. 
+      The associated multivariate chaos polynomial is
+    </para>
+    <para>
+      <latex>
+        \Psi_k(X) = \prod_{i=1}^{n_x} P_{\alpha_i^{(k)}}(x_i)
+      </latex>
+    </para>
+    <para>
+      where <latex>\alpha_i^{(k)}</latex> is the i-th multi-indice 
+      associated with the polynomial <latex>\Psi_k</latex>.
+    </para>
+  </refsection>
+
+  <refsection>
+    <title>Integration and regression</title>
+    <para>
+      The two methods to compute the PC decomposition in this toolbox are integration,
+      based on quadrature multidimensionnal rules, and regression, based on the
+      solution of a linear least squares problem.
+    </para>
+    <para>
+      The integration method uses a multidimensionnal quadrature based on the 
+      formula
+    </para>
+    <para>
+      <latex>
+        \int_I g(x) \Psi_k(x) f(x) dx \approx
+        \sum_{i=1}^n \omega_i g(x_i) \Psi_k(x_i) f(x_i)
+      </latex>
+    </para>
+    <para>
+      where n is the number of integration points, 
+      <latex>\omega_i</latex> are the integration weights and 
+      <latex>x_i</latex> are the integration points.
+    </para>
+    <para>
+      An integration rule, such as the <literal>"Quadrature"</literal> 
+      sampling, for example, defines the number of integration points, the weights and 
+      the integration points.
+    </para>
+    
+    <para>
+      In the regression method, the coefficients of the PC decomposition are 
+      computed by solving a linear least squares problem. 
+      The coefficients <latex>a_k</latex> minimize 
+    </para>
+    <para>
+      <latex>
+        \| g(X) - \sum_{i=1}^P a_k \Psi_k(X) \|^2
+      </latex>
+    </para>
+
+    <para>
+      Hence, the type of sampling used to create the polynomial chaos decomposition
+      must be consistent with the method used to compute the
+      coefficients of the decomposition.
+      The <literal>name</literal> argument of the
+      <literal>setrandvar_buildsample</literal> function
+      must be consistent with the <literal>method</literal>
+      argument of the <literal>polychaos_computeexp</literal> function. 
+      These two functions are generally combined, as in the following fragment 
+      of script. 
+    </para>
+    <screen>
+      setrandvar_buildsample(srvx,name,np)
+      [...]
+      polychaos_computeexp(pc,srvx,method)
+    </screen>
+    <para>
+      The next table presents the available combinations.
+    </para>
+    <para>
+      <informaltable border="1">
+
+        <tr>
+          <td>Sample name</td>
+          <td>"Regression"</td>
+          <td>"Integration"</td>
+        </tr>
+        <tr>
+          <td>"MonteCarlo"</td>
+          <td>OK</td>
+          <td>  </td>
+        </tr>
+        <tr>
+          <td>"Lhs"       </td>
+          <td>OK</td>
+          <td>  </td>
+        </tr>
+        <tr>
+          <td>"QmcSobol"  </td>
+          <td>OK</td>
+          <td>  </td>
+        </tr>
+        <tr>
+          <td>"Quadrature"  </td>
+          <td></td>
+          <td>OK</td>
+        </tr>
+        <tr>
+          <td>"Petras"  </td>
+          <td></td>
+          <td>OK</td>
+        </tr>
+        <tr>
+          <td>"SmolyakGauss"  </td>
+          <td></td>
+          <td>OK</td>
+        </tr>
+        <tr>
+          <td>"SmolyakFejer"  </td>
+          <td></td>
+          <td>OK</td>
+        </tr>
+        <tr>
+          <td>"SmolyakTrapeze"  </td>
+          <td></td>
+          <td>OK</td>
+        </tr>
+        <tr>
+          <td>"SmolyakClenshawCurtis"</td>
+          <td></td>
+          <td>OK</td>
+        </tr>
+      </informaltable>
+    </para>
+  </refsection>
+
+</refentry>

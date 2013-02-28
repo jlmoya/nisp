@@ -16,6 +16,11 @@ NISP (Not released yet)
    The help for maximin LHS design was unclear.
    Added a tutorial for the various designs 
    from the setrandvar class.
+ * Fixed bug #1045: 
+   There are impossible calls to polychaos_computeexp. 
+   Added the map of possible combinations between the 
+   computation of the coefficients (integration or regression) 
+   and the sampling (e.g. Monte-Carlo or Quadrature).
 
 NISP (2.5.1, Feb. 2013)
  * Updated the help page of polychaos.
