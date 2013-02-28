@@ -19,19 +19,6 @@ xml:lang="fr"
   </refnamediv>
 
   <refsection>
-    <title>Abstract</title>
-    <para>
-      In this document, we present the theory of PC decomposition.
-      We present the two methods available in this toolbox to compute the
-      coefficients of the PC decomposition : integration and regression.
-      We present the mapping from the univariate random variables to the 
-      corresponding univariate orthogonal polynomials.
-      Moreover, we present the available combinations between the
-      sampling method and the method used to compute the coefficients.
-    </para>
-  </refsection>
-  
-  <refsection>
     <title>The PC decomposition</title>
     <para>
       Assume that X is a multivariate random variable, with probability 
