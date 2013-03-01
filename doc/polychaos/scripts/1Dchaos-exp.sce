@@ -15,7 +15,7 @@
 // where Pi are orthogonal polynomials.
 
 
-function y=pc_integralNumerator(x,myfunction,i,pctype)
+function y=unipc_integralNumerator(x,myfunction,i,pctype)
     // Evaluates the numerator integral for 1D PC decomposition
     // on orthogonal polynomials:
     // returns g(x) P(x) w(x)
@@ -25,13 +25,13 @@ function y=pc_integralNumerator(x,myfunction,i,pctype)
     // w is the weight corresponding to the orthogonal polynomial
     if (pctype=="hermite") then
         Px = hermite_eval(x,i)
-        wx = hermite_weight(x,i)
+        wx = hermite_weight(x)
     elseif (pctype=="legendre")
         Px = legendre_eval(x,i)
-        wx = legendre_weight(x,i)
+        wx = legendre_weight(x)
     elseif (pctype=="laguerre")
         Px = laguerre_eval(x,i)
-        wx = laguerre_weight(x,i)
+        wx = laguerre_weight(x)
     else
         error(msprintf(gettext("%s: Unknown orthogonal polynomial: %s"),..
         "integralNumeratorForPC",pctype))
@@ -40,7 +40,7 @@ function y=pc_integralNumerator(x,myfunction,i,pctype)
     y = Px*gx*wx
 endfunction
 
-function y=pc_eval(x,a,pctype)
+function y=unipc_eval(x,a,pctype)
     // Evaluates the PC decomposition at point x.
     d=size(a,"*")-1
     y=0
@@ -59,102 +59,295 @@ function y=pc_eval(x,a,pctype)
     end
 endfunction
 
+function [M,V]=unipc_stat(a,pctype)
+    // Compute mean and variance of PC
+    M=a(1)
+    d=size(a,"*")
+    pcvar=unipc_variance(1:d-1,pctype)'
+    V=sum(a(2:$).^2 .*pcvar)
+endfunction
+
+function a=unipc_decompose(myg,d,xmin,xmax,pctype,atol)
+    for i=1:d+1
+        numerator=intg(xmin,xmax,..
+        list(unipc_integralNumerator,myg,i-1,pctype),atol);
+        PCNorm=unipc_norm(i-1,pctype);
+        a(i)=numerator/PCNorm;
+    end
+endfunction
+
+function y=unipc_orthocheck_f(x,i,j,pctype)
+    if (pctype=="hermite") then
+        Pix = hermite_eval(x,i)
+        Pjx = hermite_eval(x,j)
+        wx = hermite_weight(x)
+    elseif (pctype=="legendre")
+        Pix = legendre_eval(x,i)
+        Pjx = legendre_eval(x,j)
+        wx = legendre_weight(x)
+    elseif (pctype=="laguerre")
+        Pix = laguerre_eval(x,i)
+        Pjx = laguerre_eval(x,j)
+        wx = laguerre_weight(x)
+    else
+        error(msprintf(gettext("%s: Unknown orthogonal polynomial: %s"),..
+        "unipc_orthocheck_f",pctype))
+    end
+    y=Pix*Pjx*wx
+endfunction
+
+function y=unipc_norm(i,pctype)
+    // Norm of the i-th univariate polynomial
+    if (pctype=="hermite") then
+        y = hermite_norm(i)
+    elseif (pctype=="legendre")
+        y = legendre_norm(i)
+    elseif (pctype=="laguerre")
+        y = laguerre_norm(i)
+    else
+        error(msprintf(gettext("%s: Unknown orthogonal polynomial: %s"),..
+        "unipc_norm",pctype))
+    end
+endfunction
+
+function y=unipc_variance(i,pctype)
+    // Norm of the i-th univariate polynomial
+    if (pctype=="hermite") then
+        y = hermite_variance(i)
+    elseif (pctype=="legendre")
+        y = legendre_variance(i)
+    elseif (pctype=="laguerre")
+        y = laguerre_variance(i)
+    else
+        error(msprintf(gettext("%s: Unknown orthogonal polynomial: %s"),..
+        "unipc_variance",pctype))
+    end
+endfunction
+
+function unipc_orthocheck(xmin,xmax,imax,pctype,atol)
+    mprintf("Polynomials: %s\n",pctype)
+    for i=0:imax
+        for j=0:imax
+            if (j>=i) then
+                v=intg(xmin,xmax,list(unipc_orthocheck_f,i,j,pctype),atol);
+                mprintf("I(%d,%d)=%f\n",i,j,v);
+                if (i==j) then
+                    pinorm=unipc_norm(i,pctype);
+                    mprintf("    |P%d|\^2=%f\n",i,pinorm);
+                end
+            end
+        end
+    end
+endfunction
+
 if (%f) then
 
+    /////////////////////////////////////////////////////////////////
+    //
+    // Decompose G into Hermite polynomials.
+    // Assume that X is standard normal.
     function y=myg(x)
-        y=exp(x)
+        //y=exp(x)
+        //y=3
+        //y=x
+        //y=x^2
+        //y=x^3
+        y=sin(x)
     endfunction
 
-    // Suppose that X is uniform in [-1,1] > Legendre polynomials
-    d=7;
-    for i=1:d+1
-        numerator=intg(-1,1,list(pc_integralNumerator,myg,i-1,"hermite"));
-        if (pctype=="hermite") then
-            PNorm = hermite_norm(i-1)
-        elseif (pctype=="legendre")
-            PNorm = legendre_norm(i-1)
-        elseif (pctype=="laguerre")
-            PNorm = laguerre_norm(i-1)
-        else
-            error(msprintf(gettext("%s: Unknown orthogonal polynomial: %s"),..
-            "integralNumeratorForPC",pctype))
-        end
-        a(i)=numerator/PNorm
-    end
+    d=9;
+    pctype="hermite";
+    xmin=-10;
+    xmax=10;
+    atol=1.e-8;
+    a=unipc_decompose(myg,d,xmin,xmax,pctype,atol)
+    //
+    // Plot the coefficients
+    scf();
+    plot(1:d+1,a,"bo")
+    plot(1:d+1,0,"r-")
+    xtitle(pctype+", d="+string(d),"i","a(i)")
+    
 
-    myg(0.5)
-    evalPCLegendre(0.5,a)
+    x=2
+    myg(x)
+    unipc_eval(x,a,pctype)
 
     // Show a degree 7 PC
-    x=linspace(-1,1,100);
-    y0=evalPCLegendre(x,a(1));
-    y1=evalPCLegendre(x,a(1:2));
-    y2=evalPCLegendre(x,a(1:3));
-    y3=evalPCLegendre(x,a(1:4));
-    y5=evalPCLegendre(x,a(1:6));
-    y7=evalPCLegendre(x,a(1:8));
+    xmin=-3;
+    xmax=3;
+    nx=10;
+    x1=linspace(xmin,xmax,10);
+    y=zeros(d,nx);
+    for i=1:d
+        y(i,:)=unipc_eval(x1,a(1:i),pctype);
+    end
     scf();
-    // d=0
-    subplot(2,2,1)
-    plot(x,myg(x),"r-")
-    plot(x,y0,"b-")
-    xtitle("Legendre PC - d=0","x","");
-    legend(["g(x)","d=0"]);
-    // d=1
-    subplot(2,2,2)
-    plot(x,myg(x),"r-")
-    plot(x,y1,"b-")
-    xtitle("Legendre PC - d=1","x","");
-    legend(["g(x)","d=1"]);
-    // d=2
-    subplot(2,2,3)
-    plot(x,myg(x),"r-")
-    plot(x,y2,"b-")
-    xtitle("Legendre PC - d=2","x","");
-    legend(["g(x)","d=2"]);
-    // d=3
-    subplot(2,2,4)
-    plot(x,myg(x),"r-")
-    plot(x,y3,"b-")
-    xtitle("Legendre PC - d=3","x","");
-    legend(["g(x)","d=3"]);
+    for i=1:d
+        subplot(3,3,i)
+        x2=linspace(xmin,xmax,100);
+        plot(x2,myg(x2),"r-")
+        plot(x1,y(i,:),"bo")
+        xtitle(pctype+" PC - d="+string(i),"x","");
+        legend(["g(x)","PC"]);
+    end
+    //
+    // Validate the model
+    x=distfun_normrnd(0,1,100,1);
+    y1=myg(x);
+    y2=unipc_eval(x,a,pctype);
+    scf();
+    plot(y1,y2,"bo")
+    plot(y1,y1,"r-")
+    xtitle("PC Validation","G(x)","PC(x)")
     //
     // Evaluate the mean, the variance
-    x=grand(1000000,1,"unf",-1,1);
+    x=distfun_normrnd(0,1,10000,1);
     y=myg(x);
-    // Mean
-    disp(mean(y)) // 1.1750574
-    mupc=a(1)
-    disp(a(1))    // 1.1752012
-    // Variance
-    disp(variance(y)) // 0.4319607
-    sigmapc=sqrt(sum(a(2:8).^2 .*LegendreNorm(1:7)))
-    sigmapc^2 // 0.8646647 (Does not work = x2 coeff !!!)
+    disp(mean(y))
+    disp(variance(y))
+    [M,V]=unipc_stat(a,pctype)
+end
 
-    //////////////////////////////////
-    // Check orthogonality
-    function y=orthocheck(x,i,j)
-        Pi = LegendrePoly(i)
-        Pix = horner(Pi,x)
-        Pj = LegendrePoly(j)
-        Pjx = horner(Pj,x)/sqrt(LegendreNorm(j))
-        y=Pix*Pjx
+
+if (%f) then
+
+    /////////////////////////////////////////////////////////////////
+    //
+    // Decompose G into Laguerre polynomials.
+    // Assume that X is standard exponential.
+    function y=myg(x)
+        //y=exp(x)
+        //y=3
+        //y=x
+        //y=x^2
+        //y=x^3
+        y=sin(x)
     endfunction
 
-    intg(-1,1,list(orthocheck,0,0))
-    intg(-1,1,list(orthocheck,0,1))
-    intg(-1,1,list(orthocheck,0,2))
-    intg(-1,1,list(orthocheck,0,3))
-    intg(-1,1,list(orthocheck,0,4))
+    d=9;
+    pctype="laguerre";
+    xmin=0;
+    xmax=20;
+    atol=1.e-8;
+    a=unipc_decompose(myg,d,xmin,xmax,pctype,atol)
 
-    intg(-1,1,list(orthocheck,1,1))
-    intg(-1,1,list(orthocheck,1,2))
-    intg(-1,1,list(orthocheck,1,3))
-    intg(-1,1,list(orthocheck,1,4))
+    x=2
+    myg(x)
+    unipc_eval(x,a,pctype)
 
-    intg(-1,1,list(orthocheck,2,1))
-    intg(-1,1,list(orthocheck,2,2))
-    intg(-1,1,list(orthocheck,2,3))
-    intg(-1,1,list(orthocheck,2,4))
+    // Show a degree 9 PC
+    xmin=0;
+    xmax=6;
+    nx=10;
+    x1=linspace(xmin,xmax,10);
+    y=zeros(d,nx);
+    for i=1:d
+        y(i,:)=unipc_eval(x1,a(1:i),pctype);
+    end
+    scf();
+    for i=1:d
+        subplot(3,3,i)
+        x2=linspace(xmin,xmax,100);
+        plot(x2,myg(x2),"r-")
+        plot(x1,y(i,:),"bo")
+        xtitle(pctype+" PC - d="+string(i),"x","");
+        legend(["g(x)","PC"]);
+    end
+    //
+    // Validate the model
+    x=distfun_exprnd(1,100,1);
+    y1=myg(x);
+    y2=unipc_eval(x,a,pctype);
+    scf();
+    plot(y1,y2,"bo")
+    plot(y1,y1,"r-")
+    xtitle("PC Validation","G(x)","PC(x)")
+    //
+    // Evaluate the mean, the variance
+    x=distfun_exprnd(1,10000,1);
+    y=myg(x);
+    disp(mean(y))
+    disp(variance(y))
+    [M,V]=unipc_stat(a,pctype)
+end
+
+if (%f) then
+
+    /////////////////////////////////////////////////////////////////
+    //
+    // Decompose G into Legendre polynomials.
+    // Assume that X is U(-1,1).
+    function y=myg(x)
+        //y=exp(x)
+        //y=3
+        //y=x
+        //y=x^2
+        //y=x^3
+        y=sin(4*x)
+    endfunction
+
+    d=9;
+    pctype="legendre";
+    xmin=-1;
+    xmax=1;
+    atol=1.e-8;
+    a=unipc_decompose(myg,d,xmin,xmax,pctype,atol)
+    //
+    // Plot the coefficients
+    scf();
+    plot(1:d+1,a,"bo")
+    plot(1:d+1,0,"r-")
+    xtitle(pctype+", d="+string(d),"i","a(i)")
+
+    x=2
+    myg(x)
+    unipc_eval(x,a,pctype)
+
+    // Show a degree 9 PC
+    xmin=-1;
+    xmax=1;
+    nx=10;
+    x1=linspace(xmin,xmax,10);
+    y=zeros(d,nx);
+    for i=1:d
+        y(i,:)=unipc_eval(x1,a(1:i),pctype);
+    end
+    scf();
+    for i=1:d
+        subplot(3,3,i)
+        x2=linspace(xmin,xmax,100);
+        plot(x2,myg(x2),"r-")
+        plot(x1,y(i,:),"bo")
+        xtitle(pctype+" PC - d="+string(i),"x","");
+        legend(["g(x)","PC"]);
+    end
+    //
+    // Validate the model
+    x=distfun_unifrnd(-1,1,100,1);
+    y1=myg(x);
+    y2=unipc_eval(x,a,pctype);
+    scf();
+    plot(y1,y2,"bo")
+    plot(y1,y1,"r-")
+    xtitle("PC Validation","G(x)","PC(x)")
+    //
+    // Evaluate the mean, the variance
+    x=distfun_unifrnd(-1,1,10000,1);
+    y=myg(x);
+    disp(mean(y))
+    disp(variance(y))
+    [M,V]=unipc_stat(a,pctype)
+end
+if (%f) then
+    //////////////////////////////////
+    // Check orthogonality
+
+    // Check orth. for Hermite polynomials
+    unipc_orthocheck(-10,10,5,"hermite",1.e-10);
+    // Check orth. for Legendre polynomials
+    unipc_orthocheck(-1,1,5,"legendre",1.e-10);
+    // Check orth. for Laguerre polynomials
+    unipc_orthocheck(0,50,5,"laguerre",1.e-10);
 
 end

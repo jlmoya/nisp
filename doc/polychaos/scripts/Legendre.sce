@@ -323,7 +323,7 @@ function y=legendre_variance(n)
     if (n==0) then
         y=0
     else
-        y=1/(2*n+1)
+        y=1 ./(2*n+1)
     end
 endfunction
 

@@ -38,6 +38,7 @@ function y=laguerre_weight(x)
     // Authors
     // Copyright (C) 2013 - Michael Baudin
 
+    apifun_checkgreq("laguerre_weight",x,"x",1,0)
     y=exp(-x)
 endfunction
 
@@ -79,6 +80,7 @@ function y=laguerre_pdf(x)
     // Authors
     // Copyright (C) 2013 - Michael Baudin
 
+    apifun_checkgreq("laguerre_pdf",x,"x",1,0)
     y=exp(-x)
 endfunction
 
@@ -219,6 +221,7 @@ function y=laguerre_eval(x,n)
     // Authors
     // Copyright (C) 2013 - Michael Baudin
 
+    apifun_checkgreq("laguerre_eval",x,"x",1,0)
     apifun_checkgreq("laguerre_eval",n,"n",2,0)
     apifun_checkflint("laguerre_eval",n,"n",2)
 
