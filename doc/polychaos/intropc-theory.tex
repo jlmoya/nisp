@@ -2605,6 +2605,43 @@ g(x) = He_0(x)+He_2(x).
 \end{eqnarray}
 \end{example}
 
+\begin{example}
+(\emph{Decomposition of $x^n$})
+We can compute the decomposition of $x^n$, where $n$ is a positive 
+integer. 
+For example, we have
+\begin{eqnarray}
+x^5 = 15He_1(x)+10He_3(x)+He_5(x).
+\end{eqnarray}
+In the figure \ref{fig-xndecomp2}, we present the coefficients $a_k$ in the 
+decomposition:
+\begin{eqnarray}
+x^n = \sum_{k\geq 0} a_k He_k(x).
+\end{eqnarray}
+\end{example}
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{lllllllllll}
+\hline
+$k$&$a_0$&$a_1$&$a_2$&$a_3$&$a_4$&$a_5$&$a_6$&$a_7$&$a_8$&$a_9$\\
+\hline
+$x^0$&1&&&&&&&&&\\
+$x^1$&&1&&&&&&&&\\
+$x^2$&1&&1&&&&&&&\\
+$x^3$&&3&&1&&&&&&\\
+$x^4$&3&&6&&1&&&&&\\
+$x^5$&&15&&10&&1&&&&\\
+$x^6$&15&&45&&15&&1&&&\\
+$x^7$&&105&&105&&21&&1&&\\
+$x^8$&105&&420&&210&&28&&1&\\
+$x^9$&&945&&1260&&378&&36&&1\\
+\hline
+\end{tabular}
+\end{center}
+\caption{Coefficients $a_k$ in the decomposition of $x^n$ into Hermite polynomials, for $n=0,1,...,9$.}
+\label{fig-xndecomp2}
+\end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -2626,6 +2663,11 @@ TODO
 The book \cite{LeMaitreKnio2010} and the thesis \cite{LeMaitre2005} 
 present spectral methods, including polynomial chaos. 
 
+In the figure \ref{fig-xndecomp2}, we present the coefficients $a_k$ in the decomposition 
+of $x^n$ into Hermite polynomials, for $n=0,1,...,9$.
+This table is similar to the table 22.12 in the chapter 22 of \cite{abramowitz+stegun}. 
+But our table presents the coefficients for the probabilist's Hermite polynomials 
+$He_n$, while the table 22.12 presents the coefficients of the physicist's Hermite polynomials $H_n$. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Thanks}

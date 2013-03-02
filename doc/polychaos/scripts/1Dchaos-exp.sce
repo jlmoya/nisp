@@ -151,16 +151,25 @@ if (%f) then
         //y=3
         //y=x
         //y=x^2
-        //y=x^3
+        //y=x^xpower
         y=sin(x)
     endfunction
 
-    d=9;
+    d=14;
     pctype="hermite";
     xmin=-10;
     xmax=10;
     atol=1.e-8;
     a=unipc_decompose(myg,d,xmin,xmax,pctype,atol)
+    //
+    // Print the decomposition
+    mprintf("sin(x)",xpower)
+    for i=1:d
+            if (i>1) then
+                mprintf("+")
+            end
+            mprintf("%f * He_%d",i-1,a(i))
+    end
     //
     // Plot the coefficients
     scf();
