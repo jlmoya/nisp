@@ -2176,7 +2176,8 @@ including \cite{Lucor2008}, for example.
 \subsection{Introduction}
 \label{sec-intropc}
 
-Denote \cite{BranickiMajda2012} the set of multi-indices with finite number of nonzero components as 
+Denote \cite{BranickiMajda2012} the set of multi-indices with finite number of 
+nonzero components as 
 \begin{eqnarray}
 \label{eq-inftymulind}
 \nJ=\left\{\balpha=(\alpha_i)_{i\geq 1}, \alpha_i\in\{0,1,2,...\}, |\balpha|<\infty\right\},
@@ -2189,12 +2190,31 @@ where
 If $\balpha\in\nJ$, then there is only a finite number of 
 nonzero components (otherwise $|\balpha|$ would be infinite).
 
+Let $\{X_i\}_{i\geq 0}$ be an infinite set of 
+independent standard normal random variables and let 
+$f$ be the associated multivariate tensor product normal 
+distribution function. 
+Assume that $g(\bX)$ is a random variable with finite variance. 
+We are interested in the decomposition of $g(\bX)$ onto 
+$He_{\alpha_i}$, the Hermite polynomial of degree $\alpha_i\geq 0$. 
+
+The expectation of $g(\bX)$ is
+\begin{eqnarray}
+\label{eq-wickpoly4}
+E(g(\bX)) = \int g(\bx) f(\bx) d\bx,
+\end{eqnarray}
+and its variance is:
+\begin{eqnarray}
+\label{eq-wickpoly5}
+V(g(\bX)) = E\left( (g(\bX)-\mu)^2\right),
+\end{eqnarray}
+where $\mu=E(g(\bX))$.
+
 For any $\balpha\in \nJ$, the Wick polynomial is
 \begin{eqnarray}
 \label{eq-wickpoly}
-\Psi_\balpha(\bxi) = \prod_{i=1}^\infty He_{\alpha_i}(\xi_i),
+\Psi_\balpha(\bX) = \prod_{i=1}^\infty He_{\alpha_i}(X_i).
 \end{eqnarray}
-where $He_{\alpha_i}$ is the Hermite polynomial of degree $\alpha_i$. 
 The degree of the polynomial $T_\balpha$ is $|\balpha|$.
 Notice that, since there is only a finite number of nonzero components in $\balpha$, 
 the right hand side of the expression \ref{eq-wickpoly} has a finite 
@@ -2203,48 +2223,35 @@ number of factors.
 We consider the inner product
 \begin{eqnarray}
 \label{eq-wickpoly2}
-\lwdotprod{\theta}{\Psi_\balpha} = \int \theta(\bxi) \Psi_\balpha(\bxi) f(\bxi) d\bxi,
+\lwdotprod{g}{\Psi_\balpha} = \int g(\bx) \Psi_\balpha(\bx) f(\bx) d\bx.
 \end{eqnarray}
-where $\theta(\bxi)$ is a random vaiable with finite variance and 
-$f$ is the multivariate tensor product normal distribution function. 
 We use the norm
 \begin{eqnarray}
 \label{eq-wickpoly3}
-\|\Psi_\balpha\|^2 = \int \Psi_\balpha(\bxi)^2 f(\bxi) d\bxi.
+\|\Psi_\balpha\|^2 = \int \Psi_\balpha(\bx)^2 f(\bx) d\bx.
 \end{eqnarray}
-The expectation of $\theta(\bxi)$ is
-\begin{eqnarray}
-\label{eq-wickpoly4}
-E(\theta(\bxi)) = \int \theta(\bxi) f(\bxi) d\bxi,
-\end{eqnarray}
-and its variance is:
-\begin{eqnarray}
-\label{eq-wickpoly5}
-V(\theta(\bxi)) = E\left( (\theta(\bxi)-\mu)^2\right),
-\end{eqnarray}
-where $\mu=E(\theta(\bxi))$.
 
 \begin{theorem}
 \label{prop-pcdecom}
 (\emph{Decomposition of a random variable})
-Let $\{\xi_i\}_{i=1}^\infty$ be an infinite set of independent 
+Let $\{x_i\}_{i=1}^\infty$ be an infinite set of independent 
 standard normal random variables. 
-Let $\theta(\bxi)$ be a random variable with finite variance. 
-Then $\theta(\bxi)$ has the decomposition
+Let $g(\bX)$ be a random variable with finite variance. 
+Then $g(\bX)$ has the decomposition
 \begin{eqnarray}
 \label{eq-pcdecom}
-\theta(\bxi) = \sum_{\balpha\in\nJ} a_\balpha \Psi_\balpha(\bxi)
+g(\bX) = \sum_{\balpha\in\nJ} a_\balpha \Psi_\balpha(\bX)
 \end{eqnarray}
-where $\bxi=(\xi_1,\xi_2,...)$ and
+where $\bX=(\xi_1,\xi_2,...)$ and
 \begin{eqnarray}
 \label{eq-pcdecom1}
-a_\balpha=\frac{\lwdotprod{\theta}{\Psi_\balpha}}{\|\Psi_\balpha\|^2}.
+a_\balpha=\frac{\lwdotprod{g}{\Psi_\balpha}}{\|\Psi_\balpha\|^2}.
 \end{eqnarray}
 Moreover, 
 \begin{eqnarray}
 \label{eq-pcdecom2}
-E(\theta(\bxi))&=& a_{\balpha_0},\\
-V(\theta(\bxi))&=&\sum_{\balpha\in\nJ} a_\balpha^2 \|\Psi_\balpha\|^2,
+E(g(\bX))&=& a_{\balpha_0},\\
+V(g(\bX))&=&\sum_{\balpha\in\nJ} a_\balpha^2 \|\Psi_\balpha\|^2,
 \end{eqnarray}
 where $\alpha_0=(0,0,...)$.
 \end{theorem}
@@ -2259,7 +2266,7 @@ Moreover, the decomposition \ref{eq-pcdecom} converges in the $L^2_w$ sense.
 \subsection{Truncated decomposition}
 
 In the decomposition \ref{eq-pcdecom}, there is an infinite number of random variables 
-$\xi_i$ and an unrestricted polynomial degree $|\alpha|$. 
+$x_i$ and an unrestricted polynomial degree $|\alpha|$. 
 In order to use such an expansion in practice, we have to perform 
 a double truncation. 
 This is why we keep only $p$ independent normal random variables and 
@@ -2272,19 +2279,18 @@ Define the truncated index set \cite{Hou06wienerchaos}
 The finite decomposition is
 \begin{eqnarray}
 \label{eq-pcdecom4}
-\theta(\bxi) \approx \sum_{\balpha\in\nJ_{p,d}} a_\balpha \Psi_\balpha(\bxi),
+g(\bX) \approx \sum_{\balpha\in\nJ_{p,d}} a_\balpha \Psi_\balpha(\bX),
 \end{eqnarray}
-where $\bxi=(\xi_1,\xi_2,...,\xi_p)$.
+where $\bX=(X_1,X_2,...,X_p)$ are independent standard normal random variables.
 There is a one-to-one mapping from the multi-indices of $\balpha$ of 
 the set $\nJ_{p,d}$ and the indices $k=1,2,...,P_d^p$ defined in the 
 section \ref{sec-genmultiindices}.
 Therefore, the decomposition \ref{eq-pcdecom} can be written:
 \begin{eqnarray}
 \label{eq-pcdecom3}
-\theta(\bxi) \approx \sum_{k=1}^{P_d^p} a_k \Psi_k(\bxi),
+g(\bX) \approx \sum_{k=1}^{P_d^p} a_k \Psi_k(\bX),
 \end{eqnarray}
-where $\bxi=(\xi_1,\xi_2,...,\xi_p)$ and $\Psi_k$ is defined 
-by the equation \ref{eq-multiorthpoly1}.
+where $\Psi_k$ is defined by the equation \ref{eq-multiorthpoly1}.
 
 \begin{proposition}
 (\emph{Expectation and variance of the truncated PC expansion})
@@ -2292,8 +2298,8 @@ by the equation \ref{eq-multiorthpoly1}.
 The truncated expansion \ref{eq-pcdecom3} is such that
 \begin{eqnarray}
 \label{eq-expvartrpc1}
-E(\theta(\bxi))&=&a_1 \\
-V(\theta(\bxi))&=&\sum_{k=1}^{P_d^p} a_k^2 V(\Psi_k(\bxi)).
+E(g(\bX))&=&a_1 \\
+V(g(\bX))&=&\sum_{k=1}^{P_d^p} a_k^2 V(\Psi_k(\bX)).
 \label{eq-expvartrpc2}
 \end{eqnarray}
 \end{proposition}
@@ -2302,27 +2308,27 @@ Since the expansion \ref{eq-pcdecom3} involves only a finite
 number of terms, it is relatively easy to prove the previous proposition.
 
 \begin{proof}
-The expectation of $\theta(\bxi)$ is
+The expectation of $g(\bX)$ is
 \begin{eqnarray}
-E(\theta(\bxi))
-&=&E\left( \sum_{k=1}^{P_d^p} a_k \Psi_k(\bxi) \right) \\
-&=&\sum_{k=1}^{P_d^p} E(a_k \Psi_k(\bxi)) \\
-&=&\sum_{k=1}^{P_d^p} a_k E(\Psi_k(\bxi)),
+E(g(\bX))
+&=&E\left( \sum_{k=1}^{P_d^p} a_k \Psi_k(\bX) \right) \\
+&=&\sum_{k=1}^{P_d^p} E(a_k \Psi_k(\bX)) \\
+&=&\sum_{k=1}^{P_d^p} a_k E(\Psi_k(\bX)),
 \end{eqnarray}
 since the expectation of a sum is the sum of expectations. 
 Then, the equation \ref{eq-expvartrpc1} is a straightforward 
 consequence of the proposition \ref{def-expmop}. 
 
-The variance of $\theta(\bxi)$ is
+The variance of $g(\bX)$ is
 \begin{eqnarray}
-V(\theta(\bxi))
-&=&V\left(\sum_{k=1}^{P_d^p} a_k \Psi_k(\bxi) \right) \\
-&=&\sum_{k=1}^{P_d^p} V\left(a_k \Psi_k(\bxi) \right) 
+V(g(\bX))
+&=&V\left(\sum_{k=1}^{P_d^p} a_k \Psi_k(\bX) \right) \\
+&=&\sum_{k=1}^{P_d^p} V\left(a_k \Psi_k(\bX) \right) 
  + \sum_{\substack{k,\ell=1\\ k\neq \ell}}^{P_d^p}
-    Cov(a_k \Psi_k(\bxi),a_\ell \Psi_\ell(\bxi)) \\
-&=&\sum_{k=1}^{P_d^p} a_k^2 V\left(\Psi_k(\bxi) \right) 
+    Cov(a_k \Psi_k(\bX),a_\ell \Psi_\ell(\bX)) \\
+&=&\sum_{k=1}^{P_d^p} a_k^2 V\left(\Psi_k(\bX) \right) 
  + \sum_{\substack{k,\ell=1\\ k\neq \ell}}^{P_d^p}
-    a_k a_\ell Cov(\Psi_k(\bxi),\Psi_\ell(\bxi)).
+    a_k a_\ell Cov(\Psi_k(\bX),\Psi_\ell(\bX)).
 \end{eqnarray}
 However, the proposition \ref{def-covarmop} states that the 
 covariances are zero, which leads to the equation \ref{eq-expvartrpc2}.
@@ -2337,16 +2343,16 @@ equation \ref{eq-pcdecom1} in the case of the truncated decomposition.
 The truncated expansion \ref{eq-pcdecom3} is such that
 \begin{eqnarray}
 \label{eq-pcak1}
-a_k=\frac{\lwdotprod{\theta}{\Psi_k}}{\|\Psi_k\|^2}.
+a_k=\frac{\lwdotprod{g}{\Psi_k}}{\|\Psi_k\|^2}.
 \end{eqnarray}
 \end{proposition}
 
 \begin{proof}
 Indeed, 
 \begin{eqnarray}
-\lwdotprod{\theta}{\Psi_k} 
-&=& \int_I \theta(\bxi) \Psi_k(\bxi) w(\bxi)d\bxi\\
-&=& \sum_{\ell=1}^{P_d^p} a_\ell \int_I \Psi_\ell(\bxi) \Psi_k(\bxi) w(\bxi)d\bxi\\
+\lwdotprod{g}{\Psi_k} 
+&=& \int_I g(\bx) \Psi_k(\bx) w(\bx)d\bx\\
+&=& \sum_{\ell=1}^{P_d^p} a_\ell \int_I \Psi_\ell(\bx) \Psi_k(\bx) w(\bx)d\bx\\
 &=& \sum_{\ell=1}^{P_d^p} a_\ell \lwdotprod{\Psi_\ell}{\Psi_k} \\
 &=& a_k \lwdotprod{\Psi_k}{\Psi_k} \label{eq-pcak2} \\
 &=& a_k \|\Psi_k\|^2,
@@ -2360,11 +2366,11 @@ that the decomposition \ref{eq-pcdecom3} is unique.
 Indeed, assume that $a_k$ and $b_k$ are real numbers and 
 consider the decompositions  
 \begin{eqnarray}
-\theta(\bxi) \approx \sum_{k=1}^{P_d^p} a_k \Psi_k(\bxi),
+g(\bX) \approx \sum_{k=1}^{P_d^p} a_k \Psi_k(\bX),
 \end{eqnarray}
 and
 \begin{eqnarray}
-\theta(\bxi) \approx \sum_{k=1}^{P_d^p} b_k \Psi_k(\bxi).
+g(\bX) \approx \sum_{k=1}^{P_d^p} b_k \Psi_k(\bX).
 \end{eqnarray}
 The equation \ref{eq-pcak1} is satisfied both by the coefficients $a_k$ 
 and $b_k$, so that 
@@ -2381,12 +2387,12 @@ be be expressed in termes of expectations and variances.
 The truncated expansion \ref{eq-pcdecom3} is such that
 \begin{eqnarray}
 \label{eq-pcakE1}
-a_1=E(\theta(\bxi))
+a_1=E(g(\bX))
 \end{eqnarray}
 and
 \begin{eqnarray}
 \label{eq-pcakE2}
-a_k=\frac{E\left(\theta(\bxi) \Psi_k(\bxi)\right)}{V(\Psi_k(\bxi))}
+a_k=\frac{E\left(g(\bX) \Psi_k(\bX)\right)}{V(\Psi_k(\bX))}
 \end{eqnarray}
 for $k>1$.
 \end{proposition}
@@ -2394,28 +2400,28 @@ for $k>1$.
 \begin{proof}
 By definition of the expectation, we have 
 \begin{eqnarray}
-E\left(\theta(\bxi) \Psi_k(\bxi)\right)
-&=& \int_I \theta(\bxi) \Psi_k(\bxi) f(\bxi) d\bxi \\
-&=& \frac{1}{\int_I w(\bxi) d\bxi} \int_I \theta(\bxi) \Psi_k(\bxi) w(\bxi) d\bxi \\
-&=& \frac{\lwdotprod{\theta}{\Psi_k}}{\int_I w(\bxi) d\bxi } \\
-&=& \frac{a_k\|\Psi_k\|^2}{\int_I w(\bxi) d\bxi },
+E\left(g(\bX) \Psi_k(\bX)\right)
+&=& \int_I g(\bx) \Psi_k(\bx) f(\bx) d\bx \\
+&=& \frac{1}{\int_I w(\bx) d\bx} \int_I g(\bx) \Psi_k(\bx) w(\bx) d\bx \\
+&=& \frac{\lwdotprod{g}{\Psi_k}}{\int_I w(\bx) d\bx } \\
+&=& \frac{a_k\|\Psi_k\|^2}{\int_I w(\bx) d\bx },
 \end{eqnarray}
 where the last equation is implied by \ref{eq-pcak1}.
 Hence, 
 \begin{eqnarray}
-E\left(\theta(\bxi) \Psi_k(\bxi)\right)
-&=& \frac{a_k}{\int_I w(\bxi) d\bxi } \int_I \Psi_k(\bxi)^2 w(\bxi) d\bxi \\
-&=& a_k \int_I \Psi_k(\bxi)^2 f(\bxi) d\bxi \\
-&=& a_k E(\Psi_k(\bxi)^2).
+E\left(g(\bX) \Psi_k(\bX)\right)
+&=& \frac{a_k}{\int_I w(\bx) d\bx } \int_I \Psi_k(\bx)^2 w(\bx) d\bx \\
+&=& a_k \int_I \Psi_k(\bx)^2 f(\bx) d\bx \\
+&=& a_k E(\Psi_k(\bX)^2).
 \end{eqnarray}
 This implies:
 \begin{eqnarray}
-a_k = \frac{E\left(\theta(\bxi) \Psi_k(\bxi)\right)}{E(\Psi_k(\bxi)^2)}.
+a_k = \frac{E\left(g(\bX) \Psi_k(\bX)\right)}{E(\Psi_k(\bX)^2)}.
 \end{eqnarray}
-For $k=1$, we have $\Psi_1(\bxi)=1$, so that the previous equation implies \ref{eq-pcakE1}. 
+For $k=1$, we have $\Psi_1(\bX)=1$, so that the previous equation implies \ref{eq-pcakE1}. 
 For $k>1$, we have 
 \begin{eqnarray}
-a_k = \frac{E\left(\theta(\bxi) \Psi_k(\bxi)\right)}{V(\Psi_k(\bxi))+E(\Psi_k(\bxi))^2}.
+a_k = \frac{E\left(g(\bX) \Psi_k(\bX)\right)}{V(\Psi_k(\bX))+E(\Psi_k(\bX))^2}.
 \end{eqnarray}
 However, we know from proposition \ref{def-expmop} that, for $k>1$, 
 we have $E(\Psi_k(\bX))=0$, which concludes the proof.
@@ -2454,7 +2460,7 @@ defined in terms of the Hermite polynomials as
 \end{eqnarray}
 for any $x\in\RR$ and $k\geq 1$, where 
 \begin{eqnarray}
-\alpha^{(k)} = k-1
+\alpha^{(k)} = k-1.
 \label{eq-pcexamples4}
 \end{eqnarray}
 This implies :
@@ -2508,7 +2514,7 @@ g(X) = c He_0(X).
 \label{eq-pcexampleC4}
 \end{eqnarray}
 Since the polynomial chaos decomposition is unique, this 
-is the decomposition. 
+is \emph{the} decomposition. 
 But it is interesting to see how the coefficients can be computed 
 in this particular case.
 We have 
@@ -2541,8 +2547,6 @@ Assume that
 g(x) = x,
 \end{eqnarray}
 for any $x\in\RR$. 
-Consider the random variable $g(X)=X$, where 
-$X$ is a standard normal random variable. 
 The exact polynomial chaos decomposition is 
 \begin{eqnarray}
 \label{eq-examplepcdecompX}
