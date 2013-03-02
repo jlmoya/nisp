@@ -503,3 +503,25 @@ if (%f) then
         mprintf("    Exact Variance(Hen(X))=%f\n",hermite_variance(n))
     end
 end
+
+if (%f) then
+    //
+    // Some Hermite polynomials
+    //
+    for i=0:9
+        P=hermite_poly(i);
+        c=coeff(P);
+        mprintf("%d&",i)
+        for j=1:i+1
+            if (c(j)==0) then
+                mprintf("&")
+            else
+                mprintf("%d&",c(j))
+            end
+        end
+        for j=i+2:9
+            mprintf("&")
+        end
+        mprintf("\\\\\n")
+    end
+end

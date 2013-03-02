@@ -152,7 +152,11 @@ if (%f) then
         //y=x
         //y=x^2
         //y=x^xpower
-        y=sin(x)
+        //y=sin(x)
+        y=exp(-x^2)
+        //y=abs(x)
+        //y=x^2*abs(sin(x))
+        //y=cos(x)
     endfunction
 
     d=14;
@@ -165,10 +169,10 @@ if (%f) then
     // Print the decomposition
     mprintf("sin(x)",xpower)
     for i=1:d
-            if (i>1) then
-                mprintf("+")
-            end
-            mprintf("%f * He_%d",i-1,a(i))
+        if (i>1) then
+            mprintf("+")
+        end
+        mprintf("%f * He_%d",i-1,a(i))
     end
     //
     // Plot the coefficients
@@ -182,7 +186,8 @@ if (%f) then
     myg(x)
     unipc_eval(x,a,pctype)
 
-    // Show a degree 7 PC
+    //
+    // Show a degree 9 PC
     xmin=-3;
     xmax=3;
     nx=10;
@@ -359,4 +364,67 @@ if (%f) then
     // Check orth. for Laguerre polynomials
     unipc_orthocheck(0,50,5,"laguerre",1.e-10);
 
+end
+
+if (%f) then
+    // Decompose G into Hermite polynomials.
+    // Assume that X is standard normal.
+    function y=mygexptwo(x)
+        y=exp(-x^2)
+    endfunction
+    function y=mygsin(x)
+        y=sin(x)
+    endfunction
+    function y=mygcos(x)
+        y=cos(x)
+    endfunction
+    function y=mygexp(x)
+        y=exp(x)
+    endfunction
+    function y=mygabs(x)
+        y=abs(x)
+    endfunction
+    function y=mygx7(x)
+        y=x^7
+    endfunction
+
+    d=10;
+    pctype="hermite";
+    xmin=-10;
+    xmax=10;
+    atol=1.e-8;
+    aksin=unipc_decompose(mygsin,d,xmin,xmax,pctype,atol);
+    akcos=unipc_decompose(mygcos,d,xmin,xmax,pctype,atol);
+    akexp=unipc_decompose(mygexp,d,xmin,xmax,pctype,atol);
+    akexptwo=unipc_decompose(mygexptwo,d,xmin,xmax,pctype,atol);
+    akabs=unipc_decompose(mygabs,d,xmin,xmax,pctype,atol);
+    atol=1.e-4;
+    akx7=unipc_decompose(mygx7,d,xmin,xmax,pctype,atol);
+    //
+    // Plot the coefficients
+    scf();
+    //
+    subplot(3,2,1)
+    xtitle("g(x)=cos(x)","i","a(i)")
+    plot(1:d+1,akcos,"bo")
+    //
+    subplot(3,2,2)
+    xtitle("g(x)=sin(x)","i","a(i)")
+    plot(1:d+1,aksin,"bo")
+    //
+    subplot(3,2,3)
+    xtitle("g(x)=exp(x)","i","a(i)")
+    plot(1:d+1,akexptwo,"bo")
+    //
+    subplot(3,2,4)
+    xtitle("g(x)=exp(-x^2)","i","a(i)")
+    plot(1:d+1,akexptwo,"bo")
+    //
+    subplot(3,2,5)
+    xtitle("g(x)=|x|","i","a(i)")
+    plot(1:d+1,akabs,"bo")
+    //
+    subplot(3,2,6)
+    xtitle("g(x)=x^7","i","a(i)")
+    plot(1:d+1,akx7,"bo")
 end
