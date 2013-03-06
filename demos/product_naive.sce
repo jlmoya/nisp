@@ -37,11 +37,9 @@ np = 100;
 mprintf("Number of experiments : %d\n",1+2*np^2);
 
 // Define a sampling for x1.
-u = grand(np,1,"def");
-x1 = cdfnor("X",mu1*ones(np,1),sigma1*ones(np,1),u,1-u);
+x1 = distfun_normrnd(mu1,sigma1,np,1);
 // Define a sampling for x2.
-u = grand(np,1,"def");
-x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
+x2 = distfun_normrnd(mu2,sigma2,np,1);
 // Merge the two samplings
 x = [x1 x2];
 // Perform the experiments
@@ -53,13 +51,11 @@ mprintf("Variance y = %.5f (expectation = %.5f)\n", Vy, exact.var);
 //
 // 2. Compute E(y|x1) for several values of x1.
 // Define a sampling for x1.
-u = grand(np,1,"def");
-x1 = cdfnor("X",mu1*ones(np,1),sigma1*ones(np,1),u,1-u);
+x1 = distfun_normrnd(mu1,sigma1,np,1);
 //
 for i = 1 : np
   // For each value of x1, define a sampling for x2.
-  u = grand(np,1,"def");
-  x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
+  x2 = distfun_normrnd(mu2,sigma2,np,1);
   // Merge the current value of x1, i.e. x1(i), 
   // with the sampling for x2.
   x = [x1(i)*ones(np,1) x2];
@@ -71,19 +67,17 @@ end
 //
 // Compute S1
 S1 = variance(Ey_all)/Vy;
-mprintf("S1 = %.5f (expectation = %.5f)\n", S1, exact.S1);
-re = abs(S1- exact.S1)/exact.S1;
+mprintf("S1 = %.5f (expectation = %.5f)\n", S1, exact.S(1));
+re = abs(S1- exact.S(1))/exact.S(1);
 mprintf("  Relative Error = %f\n", re);
 //
 // 3. Compute E(y|x2) for several values of x2.
 // Define a sampling for x2.
-u = grand(np,1,"def");
-x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
+x2 = distfun_normrnd(mu2,sigma2,np,1);
 //
 for i = 1 : np
   // For each value of x2, define a sampling for x1.
-  u = grand(np,1,"def");
-  x1 = cdfnor("X",mu1*ones(np,1),sigma1*ones(np,1),u,1-u);
+  x1 = distfun_normrnd(mu1,sigma1,np,1);
   // Merge the current value of x2, i.e. x2(i), 
   // with the sampling for x1.
   x = [x1 x2(i)*ones(np,1)];
@@ -95,12 +89,13 @@ end
 //
 // Compute S1
 S2 = variance(Ey_all)/Vy;
-mprintf("S2 = %.5f (expectation = %.5f)\n", S2, exact.S2);
-re = abs(S2- exact.S2)/exact.S2;
+mprintf("S2 = %.5f (expectation = %.5f)\n", S2, exact.S(2));
+re = abs(S2- exact.S(2))/exact.S(2);
 mprintf("  Relative Error = %f\n", re);
 
 S12 = 1 - S1 - S2;
-mprintf("S12 = %.5f (expectation = %.5f)\n", S12, exact.S12);
+exactS12=exact.ST(1)-exact.S(1);
+mprintf("S12 = %.5f (expectation = %.5f)\n", S12, exactS12);
 
 
 t = toc();

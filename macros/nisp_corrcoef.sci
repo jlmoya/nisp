@@ -57,7 +57,7 @@ function r = nisp_corrcoef ( x , y )
   // // coefficient can be close to zero.
   // n = 1000;
   // x = linspace(-%pi/2,3*%pi/2,n);
-  // y = sin(x)+grand(1,n,"nor",0,0.5);
+  // y = sin(x)+distfun_normrnd(0,0.5,1,n);
   // r = nisp_corrcoef ( x , y )
   // // This does not imply that there is no dependency
   // // between the variables

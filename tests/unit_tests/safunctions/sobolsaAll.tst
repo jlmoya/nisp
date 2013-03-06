@@ -21,16 +21,16 @@ function y = ishigami (x)
     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
 function x = myrandgen ( m , i )
-    x = grand(m,1,"unf",-%pi,%pi)
+    x = distfun_unifrnd(-%pi,%pi,m,1)
 endfunction
-grand("setsd",0);
+distfun_seedset(0);
 a=7.;
 b=0.1;
 exact = nisp_ishigamisa ( a , b );
 //
 // Get all sensitivity indices.
 nx = 3;
-grand("setsd",0);
+distfun_seedset(0);
 [ si , nbevalf , mi ] = nisp_sobolsaAll ( ishigami , nx , myrandgen );
 assert_checkequal ( nbevalf , 70000 );
 miexpected = [

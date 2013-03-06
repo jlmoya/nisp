@@ -17,9 +17,9 @@ function y=ishigami(x)
     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
 function x=myrandgen(n,i)
-    x = grand(n,1,"unf",-%pi,%pi)
+    x = distfun_unifrnd(-%pi,%pi,n,1)
 endfunction
-grand("setsd",0);
+distfun_seedset(0);
 a=7.;
 b=0.1;
 exact = nisp_ishigamisa(a,b);
@@ -34,14 +34,14 @@ assert_checkequal ( nbevalf , 750500 );
 // Test on product function
 function x = myrandgen2 ( n, i)
     if (i==1) then
-        x = grand(n,1,"nor",4,1)
+        x = distfun_normrnd(4,1,n,1)
     elseif (i==2) then
-        x = grand(n,1,"nor",2,2)
+        x = distfun_normrnd(2,2,n,1)
     elseif (i==3) then
-        x = grand(n,1,"nor",1,4)
+        x = distfun_normrnd(1,4,n,1)
     end
 endfunction
-grand("setsd",0);
+distfun_seedset(0);
 mu=[4 2 1];
 sigma=[1 2 4];
 exact = nisp_productsa(mu,sigma);
@@ -52,9 +52,9 @@ assert_checkalmostequal(s,exact.S,[],0.2);
 //
 // Test on sum function
 function x = myrandgen3 ( n, i, mu, sigma)
-    x = grand(n,1,"nor",mu(i),sigma(i))
+    x = distfun_normrnd(mu(i),sigma(i),n,1)
 endfunction
-grand("setsd",0);
+distfun_seedset(0);
 mu=[0 0 0]';
 sigma=[1 2 4]';
 a = [1 2 4 0]';

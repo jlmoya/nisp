@@ -18,9 +18,9 @@ function y = ishigami (x)
     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
 function x = myrandgen ( m , i )
-    x = grand(m,1,"unf",-%pi,%pi)
+    x = distfun_unifrnd(-%pi,%pi,m,1)
 endfunction
-grand("setsd",0);
+distfun_seedset(0);
 a=7.;
 b=0.1;
 exact = nisp_ishigamisa ( a , b );
@@ -36,13 +36,13 @@ assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 400000 );
 //
 // With default n
-grand("setsd",0);
+distfun_seedset(0);
 [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen );
 assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 //
 // With default randgen
-grand("setsd",0);
+distfun_seedset(0);
 function y = ishigami3 ( x )
     // From [0,1] to [-pi,pi]
     x = 2*%pi.*x - %pi
@@ -66,23 +66,23 @@ function y = ishigami2 ( x , a , b )
 endfunction
 a=7.;
 b=0.1;
-grand("setsd",0);
+distfun_seedset(0);
 [ s , nbevalf ] = nisp_sobolsaFirst ( list(ishigami2,a,b) , nx , myrandgen );
 assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 //
 // With additionnal arguments for randgen.
 function x = myrandgen2 ( n , i , xmin , xmax )
-    x = grand(n,1,"unf",xmin,xmax)
+    x = distfun_unifrnd(xmin,xmax,n,1)
 endfunction
-grand("setsd",0);
+distfun_seedset(0);
 [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , list(myrandgen2,-%pi,%pi) );
 assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 
 //
 // Do not set into [0,1] range 
-grand("setsd",0);
+distfun_seedset(0);
 s = nisp_sobolsaFirst ( ishigami , nx , myrandgen, [], %f );
 assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 // This is the check: if inrange is true, s(3) is zero
@@ -90,7 +90,7 @@ assert_checktrue ( s(3) < 0 );
 
 //
 // Set into [0,1] range 
-grand("setsd",0);
+distfun_seedset(0);
 s = nisp_sobolsaFirst ( ishigami , nx , myrandgen);
 assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 // This is the check: if inrange is true, s(3) is zero
@@ -98,7 +98,7 @@ assert_checkequal ( s(3) , 0 );
  
 //
 // Get confidence interval
-grand("setsd",0);
+distfun_seedset(0);
 [ s , nbevalf, smin, smax ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen, [], [], 1-0.95 );
 assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );

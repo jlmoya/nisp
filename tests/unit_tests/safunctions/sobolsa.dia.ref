@@ -17,9 +17,9 @@ function y = ishigami (x)
     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
 function x = myrandgen ( m , i )
-    x = grand(m,1,"unf",-%pi,%pi)
+    x = distfun_unifrnd(-%pi,%pi,m,1)
 endfunction
-grand("setsd",0);
+distfun_seedset(0);
 a=7.;
 b=0.1;
 exact = nisp_ishigamisa ( a , b );
@@ -38,7 +38,7 @@ assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
 assert_checkequal ( nbevalf , 400000 );
 //
 // With default n
-grand("setsd",0);
+distfun_seedset(0);
 [ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , myrandgen );
 WARNING: Feature nisp_sobolsa is obsolete.
 WARNING: Please use nisp_sobolsaFirst instead.
@@ -50,7 +50,7 @@ assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 //
 // With default randgen
-grand("setsd",0);
+distfun_seedset(0);
 function y = ishigami3 ( x )
     // From [0,1] to [-pi,pi]
     x = 2*%pi.*x - %pi
@@ -67,7 +67,7 @@ WARNING: Please use nisp_sobolsaFirst instead.
 WARNING: This feature will be permanently removed in Scilab 2.5
 
 assert_checkalmostequal ( s(1), exact.S1 , 1.e-1 );
-assert_checkalmostequal ( s(2), exact.S2 , 1.e-2 );
+assert_checkalmostequal ( s(2), exact.S2 , 1.e-1 );
 assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 //
@@ -80,7 +80,7 @@ function y = ishigami2 ( x , a , b )
 endfunction
 a=7.;
 b=0.1;
-grand("setsd",0);
+distfun_seedset(0);
 [ s , nbevalf ] = nisp_sobolsa ( list(ishigami2,a,b) , nx , myrandgen );
 WARNING: Feature nisp_sobolsa is obsolete.
 WARNING: Please use nisp_sobolsaFirst instead.
@@ -93,9 +93,9 @@ assert_checkequal ( nbevalf , 40000 );
 //
 // With additionnal arguments for randgen.
 function x = myrandgen2 ( n , i , xmin , xmax )
-    x = grand(n,1,"unf",xmin,xmax)
+    x = distfun_unifrnd(xmin,xmax,n,1)
 endfunction
-grand("setsd",0);
+distfun_seedset(0);
 [ s , nbevalf ] = nisp_sobolsa ( ishigami , nx , list(myrandgen2,-%pi,%pi) );
 WARNING: Feature nisp_sobolsa is obsolete.
 WARNING: Please use nisp_sobolsaFirst instead.
@@ -107,7 +107,7 @@ assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 //
 // Get total sensitivity indices.
-grand("setsd",0);
+distfun_seedset(0);
 [ s , nbevalf , st ] = nisp_sobolsa ( ishigami , nx , myrandgen );
 WARNING: Feature nisp_sobolsa is obsolete.
 WARNING: Please use nisp_sobolsaFirst instead.
@@ -122,7 +122,7 @@ assert_checkalmostequal ( st(2), exact.ST2 , 1.e-2 );
 assert_checkalmostequal ( st(3), exact.ST3 , [] , 1.e-2 );
 //
 // Get all sensitivity indices.
-grand("setsd",0);
+distfun_seedset(0);
 [ s , nbevalf , st , mi , si ] = nisp_sobolsa ( ishigami , nx , myrandgen );
 WARNING: Feature nisp_sobolsa is obsolete.
 WARNING: Please use nisp_sobolsaFirst instead.

@@ -191,7 +191,7 @@ x34 = x(:,3).^4
 y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
 function x = myrandgen ( m , i )
-x = grand(m,1,"unf",-%pi,%pi)
+x = distfun_unifrnd(-%pi,%pi,m,1)
 endfunction
 a=7.;
 b=0.1;
@@ -204,7 +204,7 @@ nx = 3;
 [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n)
 
 // Configure inrange
-grand("setsd",0);
+distfun_seedset(0);
 // s(3) is zero
 s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%t)
 // s(3) is negative

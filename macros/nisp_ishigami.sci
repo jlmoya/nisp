@@ -35,7 +35,7 @@ function y = nisp_ishigami ( x , a , b )
   // a=7.;
   // b=0.1;
   // np = 10;
-  // x = grand(np,3,"def")*2*%pi - %pi;
+  // x = distfun_unifrnd(-%pi,%pi,np,3);
   // y = nisp_ishigami ( x , a , b )
   //
   // Authors

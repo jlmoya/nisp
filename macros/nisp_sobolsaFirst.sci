@@ -131,7 +131,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //   y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
     // endfunction
     // function x = myrandgen ( m , i )
-    //   x = grand(m,1,"unf",-%pi,%pi)
+    //   x = distfun_unifrnd(-%pi,%pi,m,1)
     // endfunction
     // a=7.;
     // b=0.1;
@@ -144,7 +144,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n)
 	//
 	// // Configure inrange
-	// grand("setsd",0);
+	// distfun_seedset(0);
 	// // s(3) is zero
     // s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%t)
 	// // s(3) is negative
@@ -207,7 +207,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
 	//
 	// Bibliography
 	// GdR Ondes & Mascot Num, "Analyse de sensibilite globale par decomposition de la variance", jean-marc.martinez@cea.fr, 13 janvier 2011, Institut Henri Poincare
-	// "Contribution à l'analyse de sensibilité et à l'analyse discriminante généralisée", 2005, Julien Jacques, Thèse
+	// "Contribution Ã  l'analyse de sensibilitÃ© et Ã  l'analyse discriminante gÃ©nÃ©ralisÃ©e", 2005, Julien Jacques, ThÃ¨se
 
     // Load Internals lib
     path = nisp_getpath (  )

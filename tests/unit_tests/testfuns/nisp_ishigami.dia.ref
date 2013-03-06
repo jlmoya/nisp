@@ -13,7 +13,7 @@ expected = 2.7686894;
 assert_checkalmostequal ( y , expected , 1.e-7 );
 //
 np = 10000;
-x = grand(np,3,"def")*2*%pi - %pi;
+x = distfun_unifrnd(-%pi,%pi,np,3);
 y = nisp_ishigami ( x , a , b );
 expected = a/2;
 assert_checkalmostequal ( mean(y) , expected , 1.e-1 );

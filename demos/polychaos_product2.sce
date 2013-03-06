@@ -79,11 +79,11 @@ var = polychaos_getvariance(pc);
 mprintf("Mean     = %f (exact = %f)\n",average,exact.expectation);
 mprintf("Variance = %f (exact = %f)\n",var,exact.var);
 S = polychaos_getindexfirst(pc);
-mprintf("S1 = %f (exact = %f)\n",S(1),exact.S1);
-mprintf("S2 = %f (exact = %f)\n",S(2),exact.S2);
+mprintf("S1 = %f (exact = %f)\n",S(1),exact.S(1));
+mprintf("S2 = %f (exact = %f)\n",S(2),exact.S(2));
 ST = polychaos_getindextotal(pc);
-mprintf("ST1 = %f (exact = %f)\n",ST(1),exact.ST1);
-mprintf("ST2 = %f (exact = %f)\n",ST(2),exact.ST2);
+mprintf("ST1 = %f (exact = %f)\n",ST(1),exact.ST(1));
+mprintf("ST2 = %f (exact = %f)\n",ST(2),exact.ST(2));
 // Clean-up
 polychaos_destroy(pc);
 randvar_destroy(vu1);

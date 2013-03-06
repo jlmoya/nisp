@@ -8,20 +8,6 @@
 // <-- JVM NOT MANDATORY -->
 // <-- ENGLISH IMPOSED -->
 
-// Create a Lhs design with 5 points in 2 dimensions.
-grand("setsd",0);
-n = 5;
-s = 2;
-computed = nisp_buildlhs ( s , n );
-expected  = [
-    0.3185689    0.6847310  
-    0.7688531    0.3089766  
-    0.5430379    0.5694503  
-    0.9205527    0.1715891  
-    0.1097627    0.9247127  
-];
-assert_checkalmostequal ( computed , expected , [], 1.e-7 );
-
 // Create a Lhs design with 1000 points in 2 dimensions.
 n = 100;
 s =  2;

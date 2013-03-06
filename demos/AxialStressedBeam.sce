@@ -9,39 +9,6 @@
 // TODO : finish this !
 
 
-//
-// normpdf --
-//   Computes the Normal probability distribution function
-// Arguments
-//   x : the outcome
-//   mu : the mean (default 0)
-//   sigma : the standard deviation (default 1)
-//   p : the probability
-// Calling sequences
-//   p = normpdf ( x )
-//   p = normpdf ( x , mu , sigma )
-//
-function p = normpdf ( varargin )
-  [lhs,rhs]=argn();
-  if ( ( rhs <> 1 ) & ( rhs <> 3 ) ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while %d or %d are expected."), "normpdf" , rhs , 1 , 3 );
-    error(errmsg)
-  end
-  select rhs
-  case 1 then
-    x = varargin ( 1 )
-    mu = 0.0
-    sigma = 1.0
-  case 3 then
-    x = varargin ( 1 )
-    mu = varargin ( 2 )
-    sigma = varargin ( 3 )
-  end
-  y = ( x - mu ) ./ sigma;
-  p = exp ( - 0.5 .* y .* y )  ./ ( sigma .* sqrt ( 2.0 * %pi ) );
-endfunction
-
-
 // Random generator initialization:
 nisp_initseed(0)
 
@@ -68,7 +35,7 @@ sigma1 = 30;
 vu1 = randvar_new("Normale" , mu1 , sigma1 );
 // Graphical output of the PDF
 x = linspace ( 200 , 400 , 1000 );
-p = normpdf ( x , mu1 , sigma1 );
+p = distfun_normpdf ( x , mu1 , sigma1 );
 scf();
 plot ( x , p );
 xtitle ( "Yield strength PDF" , "X" , "PDF" );
@@ -82,7 +49,7 @@ sigma2 = 5000;
 vu2 = randvar_new("Normale" , mu2 , sigma2 );
 // Graphical output of the PDF
 x = linspace ( 60000 , 90000 , 1000 );
-p = normpdf ( x , mu2 , sigma2 );
+p = distfun_normpdf ( x , mu2 , sigma2 );
 scf();
 plot ( x , p );
 xtitle ( "Traction_load PDF" , "X" , "PDF" );
@@ -103,7 +70,8 @@ Pf = size(failed,"*")/NbSim;
 mprintf("Number of executed iterations =%d\n" , NbSim);
 mprintf("Pf = %f\n" , Pf);
 //
-// Using chaos polynomial
+// Using polynomial chaos
+mprintf("With polynomial chaos\n");
 //
 // 1. Two stochastic (normalized) variables
 vx1 = randvar_new("Normale");
@@ -161,22 +129,19 @@ function x = myrandgen ( m , i)
   if ( i == 1 ) then
     mu1 = 300;
     sigma1 = 30;
-    p = grand(m,1,"def")
-    q = 1-p
-    x = cdfnor("X",mu1*ones(m,1),sigma1*ones(m,1),p,q)
+    x = distfun_normrnd(mu1,sigma1,m,1)
   else
     mu2 = 75000;
     sigma2 = 5000;
-    p = grand(m,1,"def")
-    q = 1-p
-    x = cdfnor("X",mu2*ones(m,1),sigma2*ones(m,1),p,q)
+    x = distfun_normrnd(mu2,sigma2,m,1)
   end
 endfunction
 
-[ s , nbevalf , st ] = nisp_sobolsa ( LimitState , 2 , myrandgen );
+[ s , nbevalf1 ] = nisp_sobolsaFirst ( LimitState , 2 , myrandgen );
+[ st , nbevalf2 ] = nisp_sobolsaTotal ( LimitState , 2 , myrandgen );
 
 mprintf("Sobol method for sensitivity analysis.\n");
-mprintf("Number of function evaluations: %d\n",nbevalf);
+mprintf("Number of function evaluations: %d\n",nbevalf1+nbevalf2);
 mprintf("S1 = %f\n",s(1));
 mprintf("S2 = %f\n",s(2));
 mprintf("ST1 = %f\n",st(1));

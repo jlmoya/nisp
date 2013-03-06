@@ -10,39 +10,6 @@
 //
 
 //
-// normpdf --
-//   Computes the Normal probability distribution function
-// Arguments
-//   x : the outcome
-//   mu : the mean (default 0)
-//   sigma : the standard deviation (default 1)
-//   p : the probability
-// Calling sequences
-//   p = normpdf ( x )
-//   p = normpdf ( x , mu , sigma )
-//
-function p = normpdf ( varargin )
-  [lhs,rhs]=argn();
-  if ( ( rhs <> 1 ) & ( rhs <> 3 ) ) then
-    errmsg = msprintf(gettext("%s: Unexpected number of input arguments : %d provided while %d or %d are expected."), "normpdf" , rhs , 1 , 3 );
-    error(errmsg)
-  end
-  select rhs
-  case 1 then
-    x = varargin ( 1 )
-    mu = 0.0
-    sigma = 1.0
-  case 3 then
-    x = varargin ( 1 )
-    mu = varargin ( 2 )
-    sigma = varargin ( 3 )
-  end
-  y = ( x - mu ) ./ sigma;
-  p = exp ( - 0.5 .* y .* y )  ./ ( sigma .* sqrt ( 2.0 * %pi ) );
-endfunction
-
-
-//
 // Another case.
 // mu2=0 implies S1=0.
 // But Y is not independent of X1.
@@ -54,16 +21,14 @@ sigma1 = 0.5;
 // Normal
 mu2 = 0;
 sigma2 = 2.5;
-exact = nisp_productsa ( [mu1,mu2]' , [sigma1,sigma2]' )
+exact = nisp_productsa ( [mu1,mu2]' , [sigma1,sigma2]' );
 //
 np = 10000;
 
 // Define a sampling for x1.
-u = grand(np,1,"def");
-x1 = cdfnor("X",mu1*ones(np,1),sigma1*ones(np,1),u,1-u);
+x1 = distfun_normrnd(mu1,sigma1,np,1);
 // Define a sampling for x2.
-u = grand(np,1,"def");
-x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
+x2 = distfun_normrnd(mu2,sigma2,np,1);
 // Merge the two samplings
 x = [x1 x2];
 // Perform the experiments

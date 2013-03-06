@@ -113,7 +113,7 @@ function varargout = nisp_sobolsa ( varargin )
     //   y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
     // endfunction
     // function x = myrandgen ( m , i )
-    //   x = grand(m,1,"unf",-%pi,%pi)
+    //   x = distfun_unifrnd(-%pi,%pi,m,1)
     // endfunction
     // a=7.;
     // b=0.1;
@@ -200,6 +200,7 @@ function varargout = nisp_sobolsa ( varargin )
         for i = 1 : nx
             if ( typeof( __sobolfo_randgen__ ) == "list" ) then
                 // List
+
 
                 Ai = __sobolfo_randgen__f ( n , i , __sobolfo_randgen__ (2:$));
             else

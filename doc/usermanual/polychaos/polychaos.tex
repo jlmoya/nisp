@@ -304,7 +304,7 @@ Then get the output of the polynomial on these inputs and plot the
 histogram of the output.
 \lstset{language=scilabscript}
 \begin{lstlisting}
-polychaos_buildsample(pc,"Lhs",10000,0);
+polychaos_buildsample(pc,"Lhs",10000);
 sample_output = polychaos_getsample(pc);
 scf();
 histplot(50,sample_output);
@@ -570,7 +570,7 @@ We plot it with the \scifun{histplot} Scilab graphic function,
 which produces the figure \ref{fig-polychaos-ishigami-output}.
 \lstset{language=scilabscript}
 \begin{lstlisting}
-polychaos_buildsample(pc,"Lhs",10000,0);
+polychaos_buildsample(pc,"Lhs",10000);
 sample_output = polychaos_getsample(pc);
 scf();
 histplot(50,sample_output)

@@ -83,7 +83,7 @@ mprintf("Anova decomposition of the normalized variance.\n");
 polychaos_getanova(pc);
 
 // Compute the histogram of the output of the chaos polynomial.
-polychaos_buildsample(pc,"Lhs",10000,0);
+polychaos_buildsample(pc,"Lhs",10000);
 sample_output = polychaos_getsample(pc);
 my_handle = scf(10001);
 histplot(50,sample_output)

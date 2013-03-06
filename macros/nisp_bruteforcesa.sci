@@ -112,7 +112,7 @@ function varargout = nisp_bruteforcesa ( varargin )
     //     y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
     // endfunction
     // function x = myrandgen ( n, i)
-    //     x = grand(n,1,"unf",-%pi,%pi)
+    //     x = distfun_unifrnd(-%pi,%pi,n,1)
     // endfunction
     // a=7.;
     // b=0.1;
@@ -193,7 +193,7 @@ function varargout = nisp_bruteforcesa ( varargin )
     endfunction
 
     function x = __nisp_sobol_rgdef__ ( n , i )
-        x = grand(n,1,"def")
+        x = unifrnd_(0,1,n,1)
     endfunction
 
     function y = getfvalue ( x , __brute_func__ )

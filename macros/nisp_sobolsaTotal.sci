@@ -50,7 +50,7 @@ function [st , nbevalf] = nisp_sobolsaTotal ( varargin )
     //   y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
     // endfunction
     // function x = myrandgen ( m , i )
-    //   x = grand(m,1,"unf",-%pi,%pi)
+    //   x = distfun_unifrnd(-%pi,%pi,m,1)
     // endfunction
     // a=7.;
     // b=0.1;

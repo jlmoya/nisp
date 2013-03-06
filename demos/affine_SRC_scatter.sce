@@ -55,19 +55,19 @@ xtitle("Histogram of Y","Y","P(Y)");
 // Compute the sample linear correlation coefficients
 rho1 = nisp_corrcoef ( sampling(:,1) , y );
 SRC1 = rho1^2;
-mprintf("SRC_1=%.5f (expected=%.5f)\n",SRC1,exact.S1);
+mprintf("SRC_1=%.5f (expected=%.5f)\n",SRC1,exact.S(1));
 //
 rho2 = nisp_corrcoef ( sampling(:,2) , y );
 SRC2 = rho2^2;
-mprintf("SRC_2=%.5f (expected=%.5f)\n",SRC2,exact.S2);
+mprintf("SRC_2=%.5f (expected=%.5f)\n",SRC2,exact.S(2));
 //
 rho3 = nisp_corrcoef ( sampling(:,3) , y );
 SRC3 = rho3^2;
-mprintf("SRC_3=%.5f (expected=%.5f)\n",SRC3,exact.S3);
+mprintf("SRC_3=%.5f (expected=%.5f)\n",SRC3,exact.S(3));
 //
 rho4 = nisp_corrcoef ( sampling(:,4) , y );
 SRC4 = rho4^2;
-mprintf("SRC_4=%.5f (expected=%.5f)\n",SRC4,exact.S4);
+mprintf("SRC_4=%.5f (expected=%.5f)\n",SRC4,exact.S(4));
 //
 SUM = SRC1 + SRC2 + SRC3 + SRC4;
 SUMexpected = 1;

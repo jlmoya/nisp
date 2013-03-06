@@ -71,7 +71,7 @@ where X1, X2 and X3 are three uniform random in [-pi,pi].
 a=7.;
 b=0.1;
 np = 10;
-x = grand(np,3,"def")*2*%pi - %pi;
+x = distfun_unifrnd(-%pi,%pi,np,3);
 y = nisp_ishigami ( x , a , b )
 
    ]]></programlisting>

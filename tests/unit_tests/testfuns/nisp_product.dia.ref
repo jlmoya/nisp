@@ -31,11 +31,9 @@ mu2 = 3.5;
 sigma2 = 2.5;
 np = 10000;
 // Define a sampling for x1.
-u = grand(np,1,"def");
-x1 = cdfnor("X",mu1*ones(np,1),sigma1*ones(np,1),u,1-u);
+x1 = distfun_normrnd(mu1,sigma1,np,1);
 // Define a sampling for x2.
-u = grand(np,1,"def");
-x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
+x2 = distfun_normrnd(mu2,sigma2,np,1);
 // Merge the two samplings
 x = [x1 x2];
 // Perform the experiments

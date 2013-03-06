@@ -568,7 +568,7 @@ arguments $X_1$, $X_2$ and $X_3$.
 \lstset{language=scilabscript}
 \begin{lstlisting}
 np = 1000;
-A = grand(np,3,"def")*2*%pi - %pi;
+A = distfun_unifrnd(-%pi,%pi,np,3);
 y = ishigami (A);
 scf();
 subplot(1,3,1);

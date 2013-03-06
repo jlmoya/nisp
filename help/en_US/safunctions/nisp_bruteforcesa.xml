@@ -162,7 +162,7 @@ x34 = x(:,3).^4
 y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
 endfunction
 function x = myrandgen ( n, i)
-x = grand(n,1,"unf",-%pi,%pi)
+x = distfun_unifrnd(-%pi,%pi,n,1)
 endfunction
 a=7.;
 b=0.1;

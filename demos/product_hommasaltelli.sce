@@ -13,6 +13,14 @@
 
 tic();
 
+function y = Exemple (x)
+  // Returns the output y of the product x1 * x2.
+  // Parameters
+  // x: a np-by-nx matrix of doubles, where np is the number of experiments, and nx=2.
+  // y: a np-by-1 matrix of doubles
+  y(:,1) = x(:,1).* x(:,2)
+endfunction
+
 // First variable
 // Normal
 mu1 = 1.5;
@@ -31,22 +39,18 @@ mprintf("Number of experiments : %d\n",3*np);
 // 1. We create a first design A
 //
 // Define a sampling for x1.
-u = grand(np,1,"def");
-x1 = cdfnor("X",mu1*ones(np,1),sigma1*ones(np,1),u,1-u);
+x1 = distfun_normrnd(mu1,sigma1,np,1);
 // Define a sampling for x2.
-u = grand(np,1,"def");
-x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
+x2 = distfun_normrnd(mu2,sigma2,np,1);
 // Merge the two samplings
 A = [x1 x2];
 //
 // 2. We create a first design B
 //
 // Define a sampling for x1.
-u = grand(np,1,"def");
-x1 = cdfnor("X",mu1*ones(np,1),sigma1*ones(np,1),u,1-u);
+x1 = distfun_normrnd(mu1,sigma1,np,1);
 // Define a sampling for x2.
-u = grand(np,1,"def");
-x2 = cdfnor("X",mu2*ones(np,1),sigma2*ones(np,1),u,1-u);
+x2 = distfun_normrnd(mu2,sigma2,np,1);
 // Merge the two samplings
 B = [x1 x2];
 
