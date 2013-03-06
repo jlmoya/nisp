@@ -21,6 +21,17 @@ NISP (Not released yet)
    Added the map of possible combinations between the 
    computation of the coefficients (integration or regression) 
    and the sampling (e.g. Monte-Carlo or Quadrature).
+ * Removed exponential, lognormal and erfcinv functions.
+   This is because these functions are available in the "distfun" module.
+   To update your code, apply the following replacements:
+   
+   nisp_erfcinv > distfun_erfcinv
+   nisp_exppdf > distfun_exppdf
+   nisp_expcdf > distfun_expcdf
+   nisp_expinv > distfun_expinv
+   nisp_lognormalpdf > distfun_lognormalpdf
+   nisp_lognormalcdf > distfun_lognormalcdf
+   nisp_lognormalinv > distfun_lognormalinv
 
 NISP (2.5.1, Feb. 2013)
  * Updated the help page of polychaos.

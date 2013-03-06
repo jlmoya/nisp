@@ -91,13 +91,6 @@ Support functions:
  * nisp_buildlhs : Creates a LHS design
  * nisp_corrcoef : Returns the linear correlation coefficient of x and y.
  * nisp_cov : Returns the empirical covariance matrix of x and y.
- * nisp_erfcinv : Computes the inverse erfc function.
- * nisp_expcdf : Computes the Exponential CDF.
- * nisp_expinv : Computes the Exponential quantile.
- * nisp_exppdf : Computes the Exponential PDF.
- * nisp_lognormalcdf : Computes the Lognormal CDF.
- * nisp_lognormalinv : Computes the Lognormal quantile.
- * nisp_lognormalpdf : Computes the Lognormal PDF.
    
 Test functions:
 
@@ -115,6 +108,7 @@ Dependencies
  * This module depends on the apifun module (>=0.2).
  * This module depends on the assert module.
  * This module depends on the specfun module (>=0.4).
+ * This module depends on the distfun module (>=0.6).
 
 Authors
 =======

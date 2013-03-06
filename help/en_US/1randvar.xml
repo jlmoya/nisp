@@ -568,7 +568,7 @@
       xtitle("Histogram of X","X","P(x)");
       // Compare with PDF
       x = linspace(0,1,100);
-      p = nisp_exppdf(x,scale);
+      p = distfun_exppdf(x,scale);
       plot(x,p,"b-");
       legend(["Empirical" "PDF"]);
     </programlisting>

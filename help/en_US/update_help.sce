@@ -40,13 +40,6 @@ helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t )
 helpdir = fullfile(cwd,"support");
 funmat = [
   "nisp_buildlhs"
-  "nisp_erfcinv"
-  "nisp_lognormalpdf"
-  "nisp_lognormalcdf"
-  "nisp_lognormalinv"
-  "nisp_exppdf"
-  "nisp_expcdf"
-  "nisp_expinv"
   "nisp_corrcoef"
   "nisp_cov"
   ];
