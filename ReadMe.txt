@@ -106,7 +106,6 @@ Dependencies
 
  * This module depends on the Scilab >=v5.4
  * This module depends on the apifun module (>=0.2).
- * This module depends on the assert module.
  * This module depends on the specfun module (>=0.4).
  * This module depends on the distfun module (>=0.6).
 
