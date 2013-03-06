@@ -217,7 +217,7 @@ function varargout = nisp_sobolsa ( varargin )
     endfunction
 
     function x = __nisp_sobol_rgdef__ ( m , i )
-        x = grand(m,1,"def")
+        x = distfun_unifrnd(0,1,m,1)
     endfunction
 
     function y = getfvalue ( x , __sobolfo_func__ )
