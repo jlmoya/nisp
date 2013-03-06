@@ -32,6 +32,8 @@ NISP (Not released yet)
    nisp_lognormalpdf > distfun_lognormalpdf
    nisp_lognormalcdf > distfun_lognormalcdf
    nisp_lognormalinv > distfun_lognormalinv
+ * Removed the obsolete nisp_sobolsa function.
+   Use the nisp_sobolFirst function instead.
 
 NISP (2.5.1, Feb. 2013)
  * Updated the help page of polychaos.

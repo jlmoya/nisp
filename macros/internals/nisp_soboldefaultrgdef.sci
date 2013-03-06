@@ -6,5 +6,5 @@
 // Returns x, a m-by-1 matrix of doubles containing uniform random numbers.
 // Used in Sobol method for SA.
 function x = nisp_soboldefaultrgdef ( m , i )
-    x = grand(m,1,"def")
+    x = distfun_unifrnd(0,1,m,1)
 endfunction
