@@ -32,6 +32,11 @@ NISP (Not released yet)
    nisp_lognormalpdf > distfun_lognormalpdf
    nisp_lognormalcdf > distfun_lognormalcdf
    nisp_lognormalinv > distfun_lognormalinv
+   
+   This fixes the bug #1017: 
+   Exponential and LogNormal distributions were duplicated.
+   This fixes the bug #1016: 
+   nisp_erfcinv was duplicated in distfun.
  * Removed the obsolete nisp_sobolsa function.
    Use the nisp_sobolFirst function instead.
 
