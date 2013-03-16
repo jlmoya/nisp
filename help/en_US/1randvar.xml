@@ -202,7 +202,7 @@
             <itemizedlist>
               <listitem>
                 <para>
-                  "Normale" where X is a normal random variable with mean a 
+                  "Normale" where X is a normal random variable with mean a
                   and standard deviation b.
                 </para>
               </listitem>
@@ -213,7 +213,7 @@
               </listitem>
               <listitem>
                 <para>
-                  "LogNormale" where log(X) is a normal random variable with mean a 
+                  "LogNormale" where log(X) is a normal random variable with mean a
                   and standard deviation b.
                 </para>
               </listitem>
@@ -372,7 +372,7 @@
               M=(exp(b)-exp(a))/(b-a)
               V=0.5*(exp(b)^2-exp(a)^2)/(b-a)-M
             </screen>
-            If X is a LogUniforme random variable with minimum <literal>A</literal> and maximum 
+            If X is a LogUniforme random variable with minimum <literal>A</literal> and maximum
             <literal>B</literal>, then:
             <screen>
               a=log(A)
@@ -426,6 +426,22 @@
       xtitle("Histogram of X","X","P(x)")
     </programlisting>
 
+    <para>
+      The previous script produces the following output.
+    </para>
+
+    <para>
+      <inlinemediaobject>
+        <imageobject>
+          <imagedata
+          fileref ="figures/randvar-exampleNorm.png"
+          align ="center"
+          valign ="middle"
+			/>
+        </imageobject>
+      </inlinemediaobject>
+    </para>
+
   </refsection>
 
   <refsection>
@@ -450,12 +466,12 @@
       The previous script produces the following output.
     </para>
 
-    <programlisting role="example">
+    <screen>
       ***********************************************
       Nisp(RandomVariable::GetLog) for RandomVariable
       Normale : 1 : 0.5
       ***********************************************
-    </programlisting>
+    </screen>
 
   </refsection>
 
@@ -493,10 +509,26 @@
       xtitle("LogNormal","X","P(x)");
       // Compare with PDF
       x = linspace(0,10,100);
-      p = nisp_lognormalpdf(x,a,b);
+      p = distfun_lognpdf(x,a,b);
       plot(x,p,"b-");
       legend(["Empirical" "PDF"]);
     </programlisting>
+
+    <para>
+      The previous script produces the following output.
+    </para>
+
+    <para>
+      <inlinemediaobject>
+        <imageobject>
+          <imagedata
+          fileref ="figures/randvar-exampleLogn.png"
+          align ="center"
+          valign ="middle"
+			/>
+        </imageobject>
+      </inlinemediaobject>
+    </para>    
 
   </refsection>
 
@@ -531,12 +563,29 @@
       // Draw the histogram
       scf();
       histplot(20,values);
-      xtitle("LogNormal","X","P(x)");
+      xtitle("LogUniform","X","P(x)");
       x=linspace(exp(a),exp(b),100);
-      p=1 ./(b-a)./x;
-      plot(x,p,"r-");
+      p=distfun_logupdf(x,a,b);
+      plot(x,p,"b-");
       legend(["Empirical" "PDF"]);
     </programlisting>
+
+    
+    <para>
+      The previous script produces the following output.
+    </para>
+
+    <para>
+      <inlinemediaobject>
+        <imageobject>
+          <imagedata
+          fileref ="figures/randvar-exampleLogu.png"
+          align ="center"
+          valign ="middle"
+			/>
+        </imageobject>
+      </inlinemediaobject>
+    </para>
 
   </refsection>
   <refsection>
@@ -564,14 +613,30 @@
       randvar_destroy(rv);
       // Draw the histogram
       scf();
-      histplot(50,values);
+      histplot(20,values);
       xtitle("Histogram of X","X","P(x)");
       // Compare with PDF
-      x = linspace(0,1,100);
-      p = distfun_exppdf(x,scale);
+      x = linspace(0,0.5,100);
+      p = distfun_exppdf(x,1/scale);
       plot(x,p,"b-");
       legend(["Empirical" "PDF"]);
     </programlisting>
+
+    <para>
+      The previous script produces the following output.
+    </para>
+
+    <para>
+      <inlinemediaobject>
+        <imageobject>
+          <imagedata
+          fileref ="figures/randvar-exampleExp.png"
+          align ="center"
+          valign ="middle"
+			/>
+        </imageobject>
+      </inlinemediaobject>
+    </para>
 
   </refsection>
 
