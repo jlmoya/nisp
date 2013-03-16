@@ -36,16 +36,6 @@ macrosdir = fullfile(cwd,"nisp");
 demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 //
-// Generate the support functions help pages
-helpdir = fullfile(cwd,"support");
-funmat = [
-  "nisp_buildlhs"
-  ];
-macrosdir = fullfile(cwd,"..","..","macros");
-demosdir = [];
-helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
-
-//
 // Generate the SA functions help pages
 helpdir = fullfile(cwd,"safunctions");
 funmat = [
