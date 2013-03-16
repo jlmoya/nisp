@@ -142,7 +142,7 @@
   <refsection>
     <title>Methods: Miscellaneous</title>
     <synopsis>
-      polychaos_summary(pc)
+      polychaos_sasummary(pc)
       polychaos_realisation(pc)
       polychaos_getlog(pc)
       polychaos_getmultind(pc)
@@ -1281,7 +1281,7 @@
 
     <programlisting role="example">
       function y = Exemple (x)
-      y(1) = x(1) * x(2);
+      y = x(:,1) .* x(:,2);
       endfunction
       // 1. Two stochastic (normalized) variables
       vx1 = randvar_new("Normale");
@@ -1307,17 +1307,15 @@
       np = setrandvar_getsize(srvx);
       polychaos_setsizetarget(pc,np);
       // 7. Perform the DOE
-      for k=1:np
-      inputdata = setrandvar_getsample(srvu,k);
+      inputdata = setrandvar_getsample(srvu);
       outputdata = Exemple(inputdata);
-      polychaos_settarget(pc,k,outputdata);
-      end
+      polychaos_settarget(pc,outputdata);
       // 8. Compute the coefficients of the polynomial expansion
       polychaos_setdegree(pc,degre);
       polychaos_computeexp(pc,srvx,"Integration");
       // 9. Get the sensitivity indices
       // 9.1 Print a summary
-	  polychaos_sasummary(pc);
+	    polychaos_sasummary(pc);
       // 9.2 Get the sensitivity indices
       average=polychaos_getmean(pc)
       var=polychaos_getvariance(pc)
@@ -1328,6 +1326,45 @@
       // Clean-up
       nisp_destroyall();
     </programlisting>
+
+    <para>
+      The previous script produces the following output.
+    </para>
+
+    <screen>
+-->polychaos_sasummary(pc);
+      Mean     = 1.75
+      Variance = 1
+      First order sensitivity indices
+      Output #1
+      Variable X1 = 0.765625
+      Variable X2 = 0.1875
+      Total sensitivity indices
+      Output #1
+      Variable X1 = 0.8125
+      Variable X2 = 0.234375
+      Functional ANOVA:
+      1 0  : 0.765625
+      0 1  : 0.1875
+      1 1  : 0.046875
+-->// 9.2 Get the sensitivity indices
+-->average=polychaos_getmean(pc)
+      average  =
+      1.75
+-->var=polychaos_getvariance(pc)
+      var  =
+      1.
+-->// First order sensitivity indices
+-->polychaos_getindexfirst(pc)
+      ans  =
+      0.765625
+      0.1875
+-->// Total sensitivity indices
+-->polychaos_getindextotal(pc)
+      ans  =
+      0.8125
+      0.234375
+    </screen>
   </refsection>
 
   <refsection>
