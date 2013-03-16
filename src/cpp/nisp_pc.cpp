@@ -1,8 +1,10 @@
 //
+// Copyright (C) 2013 - Michael Baudin
 // Copyright (C) 2006-2009 - CEA - Jean-Marc Martinez
 // Copyright (C) 2009 - INRIA - Michael Baudin
 //
-// This file is released under the terms of the GNU Lesser General Public License license :
+// This file is released under the terms of the 
+// GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 //
 
@@ -70,7 +72,7 @@ PolynomialChaos::PolynomialChaos(SetRandomVariable *gva, int nny) {
 
 	if(gva->nx<1) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::PolynomialChaos) : size of set random variables is < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -93,7 +95,7 @@ PolynomialChaos::PolynomialChaos(SetRandomVariable *gva, int nny) {
 			funpol.push_back(LAGUERRE);
 		}
 		else {
-			ostringstream msg;msg<<"NISP - ERROR"<<endl;
+			ostringstream msg;
 			msg << "Nisp(PolynomialChaos::PolynomialChaos) : law  " << gva->va[i]->type << " is not available" << endl;
 			nisp_error ( msg.str() );
 			return;
@@ -142,7 +144,7 @@ void PolynomialChaos::GetLog() {
 void PolynomialChaos::SetDimensionOutput(int nny) {
 	if(nny<1) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::SetDimensionOutput) : number of output " << nny << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -200,7 +202,7 @@ PolynomialChaos::PolynomialChaos(char *fichier) {
 	ifstream entree(fichier,ios::in);
 	if(!entree) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::PolynomialChaos) : problem when open file " << fichier << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -233,7 +235,7 @@ PolynomialChaos::PolynomialChaos(char *fichier) {
 		else 
 		{
 			ostringstream msg;
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(PolynomialChaos::PolynomialChaos) : law  " << type << " is not available" << endl;
 			nisp_error ( msg.str() );
 			return;
@@ -293,7 +295,7 @@ int pcond_rank_indice(int *ind, PolynomialChaos * pc, int * groupe) {
 	if(k==pc->p+1) {
 		// echec
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(pcond_rank_indice) : error on the rank = " << k << endl;
 		nisp_error ( msg.str() );
 		return(-1);
@@ -330,7 +332,7 @@ PolynomialChaos::PolynomialChaos(PolynomialChaos *pc, int *var_opt, int nopt) {
 	// Check inputs
 	if( (pc->nx <= nopt) || (nopt<1)) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::PolynomialChaos) : error on the number of optimization variables = " << nopt << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -355,7 +357,7 @@ PolynomialChaos::PolynomialChaos(PolynomialChaos *pc, int *var_opt, int nopt) {
 	for(i=0;i<nsto;i++) {
 		if( (var_sto[i]<1) || (var_sto[i]>pc->nx)) {
 			ostringstream msg;
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(PolynomialChaos::PolynomialChaos) : error on the set of variables " << endl;
 			nisp_error ( msg.str() );
 			return;
@@ -383,7 +385,7 @@ PolynomialChaos::PolynomialChaos(PolynomialChaos *pc, int *var_opt, int nopt) {
 		}
 		else {
 			ostringstream msg;
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(PolynomialChaos::PolynomialChaos) : law  " << pc->typol[var_sto[i]-1] << " is not available" << endl;
 			nisp_error ( msg.str() );
 			return;
@@ -426,14 +428,14 @@ PolynomialChaos::PolynomialChaos(PolynomialChaos *pc, int *var_opt, int nopt) {
 void PolynomialChaos::SetDegree(int nno) {
 	if(nno<0) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::SetDegree) : degree  " << nno << " is < 0" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(nx<1) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::SetDegree) : stochastic dimension  " << nx << " is < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -461,15 +463,27 @@ void PolynomialChaos::SetDegree(int nno) {
 void PolynomialChaos::coefficients_integration (SetRandomVariable *gva) {
 	if(this->np != gva->np) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(coefficients_integration) : output number of PC'sample  " << this->np << " != output number of sample = " << gva->np << endl;
+		msg << "Nisp(coefficients_integration) : output number of PC'sample " << this->np << " != output number of sample = " << gva->np << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
+
+	if ((gva->typesampling!="Quadrature") && 
+		(gva->typesampling!="Petras") && 
+		(gva->typesampling!="SmolyakGauss") && 
+		(gva->typesampling!="SmolyakTrapeze") && 
+		(gva->typesampling!="SmolyakFejer") && 
+		(gva->typesampling!="SmolyakClenshawCurtis")) {
+		ostringstream msg;
+		msg << "Nisp(coefficients_integration) : integration is not compatible with sample type : " << gva->typesampling << endl;
+		msg << "Nisp(coefficients_integration) : compatible sample types are Quadrature, Petras, SmolyakGauss, SmolyakTrapeze, SmolyakFejer, SmolyakClenshawCurtis."<< endl;
+		nisp_error ( msg.str() );
+		return;
+	}
+
 	if(gva->degre_max < this->no) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
-		msg << "Nisp(coefficients_integration) :  degree of PC " << this->no << " > maximal value = " << gva->degre_max << endl;
+		msg << "Nisp(coefficients_integration) : degree of PC " << this->no << " > maximal value = " << gva->degre_max << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
@@ -498,8 +512,9 @@ void PolynomialChaos::coefficients_regression(SetRandomVariable *gva) {
 		(gva->typesampling!="QmcSobol")&&
 		(gva->typesampling!="MonteCarlo")) {
 			ostringstream msg;
-			msg<<"NISP - ERROR"<<endl;
-			msg << "Nisp(coefficients_regression) :  PC and sample are not compatible " << endl;
+			
+			msg << "Nisp(coefficients_regression) : regression is not compatible with sample type : " << gva->typesampling << endl;
+			msg << "Nisp(coefficients_regression) : compatible sample types are Lhs, LhsMaxMin, QmcSobol, MonteCarlo."<< endl;
 			nisp_error ( msg.str() );
 			return;
 	}
@@ -573,7 +588,7 @@ void PolynomialChaos::ComputeChaosExpansion(SetRandomVariable *gva, string Metho
 	}
 	else {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::ComputeChaosExpansion) :  method " << Methode << " is not known" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -586,7 +601,7 @@ void PolynomialChaos::Save(char *fichier) {
 	ofstream sortie(fichier,ios::out);
 	if(!sortie) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::Save) :  problem when open file " << fichier << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -685,14 +700,14 @@ void PolynomialChaos::SetAnova() {
 double PolynomialChaos::GetMean(int j) {
 	if (j<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetMean) :  the rank of output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetMean) :  the rank of output " << j << " > number of output = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -712,14 +727,14 @@ void PolynomialChaos::GetMean( double * mean ) {
 double PolynomialChaos::GetVariance(int j) {
 	if (j<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetVariance) :  rank of output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetVariance) :  rank of output " << j << " > number of output = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -737,28 +752,28 @@ void PolynomialChaos::GetVariance( double * var ) {
 double PolynomialChaos::GetCovariance(int i, int j) {
 	if (i<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetCovariance) :  rank of the first variable " << i << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (i>ny) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetCovariance) :  rank of the first variable " << i << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetCovariance) :  rank of the second variable " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetCovariance) :  rank of the second variable " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -775,28 +790,28 @@ double PolynomialChaos::GetCovariance(int i, int j) {
 double PolynomialChaos::GetCorrelation(int i, int j) {
 	if (i<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetCorrelation) :  rank of the first variable " << i << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (i>ny) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetCorrelation) :  rank of the first variable " << i << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetCorrelation) :  rank of the second variable " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetCorrelation) :  rank of the second variable " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -810,28 +825,28 @@ double PolynomialChaos::GetCorrelation(int i, int j) {
 double PolynomialChaos::GetIndiceFirstOrder(int i, int j) {
 	if (i<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetIndiceFirstOrder) :  rank of the variable " << i << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (i>nx) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetIndiceFirstOrder) :  rank of the variable " << i << " > stochastic dimension = " << nx << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetIndiceFirstOrder) :  rank of the output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetIndiceFirstOrder) :  rank of the output " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -851,26 +866,26 @@ void PolynomialChaos::GetIndiceFirstOrder( double ** ind ) {
 
 double PolynomialChaos::GetIndiceTotalOrder(int i, int j) {
 	if (i<1)  {
-		ostringstream msg;msg<<"NISP - ERROR"<<endl;
+		ostringstream msg;
 		msg << "Nisp(PolynomialChaos::GetCorrelation) :  rank of the variable " << i << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (i>nx) {
-		ostringstream msg;msg<<"NISP - ERROR"<<endl;
+		ostringstream msg;
 		msg << "Nisp(PolynomialChaos::GetCorrelation) :  rank of the variable " << i << " > stochastic dimension = " << nx << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j<1)  {
-		ostringstream msg;msg<<"NISP - ERROR"<<endl;
+		ostringstream msg;
 		msg << "Nisp(PolynomialChaos::GetCorrelation) :  rank of the output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetCorrelation) :  rank of the output " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -904,13 +919,13 @@ double PolynomialChaos::GetGroupIndice(int j) {
 	int i, k, r; 
 	double s;
 	if (j<1)  {
-		ostringstream msg;msg<<"NISP - ERROR"<<endl;
+		ostringstream msg;
 		msg << "Nisp(PolynomialChaos::GetGroupIndice) :  rank of the output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
-		ostringstream msg;msg<<"NISP - ERROR"<<endl;
+		ostringstream msg;
 		msg << "Nisp(PolynomialChaos::GetGroupIndice) :  rank of the output " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -941,13 +956,13 @@ void PolynomialChaos::GetGroupIndice( double * ind ) {
 double PolynomialChaos::GetGroupIndiceInteraction(int j) {
 	int i, k, r; double s;
 	if (j<1)  {
-		ostringstream msg;msg<<"NISP - ERROR"<<endl;
+		ostringstream msg;
 		msg << "Nisp(PolynomialChaos::GetGroupIndiceInteraction) :  rank of the output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
-		ostringstream msg;msg<<"NISP - ERROR"<<endl;
+		ostringstream msg;
 		msg << "Nisp(PolynomialChaos::GetGroupIndiceInteraction) :  rank of the output " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -983,14 +998,14 @@ void PolynomialChaos::GetGroupIndiceInteraction( double * ind ) {
 void PolynomialChaos::SetGroupAddVar(int i) {
 	if (i<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::SetGroupAddVar) :  rank of the variable " << i << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if (i>nx) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::SetGroupAddVar) :  rank of the variable " << i << " > stochastic dimension = " << nx << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -1002,7 +1017,7 @@ void PolynomialChaos::SetGroupAddVar(int i) {
 	else
 	{
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::SetGroupAddVar) :  the variable #" << i << " is already in the group"<< endl;
 		nisp_error ( msg.str() );
 	}
@@ -1114,19 +1129,19 @@ void PolynomialChaos::GetAnovaOrderedCoefficients(double seuil, int r) { // sort
 	int i,k;
 	ostringstream msg;
 	if (r<1)  {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetAnovaOrderedCoefficients) :  rank of the output " << r << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if (r>ny) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetAnovaOrderedCoefficients) :  rank of the output " << r << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(variance[r]==0.) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetAnovaOrdererCoefficients) :  variance of the output " << r << " = 0" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -1203,31 +1218,31 @@ void PolynomialChaos::BuildSample(string type, int np, int order) {
 double PolynomialChaos::GetSample(int k, int j) {
 	ostringstream msg;
 	if (j<1)  {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetSample) :  rank of the output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetSample) :  rank of the output " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if(gpx->np<1) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetSample) :  size of sample = " << gpx->np << " < 1 " << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if(k<1) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetSample) :  rank of simulation " << k << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if(k>gpx->np) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetSample) :  rank of simulation " << k << " > size of sample = " << gpx->np << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -1241,25 +1256,25 @@ int PolynomialChaos::GetSampleSize( ) {
 double PolynomialChaos::GetQuantile(double alpha, int j) {
 	ostringstream msg;
 	if (j<1)  {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantile) :  rank of the output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantile) :  rank of the output " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if((alpha<0) || (alpha>1)) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantile) :  value of quantile " << alpha << " is not in [0,1]" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if(gpx->np<1) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantile) :  size of sample = " << gpx->np << " < 1 " << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -1284,32 +1299,32 @@ void PolynomialChaos::GetQuantile(double alpha, double * quantile ) {
 double PolynomialChaos::GetQuantileWilks(double alpha, double beta, int j) {
 	ostringstream msg;
 	if (j<1)  {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantileWilks) :  rank of the output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantileWilks) :  rank of the output " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if((alpha<0) || (alpha>1)) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantileWilks) :  value of quantile " << alpha << " is not in [0,1]" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if((beta<0.5) || (beta>0.999999)) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantileWilks) :  value of confidence " << beta << " is not in [0.5,0.999999]" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	int n=gpx->np;
 	if(n<1) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantileWilks) :  size of sample = " << n << " < 1 " << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -1317,7 +1332,7 @@ double PolynomialChaos::GetQuantileWilks(double alpha, double beta, int j) {
 	int ns;
 	ns=(int) (floor(log(1.-beta)/log(alpha)))+1;
 	if(n<ns) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetQuantileWilks) :  size of sample = " << n << " < " << ns << " = minimal size " << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -1341,19 +1356,19 @@ void PolynomialChaos::GetQuantileWilks(double alpha, double beta, double * quant
 double PolynomialChaos::GetInvQuantile(double seuil, int j) {
 	ostringstream msg;
 	if (j<1)  {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetInvQuantile) :  rank of the output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetInvQuantile) :  rank of the output " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if(gpx->np<1) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetInvQuantile) :  size of sample = " << gpx->np << " < 1 " << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -1542,14 +1557,14 @@ void PolynomialChaos::FreeMemory() {
 void PolynomialChaos::SetInput(int i, double value) {
 	if(i<1)  {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::SetInput) : rank input " << i << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(i>nx) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::SetInput) : rank input " << i << " is > stochastic dimension " << nx << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -1609,13 +1624,13 @@ void PolynomialChaos::ComputeOutput(double *entree) {
 double PolynomialChaos::GetOutput(int j) {
 	ostringstream msg;
 	if (j<1)  {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetOutput) :  rank of the output " << j << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
 	}
 	if (j>ny) {
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(PolynomialChaos::GetOutput) :  rank of the output " << j << " > number of ouput = " << ny << endl;
 		nisp_error ( msg.str() );
 		return(0.);

@@ -106,7 +106,7 @@ Dependencies
  * This module depends on the Scilab >=v5.4
  * This module depends on the apifun module (>=0.2).
  * This module depends on the specfun module (>=0.4).
- * This module depends on the distfun module (>=0.6).
+ * This module depends on the distfun module (>=0.7).
  * This module depends on the stixbox module (>=2.2).
 
 Authors

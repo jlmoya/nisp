@@ -80,7 +80,7 @@ SetRandomVariable::SetRandomVariable(char *fichier) {
 	ifstream entree(fichier,ios::in);
 	if(!entree) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::SetRandomVariable) : problem to open the file " << fichier << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -138,14 +138,14 @@ void SetRandomVariable::BuildSample(string name, int n) {
 	int flag;
 	if(n<0) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::BuildSample) : level or size " << n << " < 0" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(nx<1) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::BuildSample) : stochastic dimension = " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -216,7 +216,6 @@ int SetRandomVariable::CheckSampleType() {
 	else 
 	{
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
 		msg << "Nisp(SetRandomVariable::CheckSampleType) : the sample type " << typesampling << " is unknown" << endl;
 		nisp_error ( msg.str() );
 		return 0;
@@ -238,7 +237,7 @@ void SetRandomVariable::SetSampleType(char * name) {
 void SetRandomVariable::SetSampleSize(int n) {
 	if(n<1) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::SetSampleSize) : size " << n << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -246,14 +245,14 @@ void SetRandomVariable::SetSampleSize(int n) {
 	degre_max=-1;
 	if(nx<1) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::SetSampleSize) : stochastic dimension = " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(np!=0) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::SetSampleSize) : the current number of simulations is np=" << np << endl;
 		msg << "Call FreeMemory before configuring a new sampling." << endl;
 		nisp_error ( msg.str() );
@@ -273,28 +272,28 @@ void SetRandomVariable::SetSampleSize(int n) {
 void SetRandomVariable::SetSample(int k, int i, double value) {
 	if(k<1)  {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::SetSample) : the index of sample k= " << k << " is < 1 " <<endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(k>np) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::SetSample) : the index of sample k= " << k << " is > " << np << " = size of sampling" << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(i<1)  {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::SetSample) : the index of variable i= " << i << " is < 1 " <<endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(i>nx) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::SetSample) : the index of variable i= " << i << " is > stochastic dimension = " << nx << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -311,21 +310,21 @@ void SetRandomVariable::BuildSample(char * name, int n, int ne) {
 void SetRandomVariable::BuildSample(string name, int n, int ne) {
 	if(n<1) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::BuildSample) : size " << n << " < 1" <<endl;
 		nisp_error ( msg.str() );
 		return;
 	} 
 	if(ne<1) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::BuildSample) : number of Lhs for LhsMaxMin = " << ne << " < 1"<<endl;
 		nisp_error ( msg.str() );
 		return;
 	} 
 	if(nx<1) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::BuildSample) : stochastique dimension = " << nx << " < 1" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -339,7 +338,7 @@ void SetRandomVariable::BuildSample(string name, int n, int ne) {
 	}
 	else {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::BuildSample) : method " << name << " different of LhsMaxMin" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -349,7 +348,7 @@ void SetRandomVariable::BuildSample(string name, int n, int ne) {
 void SetRandomVariable::BuildSample(SetRandomVariable *mother) {
 	if(nx != mother->nx) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(setRandomVariable::BuildSample) : stochastic dimension are not equal between the two set of random variables" << endl;
 		msg << "The child is " << nx << "while the mother is " << mother->nx << endl;
 		nisp_error ( msg.str() );
@@ -357,7 +356,7 @@ void SetRandomVariable::BuildSample(SetRandomVariable *mother) {
 	}
 	if(mother->np==0) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::BuildSample) : the size of the mother set is empty" << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -385,7 +384,7 @@ void SetRandomVariable::Save(char *fichier) {
 	ofstream sortie(fichier,ios::out);
 	if(!sortie) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::Save) : Problem when open file " << fichier << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -431,35 +430,35 @@ double SetRandomVariable::GetSample(int k, int i) {
 	double result = 0.0;
 	if (np==0) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::GetSample) : There is no sample in database ; np= " << np << endl;
 		nisp_error ( msg.str() );
 		return result;
 	}
 	if(k<1)  {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::GetSample) : the index of sample k= " << k << " is < 1 " <<endl;
 		nisp_error ( msg.str() );
 		return result;
 	}
 	if (k>np) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::GetSample) : The index k=" << k << "is larger than the number of samples np= " << np << endl;
 		nisp_error ( msg.str() );
 		return result;
 	}
 	if(i<1)  {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::GetSample) : the index of variable i= " << i << " is < 1 " <<endl;
 		nisp_error ( msg.str() );
 		return result;
 	}
 	if(i>nx) {
 		ostringstream msg;
-		msg << "NISP - ERROR" << endl;
+		
 		msg << "Nisp(SetRandomVariable::GetSample) : the index of variable i= " << i << " is > stochastic dimension = " << nx << endl;
 		nisp_error ( msg.str() );
 		return result;

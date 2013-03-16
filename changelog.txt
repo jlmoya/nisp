@@ -18,9 +18,10 @@ NISP (Not released yet)
    from the setrandvar class.
  * Fixed bug #1045: 
    There are impossible calls to polychaos_computeexp. 
-   Added the map of possible combinations between the 
+   In the help page, added the map of possible combinations between the 
    computation of the coefficients (integration or regression) 
    and the sampling (e.g. Monte-Carlo or Quadrature).
+   Clarified the error messages for integration and regression.
  * Removed exponential, lognormal and erfcinv functions.
    This is because these functions are available in the "distfun" module.
    To update your code, apply the following replacements:

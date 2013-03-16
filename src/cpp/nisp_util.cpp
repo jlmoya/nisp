@@ -210,7 +210,6 @@ void nisp_readtarget2(double **y, int np, int ny, char *fichier) {
 	ifstream entree(fichier,ios::in);
 	if(!entree) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
 		msg << "Nisp(nisp_readtarget2) : problem to open the file " << fichier << endl;
 		nisp_error ( msg.str() );
 		return;
@@ -220,14 +219,12 @@ void nisp_readtarget2(double **y, int np, int ny, char *fichier) {
 	entree >> str >> ncolonnes;
 	if(nlignes   != np) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
 		msg << "Nisp(nisp_readtarget2) : number of simulations " << nlignes << " != " << np << endl;
 		nisp_error ( msg.str() );
 		return;
 	}
 	if(ncolonnes != ny) {
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
 		msg << "Nisp(nisp_readtarget2) : number of output " << ncolonnes << " != " << ny << endl;
 		nisp_error ( msg.str() );
 		return;

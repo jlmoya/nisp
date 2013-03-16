@@ -53,7 +53,7 @@ void RandomVariable::SetDefaultParameters() {
 	else  
 	{
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(RandomVariable::RandomVariable) : law " << type << " unknown" << endl;
 		nisp_error ( msg.str() );
 	}
@@ -64,7 +64,7 @@ void RandomVariable::CheckParameters() {
 	{
 		if(b<0) 
 		{
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(RandomVariable::RandomVariable) : law " << type << " and standard error " << b << " < 0 " << endl;
 			nisp_error ( msg.str() );
 		}
@@ -73,7 +73,7 @@ void RandomVariable::CheckParameters() {
 	{
 		if(a>=b) 
 		{
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(RandomVariable::RandomVariable) : law " << type << " and min = " << a << " >= max = " << b << endl;
 			nisp_error ( msg.str() );
 		}
@@ -82,7 +82,7 @@ void RandomVariable::CheckParameters() {
 	{
 		if(b<=0.) 
 		{
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(RandomVariable::RandomVariable) : law " << type << " and b= " << b << " <=0" << endl;
 			nisp_error ( msg.str() );
 		}
@@ -91,7 +91,7 @@ void RandomVariable::CheckParameters() {
 	{
 		if(a>b) 
 		{
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(RandomVariable::RandomVariable) : law " << type << " and min = " << a << " > max = " << b << endl;
 			nisp_error ( msg.str() );
 		}
@@ -103,7 +103,7 @@ void RandomVariable::CheckParameters() {
 	else 
 	{
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(RandomVariable::RandomVariable) : unknown law " << type << " with 2 parameters" << endl;
 		nisp_error ( msg.str() );
 	}
@@ -170,7 +170,7 @@ double RandomVariable::GetValue() {
 	else 
 	{
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(RandomVariable::RandomVariable) : unknown law " << type << " with 2 parameters" << endl;
 		nisp_error ( msg.str() );
 	}
@@ -200,7 +200,7 @@ double RandomVariable::pdfChange ( double z) {
 	if((z<0.) || (z>1.)) 
 	{
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(pdfChange) : value " << z << "is not in [0,1]" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -228,7 +228,7 @@ double RandomVariable::pdfChange ( double z) {
 	else 
 	{
 		ostringstream msg;
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(pdfChange) : law " << typefils << " unknown" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -257,7 +257,7 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 	{
 		if(x<=0.) 
 		{
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(pdfChange) : law (mother)is LogNormale and value " << x << " < 0" << endl;
 			nisp_error ( msg.str() );
 			return(0.);
@@ -272,7 +272,7 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 		double b=mere->b;
 		if((x<a) || (x>b)) 
 		{
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(pdfChange) : value " << x << " must be in ["<<a<<","<<b<<"]"<< endl;
 			nisp_error ( msg.str() );
 			return(0.);
@@ -285,7 +285,7 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 		double b=mere->b;
 		if(x<=0.) 
 		{
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(pdfChange) : law (mother)is LogUniform and value " << x << " < 0" << endl;
 			nisp_error ( msg.str() );
 			return(0.);
@@ -296,7 +296,7 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 	{ 
 		double rate=mere->a;
 		if(x<=0.) {
-			msg<<"NISP - ERROR"<<endl;
+			
 			msg << "Nisp(pdfChange) : law (mother)is Exponential and value " << x << " <= 0" << endl;
 			nisp_error ( msg.str() );
 			return(0.);
@@ -305,7 +305,7 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 	}
 	else 
 	{
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(pdfChange) : law " << typemere << " unknown" << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -313,7 +313,7 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 	// u uniform in [0,1]
 	if((u<0.) || (u>1.)) 
 	{
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(pdfChange) : law (mother) is LogUniform and error on value " << x << endl;
 		nisp_error ( msg.str() );
 		return(0.);
@@ -340,7 +340,7 @@ double RandomVariable::pdfChange ( RandomVariable *mere, double x) {
 	}
 	else 
 	{
-		msg<<"NISP - ERROR"<<endl;
+		
 		msg << "Nisp(pdfChange) : Transformation Normale -> " << typefils << " not available" << endl;
 		nisp_error ( msg.str() );
 		return(0.);

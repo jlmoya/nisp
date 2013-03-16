@@ -52,7 +52,6 @@ void Quadrature(double x[], double w[], int nq, string type) {
   }
   else {
     ostringstream msg;
-    msg<<"NISP - ERROR"<<endl;
     msg << "Nisp(Quadrature) : law" << type << " unknown" << endl;
     nisp_error ( msg.str() );
     return;
@@ -82,7 +81,6 @@ void Quadrature0(double x[], double w[], int nq, string type) {
   }
   else {
     ostringstream msg;
-    msg<<"NISP - ERROR"<<endl;
     msg << "Nisp(Quadrature) : law" << type << " unknown" << endl;
     nisp_error ( msg.str() );
     return;

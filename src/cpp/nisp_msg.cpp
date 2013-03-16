@@ -58,7 +58,7 @@ void nisp_verbosemessage ( const string& str ) {
 // TODO : manage multi-thread issues by global variable nisp_errorfunction
 void nisp_error ( char * message ) {
 	if (nisp_errorfunction==NULL) {
-		nisp_message ( "Nisp Error !" );
+		nisp_message ( "NISP : Error\n" );
 		nisp_message ( message );
 		exit(1);
 	} 
