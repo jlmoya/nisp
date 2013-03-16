@@ -90,7 +90,6 @@ Support functions:
 
  * nisp_buildlhs : Creates a LHS design
  * nisp_corrcoef : Returns the linear correlation coefficient of x and y.
- * nisp_cov : Returns the empirical covariance matrix of x and y.
    
 Test functions:
 
@@ -108,6 +107,7 @@ Dependencies
  * This module depends on the apifun module (>=0.2).
  * This module depends on the specfun module (>=0.4).
  * This module depends on the distfun module (>=0.6).
+ * This module depends on the stixbox module (>=2.2).
 
 Authors
 =======

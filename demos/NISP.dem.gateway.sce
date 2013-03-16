@@ -9,7 +9,6 @@ subdemolist = [
 "Randvar", "randvar/randvar.dem.gateway.sce"; ..
 "Setrandvar", "setrandvar/setrandvar.dem.gateway.sce"; ..
 "affine_SRC_scatter", "affine_SRC_scatter.sce"; ..
-"demo_build_LHS", "demo_build_LHS.sce"; ..
 "ishigami_decomposition", "ishigami_decomposition.sce"; ..
 "ishigami_hommasaltelli", "ishigami_hommasaltelli.sce"; ..
 "polychaos_ishigami", "polychaos_ishigami.sce"; ..

@@ -28,7 +28,7 @@ endfunction
 
 function s = sensitivityindex(ya,yc)
   // Returns the sensitivity index associated with experiments ya and yc.
-  C = nisp_cov (ya, yc)
+  C = cov (ya, yc)
   s= C(1,2)/ (st_deviation(ya) * st_deviation(yc))
 endfunction
 

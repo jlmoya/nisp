@@ -39,6 +39,39 @@ NISP (Not released yet)
    nisp_erfcinv was duplicated in distfun.
  * Removed the obsolete nisp_sobolsa function.
    Use the nisp_sobolFirst function instead.
+ * Removed the nisp_cov function.
+   Use Stixbox's cov function instead.
+   This fixes bug #1049
+   http://forge.scilab.org/index.php/p/nisp/issues/1049/
+   To update your code, please replace:
+   
+c=nisp_cov(x,y)
+
+with
+
+c=cov(x,y)
+
+ * Removed nisp_corrcoef function.
+   Use Stixbox's corrcoef function instead.
+   To update your code, please replace:
+ 
+r = nisp_corrcoef ( x , y )
+
+with
+
+r = corrcoef ( x , y )
+
+ * Removed nisp_buildlhs function.
+   Use scidoe module instead.
+   This fixes bug #1054.
+   http://forge.scilab.org/index.php/p/nisp/issues/1054/
+   To update your code, please replace:
+ 
+sampling=nisp_buildlhs(s,n)
+
+with
+
+sampling=scidoe_lhsdesign(s,n)
 
 NISP (2.5.1, Feb. 2013)
  * Updated the help page of polychaos.
