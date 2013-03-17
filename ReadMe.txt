@@ -85,11 +85,6 @@ Sensitivity Analysis
  * nisp_sobolsaAll : Compute sensitivity indices by Sobol, Ishigami, Homma.
  * nisp_sobolsaFirst : Compute sensitivity indices by Sobol, Ishigami, Homma.
  * nisp_sobolsaTotal : Compute sensitivity indices by Sobol, Ishigami, Homma.
-
-Support functions:
-
- * nisp_buildlhs : Creates a LHS design
- * nisp_corrcoef : Returns the linear correlation coefficient of x and y.
    
 Test functions:
 
