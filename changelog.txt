@@ -1,6 +1,6 @@
 changelog of the NISP Scilab Toolbox
 
-NISP (Not released yet)
+NISP (2.6, April 2013)
  * Fixed bug #1008
    The sampling function of nisp_bruteforcesa was 
    too complicated.
