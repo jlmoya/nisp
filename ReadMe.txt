@@ -68,6 +68,11 @@ Main Features:
    * Generate a stand-alone C source code which computes the output of 
      the polynomial chaos expansion.
 
+Tutorials
+
+ * nisp_theory — Introduction to PC decomposition.
+ * setrandvar_tutorial — A tutorial for the designs from setrandvar.
+
 Configuration Functions:
 
  * nisp_destroyall : Destroy all current objects.
