@@ -119,7 +119,7 @@ in order to, finally, reduce the variability of $\bY$.
 
 More details on this topic can be found in the papers of Homma and 
 Saltelli \cite{HommaSaltelli1996} or in the work of Sobol' \cite{Sobol1993}.
-The Thesis by Jacques \cite{JacquesThese2005} presents an overview 
+The thesis by Jacques \cite{JacquesThese2005} presents an overview 
 of sensitivity analysis.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -131,7 +131,7 @@ an affine model.
 
 Assume that the random variables $X_i$ are independent, with 
 mean $E(X_i)$ and finite variances $V(X_i)$, for $i=1,2,\ldots,p$.
-Let us consider the random variable $Y$ as an affine function of the
+Let us suppose that $Y$ is an affine function of the
 variables $X_i$:
 \begin{eqnarray}
 \label{eq-YlinearXindep}
@@ -139,17 +139,18 @@ Y = \modelg(\bX) = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
 \end{eqnarray}
 where $\beta_i$ are real parameters, for $i=1,2,\ldots,p$.
 
-Since the variables $X_i$ are independent, the expectation of the 
-sum of variables is the sum of the expectations. 
-Hence, 
+The expectation of the sum of variables is the sum of the expectations, 
+so that 
 \begin{eqnarray}
-E(Y) = E(\beta_0) + \sum_{i=1,2,\ldots,p} E(\beta_i X_i).
+E(Y) 
+&=& E(\beta_0) + \sum_{i=1,2,\ldots,p} E(\beta_i X_i) \\
+&=& \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i E(X_i).
 \end{eqnarray}
-Therefore, the expectation of the random variable $Y$ is 
-\begin{eqnarray}
-E(Y) = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i E(X_i).
-\end{eqnarray}
-As we are going to see, we can derive a similar equality for the variance. 
+Notice that the previous computation can be performend 
+even when the variables are dependent. 
+As we are going to see, we can derive a similar equality for the variance, 
+but, in the case of the variance, the independence of the variable is 
+a strict requirement. 
 
 \begin{definition}
 (\emph{Standardized Regression Coefficient})
@@ -2333,7 +2334,7 @@ because of the equation \ref{eq-variancegu1}.
 \end{proof}
 
 We now prove that the covariance of the random variables $\sobolh_\bu(\bX_\bu)$ 
-and $\sobolh_\bu(\bX_\bu)$ is zero.
+and $\sobolh_\bv(\bX_\bv)$ is zero.
 
 \begin{proposition}
 \label{prop-covgugv}
