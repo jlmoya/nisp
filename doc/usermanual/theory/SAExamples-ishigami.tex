@@ -10,9 +10,9 @@ Y=g(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
 where $X_1,X_2,X_3$ are three independent random variables uniform in $[-\pi,\pi]$.
 This implies that the distribution function of the variable $X_i$, 
 $f_i$, satisfies the equation 
-\begin{eqnarray}
+\begin{eqnarray*}
 f_i(X_i) = \frac{1}{2\pi},
-\end{eqnarray}
+\end{eqnarray*}
 for $i=1,2,3$.
 
 We are going to compute the expectation, the variance and the sensitivity 
@@ -25,9 +25,9 @@ Before this, we need auxiliary results which are presented first.
 We first notice that the integral of the $\sin$ function in the interval $[-\pi,\pi]$ is 
 zero, since this function is symetric.
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{-\pi}^{\pi} \sin(x)dx = 0.
-\end{eqnarray}
+\end{eqnarray*}
 
 \begin{proposition}
 We have
@@ -53,17 +53,17 @@ On the other hand, the equality $\cos^2(x)+\sin^2(x)=1$ implies
 \label{eq-sinsquare2}
 \end{eqnarray}
 We now combine \ref{eq-sinsquare1} and \ref{eq-sinsquare2} and get
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{-\pi}^{\pi} \cos^2(x) dx = 2\pi - \int_{-\pi}^{\pi} \cos^2(x) dx.
-\end{eqnarray}
+\end{eqnarray*}
 The previous equality implies that 
-\begin{eqnarray}
+\begin{eqnarray*}
 2 \int_{-\pi}^{\pi} \cos^2(x) dx = 2\pi,
-\end{eqnarray}
+\end{eqnarray*}
 which leads to 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{-\pi}^{\pi} \cos^2(x) dx = \pi.
-\end{eqnarray}
+\end{eqnarray*}
 Finally, the previous equality, combined with \ref{eq-sinsquare1} immediately 
 leads to \ref{eq-sinsquare}.
 \end{proof}
@@ -85,12 +85,12 @@ Indeed, if we integrate the $\sin^4(x)$ function by part, we get
 \label{eq-sin41}
 \end{eqnarray}
 On the other hand, the equality $\cos^2(x)+\sin^2(x)=1$ implies  
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{-\pi}^{\pi} \sin^4(x)dx 
 &=&\int_{-\pi}^{\pi} \sin^2(x) \sin^2(x)dx \\
 &=& \int_{-\pi}^{\pi} (1 - \cos^2(x) )\sin^2(x) dx  \\
 &=& \int_{-\pi}^{\pi} \sin^2(x) dx  - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
-\end{eqnarray}
+\end{eqnarray*}
 We plug the equality \ref{eq-sinsquare} into the previous equation and get
 \begin{eqnarray}
 \int_{-\pi}^{\pi} \sin^4(x)dx 
@@ -98,13 +98,13 @@ We plug the equality \ref{eq-sinsquare} into the previous equation and get
 \label{eq-sin42}
 \end{eqnarray}
 We combine \ref{eq-sin41} and \ref{eq-sin42} and get
-\begin{eqnarray}
+\begin{eqnarray*}
 3 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \pi - \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx.
-\end{eqnarray}
+\end{eqnarray*}
 The previous equation leads to 
-\begin{eqnarray}
+\begin{eqnarray*}
 4 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \pi,
-\end{eqnarray}
+\end{eqnarray*}
 which implies 
 \begin{eqnarray}
 \int_{-\pi}^{\pi} \cos^2(x) \sin^2(x) dx = \frac{\pi}{4},
@@ -123,9 +123,9 @@ get the equation \ref{eq-sin4}.
 By assumption, the three random variables $X_1$, $X_2$ and $X_3$ are independent, so that the 
 joint distribution function is the product of the three distribution functions 
 $f_i$, i.e.
-\begin{eqnarray}
+\begin{eqnarray*}
 f_{1,2,3}(x_1,x_2,x_3) = f_1(x_1) f_2(x_2) f_3(x_3).
-\end{eqnarray}
+\end{eqnarray*}
 
 \begin{proposition}
 The expectation of the output $Y$ is 
@@ -138,32 +138,35 @@ E(Y)
 
 \begin{proof}
 By definition, the expectation of the random variable $\sin(X_1)$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(\sin(X_1)) 
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \sin(x_1) f_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \sin(x_1) f_1(x_1) f_2(x_2) f_3(x_3) dx_1 dx_2 dx_3 \\
-&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin(x_1) dx_1 \\
-&=& 0.
+&=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin(x_1) dx_1,
+\end{eqnarray*}
+which implies
+\begin{eqnarray}
+E(\sin(X_1)) &=& 0.
 \label{eq-ishigami-expsinx1}
 \end{eqnarray}
 
 By definition, the expectation of the random variable $\sin^2(X_2)$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(\sin^2(X_2)) 
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \sin^2(x_2) f_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
 &=& \int_{-\pi}^{\pi} \sin^2(x_2) f_2(x_2) dx_2 \\
 &=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin^2(x_2) dx_2.
-\end{eqnarray}
-The equality \ref{eq-sinsquare} then implies that 
+\end{eqnarray*}
+The equality \ref{eq-sinsquare} then implies 
 \begin{eqnarray}
 E(\sin^2(X_2)) 
-&=& \frac{1}{2\pi} \cdot \pi  \\
+&=& \frac{1}{2\pi} \cdot \pi \nonumber \\
 &=& \frac{1}{2}.
 \label{eq-ishigami-expsin2x2}
 \end{eqnarray}
 
 By definition, the expectation of the random variable $X_3^4$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(X_3^4) 
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} x_3^4 f_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} x_3^4 f_1(x_1) f_2(x_2) f_3(x_3) dx_1 dx_2 dx_3 \\
@@ -171,8 +174,11 @@ E(X_3^4)
 &=& \frac{1}{2\pi} \int_{-\pi}^{\pi} x_3^4  dx_3, \\
 &=& \frac{1}{2\pi} \left[ \frac{1}{5} x_3^5 \right]_{-\pi}^{\pi} \\
 &=& \frac{1}{2\pi} \left( \frac{1}{5} \pi^5 - \frac{1}{5} (-\pi)^5 \right) \\
-&=& \frac{1}{2\pi} \frac{2}{5} \pi^5 \\
-&=& \frac{1}{5} \pi^4.
+&=& \frac{1}{2\pi} \frac{2}{5} \pi^5,
+\end{eqnarray*}
+which finally implies :
+\begin{eqnarray}
+E(X_3^4) &=& \frac{1}{5} \pi^4.
 \label{eq-ishigami-expx34}
 \end{eqnarray}
 
@@ -182,31 +188,31 @@ compute the expectation of the output $Y$.
 The model \ref{eq-ishigamimodel} is a sum of functions. 
 Since the expectation of a sum of random variables is the sum of the 
 expectations (be the variables independent or not), we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y) 
 &=& E(\sin(X_1)) + E(a \sin^2(X_1)) + E(bX_3^4 \sin(X_1)) \\
 &=& E(\sin(X_1)) + a E(\sin^2(X_1)) + b E(X_3^4 \sin(X_1)).
-\end{eqnarray}
+\end{eqnarray*}
 
 The expectation of the variable $X_3^4 \sin(X_1)$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(X_3^4 \sin(X_1)) 
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} ( x_3^4 \sin(x_1) ) f_{1,2,3} (x_1,x_2,x_3) dx_1 dx_2 dx_3 \\
 &=& \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} \int_{-\pi}^{\pi} ( x_3^4 \sin(x_1) ) f_1(x_1) f_2(x_2) f_3(x_3) dx_1 dx_2 dx_3 \\
 &=& E(X_3^4) E(\sin(X_1)).
-\end{eqnarray}
+\end{eqnarray*}
 
 Hence, the expectation of $Y$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y) 
 &=& E(\sin(X_1)) + a E(\sin^2(X_1)) + b E(X_3^4) E(\sin(X_1)).
-\end{eqnarray}
+\end{eqnarray*}
 We now combine the equations \ref{eq-ishigami-expsinx1}, 
 \ref{eq-ishigami-expsin2x2} and \ref{eq-ishigami-expx34} and get
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y) 
 &=& 0 + a \frac{1}{2} + b \frac{1}{5} \pi^4 \cdot 0,
-\end{eqnarray}
+\end{eqnarray*}
 which leads to the equation \ref{eq-ishigamiexp}.
 \end{proof}
 
@@ -224,7 +230,7 @@ V(Y)
 
 \begin{proof}
 The variance of the output $Y$ is
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) &=& E(Y^2) - E(Y)^2 \\
 &=& E\left( \left(\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)\right)^2\right) - E(Y)^2 \\
 &=& E\left( \sin^2(X_1) + a^2 \sin^4(X_2) + b^2 X_3^8 \sin^2(X_1) + \right.\\
@@ -233,15 +239,15 @@ V(Y) &=& E(Y^2) - E(Y)^2 \\
 &=& E( \sin^2(X_1) ) + a^2 E(\sin^4(X_2)) + b^2 E(X_3^8) E(\sin^2(X_1)) + \\
   && 2aE(\sin(X_1)) E(\sin^2(X_2)) + 2b E(\sin^2(X_1)) E(X_3^4) + \\
   &&  2 ab E(\sin^2(X_2)) E(X_3^4) E(\sin(X_1)) - E(Y)^2.
-\end{eqnarray}
+\end{eqnarray*}
 By the equality \ref{eq-ishigami-expsinx1}, the expectation of $\sin(X_1)$ is zero in the interval $[-\pi,\pi]$.
 Therefore, the terms associated with $E(\sin(X_1))$ can be simplified in the previous 
 equality. 
 This leads to 
 \begin{eqnarray}
 V(Y) 
-&=& E(\sin^2(X_1)) + a^2 E(\sin^4(X_2)) + b^2 E(X_3^8)E(\sin^2(X_1)) + \\
-  && 2bE(X_3^4)E(\sin^2(X_1)) - E(Y)^2
+&=& E(\sin^2(X_1)) + a^2 E(\sin^4(X_2)) + b^2 E(X_3^8)E(\sin^2(X_1)) \nonumber \\
+  && + 2bE(X_3^4)E(\sin^2(X_1)) - E(Y)^2
 \label{eq-ishigami-variance2}
 \end{eqnarray}
 We now compute the terms appearing in the previous equality. 
@@ -251,32 +257,36 @@ available.
 Indeed, the equality \ref{eq-ishigami-expsin2x2} immediately leads to 
 \begin{eqnarray}
 E(\sin^2(X_1)) 
-&=& E(\sin^2(X_2))  \\
+&=& E(\sin^2(X_2)) \nonumber \\
 &=& \frac{1}{2}.
 \label{eq-ishigami-expsin2x1}
 \end{eqnarray}
 What remains to compute is $E(\sin^4(X_2))$ and $E(X_3^8)$.
 
 By definition, the expectation of the random variable $X_3^8$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(X_3^8) 
 &=& \frac{1}{2\pi} \int_{-\pi}^{\pi} x_3^8  dx_3, \\
 &=& \frac{1}{2\pi} \left[ \frac{1}{9} x_3^9 \right]_{-\pi}^{\pi} \\
 &=& \frac{1}{2\pi} \left( \frac{1}{9} \pi^9 - \frac{1}{9} (-\pi)^9 \right) \\
-&=& \frac{1}{2\pi} \frac{2}{9} \pi^9 \\
+&=& \frac{1}{2\pi} \frac{2}{9} \pi^9,
+\end{eqnarray*}
+which implies 
+\begin{eqnarray}
+E(X_3^8) 
 &=& \frac{1}{9} \pi^8.
 \label{eq-ishigami-expx38}
 \end{eqnarray}
 
 On the other hand, the expectation of the random variable $\sin^4(X_2)$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(\sin^4(X_2)) 
 &=& \frac{1}{2\pi} \int_{-\pi}^{\pi} \sin^4(x_2) dx_2.
-\end{eqnarray}
+\end{eqnarray*}
 The equality \ref{eq-sin4} then implies that 
 \begin{eqnarray}
 E(\sin^4(X_2)) 
-&=& \frac{1}{2\pi} \cdot \frac{3\pi}{4} \\
+&=& \frac{1}{2\pi} \cdot \frac{3\pi}{4} \nonumber \\
 &=& \frac{3}{8}.
 \label{eq-ishigami-expsin4x2}
 \end{eqnarray}
@@ -284,12 +294,12 @@ E(\sin^4(X_2))
 We now plug the equalities \ref{eq-ishigami-expsin2x1}, \ref{eq-ishigami-expx34}, 
 \ref{eq-ishigami-expx38} and \ref{eq-ishigami-expsin4x2} into \ref{eq-ishigami-variance2}, 
 and get
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) 
 &=& \frac{1}{2} + a^2 \frac{3}{8} + b^2 \frac{1}{9} \pi^8 \frac{1}{2} 
   + 2b \frac{1}{5} \pi^4 \frac{1}{2} - \left( \frac{a}{2} \right)^2 \\
 &=& \frac{1}{2} +  \frac{3a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5}   - \frac{a^2}{4},
-\end{eqnarray}
+\end{eqnarray*}
 which leads to the equation \ref{eq-ishigami-variance} and concludes the proof.
 \end{proof}
 
@@ -301,7 +311,7 @@ In this section, we perform the Sobol' decompotion of the function $g$.
 \begin{proposition}
 (\emph{Sobol' decomposition of the Ishigami function})
 The Sobol' decomposition functions are
-\begin{eqnarray}
+\begin{eqnarray*}
 h_0      &=& \frac{a}{2} \\
 h_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
 h_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
@@ -310,9 +320,9 @@ h_{1,2}(x_1,x_2) &=&0 \\
 h_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
 h_{2,3}(x_2,x_3) &=& 0\\
 h_{1,2,3}(x_1,x_2,x_3) &=&0.
-\end{eqnarray}
+\end{eqnarray*}
 The Sobol' decomposition variances are
-\begin{eqnarray}
+\begin{eqnarray*}
 V_1     &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2 \\
 V_2     &=& \frac{a^2}{8} \\
 V_3     &=& 0 \\
@@ -320,62 +330,62 @@ V_{1,2} &=& 0 \\
 V_{1,3} &=& b^2 \pi^8 \frac{8}{225} \\
 V_{2,3} &=& 0 \\
 V_{1,2,3} &=& 0.
-\end{eqnarray}
+\end{eqnarray*}
 \end{proposition}
 
 \begin{proof}
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 h_0 
 &=& E(Y) \\
 &=&\frac{a}{2}.
-\end{eqnarray}
+\end{eqnarray*}
 
 We are first interested in the first order decomposition functions $h_1$, 
 $h_2$ and $h_3$ and their associated variances $V_1$, $V_2$ and $V_3$.
 
 We have 
-\begin{eqnarray}
+\begin{eqnarray*}
 h_1(x_1) 
 &=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\compset{1}} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_2 dx_3 \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 \left(\sin(x_1) + a \sin^2(x_2) + b x_3^4 \sin(x_1) \right) dx_2 dx_3\\
-\end{eqnarray}
+\end{eqnarray*}
 The previous equation implies
-\begin{eqnarray}
+\begin{eqnarray*}
 h_1(x_1) 
 &=& - \frac{a}{2} + \sin(x_1)  + a E(\sin^2(X_2)) + b E(X_3^4)\sin(x_1)\\
 &=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + bE(X_3^4)\sin(x_1)\\
 &=& - \frac{a}{2} + \sin(x_1)  + a \frac{1}{2} + b\frac{\pi^4}{5} \sin(x_1)\\
 &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right).
-\end{eqnarray}
+\end{eqnarray*}
 
 The variance of $h_1$ is
-\begin{eqnarray}
+\begin{eqnarray*}
 V_1 
 &=& V(h_1(X_1)) \\
 &=& E(h_1(X_1)^2) - E(h_1(X_1))^2.
-\end{eqnarray}
+\end{eqnarray*}
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 V_1 
 &=& E(h_1(X_1)^2) \\
 &=& E\left( \left(\sin(X_1) \left(1 + b\frac{\pi^4}{5} \right) \right)^2\right) \\
 &=& E(\sin^2(X_1)) \left(1 + b\frac{\pi^4}{5} \right)\\
 &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2.
-\end{eqnarray}
+\end{eqnarray*}
 
 Similarily, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 h_2(x_2) 
 &=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\compset{2}} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_3 \\
 &=& - \frac{a}{2} + E(\sin(X_1)) + a \sin^2(x_2) + b E(X_3^4)E(\sin(X_1)) \\
 &=& - \frac{a}{2} + a \sin^2(x_2).
-\end{eqnarray}
+\end{eqnarray*}
 
 Hence,
-\begin{eqnarray}
+\begin{eqnarray*}
 V_2 
 &=& E(h_2(X_2)^2) \\
 &=& E((- \frac{a}{2} + a \sin^2(X_2))^2) \\
@@ -383,24 +393,24 @@ V_2
 &=& \frac{a^2}{4} + a^2 E( \sin^4(X_2) ) - a^2 E(\sin^2(X_2)) \\
 &=& \frac{a^2}{4} + \frac{3}{8} a^2 -  \frac{a^2}{2} \\
 &=& \frac{a^2}{8}.
-\end{eqnarray}
+\end{eqnarray*}
 
 Similarily, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 h_3(x_3) 
 &=& - h_0 + \int_0^1 \int_0^1 g(x)dx_{\compset{3}} \\
 &=& - \frac{a}{2} + \int_0^1 \int_0^1 g(x) dx_1 dx_2 \\
 &=& - \frac{a}{2} + E(\sin(X_1)) + a E(\sin^2(X_2)) + b x_3^4 E(\sin(X_1)) \\
 &=& - \frac{a}{2} + \frac{a}{2} \\
 &=&0.
-\end{eqnarray}
+\end{eqnarray*}
 
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 V_3 
 &=& E(h_3(X_3)^2) \\
 &=& 0.
-\end{eqnarray}
+\end{eqnarray*}
 
 We can immediately conclude that $S_3$ is zero. 
 The fact that $S_3$ is zero illustrates the fact that conditional variances 
@@ -414,33 +424,33 @@ We are now interested in the second order decomposition functions $h_{1,2}$,
 $h_{1,3}$ and $h_{2,3}$.
 
 We have 
-\begin{eqnarray}
+\begin{eqnarray*}
 h_{1,2}(x_1,x_2) 
 &=& - h_0 - h_1(x_1) - h_2(x_2) + \int_0^1 g(x)dx_{\compset{\{1,2\}}} \\
 &=& - h_0 - h_1(x_1) - h_2(x_2) + \int_0^1  g(x) dx_3 \\
-\end{eqnarray}
+\end{eqnarray*}
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 h_{1,2}(x_1,x_2) 
 &=& - \frac{a}{2} - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) + \frac{a}{2} - a \sin^2(x_2) + \\
    && \sin(x_1) + a\sin^2(x_2) + bE(X_3^4)\sin(x_1) \\
 &=&  - \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) - a \sin^2(x_2) + \\
    && \sin(x_1) + a\sin^2(x_2) + b \frac{\pi^4}{5} \sin(x_1) \\
 &=&0.
-\end{eqnarray}
+\end{eqnarray*}
 Therefore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 V_{1,2} 
 &=& V(h_{1,2}(X_1,X_2)) \\
 &=& 0.
-\end{eqnarray}
+\end{eqnarray*}
 
 We can immediately conclude that $S_{1,2}$ is zero. 
 This can be predicted from the equation \ref{eq-ishigamimodel}, since there 
 is no interaction between the variables $X_1$ and $X_2$.
 
 We have 
-\begin{eqnarray}
+\begin{eqnarray*}
 h_{1,3}(x_1,x_3) 
 &=& - h_0 - h_1(x_1) - h_3(x_3) + \int_0^1 g(x) dx_{\compset{\{1,3\}}} \\
 &=& - h_0 - h_1(x_1) - h_3(x_3) + \int_0^1 g(x) dx_2 \\
@@ -450,16 +460,16 @@ h_{1,3}(x_1,x_3)
  \sin(x_1) + \frac{a}{2} + b x_3^4 \sin(x_1) \\
 &=&  - \sin(x_1) b\frac{\pi^4}{5}  + b x_3^4 \sin(x_1) \\
 &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right).
-\end{eqnarray}
+\end{eqnarray*}
 
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 V_{1,3} 
 &=& E(h_{1,3}(X_1,X_3)^2) \\
 &=& b^2 E(\sin^2(X_1)) E\left(\left( X_3^4 - \frac{\pi^4}{5} \right)^2\right)
-\end{eqnarray}
+\end{eqnarray*}
 The previous equation implies
-\begin{eqnarray}
+\begin{eqnarray*}
 V_{1,3} 
 &=& \frac{b^2}{2} E\left( X_3^8 + \frac{\pi^8}{25} - 2 X_3^4 \frac{\pi^4}{5}\right)\\
 &=& \frac{b^2}{2} \left( E(X_3^8) + \frac{\pi^8}{25} - 2 E(X_3^4) \frac{\pi^4}{5}\right)\\
@@ -468,36 +478,36 @@ V_{1,3}
 &=& \frac{b^2}{2} \left( \frac{\pi^8}{9} - \frac{\pi^8}{25}\right) \\
 &=& \frac{b^2 \pi^8}{2} \left( \frac{1}{9} - \frac{1}{25}\right) \\
 &=& \frac{b^2 \pi^8}{2} \frac{16}{225} \\
-&=& b^2 \pi^8 \frac{8}{225} \\
-\end{eqnarray}
+&=& b^2 \pi^8 \frac{8}{225}
+\end{eqnarray*}
 
 We have 
-\begin{eqnarray}
+\begin{eqnarray*}
 h_{2,3}(x_2,x_3) 
 &=& - h_0 - h_2(x_2) - h_3(x_3) + \int_0^1 g(x) dx_{\compset{\{2,3\}}} \\
 &=& - h_0 - h_2(x_2) - h_3(x_3) + \int_0^1 g(x) dx_1 \\
 &=& - \frac{a}{2} - \left(- \frac{a}{2} + a \sin^2(x_2)\right) - 0 + \\
  && E(\sin(X_1)) + a\sin^2(x_2) + b x_3^4 E(\sin(X_1)) \\
 &=& 0.
-\end{eqnarray}
+\end{eqnarray*}
 Hence,
-\begin{eqnarray}
+\begin{eqnarray*}
 V_{2,3} &=& 0.
-\end{eqnarray}
+\end{eqnarray*}
 
 
 Finally, we can compute the function $h_{1,2,3}$ and the variance $V_{1,2,3}$.
 We have 
-\begin{eqnarray}
+\begin{eqnarray*}
 h_{1,2,3}(x_1,x_2,x_3) 
 &=& - h_0 - h_1(x_1) - h_2(x_2) - h_3(x_3) - h_{1,2}(x_1,x_2)  \\
 &&  - h_{1,3}(x_1,x_3) - h_{2,3}(x_2,x_3) + g(x_1,x_2,x_3) \\
 &=&0.
-\end{eqnarray}
+\end{eqnarray*}
 Hence 
-\begin{eqnarray}
+\begin{eqnarray*}
 V_{1,2,3} = 0,
-\end{eqnarray}
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
@@ -512,12 +522,12 @@ Y=g(X_1,X_2,X_3)=\sin(X_1) + a \sin^2(X_2) + b X_3^4 \sin(X_1)
 \end{eqnarray}
 where $X_1,X_2,X_3$ are three random variables uniform in $[-\pi,\pi]$.
 The expectation and the variance of $Y$ are 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y)  &=& \frac{a}{2} \\
 V(Y) &=& \frac{1}{2} +  \frac{a^2}{8} +  \frac{b^2 \pi^8}{18} +  \frac{b\pi^4}{5}
-\end{eqnarray}
+\end{eqnarray*}
 The Sobol' decomposition functions are
-\begin{eqnarray}
+\begin{eqnarray*}
 h_0      &=& \frac{a}{2} \\
 h_1(x_1) &=& \sin(x_1) \left(1 + b\frac{\pi^4}{5} \right) \\
 h_2(x_2) &=& - \frac{a}{2} + a \sin^2(x_2) \\
@@ -526,9 +536,9 @@ h_{1,2}(x_1,x_2) &=&0 \\
 h_{1,3}(x_1,x_3) &=&  b \sin(x_1) \left( x_3^4 - \frac{\pi^4}{5} \right) \\
 h_{2,3}(x_2,x_3) &=& 0\\
 h_{1,2,3}(x_1,x_2,x_3) &=&0.
-\end{eqnarray}
+\end{eqnarray*}
 The Sobol' decomposition variances are
-\begin{eqnarray}
+\begin{eqnarray*}
 V_1     &=& \frac{1}{2} \left(1 + b\frac{\pi^4}{5} \right)^2 \\
 V_2     &=& \frac{a^2}{8} \\
 V_3     &=& 0 \\
@@ -536,7 +546,7 @@ V_{1,2} &=& 0 \\
 V_{1,3} &=& b^2 \pi^8 \frac{8}{225} \\
 V_{2,3} &=& 0 \\
 V_{1,2,3} &=& 0.
-\end{eqnarray}
+\end{eqnarray*}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Numerical results}

@@ -8,50 +8,30 @@
 \usepackage{makeidx}
 \makeindex
 
-\usepackage{amsmath,amsopn}
 \usepackage{algorithm}
 \usepackage{algorithmic}
 
-%% Good fonts for PDF
 \usepackage[cyr]{aeguill}
-%% Package for page headers
 \usepackage{fancyhdr}
-%% Package to include graphics
-%% Comment for DVI
+
 \usepackage[pdftex]{graphicx}
-%% Figures formats: jpeg or pdf
-%% Comment for DVI
+
 \DeclareGraphicsExtensions{.jpg,.pdf}
-%% Package to create Hyperdocuments
-%% Comment for DVI
+
 \usepackage[pdftex,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
-%% Package to control printed area size
-\usepackage{anysize}
-%% ...by defining margins {left}{right}{top}{bottom}
-\marginsize{22mm}{14mm}{12mm}{25mm}
-%% Package used to include a bibliography
-\usepackage{natbib}
-%% R for real numbers
+
+\usepackage{fullpage}
+
+\usepackage{amsmath,amsopn}
 \usepackage{amssymb}
-%% User defined commands
-%% Figure reference
-\newcommand{\figref}[1]{figure~\ref{#1}}
-%% Equation reference
-\newcommand{\Ref}[1]{(\ref{#1})}
-%% Emphasize a word or a group of words
-\newcommand{\empha}[1]{\textit{\textbf{#1}}}
-% Scilab macros
+\usepackage{amsthm}
+
 \newcommand{\scifun}[1]{\texttt{#1}}
 \newcommand{\scivar}[1]{\texttt{#1}}
 
-% To highlight source code
 \usepackage{listings}
-% To allow one bibliograph by chapter
-%\usepackage[sectionbib]{chapterbib}
-\usepackage{url}
 
-% To get the "proof" environment.
-\usepackage{amsthm}
+\usepackage{url}
 
 % Maths shortcuts 
 % Double barred letters
@@ -85,26 +65,14 @@
 \right)
 }
 
-% Complementary set
 \newcommand{\compset}[1]{\overline{#1}}
-%\newcommand{\compset}[1]{{#1}^C}
-
 
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheorem{axiom}[theorem]{Axiom}
-%\newtheorem{example}[theorem]{Example}
+\newtheorem{example}[theorem]{Example}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 \newtheorem{hypotheses}[theorem]{Hypotheses}
-
-
-%\newenvironment{definition}[1][Definition]{\begin{trivlist} \item[\hskip \labelsep {\bfseries #1}]}{\end{trivlist}}
-\newenvironment{example}[1][Example]{\begin{trivlist}\item[\hskip \labelsep {\bfseries #1}]}{\end{trivlist}}
-%\newenvironment{remark}[1][Remark]{\begin{trivlist} \item[\hskip \labelsep {\bfseries #1}]}{\end{trivlist}}
-
 
 \lstdefinelanguage{scilabscript}%
   {morekeywords={abcd,abinv,abort,abs,acoshm,acosh,acosm,acos,addcolor,%

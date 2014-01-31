@@ -39,9 +39,9 @@ the difference between global and local analysis.
 
 Let $p\geq 1$ and $m\geq 1$ be two nonzero integers. 
 Consider the model
-\begin{eqnarray}
+\begin{eqnarray*}
 \bY = \modelg(\bX),
-\end{eqnarray}
+\end{eqnarray*}
 where $\bX\in D_\bX\subset \RR^p$ is the input and $\bY\in D_\bY\subset\RR^m$ is the output of the model.
 The mapping $\modelg$ is presented in figure \ref{fig-sa-globallocal}.
 
@@ -97,19 +97,19 @@ This problem is difficult in the
 general case, and this is why we often are looking for 
 an estimate of the expectation of $Y$, as 
 defined by 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y) = \int_{D_\bX} \modelg(\bx) \pdff_\bX(\bx)d\bx,
-\end{eqnarray}
+\end{eqnarray*}
 and an estimate of its variance
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) = \int_{D_\bX} (\modelg(\bx)-E(Y))^2 \pdff_\bX(\bx)d\bx.
-\end{eqnarray}
+\end{eqnarray*}
 We might also be interested in the computation of the 
 probability that $Y$ become greater than a threshold $t$, i.e. 
 we might consider
-\begin{eqnarray}
+\begin{eqnarray*}
 P(Y\geq t).
-\end{eqnarray}
+\end{eqnarray*}
 
 In sensitivity analysis, we focus on the relative importance 
 of the input variable $X_i$ on the uncertainty of $\bY$.
@@ -141,11 +141,11 @@ where $\beta_i$ are real parameters, for $i=1,2,\ldots,p$.
 
 The expectation of the sum of variables is the sum of the expectations, 
 so that 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y) 
 &=& E(\beta_0) + \sum_{i=1,2,\ldots,p} E(\beta_i X_i) \\
 &=& \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i E(X_i).
-\end{eqnarray}
+\end{eqnarray*}
 Notice that the previous computation can be performend 
 even when the variables are dependent. 
 As we are going to see, we can derive a similar equality for the variance, 
@@ -177,17 +177,17 @@ SRC_1 + SRC_2 + \ldots + SRC_p = 1.
 Since the variables $X_i$ are independent, the variance of the 
 sum of variables is the sum of the variances. 
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) 
 &=& V(\beta_0) + \sum_{i=1,2,\ldots,p} V(\beta_i X_i).
-\end{eqnarray}
+\end{eqnarray*}
 But $V(\beta_0)=0$ and, for each $i=1,2,\ldots,p$, 
 we have $V(\beta_i X_i)=\beta_i^2 V(X_i)$. 
 This leads to the equality
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) 
 &=& \sum_{i=1,2,\ldots,p} \beta_i^2 V(X_i).
-\end{eqnarray}
+\end{eqnarray*}
 Hence, each term $\beta_i^2 V(X_i)$ is the part of the 
 total variance $V(Y)$ which is caused by the variable $X_i$.
 We divide the previous equality by $V(Y)$ and get the 
@@ -239,37 +239,37 @@ for $i=1,2,\ldots,p$.
 
 \begin{proof}
 By definition, the linear correlation coefficient between $Y$ and $X_i$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 Corr(Y,X_i) = \frac{Cov(Y,X_i)}{\sqrt{V(Y)} \sqrt{V(X_i)}},
-\end{eqnarray}
+\end{eqnarray*}
 for $i=1,2,\ldots,p$.
 In the particular case of the affine model \ref{prop-sicorr1}, we 
 have 
-\begin{eqnarray}
+\begin{eqnarray*}
 Cov(Y,X_i) 
 &=& Cov(\beta_0,X_i) + \beta_1 Cov(X_1,X_i)+ \beta_2 Cov(X_2,X_i) + \ldots  \\
 && + \beta_i Cov(X_i,X_i) + \ldots + \beta_p Cov(X_p,X_i).\\
-\end{eqnarray}
+\end{eqnarray*}
 Obviously, we have $Cov(\beta_0,X_i)=0$ since $\beta_0$ is a constant. 
 Moreover, the random variables $X_i$ are independent, which implies that $Cov(X_j,X_i) = 0$, 
 for any $j \neq i$. 
 Therefore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 Cov(Y,X_i) 
 &=& \beta_i Cov(X_i,X_i) \\
 &=& \beta_i V(X_i).
-\end{eqnarray}
+\end{eqnarray*}
 Hence, the correlation coefficient can be simplified into
-\begin{eqnarray}
+\begin{eqnarray*}
 Corr(Y,X_i) 
 &=& \frac{\beta_i V(X_i)}{\sqrt{V(Y)} \sqrt{V(X_i)}} \\
 &=& \frac{\beta_i \sqrt{V(X_i)}}{\sqrt{V(Y)}}.
-\end{eqnarray}
+\end{eqnarray*}
 We square the previous equality and get
-\begin{eqnarray}
+\begin{eqnarray*}
 Corr(Y,X_i)^2
 &=& \frac{\beta_i^2 V(X_i)}{V(Y)}.
-\end{eqnarray}
+\end{eqnarray*}
 In the previous equality, we recognize the SRC coefficient, 
 which concludes the proof.
 \end{proof}
@@ -285,27 +285,27 @@ is made clearer by the use of scatter plots.
 Consider the four independent random variables $X_i$, for $i=1,2,3,4$. 
 For any $i$, we assume that the variable $X_i$ is normally distributed, with 
 zero mean and $i^2$ variance, i.e.
-\begin{eqnarray}
+\begin{eqnarray*}
 E(X_i)=0
-\end{eqnarray}
+\end{eqnarray*}
 and
-\begin{eqnarray}
+\begin{eqnarray*}
 V(X_1) = 1, \qquad V(X_2) = 4, \\
 V(X_3) = 9, \qquad V(X_4) = 16.
-\end{eqnarray}
+\end{eqnarray*}
 
 Let us consider the affine model
-\begin{eqnarray}
+\begin{eqnarray*}
 Y = \modelg(\bX) = X_1 + X_2 + X_3 + X_4.
-\end{eqnarray}
+\end{eqnarray*}
 Since $Y$ is the sum of normal random variables, we 
 know that $Y$ is also a normal random variable. 
 
 Notice that the derivative of $Y$ with respect to any of its input 
 is equal to one, i.e.
-\begin{eqnarray}
+\begin{eqnarray*}
 \frac{\D Y}{\D X_i} = 1,
-\end{eqnarray}
+\end{eqnarray*}
 for $i=1,2,3,4$.
 This means that, locally, the inputs all have the same effect on the output. 
 As we are going to see, all the input random variables do not 
@@ -313,34 +313,34 @@ have the same effect on the variability of the output $Y$.
 
 We can immediately compute the expectation of the output $Y$. 
 Since the input random variables are independent, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y) = E(X_1) + E(X_2) + E(X_3) + E(X_4).
-\end{eqnarray}
+\end{eqnarray*}
 In our case, the input variables $X_i$ have zero mean, 
 so that the output random variable $Y$ also has a zero mean:
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y)=0.
-\end{eqnarray}
+\end{eqnarray*}
 
 Let us compute the standardized regression coefficients of this model. 
 Since the variables are independent, the variance of the output $Y$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) = V(X_1) + V(X_2) + V(X_3) + V(X_4) = 30.
-\end{eqnarray}
+\end{eqnarray*}
 The standardized regression coefficient is 
-\begin{eqnarray}
+\begin{eqnarray*}
 SRC_i = \frac{\beta_i^2 V(X_i)}{V(Y)} = \frac{i^2}{30},
-\end{eqnarray}
+\end{eqnarray*}
 for $i=1,2,3,4$. 
 More specifically, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 SRC_1 = \frac{1}{30}, \qquad SRC_2 = \frac{4}{30}, \\
 SRC_3 = \frac{9}{30}, \qquad SRC_4 = \frac{16}{30}.
-\end{eqnarray}
+\end{eqnarray*}
 We have the following inequalities:
-\begin{eqnarray}
+\begin{eqnarray*}
 SRC_4 > SRC_3 > SRC_2 > SRC_1.
-\end{eqnarray}
+\end{eqnarray*}
 This means that the variable which causes the most variance 
 in the output is $X_4$, while the variable which causes the 
 least variance in the output is $X_1$.
@@ -507,9 +507,9 @@ Assume that $X$ and $Y$ are jointly distributed discrete random variables.
 Therefore, for any outcome $x_i$ of the random variable $X$ 
 such that $P(X=x_i)>0$, 
 the function defined by the equation 
-\begin{eqnarray}
+\begin{eqnarray*}
 \pdff_{Y|X=x_i}(y_j) = P(Y=y_j|X=x_i)
-\end{eqnarray}
+\end{eqnarray*}
 is the probability distribution function of the random variable 
 $Y|X=x_i$.
 \end{proposition}
@@ -520,14 +520,14 @@ Obviously, the function $\pdff_{Y|X=x_i}$ is positive.
 Therefore, all we have to prove is that $\pdff_{Y|X=x_i}$ 
 sums to one. 
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 \sum_j \pdff_{Y|X=x_i}(y_j)
 &=& \sum_j P(Y=y_j|X=x_i) \\
 &=& \sum_j \frac{P(X=x_i,Y=y_j)}{P(X=x_i)} \\
 &=& \frac{\sum_j P(X=x_i,Y=y_j)}{P(X=x_i)} \\
 &=& \frac{P(X=x_i)}{P(X=x_i)}  \\
 &=& 1,
-\end{eqnarray}
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
@@ -555,13 +555,13 @@ since both $\pdff_{X,Y}(x,y)$ and $\pdff_X(x)$ are positive.
 Therefore, all we have to prove is that $\pdff_{Y|X=x}$ 
 integrates to one. 
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \pdff_{Y|X}(y) dy 
 &=& \int \frac{\pdff_{X,Y}(x,y)}{\pdff_X(x)} dy \\
 &=& \frac{\int \pdff_{X,Y}(x,y) dy}{\pdff_X(x)} \\
 &=& \frac{\pdff_X(x)}{\pdff_X(x)}  \\
 &=& 1,
-\end{eqnarray}
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
@@ -585,12 +585,12 @@ P(Y=y_j)= \sum_i P(Y=y_j|X=x_i) P(X=x_i).
 
 \begin{proof}
 By definition of $P(Y=y_j|X=x_i)$, we have,
-\begin{eqnarray}
+\begin{eqnarray*}
 \sum_i P(Y=y_j|X=x_i) P(X=x_i)
 &=& \sum_i \frac{P(Y=y_j,X=x_i)}{P(X=x_i)} P(X=x_i) \\
 &=& \sum_i P(Y=y_j,X=x_i) \\
 &=& P(Y=y_j),
-\end{eqnarray}
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
@@ -613,12 +613,12 @@ Therefore,
 
 \begin{proof}
 From the definition of the conditional distribution $\pdff_{Y|X=x}$, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \pdff_{Y|X=x}(y) \pdff_X(x) dx
 &=& \int \frac{\pdff_{X,Y}(x,y)}{\pdff_X(x) } \pdff_X(x) dx \\
 &=& \int \pdff_{X,Y}(x,y) dx \\
 &=& \pdff_Y(y),
-\end{eqnarray}
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
@@ -648,9 +648,9 @@ E(Y|X=x_i)=\sum_j y_j P(Y=y_j|X=x_i).
 A straightforward consequence of the 
 definition \ref{def-condistdiscr} is that the expectation 
 of $Y|X=x_i$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y|X=x_i)= \frac{\sum_j y_j P(X=x_i,Y=y_i)}{P(X=x_i)}.
-\end{eqnarray}
+\end{eqnarray*}
 
 \begin{definition}
 \label{def-conexpcontin}
@@ -670,9 +670,9 @@ E(Y|X=x)=\int y \pdff_{Y|X=x}(y) dy.
 
 A straightforward consequence of the definition \ref{def-condistcont}
 is that the expectation of $Y|X=x$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y|X=x)= \frac{\int y \pdff_{X,Y}(x,y) dy}{\pdff_X(x)}.
-\end{eqnarray}
+\end{eqnarray*}
 
 Let us consider the particular case of two jointly distributed 
 random variables $X$ and $Y$. 
@@ -690,30 +690,30 @@ discrete (under the hypotheses of the definition \ref{def-conexpdiscr})
 or continuous (under the hypotheses of the definition \ref{def-conexpcontin}) 
 random variables. 
 Therefore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X)) = E(Y).
-\end{eqnarray}
+\end{eqnarray*}
 \end{proposition}
 
 \begin{proof}
 We begin by proving the proposition in the discrete case.
 By definition of the expectation of the random variable $E(Y|X=x_i)$, 
 we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X)) 
 &=& \sum_i E(Y|X=x_i) P(X=x_i)
-\end{eqnarray}
+\end{eqnarray*}
 We now plug the equation \ref{eq-conexpdiscr1} and get
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X)) 
 &=& \sum_i \left( \sum_j y_j P(Y=y_j|X=x_i) \right) P(X=x_i)
-\end{eqnarray}
+\end{eqnarray*}
 We switch the sums on $i$ and $j$ and get
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X)) 
 &=& \sum_j y_j \sum_i P(Y=y_j|X=x_i) P(X=x_i) \\
 &=& \sum_j y_j P(Y=y_j),
-\end{eqnarray}
+\end{eqnarray*}
 where the last equality comes from the law of total 
 probability of two discrete random variables \ref{def-lawtotprobdiscr}.
 The right hand side of the previous equation is equal to $E(Y)$, which concludes the first 
@@ -722,22 +722,22 @@ part of the proof.
 We now prove the proposition in the continuous case.
 By definition of the expectation of the random variable $E(Y|X=x)$, 
 we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X)) 
 &=& \int E(Y|X=x) \pdff_X(x) dx
-\end{eqnarray}
+\end{eqnarray*}
 We plug the equation \ref{eq-conexpcontin1} into the previous 
 equality and get
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X)) 
 &=& \int \left( \int y \pdff_{Y|X=x}(y) dy \right) \pdff_X(x) dx
-\end{eqnarray}
+\end{eqnarray*}
 We switch the integrals and get
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X)) 
 &=& \int y \left( \int \pdff_{Y|X=x}(y) \pdff_X(x) dx \right) dy \\
 &=& \int y \pdff_Y(y) dy,
-\end{eqnarray}
+\end{eqnarray*}
 where the last equality comes from the law of total 
 probability of two continuous random variables \ref{def-lawtotprobcont}. 
 The right hand side of the previous equation is $E(Y)$, 
@@ -859,11 +859,11 @@ E(E(Y|X=x)^2)= E(Y|X=x)^2
 because, again, the expectation $E(Y|X=x)$ is a constant.
 We plug \ref{eq-varexpprop5} and \ref{eq-varexpprop6} into 
 \ref{eq-varexpprop4} and get
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y|X=x)
 &=&E(Y^2|X=x) - 2 E(Y|X=x)^2 + E(Y|X=x)^2 \\
 &=&E(Y^2|X=x) - E(Y|X=x)^2,
-\end{eqnarray}
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
@@ -1010,9 +1010,9 @@ if $S_i=0$, then $Y$ is uncorrelated to $X_i$ \emph{on average}.
 \begin{proposition}
 (\emph{First order sensitivity indice equal to 0})
 Assume that the output $Y$ depends on the input $X_i$:
-\begin{eqnarray}
+\begin{eqnarray*}
 Y = \modelg(X_1,X_2,\ldots,X_p)
-\end{eqnarray}
+\end{eqnarray*}
 where the input variables $X_i$ are independent jointly distributed 
 random variables. 
 If, for some $i=1,2,\ldots,p$, the variables $Y$ and $X_i$ are 
@@ -1042,9 +1042,9 @@ In the section \ref{section-productvariables}, we present a counter-example.
 \label{prop-unitfosi}
 (\emph{First order sensitivity indice equal to 1})
 Assume that the output $Y$ depends on the input $X_i$:
-\begin{eqnarray}
+\begin{eqnarray*}
 Y = \modelg(X_1,X_2,\ldots,X_p)
-\end{eqnarray}
+\end{eqnarray*}
 where the input variables $X_i$ are independent jointly distributed 
 random variables. 
 For some $i=1,2,\ldots,p$, the output variable $Y$ does depend only 
@@ -1129,65 +1129,65 @@ V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
 \begin{proof}
 Let us compute the expectation of the random variable $Y$.
 The expectation of $Y$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y) = \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 \pdff_{X_1,X_2}(x_1,x_2) dx_1 dx_2,
-\end{eqnarray}
+\end{eqnarray*}
 where $\pdff_{X_1,X_2}$ is the joint probability distribution function 
 of the variables $X_1$ and $X_2$. 
 Since $X_1$ and $X_2$ are independent variables, we 
 have
-\begin{eqnarray}
+\begin{eqnarray*}
 \pdff_{X_1,X_2}(x_1,x_2) = \pdff_{X_1}(x_1) \pdff_{X_2}(x_2),
-\end{eqnarray}
+\end{eqnarray*}
 where $\pdff_{X_1}$ is the probability distribution function of $X_1$ and 
 $\pdff_{X_2}$ is the probability distribution function of $X_2$.
 Then, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y) 
 &=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 \pdff_{X_1}(x_1) \pdff_{X_2}(x_2) dx_1 dx_2 \\
 &=& \left( \int_{-\infty}^{\infty} x_1 \pdff_{X_1}(x_1) dx_1 \right)  
     \left( \int_{-\infty}^{\infty} x_2 \pdff_{X_2}(x_2) dx_2 \right). \\
 &=& E(X_1) E(X_2),
-\end{eqnarray}
+\end{eqnarray*}
 which implies the equation \ref{prop-productvar2}.
 
 The variance of $Y$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) = E(Y^2)-E(Y)^2.
-\end{eqnarray}
+\end{eqnarray*}
 The expectation $E(Y^2)$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y^2) 
 &=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 x_2)^2 \pdff_{X_1,X_2}(x_1,x_2) dx_1 dx_2 \\
 &=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} (x_1 x_2)^2 \pdff_{X_1}(x_1) \pdff_{X_2}(x_2) dx_1 dx_2 \\
 &=& \left( \int_{-\infty}^{\infty} x_1^2 \pdff_{X_1}(x_1) dx_1 \right)  
     \left( \int_{-\infty}^{\infty} x_2^2 \pdff_{X_2}(x_2) dx_2 \right), \\
 &=& E(X_1^2) E(X_2^2).
-\end{eqnarray}
+\end{eqnarray*}
 Now, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 V(X_1) = E(X_1^2) - E(X_1)^2, \qquad
 V(X_2) = E(X_2^2) - E(X_2)^2,
-\end{eqnarray}
+\end{eqnarray*}
 which leads to 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(X_1^2) = V(X_1) + E(X_1)^2, \qquad
 E(X_2^2) = V(X_2) + E(X_2)^2.
-\end{eqnarray}
+\end{eqnarray*}
 Therefore,
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y^2) 
 &=& (V(X_1) + E(X_1)^2) (V(X_2) + E(X_2)^2) \\
 &=& (\sigma_1^2 + \mu_1^2) (\sigma_2^2 + \mu_2^2).
-\end{eqnarray}
+\end{eqnarray*}
 Finally, we get 
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) = (\sigma_1^2 + \mu_1^2) (\sigma_2^2 + \mu_2^2) - (\mu_1 \mu_2)^2.
-\end{eqnarray}
+\end{eqnarray*}
 We can expand the previous equality and get
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2 + \mu_1^2 \mu_2^2 - (\mu_1 \mu_2)^2.
-\end{eqnarray}
+\end{eqnarray*}
 The last two terms of the previous equality can be simplified, 
 so that we finally get \ref{prop-productvar3}.
 \end{proof}
@@ -1213,47 +1213,47 @@ S_2 = \frac{\mu_1^2 \sigma_2^2}{V(Y)}.
 
 \begin{proof}
 The sensitivity indices can be computed from the definitions
-\begin{eqnarray}
+\begin{eqnarray*}
 S_1 = \frac{V(E(Y|X_1))}{V(Y)}, \qquad
 S_2 = \frac{V(E(Y|X_2))}{V(Y)}.
-\end{eqnarray}
+\end{eqnarray*}
 We have $E(Y|X_1) = E(X_2) X_1 = \mu_2 X_1$. Similarily, $E(Y|X_2) = \mu_1 X_2$. 
 Hence 
-\begin{eqnarray}
+\begin{eqnarray*}
 S_1 = \frac{V(\mu_2 X_1)}{V(Y)}, \qquad
 S_2 = \frac{V( X_2)}{V(Y)}.
-\end{eqnarray}
+\end{eqnarray*}
 We get 
-\begin{eqnarray}
+\begin{eqnarray*}
 S_1 = \frac{\mu_2^2 V(X_1)}{V(Y)}, \qquad
 S_2 = \frac{\mu_1^2 V(X_2)}{V(Y)}, 
-\end{eqnarray}
+\end{eqnarray*}
 which directly leads to \ref{eq-productsens2} and concludes the proof.
 \end{proof}
 
 Since $\sigma_1^2 \sigma_2^2 \geq 0$, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 \mu_2^2 \sigma_1^2 + \mu_1^2 \sigma_2^2 \leq V(Y) 
 = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
-\end{eqnarray}
+\end{eqnarray*}
 We divide the previous inequality by $V(Y)$, and 
 get 
-\begin{eqnarray}
+\begin{eqnarray*}
 \frac{\mu_2^2 \sigma_1^2}{V(Y)} + \frac{\mu_1^2 \sigma_2^2}{V(Y)} \leq 1.
-\end{eqnarray}
+\end{eqnarray*}
 Therefore, the sum of the first order sensitivity indices satisfies the inequality 
-\begin{eqnarray}
+\begin{eqnarray*}
 S_1 + S_2 \leq 1.
-\end{eqnarray}
+\end{eqnarray*}
 
 Hence, in this example, one part of the variance $V(Y)$ cannot be explained 
 neither by $X_1$ alone, or by $X_2$ alone, because it is caused by the 
 interactions between $X_1$ and $X_2$.
 We define by $S_{1,2}$ the sensitivity index associated with the group of 
 variables $(X_1,X_2)$ as 
-\begin{eqnarray}
+\begin{eqnarray*}
 S_{1,2} = 1 - S_1 - S_2 = \frac{\sigma_1^2 \sigma_2^2}{V(Y)}.
-\end{eqnarray}
+\end{eqnarray*}
 
 The following Scilab script performs the sensitivity analysis 
 on the previous example. 
@@ -1403,15 +1403,19 @@ polychaos_computeexp(pc,srvx,"Integration");
 // 9. Get the sensitivity indices
 average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
-mprintf("Mean    = %f (expectation = %f)\n",average,exact.expectation);
-mprintf("Variance    = %f (expectation = %f)\n",var,exact.var);
+mprintf("Mean    = %f (expectation = %f)\n",..
+    average,exact.expectation);
+mprintf("Variance    = %f (expectation = %f)\n",..
+    var,exact.var);
 mprintf("First order sensitivity index\n");
 S1 = polychaos_getindexfirst(pc,1);
-mprintf("    Variable X1 = %f (expectation = %f)\n",S1,exact.S1);
+mprintf("    Variable X1 = %f (expectation = %f)\n",..
+    S1,exact.S1);
 re = abs(S1- S1_expectation)/S1_expectation;
 mprintf("        Relative Error = %f\n", re);
 S2 = polychaos_getindexfirst(pc,2);
-mprintf("    Variable X2 = %f (expectation = %f)\n",S2,exact.S2);
+mprintf("    Variable X2 = %f (expectation = %f)\n",..
+    S2,exact.S2);
 re = abs(S2- S2_expectation)/S2_expectation;
 mprintf("        Relative Error = %f\n", re);
 
@@ -1539,16 +1543,16 @@ for $i=1,2,\ldots,p$.
 \begin{proof}
 We consider the expectation of the equation \ref{eq-silinearmodel} and 
 get:
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y|X_i) = \beta_0 + \sum_{i=1,2,\ldots,i-1,i+1,\ldots,p} \beta_i E(X_i) + \beta_i X_i,
-\end{eqnarray}
+\end{eqnarray*}
 since the expection of a sum is the sum of expectations.
 Then,
-\begin{eqnarray}
+\begin{eqnarray*}
 V(E(Y|X_i)) 
 &=& V(\beta_i X_i) \\
 &=& \beta_i^2 V(X_i),
-\end{eqnarray}
+\end{eqnarray*}
 since the variance of a constant term is zero.
 This immediately leads to the equation \ref{eq-silinear}.
 \end{proof}
@@ -1565,15 +1569,15 @@ correlation coefficient $Corr(Y,X_i)^2$.
 \begin{proposition}
 (\emph{First order sensitivity indice of an affine model})
 Assume that the output $Y$ depends linearily on the input $X_i$:
-\begin{eqnarray}
+\begin{eqnarray*}
 Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
-\end{eqnarray}
+\end{eqnarray*}
 where $\beta_i \in \RR$, for $i=0,1,2,\ldots,p$ and 
 the input $X_i$ are independent random variables with finite variance. 
 Therefore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 S_i  = SRC_i = Corr(Y,X_i)^2,
-\end{eqnarray}
+\end{eqnarray*}
 for $i=1,2,\ldots,p$.
 \end{proposition}
 
@@ -1594,9 +1598,9 @@ in other documents (see \ref{section-notes} for more details on this topic).
 Given a set of indices $\bu\subseteq\{1,2,...,p\}$, we denote by $\compset{\bu}$ the set of indices 
 which are the complement of $\bu$ in $\{1,2,\ldots,p\}$. 
 In other words, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \bx = (\bx_\bu,\bx_{\compset{\bu}}),
-\end{eqnarray}
+\end{eqnarray*}
 where $\bx\in[0,1]^p$. 
 We denote by $|\compset{\bu}|$ the number of indices in $\compset{\bu}$.
 \end{definition}
@@ -1616,18 +1620,18 @@ For example, we have $\compset{\{1,3\}}=(2,4,5)$.
 Hence $\bx_{\compset{i}}$ denotes all the 
 components of $\bx=(x_1,x_2,\ldots,x_p)$ which indices are different from $i$. 
 Hence, if $\bx\in[0,1]^p$, then 
-\begin{eqnarray}
+\begin{eqnarray*}
 \bx_{\compset{i}} = (x_1,x_2,\ldots,x_{i-1},x_{i+1},\ldots,x_p).
-\end{eqnarray}
+\end{eqnarray*}
 Consider the function $\modelg$ defined by the equation 
-\begin{eqnarray}
+\begin{eqnarray*}
 Y = \modelg(x_1,x_2,\ldots,x_p),
-\end{eqnarray}
+\end{eqnarray*}
 where $x_1,\ldots,x_p\in[0,1]$.
 With this notation, we can write 
-\begin{eqnarray}
+\begin{eqnarray*}
 \modelg(\bx) = \modelg(x_i,\bx_{\compset{i}}),
-\end{eqnarray}
+\end{eqnarray*}
 where $\bx$.
 
 We now turn to the main result of this section.
@@ -1678,7 +1682,7 @@ of the proposition \ref{prop-fundecomp} satisfy the equations
 \sobolh_i(x_i) &=& \int_{[0,1]^{p-1}} \modelg(\bx)d\bx_{\compset{i}} - \sobolh_0 \label{eq-soboldecompfi} \\
 \sobolh_{i,j}(x_i,x_j) &=& \int_{[0,1]^{p-2}} \modelg(\bx)d\bx_{\compset{\{i,j\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j), \label{eq-soboldecompfij} \\
 \sobolh_{i,j,k}(x_i,x_j,x_k) 
-&=&\int_{[0,1]^{p-3}} \modelg(\bx)d\bx_{\compset{\{i,j,k\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j) - \sobolh_k(x_k)  \\
+&=&\int_{[0,1]^{p-3}} \modelg(\bx)d\bx_{\compset{\{i,j,k\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j) - \sobolh_k(x_k) \nonumber \\
  && - \sobolh_{i,j}(x_i,x_j)- \sobolh_{i,k}(x_i,x_k) - \sobolh_{j,k}(x_j,x_k), \label{eq-soboldecompfijk}
 \end{eqnarray}
 and
@@ -1700,29 +1704,29 @@ variables, and get:
 \label{eq-fundecomp0}
 \end{eqnarray}
 First, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^p} \sobolh_0 d\bx = \sobolh_0,
-\end{eqnarray}
+\end{eqnarray*}
 since $\sobolh_0$ is a constant and the volume of the 
 hypercube $[0,1]^p$ is one.
 The equation \ref{eq-sobolmeanzero} implies 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^p} \sobolh_i(x_i) d\bx 
 &=& \int_{[0,1]} \sobolh_i(x_i) dx_i \\
 &=& 0,
-\end{eqnarray}
+\end{eqnarray*}
 for any $i=1,2,\ldots,p$.
 Similarily, the equation \ref{eq-sobolmeanzero} implies
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^p} \sobolh_{i,j}(x_i,x_j) d\bx = 0,
-\end{eqnarray}
+\end{eqnarray*}
 for any $i,j=1,2,\ldots,p$.
 The other integrals in the equation \ref{eq-fundecomp0} are also zero 
 for the same reason, so that we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^p} \modelg(\bx)d\bx 
 &=& \sobolh_0,
-\end{eqnarray}
+\end{eqnarray*}
 The previous equation implies the equation \ref{eq-soboldecompf0}.
 Furthermore, we notice that the equation \ref{eq-soboldecompf0} uniquely 
 defines the constant $\sobolh_0$, which proves the unicity of $\sobolh_0$.
@@ -1738,22 +1742,22 @@ variables except $i$, and get
 \label{eq-soboldecompf3}
 \end{eqnarray}
 Obviously, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^{p-1}} \sobolh_0 d\bx_{\compset{i}}  = \sobolh_0.
-\end{eqnarray}
+\end{eqnarray*}
 The equation \ref{eq-sobolmeanzero} implies 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^{p-1}} \sobolh_j(x_j) d\bx_{\compset{i}} 
 &=& 0
-\end{eqnarray}
+\end{eqnarray*}
 for any $j\neq i$. 
 Indeed, if $j\neq i$, then $d\bx_{\compset{i}}$ contains $dx_j$.
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \sum_{j=1,2,\ldots,p} \int_{[0,1]^{p-1}} \sobolh_j(x_j) d\bx_{\compset{i}} 
 &=& \int_{[0,1]^{p-1}} \sobolh_i(x_i) d\bx_{\compset{i}} \\
 &=& \sobolh_i(x_i).
-\end{eqnarray}
+\end{eqnarray*}
 The previous equality is because $\sobolh_i(x_i)$ is a constant 
 when we integrate with respect to all indices except $i$. 
 Moreover, the volume of the hypercube 
@@ -1762,35 +1766,35 @@ Similarily, all the remaining integrals in \ref{eq-soboldecompf3} are
 zero. 
 
 On the other hand, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^{p-1}} \sobolh_{j,k}(x_j,x_k) d\bx_{\compset{i}} = 0,
-\end{eqnarray}
+\end{eqnarray*}
 for any $j$ and $k$ such that $j<k$. 
 Indeed, if $j\neq k$, then either $j$ or $k$ is in the set 
 $\compset{i}$.
 
 Therefore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^{p-1}} \modelg(\bx)d\bx_{\compset{i}} = \sobolh_0 + \sobolh_i(x_i).
-\end{eqnarray}
+\end{eqnarray*}
 The previous equation implies the equation \ref{eq-soboldecompfi}.
 As before, the equation \ref{eq-soboldecompfi} uniquely defines the 
 functions $\sobolh_i$, which proves the unicity of $\sobolh_i$.
 
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$, we get
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^{p-2}} \modelg(\bx)d\bx_{\compset{\{i,j\}}} = \sobolh_0 + \sobolh_i(x_i) + \sobolh_j(x_j) + \sobolh_{i,j}(x_i,x_j),
-\end{eqnarray}
+\end{eqnarray*}
 which implies the equation \ref{eq-soboldecompfij}.
 
 If we integrate the equation \ref{eq-soboldecomp} with respect to all the 
 variables except $i$ and $j$ and $k$, we get
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^{p-3}} \modelg(\bx)d\bx_{\compset{\{i,j,k\}}} 
 &=& \sobolh_0 + \sobolh_i(x_i) + \sobolh_j(x_j) + \sobolh_k(x_k) + \\
 & & \sobolh_{i,j}(x_i,x_j) + \sobolh_{i,k}(x_i,x_k) + \sobolh_{j,k}(x_j,x_k) + \sobolh_{i,j,k}(x_i,x_j,x_k),
-\end{eqnarray}
+\end{eqnarray*}
 which implies the equation \ref{eq-soboldecompfijk}.
 The last equation \ref{eq-soboldecompffinal} is so that 
 the equality \ref{eq-soboldecomp} is satisfied. 
@@ -1804,72 +1808,72 @@ the equality \ref{eq-soboldecomp} is satisfied.
 \begin{example}
 \emph{(Sobol' decomposition for $p=2$)}
 Consider the case $p=2$, i.e. consider the function
-\begin{eqnarray}
+\begin{eqnarray*}
 y = \modelg(x_1,x_2),
-\end{eqnarray}
+\end{eqnarray*}
 where $x_1,x_2\in[0,1]$.
 The Sobol' decomposition theorem states that there exists 
 4 functions $\sobolh_0,\sobolh_1,\sobolh_2,\sobolh_{1,2}$ such that 
-\begin{eqnarray}
+\begin{eqnarray*}
 \modelg(x_1,x_2) 
 &=& \sobolh_0 + \sobolh_1(x_1) + \sobolh_2(x_2) + \sobolh_{1,2}(x_1,x_2).
-\end{eqnarray}
+\end{eqnarray*}
 More precisely, the constant $\sobolh_0$ is such that 
-\begin{eqnarray}
+\begin{eqnarray*}
 \sobolh_0 = \int_0^1 \modelg(x) dx_1 dx_2 = 0,
-\end{eqnarray}
+\end{eqnarray*}
 the functions $\sobolh_1$, $\sobolh_2$ satisfy
-\begin{eqnarray}
+\begin{eqnarray*}
 &&\int_0^1 \sobolh_1(x_1) dx_1 = 0, \qquad 
 \int_0^1 \sobolh_2(x_2) dx_2 = 0,
-\end{eqnarray}
+\end{eqnarray*}
 and the function $\sobolh_{12}$ satisfy
-\begin{eqnarray}
+\begin{eqnarray*}
 &&\int_0^1 \sobolh_{1,2}(x_1,x_2) dx_1 = 0, \qquad 
 \int_0^1 \sobolh_{1,2}(x_1,x_2) dx_2 = 0.
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 
 \begin{example}
 \emph{(Sobol' decomposition for $p=3$)}
 Consider the case $p=3$, i.e. consider the function
-\begin{eqnarray}
+\begin{eqnarray*}
 y = \modelg(x_1,x_2,x_3),
-\end{eqnarray}
+\end{eqnarray*}
 where $x_1,x_2,x_3\in[0,1]$.
 The Sobol' decomposition theorem states that there exists 
 8 functions $\sobolh_0,\sobolh_1,\sobolh_2,\sobolh_3,\sobolh_{1,2},\sobolh_{1,3},\sobolh_{2,3}$ and $\sobolh_{1,2,3}$ such that 
-\begin{eqnarray}
+\begin{eqnarray*}
 \modelg(x_1,x_2,x_3) 
 &=& \sobolh_0 + \sobolh_1(x_1) + \sobolh_2(x_2) + \sobolh_3(x_3) + \sobolh_{1,2}(x_1,x_2)+ \\
 &&\sobolh_{1,3}(x_1,x_3) + \sobolh_{2,3}(x_2,x_3) + \sobolh_{1,2,3}(x_1,x_2,x_3).
-\end{eqnarray}
+\end{eqnarray*}
 More precisely, the constant $\sobolh_0$ is such that 
-\begin{eqnarray}
+\begin{eqnarray*}
 \sobolh_0 = \int_0^1 \modelg(x) dx_1 dx_2 dx_3 = 0,
-\end{eqnarray}
+\end{eqnarray*}
 the functions $\sobolh_1$, $\sobolh_2$ and $\sobolh_3$ satisfy
-\begin{eqnarray}
+\begin{eqnarray*}
 &&\int_0^1 \sobolh_1(x_1) dx_1 = 0, \qquad 
 \int_0^1 \sobolh_2(x_2) dx_2 = 0, \qquad 
 \int_0^1 \sobolh_3(x_3) dx_3 = 0,
-\end{eqnarray}
+\end{eqnarray*}
 and the functions $\sobolh_{1,2}$, $\sobolh_{1,3}$ and $\sobolh_{2,3}$ satisfy
-\begin{eqnarray}
+\begin{eqnarray*}
 &&\int_0^1 \sobolh_{1,2}(x_1,x_2) dx_1 = 0, \qquad 
 \int_0^1 \sobolh_{1,2}(x_1,x_2) dx_2 = 0, \\
 &&\int_0^1 \sobolh_{1,3}(x_1,x_3) dx_1 = 0, \qquad 
 \int_0^1 \sobolh_{1,3}(x_1,x_3) dx_3 = 0, \\
 &&\int_0^1 \sobolh_{2,3}(x_2,x_3) dx_2 = 0, \qquad 
 \int_0^1 \sobolh_{2,3}(x_2,x_3) dx_3 = 0, 
-\end{eqnarray}
+\end{eqnarray*}
 and the function $\sobolh_{1,2,3}$ satisfies 
-\begin{eqnarray}
+\begin{eqnarray*}
 &&\int_0^1 \sobolh_{1,2,3}(x_1,x_2,x_3) dx_1 = 0, \qquad 
 \int_0^1 \sobolh_{1,2,3}(x_1,x_2,x_3) dx_2 = 0,  \\
 &&\int_0^1 \sobolh_{1,2,3}(x_1,x_2,x_3) dx_3 = 0.
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1991,12 +1995,12 @@ separate the components in $\bu$ and those not in $\bu$.
 \begin{example}
 \emph{(Sobol' decomposition for $p=2$)}
 The Sobol' decomposition of the function $\modelg(x_1,x_2)$ is:
-\begin{eqnarray}
+\begin{eqnarray*}
 \sobolh_0 &=& \int_{[0,1]^2} \modelg(x_1,x_2) dx_1 dx_2, \\
 \sobolh_1(x_1) &=& \int_0^1 \modelg(x_1,x_2) dx_2 - \sobolh_0, \\
 \sobolh_2(x_2) &=& \int_0^1 \modelg(x_1,x_2) dx_1 - \sobolh_0, \\
 \sobolh_{1,2}(x_1,x_2) &=& \modelg(x_1,x_2)- \sobolh_0 - \sobolh_1(x_1) - x_2(x_2).
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 \begin{proposition}
@@ -2019,11 +2023,14 @@ there are $\choosefun{p}{2}$ such functions,
 there is $\choosefun{p}{p}=1$ such function.
 \end{itemize}
 Therefore, the total number of functions is 
-\begin{eqnarray}
+\begin{eqnarray*}
 n = 1 + \choosefun{p}{1} + \choosefun{p}{2} + \choosefun{p}{3} +\ldots + \choosefun{p}{p}.
-\end{eqnarray}
+\end{eqnarray*}
 In other words, the total number of functions $n$ is the number of 
-subsets in the set $\{1,2,\ldots,p\}$. 
+subsets in the set 
+$$
+\{1,2,\ldots,p\}. 
+$$
 From combinatorics theory, we know that this number is $n=2^p$.
 \end{proof}
 
@@ -2062,12 +2069,12 @@ therefore is at least one index $k$ which appears in $\bu$,
 or in $\bv$ (or both). 
 Without loss of generality, assume that $k$ is an indice in $\bv$. 
 Therefore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^p} \sobolh_\bu(\bx_\bu) \sobolh_\bv(\bx_\bv)d\bx 
 &=& \int_{[0,1]^{p-1}} \sobolh_\bu(\bx_\bu)  
     \left( \int_0^1 \sobolh_\bv(\bx_\bv) dx_k \right) dx_1 \ldots dx_p \\
 &=& 0,
-\end{eqnarray}
+\end{eqnarray*}
 because of the equality \ref{eq-sobolmeanzero}.
 \end{proof}
 
@@ -2096,11 +2103,11 @@ The equation \ref{eq-soboldecompcomp} implies
 &=&  \int_{[0,1]^p} \left(\sum_{\bu\subseteq\{1,2,\ldots,p\}} \sobolh_\bu(\bx_\bu)\right)^2 d\bx.
 \end{eqnarray}
 We can expand the square in the previous equality and get
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^p} \modelg(\bx)^2 d\bx 
 &=&  \int_{[0,1]^p} \left( \sum_{\bu\subseteq\{1,2,\ldots,p\}} \sobolh_\bu(\bx_\bu)^2d\bx \right. \nonumber \\
   && + \left. \sum_{\bu,\bv\subseteq\{1,2,\ldots,p\}, \bu\neq \bv} 2 \sobolh_\bu(\bx_\bu) \sobolh_\bv(\bx_\bv) \right) d\bx .
-\end{eqnarray}
+\end{eqnarray*}
 We now switch the sum and the integral and get 
 \begin{eqnarray}
 \int_{[0,1]^p} \modelg(\bx)^2 d\bx 
@@ -2116,15 +2123,15 @@ $$
 is zero for any $\bu\neq \bv$. 
 Therefore, the second expression in the equation \ref{eq-fundecl23} is zero, 
 which implies 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^p} \modelg(\bx)^2 d\bx 
 &=&  \sum_{\bu\subseteq \{1,2,\ldots,p\}} \int_{[0,1]^p} \sobolh_\bu(\bx_\bu)^2 d\bx.
-\end{eqnarray}
+\end{eqnarray*}
 Moreover, the function $\sobolh_\bu$ only depends on $\bx_\bu$, so that
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^p} \sobolh_\bu(\bx_\bu)^2 d\bx
 = \int_{[0,1]^{|\bu|}} \sobolh_\bu(\bx_\bu)^2 d\bx_\bu,
-\end{eqnarray}
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
@@ -2267,11 +2274,11 @@ for any $i,j,k=1,2,\ldots,p$, or, more generally,
 
 \begin{proof}
 We plug the equation \ref{eq-condexpunif2} into \ref{eq-computedecomp} and get
-\begin{eqnarray}
+\begin{eqnarray*}
 \sobolh_\bu(\bx_\bu)
 = E(Y|\bX_\bu=\bx_\bu)
  -  \sum_{\bv\subset \bu} \sobolh_\bv(\bx_\bv).
-\end{eqnarray}
+\end{eqnarray*}
 Then we get the equation \ref{eq-fundecexp4ter} by induction on $\bu$.
 \end{proof}
 
@@ -2307,11 +2314,11 @@ for any $\bu\subseteq \{1,2,\ldots,p\}$ such that $\bu\neq\emptyset$.
 
 \begin{proof}
 First, for any nonempty $\bu$, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 E( \sobolh_\bu(\bX_\bu) ) 
 &=& \int_{[0,1]^p} \sobolh_\bu(\bx_\bu) d\bx_\bu \\
 &=& 0,
-\end{eqnarray}
+\end{eqnarray*}
 because of the equation \ref{eq-sobolmeanzero}. 
 
 For $\bu=\emptyset$, the equation \ref{eq-variancegu1} is 
@@ -2320,16 +2327,16 @@ Indeed, if $E(\modelg(Y))=\sobolh_0$ is nonzero, then the equation \ref{eq-varia
 not satisfied.
 
 Secondly, by definition of the variance, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 V(\sobolh_\bu(\bX_\bu)) 
 &=& E\left( \left( \sobolh_\bu(\bX_\bu) - E(\sobolh_\bu(\bX_\bu)) \right)^2 \right) \\
 &=& E( \sobolh_\bu(\bX_\bu)^2 ) -  E( \sobolh_\bu(\bX_\bu) )^2,
-\end{eqnarray}
+\end{eqnarray*}
 Hence, for any nonempty $\bu$, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 V(\sobolh_\bu(\bX_\bu)) 
 &=& E( \sobolh_\bu(\bX_\bu)^2 )
-\end{eqnarray}
+\end{eqnarray*}
 because of the equation \ref{eq-variancegu1}.
 \end{proof}
 
@@ -2404,9 +2411,9 @@ V_{1,2,\ldots,p} &=& V(\sobolh_{1,2,\ldots,p}(X_1,X_2,\ldots,X_p)),
 \label{eq-sde-varv12p-2}
 \end{eqnarray}
 or, more generally, 
-\begin{eqnarray}
+\begin{eqnarray*}
 V_\bu = V(\sobolh_\bu(\bX_\bu)),
-\end{eqnarray}
+\end{eqnarray*}
 for any $\bu \subseteq \{1,2,\ldots,p\}$.
 
 \begin{proof}
@@ -2425,15 +2432,15 @@ V(Y)
 \end{eqnarray}
 since the variables $X_i$ are independent and uniform. 
 From the proposition \ref{prop-fundecl2}, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{[0,1]^p} \modelg(\bx)^2 d\bx = \sobolh_0^2 + 
 \sum_{\bu\subseteq\{1,2,\ldots,p\},\bu\neq\emptyset} \int_{[0,1]^p} \sobolh_\bu(\bx)^2d\bx.
-\end{eqnarray}
+\end{eqnarray*}
 We plug the previous equation into \ref{eq-fundecvarY4} and get
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) 
 &=& \sum_{\bu\subseteq\{1,2,\ldots,p\},\bu\neq\emptyset} \int_{[0,1]^p} \sobolh_\bu(\bx)^2d\bx.
-\end{eqnarray}
+\end{eqnarray*}
 The equation \ref{eq-variancegu2} proves that the integral 
 in the right hand side is equal to $V(\sobolh_\bu(\bX_\bu))$.
 This immediately leads to the equation \ref{eq-fundecvarY2} and concludes the proof.
@@ -2444,11 +2451,11 @@ This immediately leads to the equation \ref{eq-fundecvarY2} and concludes the pr
 Suppose, for example, that we have $p=3$ independent and uniform 
 variables. 
 The previous proposition states that
-\begin{eqnarray}
+\begin{eqnarray*}
 V(Y) 
 &=& V(\sobolh_1(X_1)) + V(\sobolh_2(X_2)) + V(\sobolh_3(X_3)) + V(\sobolh_{1,2}(X_1,X_2)) + \nonumber \\
  && V(\sobolh_{1,3}(X_1,X_3)) + V(\sobolh_{2,3}(X_2,X_3)) + V(\sobolh_{1,2,3}(X_1,X_2,X_3)).
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 \begin{proposition}
@@ -2467,16 +2474,16 @@ V(E(Y|\bX_\bu)) = \sum_{\bv\subseteq \bu} V(\sobolh_\bv(\bX_\bv)).
 \begin{proof}
 From the proposition \ref{prop-integrgu}, 
 we have
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y|\bX_\bu=\bx_\bu) 
 = \sum_{\bv\subseteq \bu} \sobolh_\bv(\bx_\bv),
-\end{eqnarray}
+\end{eqnarray*}
 for any $\bu\subseteq \{1,2,\ldots,p\}$. 
 We compute the variance of the previous equation and get :
-\begin{eqnarray}
+\begin{eqnarray*}
 V(E(Y|\bX_\bu=\bx_\bu))
 &=& V\left(\sum_{\bv\subseteq \bu} \sobolh_\bv(\bx_\bv) \right).
-\end{eqnarray}
+\end{eqnarray*}
 Finally, the proposition \ref{prop-covgugv} states that 
 the covariance of $\sobolh_\bu(\bX_\bu)$ and $\sobolh_\bv(\bX_\bv)$ is zero. 
 Hence, the variance of the sum is the sum of the variances. 
@@ -2488,9 +2495,9 @@ Suppose, for example, that we have $p=3$ independent and uniform
 variables. 
 Assume that we are interested in $V(E(Y|X_1,X_3))$. 
 The previous proposition states that
-\begin{eqnarray}
+\begin{eqnarray*}
 V(E(Y|X_1,X_3)) = V(\sobolh_1(X_1)) + V(\sobolh_3(X_3)) + V(\sobolh_{1,3}(X_1,X_3)).
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 
@@ -2538,7 +2545,7 @@ Assume that the hypotheses \ref{hypo-guniform} are satisfied.
 Assume that $\sobolh_\bu$ are the functions defined in the proposition 
 \ref{prop-fundecexp}. 
 Therefore, the sensitivity indices are equal to 
-\begin{eqnarray}
+\begin{eqnarray*}
 S_i &=& \frac{V_i}{V(Y)} , \\
 S_{i,j} &=& \frac{V_{i,j}}{V(Y)} , \\
 S_{i,j,k} &=& \frac{V_{i,j,k}}{V(Y)} , \\
@@ -2546,7 +2553,7 @@ S_{i,j,k} &=& \frac{V_{i,j,k}}{V(Y)} , \\
 S_{i_1,i_2,\ldots,i_s} &=& \frac{V_{i_1,i_2,\ldots,i_s}}{V(Y)}, \\
 \ldots && \\
 S_{1,2,\ldots,p} &=& \frac{V_{1,2,\ldots,p}}{V(Y)}.
-\end{eqnarray}
+\end{eqnarray*}
 \end{definition}
 
 The order 2 sensitivity index $S_{ij}$ is associated with 
@@ -2594,10 +2601,10 @@ The equation \ref{section-sde-vary} states that the sum of the partial
 variances $V_i$, $V_{i,j}$, 
 $V_{i,j,k}$, etc... is equal to the variance $V(Y)$. 
 We divide the equation \ref{section-sde-vary} by $V(Y)$ and get 
-\begin{eqnarray}
+\begin{eqnarray*}
 1=\sum_{i=1}^p \frac{V_i}{V(Y)} + \sum_{1\leq i < j\leq p} \frac{V_{i,j}}{V(Y)} + \ldots 
 + \frac{V_{1,2,\ldots,p}}{V(Y)},
-\end{eqnarray}
+\end{eqnarray*}
 which immediately leads to the equation \ref{eq-sumsenindone1}.
 \end{proof}
 
@@ -2624,9 +2631,9 @@ which implies
 The term $\frac{V(E(Y|X_i))}{V(Y)}$ in the previous equality 
 is $S_i$, the first order sensitivity indice for $X_i$. 
 Hence 
-\begin{eqnarray}
+\begin{eqnarray*}
 S_i  = 1 - \frac{E(V(Y|X_i))}{V(Y)}.
-\end{eqnarray}
+\end{eqnarray*}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -2660,9 +2667,9 @@ for any $\bu\subseteq \{1,2,\ldots,p\}$.
 Consider the case $p=3$. 
 The sensitivity index associated 
 with the group $\{X_1,X_2\}$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 S_{\{1,2\}} = S_1 + S_2 + S_{12}.
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -2680,7 +2687,10 @@ with $X_2$, in a function with $p=3$ parameters.
 In this case, the associated sensitivity indices are $S_2$, $S_{1,2}$, 
 $S_{2,3}$ and $S_{1,2,3}$. 
 In other words, the set of indices containing 2, 
-for example, is $\{(2),(1,2),(2,3),(1,2,3)\}$.
+for example, is 
+$$
+\{(2),(1,2),(2,3),(1,2,3)\}.
+$$
 
 Let us consider the set of $s$-tuples $(i_1,i_2,\ldots,i_s)$ containing $i$, 
 with $s\leq p$. 
@@ -2711,9 +2721,9 @@ ST_i = \sum_{\bu\ni i} \frac{V(\sobolh_\bu(\bX_\bu))}{V(Y)}.
 \emph{(Total sensitivity indices with $p=3$)}
 Consider the case $p=3$. The total sensitivity index associated 
 with $X_2$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 ST_2 = S_2 + S_{1,2} + S_{2,3} + S_{1,2,3}.
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 \begin{proposition}
@@ -2755,10 +2765,10 @@ Consider the case $p=3$. We have
 \label{ex-totalsi1}
 1 = S_1 + S_2 + S_3 + S_{1,2} + S_{2,3} + S_{1,3} + S_{1,2,3}.
 \end{eqnarray}
-The sensitivity indice associated with the group $-3=\{1,2\}$ is
+The sensitivity indice associated with the group $\compset{3}=\{1,2\}$ is
 \begin{eqnarray}
 \label{ex-totalsi2}
-S_{-3} = S_{\{1,2\}} = S_1 + S_2 + S_{1,2}.
+S_{\compset{3}} = S_{\{1,2\}} = S_1 + S_2 + S_{1,2}.
 \end{eqnarray}
 The total sensitivity indice associated with $X_3$ is
 \begin{eqnarray}
@@ -2770,7 +2780,7 @@ and \ref{ex-totalsi3}, we recognize the equation \ref{ex-totalsi1}
 and get 
 \begin{eqnarray}
 \label{ex-totalsi4}
-ST_3 +S_{-3}= 1.
+ST_3 +S_{\compset{3}}= 1.
 \end{eqnarray}
 \end{example}
 
@@ -2815,9 +2825,9 @@ ST_\bu = \frac{\sum_{\bv\cap\bu\neq\emptyset} V_\bv(\modelg(\bX_\bv))}{V(Y)}.
 Consider the case $p=3$. 
 The total sensitivity index associated 
 with the group $\{X_1,X_2\}$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 ST_{\{1,2\}} = S_1 + S_2 + S_{1,2} + S_{2,3} + S_{1,3} + S_{1,2,3}.
-\end{eqnarray}
+\end{eqnarray*}
 Notice that the total sensitivity indice of the group 
 $\{X_1,X_2\}$ is denoted by $ST_{\{1,2\}}$ and is 
 different from the sensitivity indice of the interaction 
@@ -2936,7 +2946,7 @@ of the proposition \ref{prop-fundecomp} satisfy the equations
 \sobolh_i(x_i) &=& \int \modelg(\bx) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} - \sobolh_0 \label{eq-gensoboldecompfi} \\
 \sobolh_{i,j}(x_i,x_j) &=& \int \modelg(\bx) \pdff_{\compset{\{i,j\}}}(\bx_{\compset{\{i,j\}}}) d\bx_{\compset{\{i,j\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j), \label{eq-gensoboldecompfij} \\
 \sobolh_{i,j,k}(x_i,x_j,x_k) 
-&=&\int \modelg(\bx) \pdff_{\compset{\{i,j,k\}}}(\bx_{\compset{\{i,j,k\}}}) d\bx_{\compset{\{i,j,k\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j) - \sobolh_k(x_k)  \\
+&=&\int \modelg(\bx) \pdff_{\compset{\{i,j,k\}}}(\bx_{\compset{\{i,j,k\}}}) d\bx_{\compset{\{i,j,k\}}} - \sobolh_0 - \sobolh_i(x_i) - \sobolh_j(x_j) - \sobolh_k(x_k) \nonumber \\
  && - \sobolh_{i,j}(x_i,x_j)- \sobolh_{i,k}(x_i,x_k) - \sobolh_{j,k}(x_j,x_k), \label{eq-gensoboldecompfijk}
 \end{eqnarray}
 and
@@ -2958,7 +2968,7 @@ variables, and get:
 \label{eq-genfundecomp}
 \end{eqnarray}
 For any $i=1,2,\ldots,p$, the equation \ref{prop-genjointdens} implies 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \sobolh_i(x_i) \pdff_X(\bx) d\bx 
 &=& \int \sobolh_i(x_i) \pdff_1(x_1) \pdff_2(x_2) \ldots \pdff_p(x_p) d\bx \\
 &=& \left(\int \pdff_1 (x_1) dx_1\right) 
@@ -2968,34 +2978,34 @@ For any $i=1,2,\ldots,p$, the equation \ref{prop-genjointdens} implies
     \left(\int \sobolh_i(x_i) \pdff_i (x_i) dx_i\right) \nonumber \\
  && \left(\int \pdff_{i+1} (x_{i+1}) dx_{i+1}\right) 
     \left(\int \pdff_p (x_1) dx_p\right).
-\end{eqnarray}
+\end{eqnarray*}
 By definition of a probability distribution function, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \pdff_i (x_i) dx_i = 1,
-\end{eqnarray}
+\end{eqnarray*}
 for any $i=1,2,\ldots,p$. 
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \sobolh_i(x_i) \pdff_X(\bx) d\bx 
 &=& \int \sobolh_i(x_i) \pdff_i (x_i) dx_i.
-\end{eqnarray}
+\end{eqnarray*}
 Therefore, the equation \ref{eq-gensobolmeanzero} implies 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \sobolh_i(x_i) \pdff_X(\bx) d\bx 
 &=& 0,
-\end{eqnarray}
+\end{eqnarray*}
 for any $i=1,2,\ldots,p$.
 Similarily, the equation \ref{eq-sobolmeanzero} implies
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \sobolh_{i,j}(x_i,x_j) \pdff_X(\bx) d\bx = 0,
-\end{eqnarray}
+\end{eqnarray*}
 for any $i,j=1,2,\ldots,p$.
 The other integrals in the equation \ref{eq-genfundecomp} are also zero 
 for the same reason, so that we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \modelg(\bx) \pdff_X(\bx) d\bx 
 &=& \sobolh_0,
-\end{eqnarray}
+\end{eqnarray*}
 The previous equation implies the equation \ref{eq-gensoboldecompf0}.
 Furthermore, we notice that the equation \ref{eq-gensoboldecompf0} uniquely 
 defines the constant $\sobolh_0$, which proves the unicity of $\sobolh_0$.
@@ -3011,62 +3021,62 @@ variables except $i$, and get
 \label{eq-gensoboldecompf3}
 \end{eqnarray}
 Obviously, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \sobolh_0 \pdff_{\compset{i}} (\bx_{\compset{i}})d\bx_{\compset{i}} 
 &=& \sobolh_0 \int \pdff_{\compset{i}} (\bx_{\compset{i}})d\bx_{\compset{i}} \\
 &=& \sobolh_0.
-\end{eqnarray}
+\end{eqnarray*}
 The equation \ref{eq-gensobolmeanzero} implies 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \sobolh_j(x_j) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} 
 &=& 0
-\end{eqnarray}
+\end{eqnarray*}
 for any $j\neq i$. 
 Indeed, if $j\neq i$, then $d\bx_{\compset{i}}$ contains $dx_j$.
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \sum_{j=1,2,\ldots,p} \int \sobolh_j(x_j) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} 
 &=& \int \sobolh_i(x_i) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} \\
 &=& \sobolh_i(x_i) \int \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} \\
 &=& \sobolh_i(x_i).
-\end{eqnarray}
+\end{eqnarray*}
 The previous equality is because $\sobolh_i(x_i)$ is a constant 
 when we integrate with respect to all indices except $i$. 
 Similarily, all the remaining integrals in \ref{eq-gensoboldecompf3} are 
 zero. 
 
 On the other hand, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \sobolh_{j,k}(x_j,x_k) \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} = 0,
-\end{eqnarray}
+\end{eqnarray*}
 for any $j$ and $k$ such that $j<k$. 
 Indeed, if $j\neq k$, then either $j$ or $k$ is in the set 
 $\compset{i}$.
 
 Therefore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \modelg(\bx)  \pdff_{\compset{i}}(\bx_{\compset{i}}) d\bx_{\compset{i}} = \sobolh_0 + \sobolh_i(x_i).
-\end{eqnarray}
+\end{eqnarray*}
 The previous equation implies the equation \ref{eq-gensoboldecompfi}.
 As before, the equation \ref{eq-gensoboldecompfi} uniquely defines the 
 functions $\sobolh_i$, which proves the unicity of $\sobolh_i$.
 
 We integrate the equation \ref{eq-gensoboldecomp} with respect to all the 
 variables except $i$ and $j$, and get
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \modelg(\bx) \pdff_{\compset{\{i,j\}}}(\bx_{\compset{\{i,j\}}}) d\bx_{\compset{\{i,j\}}} 
 = \sobolh_0 + \sobolh_i(x_i) + \sobolh_j(x_j) + \sobolh_{i,j}(x_i,x_j),
-\end{eqnarray}
+\end{eqnarray*}
 which implies the equation \ref{eq-gensoboldecompfij}.
 
 We integrate the equation \ref{eq-gensoboldecomp} with respect to all the 
 variables except $i$ and $j$ and $k$, we get
-\begin{eqnarray}
+\begin{eqnarray*}
 \int \modelg(\bx) \pdff_{\compset{\{i,j,k\}}}(\bx_{\compset{\{i,j,k\}}}) d\bx_{\compset{\{i,j,k\}}} 
 &=& \sobolh_0 + \sobolh_i(x_i) + \sobolh_j(x_j) + \sobolh_k(x_k) + \nonumber \\
 & & \sobolh_{i,j}(x_i,x_j) + \sobolh_{i,k}(x_i,x_k) + \sobolh_{j,k}(x_j,x_k) + \nonumber \\
 & & \sobolh_{i,j,k}(x_i,x_j,x_k),
-\end{eqnarray}
+\end{eqnarray*}
 which implies the equation \ref{eq-gensoboldecompfijk}.
 The last equation \ref{eq-gensoboldecompffinal} is so that 
 the equality \ref{eq-gensoboldecomp} is satisfied. 
@@ -3105,54 +3115,54 @@ Therefore, the ANOVA decomposition of $\modelg$ is
 
 \begin{proof}
 We have 
-\begin{eqnarray}
+\begin{eqnarray*}
 \sobolh_0 &=& E(Y) 
-\end{eqnarray}
+\end{eqnarray*}
 from the proposition \ref{prop-fundecomp}. 
 This directly leads to the equation \ref{eq-productANOVA2}.
 
 We now compute the functions $\sobolh_1(x_1)$ and $\sobolh_2(x_2)$. 
 By definition, of the conditional variance, and from the independency of the 
 random variables $X_i$, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y|X_1=x_1) 
 &=& \int \modelg(x_1,x_2) \pdff_{X_2} (x_2) dx_2 \\
 &=& \int x_1 x_2 \pdff_{X_2} (x_2) dx_2 \\
 &=& x_1  \int x_2 \pdff_{X_2} (x_2) dx_2 \\
 &=& x_1 E(X_2) \\
 &=& x_1 \mu_2.
-\end{eqnarray}
+\end{eqnarray*}
 From the equation \ref{prop-fundecexp2bis}, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \sobolh_1(x_1) 
 &=& E(Y|X_1=x_1) - E(Y), 
-\end{eqnarray}
+\end{eqnarray*}
 which implies the equation \ref{eq-productANOVA3}.
 On the other hand, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y|X_2=x_2) 
 &=& \int \modelg(x_1,x_2) \pdff_{X_1} (x_1) dx_1 \\
 &=& \int x_1 x_2 \pdff_{X_1} (x_1) dx_1 \\
 &=& x_2  \int x_2 \pdff_{X_1} (x_1) dx_1 \\
 &=& x_2 E(X_1) \\
 &=& x_2 \mu_1.
-\end{eqnarray}
+\end{eqnarray*}
 Therefore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \sobolh_2(x_2) 
 &=& E(Y|X_2=x_2) - E(Y), 
-\end{eqnarray}
+\end{eqnarray*}
 which implies the equation \ref{eq-productANOVA4}.
 Finally, 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(Y|X_1=x_1,X_2=x_2) = x_1 x_2. 
-\end{eqnarray}
+\end{eqnarray*}
 The function $\sobolh_{1,2}$ is therefore defined by 
-\begin{eqnarray}
+\begin{eqnarray*}
 \sobolh_{1,2}(x_1,x_2) 
 &=& E(Y|X_1=x_1,X_2=x_2) - \sobolh_1(x_1) - \sobolh_2(x_2) - \sobolh_0 \\
 &=& x_1 x_2 - (x_1 \mu_2 - \mu_1 \mu_2) - (x_2 \mu_1 - \mu_1 \mu_2) - \mu_1 \mu_2, 
-\end{eqnarray}
+\end{eqnarray*}
 which implies the equation \ref{eq-productANOVA5}.
 \end{proof}
 
@@ -3245,17 +3255,17 @@ on simple Monte-Carlo sampling.
 
 Let $\bx^{(i)}$ be independent random samples from the distribution $f_\bX$. 
 We can compute the output of $\modelg$ on these samples with
-\begin{eqnarray}
+\begin{eqnarray*}
 y_i = \modelg(\bx^{(i)}). 
-\end{eqnarray}
+\end{eqnarray*}
 We can estimate $E(Y)$ with 
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{E}(Y) = \frac{1}{n} \sum_{i=1}^n y_i,
-\end{eqnarray}
+\end{eqnarray*}
 and we can estimate $V(Y)$ with
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{V}(Y) = \frac{1}{n-1} \sum_{i=1}^n \left( y_i - \tilde{E}(Y)\right)^2.
-\end{eqnarray}
+\end{eqnarray*}
 
 The algorithm \ref{alg:computeg} presents a straightforward 
 approach to compute the output of the function $\modelg$ 
@@ -3315,9 +3325,9 @@ Let us compute the sensitivity indices associated with the independent random
 variables $X_i$, for $i=1,2,\ldots,p$. 
 The analysis is based on the decomposition of the input variables 
 of the function $\modelg$ 
-\begin{eqnarray}
+\begin{eqnarray*}
 \modelg(\bX) = \modelg(X_i,\bX_{\compset{i}}),
-\end{eqnarray}
+\end{eqnarray*}
 where the indices $\compset{i}$ are all the integers different from $i$. 
 
 We assume that we already have an estimate of the expectation $\tilde{E}(Y)$ and 
@@ -3327,8 +3337,8 @@ we must estimate
 $$
 V(E(Y|X_i)).
 $$
-We could employ a straightforward method to estimate the previous 
-variance, based on two nested loops. 
+In order to estimate this, we present below a straightforward method, 
+based on two nested loops. 
 
 For the outer loop, we consider $m$ samplings, where 
 $m$ is a relatively large integer, say $m=1000$. 
@@ -3339,29 +3349,29 @@ Secondly, we can create a sampling for the remaining parameters
 $X_{\compset{i}}$, based on $n$ Monte-Carlo simulations, where 
 $n$ is a relatively large integer, say $n=1000$. 
 This leads to the experiments 
-\begin{eqnarray}
+\begin{eqnarray*}
 {y_k}_{|X_i=x_i^{(j)}} = \modelg(x_1^{(k)},x_2^{(k)},\ldots,x_i^{(j)},\ldots,x_p^{(k)}),
-\end{eqnarray}
+\end{eqnarray*}
 for $k=1,2,\ldots,n$.
 
 Once done, we have a set of values $\{y_k|X_i=x_i^{(j)}\}_{k=1,2,\ldots,n}$ and can 
 estimate the  expectation $E(Y|X_i=x_i^{(j)})$ with 
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{E}(Y|X_i=x_i^{(j)}) = \frac{1}{n} \sum_{k=1,2,\ldots,n} {y_k}_{|X_i=x_i^{(j)}}.
-\end{eqnarray}
+\end{eqnarray*}
 We can repeat this experiment $m$ times, so that we now 
 have the set of expectations $\tilde{E}(Y|X_i=x_i^{(j)})$ for $j=1,2,\ldots,m$.
 We can then estimate the variance of the random variable $E(Y|X_i)$, with 
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{V} (E(Y|X_i))
 &=& \frac{1}{m-1} \sum_{j=1,2,\ldots,m} \left(\tilde{E}(Y|X_i=x_i^{(j)}) - \tilde{E}(Y) \right)^2.
-\end{eqnarray}
+\end{eqnarray*}
 
 Finally, we estimate the first order sensitivity indices with 
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{S}_i 
 &=& \frac{\tilde{V} (E(Y|X_i))}{\tilde{V}(Y)}.
-\end{eqnarray}
+\end{eqnarray*}
 
 \begin{algorithm}[ht]
 \caption{Estimate the first order sensitivity indice $S_i$ with brute force method.}
@@ -3415,30 +3425,36 @@ for details on this topic).
 
 The analysis is based on the decomposition of the input variables 
 of the function $\modelg$ 
-\begin{eqnarray}
+\begin{eqnarray*}
 \modelg(\bX) = \modelg(X_i,\bX_{\compset{i}}),
-\end{eqnarray}
+\end{eqnarray*}
 where the indices $\compset{i}$ are all the integers different from $i$. 
 
 By the definition of the variance of $E(Y|X_i)$, we have  
-\begin{eqnarray}
+\begin{eqnarray*}
 V (E(Y|X_i)) 
 &=& E( E(Y|X_i)^2 ) - E(E(Y|X_i))^2. \label{eq-sobmeth1}
-\end{eqnarray}
+\end{eqnarray*}
 By the law of total expectation \ref{prop-lawtotexp}, 
 we have $E(E(Y|X_i)) = E(Y)$, which implies 
 \begin{eqnarray}
 V (E(Y|X_i)) 
-&=& E( E(Y|X_i)^2 ) - E(Y)^2. \label{eq-sobmethX}
+&=& E( E(Y|X_i)^2 ) - E(Y)^2. 
+\label{eq-sobmethX}
 \end{eqnarray}
 
-On the other hand, 
+By definition of the conditionnal expectation, 
+\begin{eqnarray*}
+E(Y|X_i=x_i) = \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}}.
+\end{eqnarray*}
+
+Hence, 
 \begin{eqnarray}
 E( E(Y|X_i)^2 )
-&=& E\left( \left( \int \modelg(X_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right)^2 \right)\\
-&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right)^2 dx_i  \label{eq-monster1} \\
-&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) dx_i \\
-&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int \modelg(x_i,\bz_{\compset{i}}) d\bz_{\compset{i}} \right) dx_i \\
+&=& E\left( \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right)^2 \right) \nonumber \\
+&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right)^2 dx_i  \nonumber \\
+&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) dx_i \nonumber \\
+&=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}} \right) \left( \int \modelg(x_i,\bz_{\compset{i}}) d\bz_{\compset{i}} \right) dx_i  \nonumber \\
 &=& \int \modelg(x_i,\bx_{\compset{i}}) \modelg(x_i,\bz_{\compset{i}}) d\bx_{\compset{i}} d\bz_{\compset{i}} dx_i.  
 \label{eq-sobmeth3}
 \end{eqnarray}
@@ -3448,27 +3464,27 @@ Although the two previous computations seem difficult at first,
 they are simply derived from the basic following result. 
 Assume that $\modelg$ is a smooth integrable function of one variable $x\in[0,1]$. 
 Then, we have the following elementary result:
-\begin{eqnarray}
+\begin{eqnarray*}
 \left(\int \modelg(x) dx\right)^2
 &=& \left(\int \modelg(x) dx\right) \left(\int \modelg(x) dx\right) \\
 &=& \left(\int \modelg(x) dx\right) \left(\int \modelg(y) dy\right) \\
 &=&  \left(\int \left(\int \modelg(x) dx\right) \modelg(y) dy\right) \\
 &=&  \int \int \modelg(x)  \modelg(y) dx dy.
-\end{eqnarray}
+\end{eqnarray*}
 \end{remark}
 
 In \cite{Saltelli2002280}, Saltelli notices that the equation 
 \ref{eq-sobmeth3} is the expected value of the function $F$ of 
 $2p-1$ variables:
-\begin{eqnarray}
+\begin{eqnarray*}
 F(X_i,\bX_{\compset{i}},\bZ_{\compset{i}})= \modelg(X_i,\bX_{\compset{i}}) \modelg(X_i,\bZ_{\compset{i}}).
-\end{eqnarray}
+\end{eqnarray*}
 Hence, the integral \ref{eq-sobmeth3} can be evaluated using a single 
 Monte-Carlo loop with the method of Sobol'. 
 
 This method is based on the use of two sampling $A$ and $B$, 
 made of $n$ experiments:
-\begin{eqnarray}
+\begin{eqnarray*}
 A = 
 \left(
 \begin{array}{cccc}
@@ -3487,20 +3503,20 @@ x_1^{B,2} & x_2^{B,2} & \ldots & x_p^{B,2} \\
 x_1^{B,n} & x_2^{B,n} & \ldots & x_p^{B,n} \\
 \end{array}
 \right).
-\end{eqnarray}
+\end{eqnarray*}
 The sampling can, for example, be based on a Monte-Carlo sampling. 
 
 To estimate the expression $\modelg(x_1,\bx_{\compset{1}})$ in the 
 integral \ref{eq-sobmeth3}, we perform the experiments 
 given in the matrix $A$ and store the result in the column vector $y^A$:
-\begin{eqnarray}
+\begin{eqnarray*}
 y_k^A = g (x_1^{A,k} , x_2^{A,k} , \ldots , x_p^{A,k}), 
-\end{eqnarray}
+\end{eqnarray*}
 for $k=1,2,\ldots,n$.
 
 We create a sampling $C_1$ by using the first column of $A$ and the 
 remaining columns of $B$:
-\begin{eqnarray}
+\begin{eqnarray*}
 C_1 = 
 \left(
 \begin{array}{cccc}
@@ -3510,12 +3526,12 @@ x_1^{A,2} & x_2^{B,2} & \ldots & x_p^{B,2} \\
 x_1^{A,n} & x_2^{B,n} & \ldots & x_p^{B,n} \\
 \end{array}
 \right).
-\end{eqnarray}
+\end{eqnarray*}
 To estimate the expression $\modelg(x_1,\bz_{\compset{1}})$ in the 
 integral \ref{eq-sobmeth3} and perform the experiments given in $C_1$:
-\begin{eqnarray}
+\begin{eqnarray*}
 y_k^{C_1}= g (x_1^{C_1,k} , x_2^{C_1,k} , \ldots , x_p^{C_1,k}), 
-\end{eqnarray}
+\end{eqnarray*}
 for $k=1,2,\ldots,n$.
 
 In other words, the method approximates the integral with two different samplings 
@@ -3531,20 +3547,20 @@ have the component $x_1$ in common.
 
 The conditional expectation $E( E(Y|X_1)^2 )$ (i.e. the integral \ref{eq-sobmeth3}) 
 can then be approximated by 
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{U}_1
 &=& \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_1}.
-\end{eqnarray}
+\end{eqnarray*}
 Finally, the sensitivity with respect to $X_1$ is approximated by
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{S}_1= \frac{\tilde{U}_1 - \tilde{E}(Y)^2}{\tilde{V}(Y)}.
-\end{eqnarray}
+\end{eqnarray*}
 
 More generally, we can estimate the first 
 order sensitivity index $S_i$, for $i=1,2,\ldots,p$. 
 We create a sampling $C_i$ by using the i-th column of $A$ and the 
 remaining columns of $B$:
-\begin{eqnarray}
+\begin{eqnarray*}
 C_i = 
 \left(
 \begin{array}{cccccc}
@@ -3554,12 +3570,12 @@ x_1^{B,2} & x_2^{B,2} & \ldots & x_i^{A,2} & \ldots & x_p^{B,2} \\
 x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_p^{B,n} \\
 \end{array}
 \right).
-\end{eqnarray}
+\end{eqnarray*}
 We estimate the expression $\modelg(x_1,\bz_{\compset{1}})$ and 
 perform the experiments given in $C_i$:
-\begin{eqnarray}
+\begin{eqnarray*}
 y_k^{C_i}= g (x_1^{C_i,k} , x_2^{C_i,k} , \ldots , x_p^{C_i,k}), 
-\end{eqnarray}
+\end{eqnarray*}
 for $k=1,2,\ldots,n$.
 The conditional expectation $E( E(Y|X_i)^2 )$ can then be 
 approximated by 
@@ -3610,29 +3626,33 @@ In this section, we present the approximation of the higher order indices
 with Sobol' method. 
 
 From the proposition \ref{prop-highersens}, we know that
-\begin{eqnarray}
+\begin{eqnarray*}
 S_{i,j} = \frac{V_{i,j}}{V(Y)}
-\end{eqnarray}
+\end{eqnarray*}
 where $V_{i,j}$ can be computed from the equation \ref{eq-sde-varvi1-3}
-\begin{eqnarray}
+\begin{eqnarray*}
 V_{i,j} &=& V(E(Y|X_i,X_j)) - V_i - V_j
-\end{eqnarray}
+\end{eqnarray*}
 We have shown in the previous section how to compute $V_i$ and $V_j$, 
 so that we now focus on the approximation of $V(E(Y|X_i,X_j))$. 
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 V(E(Y|X_i,X_j)) = E(E(Y|X_i,X_j)^2) - E(Y)^2,
-\end{eqnarray}
+\end{eqnarray*}
 where we assume that we have an estimate of $E(Y)$. 
 In the end, all we have to do is to approximate $E(E(Y|X_i,X_j)^2)$. 
 
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X_i,X_j)^2)
 &=& E\left( \left( \int \modelg(X_i,X_j,\bx_{\compset{i,j}}) d\bx_{\compset{i,j}}\right)^2 \right)  \\
 &=& \int \left( \left( \int \modelg(x_i,x_j,\bx_{\compset{i,j}}) d\bx_{\compset{i,j}}\right)^2 \right) dx_i dx_j \\
 &=& \int \left( \left( \int \modelg(x_i,x_j,\bx_{\compset{i,j}}) d\bx_{\compset{i,j}}\right) 
- \left( \int \modelg(x_i,x_j,\bz_{\compset{i,j}}) d\bz_{\compset{i,j}}\right)\right) dx_i dx_j \\
+ \left( \int \modelg(x_i,x_j,\bz_{\compset{i,j}}) d\bz_{\compset{i,j}}\right)\right) dx_i dx_j,
+\end{eqnarray*}
+which implies 
+\begin{eqnarray}
+E(E(Y|X_i,X_j)^2)
 &=& \int \modelg(x_i,x_j,\bx_{\compset{i,j}}) \modelg(x_i,x_j,\bz_{\compset{i,j}}) 
  d\bx_{\compset{i,j}} d\bz_{\compset{i,j}} dx_i dx_j
 \label{eq-sobolmethhigher1}
@@ -3643,7 +3663,7 @@ in the previous integral, by computing the vector $y^A$.
 
 In order to compute the second order sensitivity 
 indice $S_{i,j}$, we use the sampling 
-\begin{eqnarray}
+\begin{eqnarray*}
 C_{i,j} = 
 \left(
 \begin{array}{cccccccc}
@@ -3653,78 +3673,78 @@ x_1^{B,2} & x_2^{B,2} & \ldots & x_i^{A,2} & \ldots & x_j^{A,1} & \ldots & x_p^{
 x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_j^{A,1} & \ldots & x_p^{B,n} \\
 \end{array}
 \right).
-\end{eqnarray}
+\end{eqnarray*}
 In order to estimate the expression $\modelg(x_i,x_j,\bz_{\compset{i,j}})$ in the 
 integral \ref{eq-sobolmethhigher1}, we perform the experiments given in $C_i$:
-\begin{eqnarray}
+\begin{eqnarray*}
 y_k^{C_{i,j}}= g (x_1^{C_{i,j},k} , x_2^{C_{i,j},k} , \ldots , x_p^{C_{i,j},k}), 
-\end{eqnarray}
+\end{eqnarray*}
 for $k=1,2,\ldots,n$.
 
 In other words, the method approximates the integral with two different samplings 
 $A$ and $C_{i,j}$:
-\begin{eqnarray}
+\begin{eqnarray*}
 E( E(Y|X_i)^2 )
 &=& \int \underbrace{\modelg(x_i,x_j,\bx_{\compset{i,j}})}_{A}  
 \underbrace{\modelg(x_i,x_j,\bz_{\compset{i,j}})}_{C_{i,j}} 
  d\bx_{\compset{i,j}} d\bz_{\compset{i,j}} dx_i dx_j
-\end{eqnarray}
+\end{eqnarray*}
 The two samplings $A$ and $C_1$ are two different random samplings which 
 have the components $x_i$ and $x_j$ in common. 
 
 The conditional expectation $E( E(Y|X_i,X_j)^2 )$ can then be 
 approximated by 
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{U}_{i,j}
 &=& \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^A y_k^{C_{i,j}}.
-\end{eqnarray}
+\end{eqnarray*}
 Finally, the sensitivity with respect to $X_i$ and $X_j$ is approximated by
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{S}_{i,j} = \frac{\tilde{U}_{i,j} - \tilde{E}(Y)^2}{\tilde{V}(Y)} - \tilde{S}_i - \tilde{S}_j.
-\end{eqnarray}
+\end{eqnarray*}
 
 The procedure can be used to estimate the total sensitivity indices 
 $ST_i$, for $i=1,2,\ldots,p$. 
 From the section \ref{section-totalsensitivity}, we know that 
-\begin{eqnarray}
+\begin{eqnarray*}
 ST_i = 1 - \frac{V(E(Y|X_{\compset{i}}))}{V(Y)}.
-\end{eqnarray}
+\end{eqnarray*}
 We then have to approximate
-\begin{eqnarray}
+\begin{eqnarray*}
 V(E(Y|X_{\compset{i}}))
 &=& E(E(Y|X_{\compset{i}})^2) - E(E(Y|X_{\compset{i}}))^2\\
 &=& E(E(Y|X_{\compset{i}})^2) - E(Y)^2.
-\end{eqnarray}
+\end{eqnarray*}
 Therefore, we have to compute $E(E(Y|X_{\compset{i}})^2)$.
 
 However, 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X_{\compset{i}})^2)
 &=& E\left( \left( \int \modelg(x_i,\bX_{\compset{i}}) dx_i\right)^2\right) \\
 &=& \int \left( \int \modelg(x_i,\bx_{\compset{i}}) dx_i\right)^2 d\bx_{\compset{i}} \\
 &=& \int \modelg(x_i,\bx_{\compset{i}}) \modelg(z_i,\bx_{\compset{i}}) dx_i dz_i d\bx_{\compset{i}}.
-\end{eqnarray}
+\end{eqnarray*}
 
 Notice that, when we compare the differences between the matrices $B$ and $C_i$, 
 only the column $i$ changes.
 This is why we perform the experiments from the $B$ sampling and store the result in the 
 column vector $y^B$:
-\begin{eqnarray}
+\begin{eqnarray*}
 y_k^B = g (x_1^{B,k} , x_2^{B,k} , \ldots , x_p^{B,k}), 
-\end{eqnarray}
+\end{eqnarray*}
 for $k=1,2,\ldots,n$.
 The method approximates the integral with two different samplings 
 $B$ and $C_i$:
-\begin{eqnarray}
+\begin{eqnarray*}
 E(E(Y|X_{\compset{i}})^2)
 &=& \int \underbrace{\modelg(x_i,\bx_{\compset{i}})}_{B} 
 \underbrace{\modelg(z_i,\bx_{\compset{i}})}_{C_i} dx_i dz_i d\bx_{\compset{i}}.
-\end{eqnarray}
+\end{eqnarray*}
 We finally approximate $U_{\compset{i}}$ by
-\begin{eqnarray}
+\begin{eqnarray*}
 \tilde{U}_{\compset{i}}
 &=& \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^B y_k^{C_i}.
-\end{eqnarray}
+\end{eqnarray*}
 
 TODO : the accuracy issue of the variance
 
