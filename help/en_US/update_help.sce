@@ -43,6 +43,7 @@ funmat = [
   "nisp_sobolsaTotal"
   "nisp_sobolsaAll"
   "nisp_bruteforcesa"
+  "nisp_plotsa"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = [];

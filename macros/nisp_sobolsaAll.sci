@@ -131,7 +131,7 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
         kvar = find(mi(k,:)==1)
         C(:,kvar)=A(:,kvar);
         yc = nisp_evalfunc ( C , __sobolfo_func__ );
-        si(k) = nisp_sensitivityindex(ya,yc);
+        si(k) = corrcoef(ya,yc);
 		si(k) = nisp_sensitivityTorange(si(k),inrange)
         // Remove the lower order sensitivity indices.
         for i = 1 : k-1

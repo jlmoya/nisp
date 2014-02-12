@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from nisp_plotsa.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_plotsa" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>nisp_plotsa</refname>
+    <refpurpose>Compute sensitivity indices by Sobol, Ishigami, Homma.</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   nisp_plotsa(s)
+   nisp_plotsa([s,smin,smax])
+   nisp_plotsa(...,st)
+   nisp_plotsa(...,st,[st,stmin,stmax])
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>s :</term>
+      <listitem><para> a nx-by-1, the first order sensitivity indices</para></listitem></varlistentry>
+   <varlistentry><term>smin :</term>
+      <listitem><para> a nx-by-1, the lower bound for the first order sensitivity indices</para></listitem></varlistentry>
+   <varlistentry><term>smax :</term>
+      <listitem><para> a nx-by-1, the upper bound for the first order sensitivity indices</para></listitem></varlistentry>
+   <varlistentry><term>st :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the total sensitivity indices</para></listitem></varlistentry>
+   <varlistentry><term>stmin :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the lower bound for the total sensitivity indices</para></listitem></varlistentry>
+   <varlistentry><term>stmax :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the upper bound for the total sensitivity indices</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Plots the sensitivity indices.
+   </para>
+   <para>
+If the indice for the variable X(i) is exact, we have :
+   </para>
+   <para>
+s(i) &lt;= st(i)
+   </para>
+   <para>
+This is not true if the indices are estimates : this
+can be checked in the plot.
+   </para>
+   <para>
+<inlinemediaobject>
+<imageobject>
+&lt;imagedata fileref="nisp_plotsa.png"&gt;
+</imageobject>
+</inlinemediaobject>
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+function x=myrandgen(m, i)
+x = distfun_unifrnd(-%pi,%pi,m,1)
+endfunction
+a=7.;
+b=0.1;
+n = 1000;
+nx = 3;
+[s,nbevalf,smin,smax]=nisp_sobolsaFirst(..
+list(nisp_ishigami,a,b),nx,myrandgen,n);
+[st,nbevalf,stmin,stmax]=nisp_sobolsaTotal(..
+list(nisp_ishigami,a,b),nx,myrandgen,n);
+
+nisp_plotsa(s);
+nisp_plotsa([s,smin,smax]);
+nisp_plotsa(s,st);
+nisp_plotsa([s,smin,smax],[st,stmin,stmax]);
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Michael Baudin - 2014</member>
+   </simplelist>
+</refsection>
+</refentry>

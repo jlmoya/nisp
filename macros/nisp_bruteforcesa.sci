@@ -138,7 +138,7 @@ function varargout = nisp_bruteforcesa ( varargin )
     //plot(1:imax-1,d(:,1)',"r-");
     //plot(1:imax-1,d(:,2)',"b-");
     //legend(["S1","S2"]);
-    //xtitle("","Log2(N)","Digits");
+    //xtitle("","Log2(N)","Exact Digits");
     //
     // // Repeat the computation N times
     // // See the histogram

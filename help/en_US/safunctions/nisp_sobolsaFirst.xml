@@ -24,14 +24,14 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   s = nisp_sobolsaFirst ( func , nx )
-   s = nisp_sobolsaFirst ( func , nx , randgen )
-   s = nisp_sobolsaFirst ( func , nx , randgen , n )
-   s = nisp_sobolsaFirst ( func , nx , randgen , n , inrange )
-   s = nisp_sobolsaFirst ( func , nx , randgen , n , inrange , c )
-   [ s, nbevalf ] = nisp_sobolsaFirst ( ... )
-   [ s, nbevalf, smin] = nisp_sobolsaFirst ( ... )
-   [ s, nbevalf, smin, smax] = nisp_sobolsaFirst ( ... )
+   s = nisp_sobolsaFirst( func, nx )
+   s = nisp_sobolsaFirst( func, nx, randgen)
+   s = nisp_sobolsaFirst( func, nx, randgen, n)
+   s = nisp_sobolsaFirst( func, nx, randgen, n, inrange)
+   s = nisp_sobolsaFirst( func, nx, randgen, n, inrange, c)
+   [s, nbevalf ] = nisp_sobolsaFirst( ... )
+   [s, nbevalf, smin] = nisp_sobolsaFirst( ... )
+   [s, nbevalf, smin, smax] = nisp_sobolsaFirst( ... )
    
    </synopsis>
 </refsynopsisdiv>
@@ -75,10 +75,10 @@ independent.
    <para>
 On output, if <literal>inrange</literal> is true, then
 the sensitivity indices are forced to be in the range [0,1].
-If not, the sensitivity indices is a random variable which
-varies under and above the exact value.
-For example, if the exact value is zero, then it may happen that
+Otherwise, if the exact value is zero, then it may happen that
 the estimate is negative.
+Similarily, if the exact value is one, then it may happen that
+the estimate greater than one.
 The <literal>inrange</literal> option manages this situation.
    </para>
    <para>
@@ -210,9 +210,9 @@ s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%t)
 // s(3) is negative
 s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%f)
 
-// Configure the 95% confidence interval
+// Configure the confidence interval length at 95%
 [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.95)
-// Configure the 99% confidence interval
+// Configure the confidence interval length at 99%
 [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.99)
 
 // See the variability of the sensitivity indices.
@@ -243,7 +243,7 @@ mprintf("Run #%d, n=%d, t=%.2f (s)\n",k,n,t);
 if ( t > 1 ) then
 break
 end
-n = 1.2*n;
+n = ceil(1.2*n);
 end
 h = scf();
 subplot(1,2,1);
@@ -268,7 +268,8 @@ h.children(1).log_flags="lnn";
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin - 2011 - DIGITEO</member>
+   <member>Copyright (C) 2014 - Michael Baudin</member>
+   <member>Copyright (C) 2011 - DIGITEO - Michael Baudin</member>
    </simplelist>
 </refsection>
 

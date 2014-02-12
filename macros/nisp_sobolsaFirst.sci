@@ -1,3 +1,4 @@
+// Copyright (C) 2014 - Michael Baudin
 // Copyright (C) 2011 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
@@ -8,14 +9,14 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // Compute sensitivity indices by Sobol, Ishigami, Homma.
     //
     // Calling Sequence
-    //   s = nisp_sobolsaFirst ( func , nx )
-    //   s = nisp_sobolsaFirst ( func , nx , randgen )
-    //   s = nisp_sobolsaFirst ( func , nx , randgen , n )
-    //   s = nisp_sobolsaFirst ( func , nx , randgen , n , inrange )
-    //   s = nisp_sobolsaFirst ( func , nx , randgen , n , inrange , c )
-    //   [ s, nbevalf ] = nisp_sobolsaFirst ( ... )
-    //   [ s, nbevalf, smin] = nisp_sobolsaFirst ( ... )
-    //   [ s, nbevalf, smin, smax] = nisp_sobolsaFirst ( ... )
+    //   s = nisp_sobolsaFirst( func, nx )
+    //   s = nisp_sobolsaFirst( func, nx, randgen)
+    //   s = nisp_sobolsaFirst( func, nx, randgen, n)
+    //   s = nisp_sobolsaFirst( func, nx, randgen, n, inrange)
+    //   s = nisp_sobolsaFirst( func, nx, randgen, n, inrange, c)
+    //   [s, nbevalf ] = nisp_sobolsaFirst( ... )
+    //   [s, nbevalf, smin] = nisp_sobolsaFirst( ... )
+    //   [s, nbevalf, smin, smax] = nisp_sobolsaFirst( ... )
     //
     // Parameters
     //   func : a function or a list, the name of the function to be evaluated. 
@@ -37,21 +38,21 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // independent.
     //
     // On output, if <literal>inrange</literal> is true, then 
-	// the sensitivity indices are forced to be in the range [0,1]. 
-	// If not, the sensitivity indices is a random variable which 
-	// varies under and above the exact value. 
-	// For example, if the exact value is zero, then it may happen that 
-	// the estimate is negative. 
-	// The <literal>inrange</literal> option manages this situation.
-	//
-	// The confidence level 1-c is so that 
-	//
-	// <latex>
-	// P(smin \leq s \leq smax)=1-c.
-	// </latex>
+    // the sensitivity indices are forced to be in the range [0,1]. 
+    // Otherwise, if the exact value is zero, then it may happen that 
+    // the estimate is negative.
+    // Similarily, if the exact value is one, then it may happen that 
+    // the estimate greater than one.
+    // The <literal>inrange</literal> option manages this situation.
+    //
+    // The confidence level 1-c is so that 
+    //
+    // <latex>
+    // P(smin \leq s \leq smax)=1-c.
+    // </latex>
     // 
-	// This is done by the Fisher transformation of the sensitivity 
-	// indices, as published by Martinez, 2005 (see below).
+    // This is done by the Fisher transformation of the sensitivity 
+    // indices, as published by Martinez, 2005 (see below).
     //
     // Any optional input argument equal to the empty matrix will be set to its
     // default value.
@@ -139,20 +140,20 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // n = 1000;
     // nx = 3;
     // [s,nbevalf]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n)
-	//
-	// // See the confidence interval.
+    //
+    // // See the confidence interval.
     // [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n)
-	//
-	// // Configure inrange
-	// distfun_seedset(0);
-	// // s(3) is zero
+    //
+    // // Configure inrange
+    // distfun_seedset(0);
+    // // s(3) is zero
     // s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%t)
-	// // s(3) is negative
+    // // s(3) is negative
     // s=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,%f)
-	//
-	// // Configure the 95% confidence interval
+    //
+    // // Configure the confidence interval length at 95%
     // [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.95)
-	// // Configure the 99% confidence interval
+    // // Configure the confidence interval length at 99% 
     // [s,nbevalf,smin,smax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.99)
     //
     // // See the variability of the sensitivity indices.
@@ -183,38 +184,39 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //   if ( t > 1 ) then
     //     break
     //   end
-    //   n = 1.2*n;
+    //   n = ceil(1.2*n);
     // end
     // h = scf();
     // subplot(1,2,1);
     // plot(1:k,sc(1:k,1),"bx-");
     // plot(1:k,sc(1:k,2),"ro-");
     // plot(1:k,sc(1:k,3),"g*-");
-	// mytitle="Convergence of the sensitivity indices";
+    // mytitle="Convergence of the sensitivity indices";
     // xtitle(mytitle,"Number of simulations","S");
     // legend(["S1","S2","S3"]);
     // subplot(1,2,2);
     // plot(1:k,abs(sc(1:k,1)-exact.S1),"bx-");
     // plot(1:k,abs(sc(1:k,2)-exact.S2),"ro-");
     // plot(1:k,abs(sc(1:k,3)-exact.S3),"g*-");
-	// mytitle="Convergence of the sensitivity indices";
+    // mytitle="Convergence of the sensitivity indices";
     // xtitle(mytitle,"Number of simulations","|S-exact|");
     // legend(["S1","S2","S3"]);
     // h.children(1).log_flags="lnn";
     //
     // Authors
-    //   Michael Baudin - 2011 - DIGITEO
-	//
-	// Bibliography
-	// GdR Ondes & Mascot Num, "Analyse de sensibilite globale par decomposition de la variance", jean-marc.martinez@cea.fr, 13 janvier 2011, Institut Henri Poincare
-	// "Contribution à l'analyse de sensibilité et à l'analyse discriminante généralisée", 2005, Julien Jacques, Thèse
+    // Copyright (C) 2014 - Michael Baudin
+    // Copyright (C) 2011 - DIGITEO - Michael Baudin
+    //
+    // Bibliography
+    // GdR Ondes & Mascot Num, "Analyse de sensibilite globale par decomposition de la variance", jean-marc.martinez@cea.fr, 13 janvier 2011, Institut Henri Poincare
+    // "Contribution à l'analyse de sensibilité et à l'analyse discriminante généralisée", 2005, Julien Jacques, Thèse
 
     // Load Internals lib
     path = nisp_getpath (  )
     nispinternallib  = lib(fullfile(path,"macros","internals"))
 
     [lhs, rhs] = argn();
-    apifun_checkrhs ( "nisp_sobolsaFirst" , rhs , 2 : 6 )
+    apifun_checkrhs ( "nisp_sobolsaFirst" , rhs , 2:6 )
     apifun_checklhs ( "nisp_sobolsaFirst" , lhs , 1:4 )
     //
     //
@@ -260,7 +262,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
         C(:,i)=A(:,i);
         C(:,i+1:nx) = B(:,i+1:nx);
         yc = nisp_evalfunc ( C , __sobolfo_func__ )
-        s(i) = nisp_sensitivityindex ( ya , yc );
+        s(i) = corrcoef ( ya , yc );
     end
     //
     // Compute the confidence interval

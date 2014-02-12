@@ -24,11 +24,13 @@
 <refsynopsisdiv>
    <title>Calling Sequence</title>
    <synopsis>
-   st = nisp_sobolsaTotal ( func , nx )
-   st = nisp_sobolsaTotal ( func , nx , randgen )
-   st = nisp_sobolsaTotal ( func , nx , randgen , n )
-   st = nisp_sobolsaTotal ( func , nx , randgen , n , inrange)
-   [ st , nbevalf ] = nisp_sobolsaTotal ( ... )
+   st = nisp_sobolsaTotal( func, nx )
+   st = nisp_sobolsaTotal( func, nx, randgen)
+   st = nisp_sobolsaTotal( func, nx, randgen, n)
+   st = nisp_sobolsaTotal( func, nx, randgen, n, inrange)
+   st = nisp_sobolsaTotal( func, nx, randgen, n, inrange, c)
+   [st, nbevalf] = nisp_sobolsaTotal( ... )
+   [st, nbevalf, stmin, stmax] = nisp_sobolsaTotal( ... )
    
    </synopsis>
 </refsynopsisdiv>
@@ -46,10 +48,16 @@
       <listitem><para> a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index</para></listitem></varlistentry>
    <varlistentry><term>inrange :</term>
       <listitem><para> a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].</para></listitem></varlistentry>
+   <varlistentry><term>c :</term>
+      <listitem><para> a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval.</para></listitem></varlistentry>
    <varlistentry><term>st :</term>
       <listitem><para> a nx-by-1 matrix of doubles, the total sensitivity indices</para></listitem></varlistentry>
    <varlistentry><term>nbevalf :</term>
       <listitem><para> a nx-by-1 matrix of doubles, the actual number of function evaluations.</para></listitem></varlistentry>
+   <varlistentry><term>stmin :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the lower bound of the confidence interval.</para></listitem></varlistentry>
+   <varlistentry><term>stmax :</term>
+      <listitem><para> a nx-by-1 matrix of doubles, the upper bound of the confidence interval.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -60,11 +68,28 @@ The algorithm uses the Sobol method to compute the total
 sensitivity indices.
    </para>
    <para>
-This method assumes that all the input random variables are
-independent.
+On output, if <literal>inrange</literal> is true, then
+the sensitivity indices are forced to be in the range [0,1].
+Otherwise, if the exact value is zero, then it may happen that
+the estimate is negative.
+Similarily, if the exact value is one, then it may happen that
+the estimate greater than one.
+The <literal>inrange</literal> option manages this situation.
    </para>
    <para>
 On output, the sensitivity indices are forced to be in the range [0,1].
+The confidence level 1-c is so that
+   </para>
+   <para>
+<latex>
+P(smin \leq s \leq smax)=1-c.
+</latex>
+   </para>
+   <para>
+This is done by the Fisher transformation of the sensitivity
+indices, as published by Martinez, 2005 (see below).
+   </para>
+   <para>
    </para>
    <para>
 Any optional input argument equal to the empty matrix will be set to its
@@ -97,9 +122,17 @@ endfunction
 a=7.;
 b=0.1;
 exact = nisp_ishigamisa ( a , b )
-n = 1000;
 nx = 3;
-[ st , nbevalf ] = nisp_sobolsaTotal ( ishigami , nx , myrandgen )
+[ st , nbevalf ] = nisp_sobolsaTotal(ishigami,nx,myrandgen)
+// Configure number of samples
+n = 1000;
+[ st , nbevalf ] = nisp_sobolsaTotal(ishigami,nx,myrandgen,n)
+// Get confidence intervals
+[st,nbevalf,stmin,stmax]=nisp_sobolsaTotal(ishigami,nx,myrandgen)
+// Configure the confidence interval length at 95%
+[st,nbevalf,stmin,stmax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.95)
+// Configure the confidence interval length at 99%
+[st,nbevalf,stmin,stmax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.99)
 
    ]]></programlisting>
 </refsection>
@@ -107,7 +140,8 @@ nx = 3;
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin - 2011 - DIGITEO</member>
+   <member>Copyright (C) 2014 - Michael Baudin</member>
+   <member>Copyright (C) 2011 - DIGITEO - Michael Baudin</member>
    </simplelist>
 </refsection>
 </refentry>

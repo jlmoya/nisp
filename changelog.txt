@@ -1,5 +1,8 @@
 changelog of the NISP Scilab Toolbox
 
+NISP (not released yet)
+ * Created new nisp_plotsa to plot sensitivity indices.
+
 NISP (2.6, April 2013)
  * Fixed bug #1008
    The sampling function of nisp_bruteforcesa was 

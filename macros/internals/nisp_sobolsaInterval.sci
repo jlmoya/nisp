@@ -9,10 +9,9 @@
 // Compute confidence interval for sensitivity indices by Sobol, Ishigami, Homma.
 function [ smin , smax ] = nisp_sobolsaInterval ( s, nx, n, c )
 
-    alpha = c
-    p = 1-alpha/2
-    q = alpha/2
-    x = cdfnor("X",0,1,p,q)
+    p = 1-c/2
+    q = c/2
+    x=distfun_norminv(q,0,1,%f)
     sigma = x/sqrt(n-3.)
     for i = 1 : nx
         z = 0.5 * log( (1 + s(i)) / (1 - s(i)) );

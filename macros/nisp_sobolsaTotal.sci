@@ -1,18 +1,21 @@
+// Copyright (C) 2014 - Michael Baudin
 // Copyright (C) 2011 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
 
-function [st , nbevalf] = nisp_sobolsaTotal ( varargin )
+function [st,nbevalf,stmin,stmax] = nisp_sobolsaTotal ( varargin )
     // Compute sensitivity indices by Sobol, Ishigami, Homma.
     //
     // Calling Sequence
-    //   st = nisp_sobolsaTotal ( func , nx )
-    //   st = nisp_sobolsaTotal ( func , nx , randgen )
-    //   st = nisp_sobolsaTotal ( func , nx , randgen , n )
-    //   st = nisp_sobolsaTotal ( func , nx , randgen , n , inrange)
-    //   [ st , nbevalf ] = nisp_sobolsaTotal ( ... )
+    //   st = nisp_sobolsaTotal( func, nx )
+    //   st = nisp_sobolsaTotal( func, nx, randgen)
+    //   st = nisp_sobolsaTotal( func, nx, randgen, n)
+    //   st = nisp_sobolsaTotal( func, nx, randgen, n, inrange)
+    //   st = nisp_sobolsaTotal( func, nx, randgen, n, inrange, c)
+    //   [st, nbevalf] = nisp_sobolsaTotal( ... )
+    //   [st, nbevalf, stmin, stmax] = nisp_sobolsaTotal( ... )
     //
     // Parameters
     //   func : a function or a list, the name of the function to be evaluated. 
@@ -20,17 +23,34 @@ function [st , nbevalf] = nisp_sobolsaTotal ( varargin )
     //   randgen : a function or a list, the random number generator. (default = uniform random variables)
     //   n : a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index
     //   inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
+    //   c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval.
     //   st : a nx-by-1 matrix of doubles, the total sensitivity indices
     //   nbevalf : a nx-by-1 matrix of doubles, the actual number of function evaluations.
+    //   stmin : a nx-by-1 matrix of doubles, the lower bound of the confidence interval.
+    //   stmax : a nx-by-1 matrix of doubles, the upper bound of the confidence interval.
     //
     // Description
     // The algorithm uses the Sobol method to compute the total 
     // sensitivity indices.
     //
-    // This method assumes that all the input random variables are 
-    // independent.
+    // On output, if <literal>inrange</literal> is true, then 
+    // the sensitivity indices are forced to be in the range [0,1]. 
+    // Otherwise, if the exact value is zero, then it may happen that 
+    // the estimate is negative.
+    // Similarily, if the exact value is one, then it may happen that 
+    // the estimate greater than one.
+    // The <literal>inrange</literal> option manages this situation.
     //
     // On output, the sensitivity indices are forced to be in the range [0,1].
+    // The confidence level 1-c is so that 
+    //
+    // <latex>
+    // P(smin \leq s \leq smax)=1-c.
+    // </latex>
+    // 
+    // This is done by the Fisher transformation of the sensitivity 
+    // indices, as published by Martinez, 2005 (see below).
+    //
     //
     // Any optional input argument equal to the empty matrix will be set to its
     // default value.
@@ -55,12 +75,21 @@ function [st , nbevalf] = nisp_sobolsaTotal ( varargin )
     // a=7.;
     // b=0.1;
     // exact = nisp_ishigamisa ( a , b )
-    // n = 1000;
     // nx = 3;
-    // [ st , nbevalf ] = nisp_sobolsaTotal ( ishigami , nx , myrandgen )
+    // [ st , nbevalf ] = nisp_sobolsaTotal(ishigami,nx,myrandgen)
+    // // Configure number of samples
+    // n = 1000;
+    // [ st , nbevalf ] = nisp_sobolsaTotal(ishigami,nx,myrandgen,n)
+    // // Get confidence intervals
+    // [st,nbevalf,stmin,stmax]=nisp_sobolsaTotal(ishigami,nx,myrandgen)
+    // // Configure the confidence interval length at 95%
+    // [st,nbevalf,stmin,stmax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.95)
+    // // Configure the confidence interval length at 99% 
+    // [st,nbevalf,stmin,stmax]=nisp_sobolsaFirst(ishigami,nx,myrandgen,n,[],1-0.99)
     //
     // Authors
-    //   Michael Baudin - 2011 - DIGITEO
+    // Copyright (C) 2014 - Michael Baudin
+    // Copyright (C) 2011 - DIGITEO - Michael Baudin
 
     // Load Internals lib
     path = nisp_getpath (  )
@@ -68,11 +97,15 @@ function [st , nbevalf] = nisp_sobolsaTotal ( varargin )
 
 
     [lhs, rhs] = argn();
-    apifun_checkrhs ( "nisp_sobolsaTotal" , rhs , 2 : 5 )
-    apifun_checklhs ( "nisp_sobolsaTotal" , lhs , [0 1 2] )
+    apifun_checkrhs ( "nisp_sobolsaTotal" , rhs , 2:6 )
+    apifun_checklhs ( "nisp_sobolsaTotal" , lhs , 1:4 )
     //
-    [ __sobolfo_func__ , nx , __sobolfo_randgen__ , n , inrange ] = ..
-    nisp_sobolsaGetArgs ( "nisp_sobolsaTotal", varargin )
+    __sobolfo_func__ = varargin(1)
+    nx = varargin(2)
+    __sobolfo_randgen__ = apifun_argindefault ( varargin , 3 , nisp_soboldefaultrgdef )
+    n = apifun_argindefault ( varargin , 4 , 10000 )
+    inrange = apifun_argindefault ( varargin , 5 , %t )
+    c = apifun_argindefault ( varargin , 6 , 1-0.95 )
     //
     // Proceed...
     // Create a sampling A
@@ -87,9 +120,19 @@ function [st , nbevalf] = nisp_sobolsaTotal ( varargin )
         C(:,i)=B(:,i);
         C(:,i+1:nx) = A(:,i+1:nx);
         yc = nisp_evalfunc ( C , __sobolfo_func__ )
-        st(i) = 1 - nisp_sensitivityindex ( ya , yc );
+        st(i) = 1 - corrcoef ( ya , yc );
     end
-	st = nisp_sensitivityTorange(st,inrange)
+    //
+    // Compute the confidence interval
+    [ tempmin , tempmax ] = nisp_sobolsaInterval(1-st, nx, n, c )
+    stmin=1-tempmax
+    stmax=1-tempmin
+    //
+    // Set into [0,1]
+    st = nisp_sensitivityTorange(st,inrange)
+    stmin = nisp_sensitivityTorange(stmin,inrange)
+    stmax = nisp_sensitivityTorange(stmax,inrange)
+    //
+    // Compute function evaluations
     nbevalf = n + nx * n
 endfunction
-
