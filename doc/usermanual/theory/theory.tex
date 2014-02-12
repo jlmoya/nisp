@@ -3746,6 +3746,184 @@ We finally approximate $U_{\compset{i}}$ by
 &=& \frac{1}{n} \sum_{k=1,2,\ldots,n} y_k^B y_k^{C_i}.
 \end{eqnarray*}
 
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Martinez' method}
+
+The method by Sobol \cite{Sobol1993}, modified by Martinez \cite{Martinez2011} 
+allows to estimate the first order sensitivity indices. 
+We assume that the random variables $X_1,\ldots,X_p$ are independent 
+uniform random variables. 
+
+We note that :
+\begin{eqnarray}
+\int (\modelg(x_i,\bx_{\compset{i}}) - E(Y)) d\bx_{\compset{i}}
+&=& \int \modelg(x_i,\bx_{\compset{i}})d\bx_{\compset{i}} - E(Y), \label{eqn-martin1}
+\end{eqnarray}
+since $\int d\bx_{\compset{i}} = 1$.
+By definition of the variance, 
+\begin{eqnarray*}
+V(E(Y|X_i))
+&=& E\left(\left(E(Y|X_i)-E(E(Y|X_i))\right)^2\right) \\
+&=& E\left(\left(E(Y|X_i)-E(Y)\right)^2\right),
+\end{eqnarray*}
+where the second equation derives from the total 
+expectation theorem.
+
+By definition of the conditional expectation, 
+\begin{eqnarray}
+\label{eq-defcondexp}
+E(Y|X_i=x_i) = \int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}}.
+\end{eqnarray}
+
+By the equation \ref{eq-defcondexp}
+\begin{eqnarray*}
+V(E(Y|X_i))
+&=& E\left(\left(\int \modelg(x_i,\bx_{\compset{i}}) d\bx_{\compset{i}}-E(Y)\right)^2\right),
+\end{eqnarray*}
+The equation \ref{eqn-martin1} implies :
+\begin{eqnarray*}
+V(E(Y|X_i))
+&=& E\left(\left(\int (\modelg(x_i,\bx_{\compset{i}})-E(Y)) d\bx_{\compset{i}}\right)^2\right) \\
+&=& \int \left(\int (\modelg(x_i,\bx_{\compset{i}})-E(Y)) d\bx_{\compset{i}}\right)^2  dx_i \\
+&=& \int \left(\int (\modelg(x_i,\bx_{\compset{i}})-E(Y)) d\bx_{\compset{i}}\right) 
+    \left(\int (\modelg(x_i,\bz_{\compset{i}})-E(Y)) d\bz_{\compset{i}}\right)  dx_i \\
+&=& \int \int \int (\modelg(x_i,\bx_{\compset{i}})-E(Y)) (\modelg(x_i,\bz_{\compset{i}})-E(Y)) 
+    dx_i d\bx_{\compset{i}} d\bz_{\compset{i}} \\
+&=& E\left(\modelg(X_i,\bX_{\compset{i}})-E(Y),\modelg(X_i,\bZ_{\compset{i}})-E(Y)\right)
+\end{eqnarray*}
+In order to simplify the expressions, we introduce $\bA$ et $\bC$ 
+the random variables defined by 
+$$
+\bA=(X_i,\bX_{\compset{i}}), \quad \bC=(X_i,\bZ_{\compset{i}}).
+$$
+We have 
+$$
+E(\modelg(\bA)) = E(\modelg(\bC)) = E(Y).
+$$
+With these notations, the conditional variance is 
+\begin{eqnarray*}
+V(E(Y|X_i))
+&=& E\left(\modelg(\bA)-E(Y),\modelg(\bC)-E(Y)\right) \\
+&=& E\left(\modelg(\bA)-E(\modelg(\bA)),\modelg(\bC)-E(\modelg(\bC))\right) \\
+&=& Cov\left(\modelg(\bA),\modelg(\bC)\right),
+\end{eqnarray*}
+by definition of the covariance.
+Furthermore, we notice that :
+$$
+V(Y) = V(g(\bA)) = V(g(\bC)),
+$$
+which implies :
+\begin{eqnarray*}
+S_i &=& \frac{V(E(Y|X_i))}{V(Y)} \\
+&=& \frac{Cov\left(\modelg(\bA),\modelg(\bC)\right)}{V(Y)} \\
+&=& \frac{Cov\left(\modelg(\bA),\modelg(\bC)\right)}{\sqrt{V(g(\bA))}\sqrt{V(g(\bC))}} \\
+&=& Corr\left(\modelg(\bA),\modelg(\bC)\right),
+\end{eqnarray*}
+by definition of the linear correlation coefficient.
+
+It happens that the previous computation 
+extends to the general case where the variables 
+$X_1,\ldots,X_p$ are independent but are not necessarily uniform.
+
+The method is based on the use of two sampling $A$ and $B$, 
+made of $n$ experiments:
+\begin{eqnarray*}
+A = 
+\left(
+\begin{array}{cccc}
+x_1^{A,1} & x_2^{A,1} & \ldots & x_p^{A,1} \\
+x_1^{A,2} & x_2^{A,2} & \ldots & x_p^{A,2} \\
+\vdots & \vdots &  & \vdots \\
+x_1^{A,n} & x_2^{A,n} & \ldots & x_p^{A,n} \\
+\end{array}
+\right), \qquad
+B = 
+\left(
+\begin{array}{cccc}
+x_1^{B,1} & x_2^{B,1} & \ldots & x_p^{B,1} \\
+x_1^{B,2} & x_2^{B,2} & \ldots & x_p^{B,2} \\
+\vdots & \vdots &  & \vdots \\
+x_1^{B,n} & x_2^{B,n} & \ldots & x_p^{B,n} \\
+\end{array}
+\right).
+\end{eqnarray*}
+The sampling can, for example, be based on a Monte-Carlo sampling. 
+
+We perform the experiments 
+given in the matrix $A$ and store the result in the column vector $\by^A$, 
+which components are :
+\begin{eqnarray}
+y_k^A = g (x_1^{A,k} , x_2^{A,k} , \ldots , x_p^{A,k}), 
+\label{eqn-sobolmatrixA}
+\end{eqnarray}
+for $k=1,2,\ldots,n$. 
+
+We create a sampling $C$ by using the i-th column of $A$ and the 
+remaining columns of $B$:
+\begin{eqnarray*}
+C = 
+\left(
+\begin{array}{cccccc}
+x_1^{B,1} & x_2^{B,1} & \ldots & x_i^{A,1} & \ldots & x_p^{B,1} \\
+x_1^{B,2} & x_2^{B,2} & \ldots & x_i^{A,2} & \ldots & x_p^{B,2} \\
+\vdots    & \vdots    &        & \vdots    &        & \vdots \\
+x_1^{B,n} & x_2^{B,n} & \ldots & x_i^{A,n} & \ldots & x_p^{B,n} \\
+\end{array}
+\right).
+\end{eqnarray*}
+We evaluate the expression $\modelg(x_i,\bz_{\compset{i}})$ by  
+performing the experiments in $C$. 
+This means that we compute the vector $\by^C$ which components are :
+\begin{eqnarray}
+y_k^{C}= g (x_1^{C,k} , x_2^{C,k} , \ldots , x_p^{C,k}), 
+\label{eqn-sobolmatrixC}
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
+
+Using the vectors $\by^A$ et $\by^C$ defined by the equations  
+\ref{eqn-sobolmatrixA} and \ref{eqn-sobolmatrixC}, the first order sensitivity 
+indice $S_i$ can be estimated by the linear correlation coefficient 
+between $\by^A$ and $\by^C$, i.e. 
+\begin{eqnarray}
+S_i = Corr\left(\by^A,\by^C\right).
+\label{eqn-sobolEstimSi}
+\end{eqnarray}
+
+Similarily, the total sensitivity indice can be estimated 
+based on a linear correlation coefficient. 
+We create a sampling $C$ by using all but the i-th column of $A$, 
+along with the i-th column of $B$ :
+\begin{eqnarray*}
+C = 
+\left(
+\begin{array}{cccccc}
+x_1^{A,1} & x_2^{A,1} & \ldots & x_i^{B,1} & \ldots & x_p^{A,1} \\
+x_1^{A,2} & x_2^{A,2} & \ldots & x_i^{B,2} & \ldots & x_p^{A,2} \\
+\vdots    & \vdots    &        & \vdots    &        & \vdots \\
+x_1^{A,n} & x_2^{A,n} & \ldots & x_i^{B,n} & \ldots & x_p^{A,n} \\
+\end{array}
+\right).
+\end{eqnarray*}
+
+We evaluate the expression $\modelg(x_{\compset{i}},\bz_i)$ by  
+performing the experiments in $C$. 
+This means that we compute the vector $\by^C$ which components are :
+\begin{eqnarray}
+y_k^{C}= g (x_1^{C,k} , x_2^{C,k} , \ldots , x_p^{C,k}), 
+\label{eqn-sobolmatrixCST}
+\end{eqnarray}
+for $k=1,2,\ldots,n$.
+
+The total sensitivity indice $S_i$ can be estimated by the linear 
+correlation coefficient between $\by^A$ and $\by^C$, i.e. 
+\begin{eqnarray}
+ST_i = 1 - Corr\left(\by^A,\by^C\right).
+\label{eqn-sobolEstimSTi}
+\end{eqnarray}
+
 TODO : the accuracy issue of the variance
 
 TODO : why using the covariance instead of the difference formula for $u_i$
