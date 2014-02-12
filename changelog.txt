@@ -2,6 +2,7 @@ changelog of the NISP Scilab Toolbox
 
 NISP (not released yet)
  * Created new nisp_plotsa to plot sensitivity indices.
+ * Updated nisp_sobolsaTotal to compute confidence intervals.
 
 NISP (2.6, April 2013)
  * Fixed bug #1008

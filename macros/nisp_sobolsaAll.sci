@@ -111,8 +111,8 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
     mi(1,:)=[]
     nrows = size(mi,"r")
     si=zeros(nrows,1)
-	// Compute the first order sensitivity indices.
-	[s,nbevalf] = nisp_sobolsaFirst ( __sobolfo_func__ , nx , __sobolfo_randgen__ , n , inrange )
+    // Compute the first order sensitivity indices.
+    [s,nbevalf] = nisp_sobolsaFirst ( __sobolfo_func__ , nx , __sobolfo_randgen__ , n , inrange )
     // The first nx sensitivity indices are already 
     // computed: just store them.
     for k = 1 : nx
@@ -132,7 +132,7 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
         C(:,kvar)=A(:,kvar);
         yc = nisp_evalfunc ( C , __sobolfo_func__ );
         si(k) = corrcoef(ya,yc);
-		si(k) = nisp_sensitivityTorange(si(k),inrange)
+        si(k) = nisp_sensitivityTorange(si(k),inrange)
         // Remove the lower order sensitivity indices.
         for i = 1 : k-1
             ivar = find(mi(i,:)==1);
