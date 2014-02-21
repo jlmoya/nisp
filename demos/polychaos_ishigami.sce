@@ -11,8 +11,6 @@
 // by integration.
 //
 
-
-
 // 3 random variable uniform in [-pi,pi]
 a=7.;
 b=0.1;
