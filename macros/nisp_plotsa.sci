@@ -10,7 +10,7 @@ function nisp_plotsa(varargin)
     //   nisp_plotsa(s)
     //   nisp_plotsa([s,smin,smax])
     //   nisp_plotsa(...,st)
-    //   nisp_plotsa(...,st,[st,stmin,stmax])
+    //   nisp_plotsa(...,[st,stmin,stmax])
     //
     // Parameters
     //   s : a nx-by-1, the first order sensitivity indices
@@ -108,11 +108,15 @@ function nisp_plotsa(varargin)
         stmax==totalind(:,3)
         plotstbars=%t
     end
+    // The x shift, so that the first order sensitivity 
+    // indice do not overlap the total sensitivity indice
+    delta=0.3
+    //
     h=scf();
     // Plot indices
     plot((1:nx),s,"bo")
     if (totalind<>[]) then
-        plot((1:nx),st,"r^")
+        plot((1:nx)+delta,st,"r^")
     end
     // Plot intervals
     if (plotsbars) then
@@ -122,7 +126,7 @@ function nisp_plotsa(varargin)
     end
     if (plotstbars) then
         for i=1:nx
-            plot([i,i],[stmin(i),stmax(i)],"r-");
+            plot([i,i]+delta,[stmin(i),stmax(i)],"r-");
         end
     end
     if (totalind==[]) then
@@ -135,6 +139,6 @@ function nisp_plotsa(varargin)
     g.data_bounds(:,1)=[0.5;nx+0.5];
     g.data_bounds(:,2)=[0;1];
     g.auto_ticks=["off","on","on"];
-    drawaxis(x=1:3,y=0,dir="d",tics="v",sub_int=0);
-    g.children(1).tics_labels="X"+string(1:3);
+    drawaxis(x=1:nx,y=0,dir="d",tics="v",sub_int=0);
+    g.children(1).tics_labels="X"+string(1:nx);
 endfunction

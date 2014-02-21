@@ -27,7 +27,7 @@
    nisp_plotsa(s)
    nisp_plotsa([s,smin,smax])
    nisp_plotsa(...,st)
-   nisp_plotsa(...,st,[st,stmin,stmax])
+   nisp_plotsa(...,[st,stmin,stmax])
    
    </synopsis>
 </refsynopsisdiv>
