@@ -579,9 +579,14 @@ such that $P(X=x_i)>0$,
 we have
 \begin{eqnarray}
 \label{eq-lawtotprobdiscr}
-P(Y=y_j)= \sum_i P(Y=y_j|X=x_i) P(X=x_i).
+P(Y=y_j)= E(P(Y=y_j|X)).
 \end{eqnarray}
 \end{proposition}
+
+The equation \ref{eq-lawtotprobdiscr} can be written
+\begin{eqnarray*}
+P(Y=y_j)= \sum_i P(Y=y_j|X=x_i) P(X=x_i).
+\end{eqnarray*}
 
 \begin{proof}
 By definition of $P(Y=y_j|X=x_i)$, we have,
@@ -593,6 +598,12 @@ By definition of $P(Y=y_j|X=x_i)$, we have,
 \end{eqnarray*}
 which concludes the proof.
 \end{proof}
+
+In terms of the event $A$, the equation \ref{eq-lawtotprobdiscr} 
+implies that
+\begin{eqnarray*}
+P(A)= E(P(A|X)).
+\end{eqnarray*}
 
 The same proposition can be derived for continuous random variables.
 
@@ -607,9 +618,15 @@ We assume that, for any event $X=x$, we have $\pdff_X(x)>0$.
 Therefore, 
 \begin{eqnarray}
 \label{eq-lawtotprobcont}
-\pdff_Y(y) = \int \pdff_{Y|X=x}(y) \pdff_X(x) dx.
+\pdff_Y(y) = E(\pdff_{Y|X=x}(y))
 \end{eqnarray}
 \end{proposition}
+
+The equation \ref{eq-lawtotprobcont} can be written 
+\begin{eqnarray}
+\label{eq-lawtotprobcont}
+\pdff_Y(y) = \int \pdff_{Y|X=x}(y) \pdff_X(x) dx.
+\end{eqnarray}
 
 \begin{proof}
 From the definition of the conditional distribution $\pdff_{Y|X=x}$, we have

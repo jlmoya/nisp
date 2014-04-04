@@ -150,10 +150,10 @@ if (%f) then
         //y=exp(x)
         //y=3
         //y=x
-        //y=x^2
+        y=x.^4
         //y=x^xpower
         //y=sin(x)
-        y=exp(-x^2)
+        //y=exp(-x.^2)
         //y=abs(x)
         //y=x^2*abs(sin(x))
         //y=cos(x)
@@ -161,18 +161,20 @@ if (%f) then
 
     d=14;
     pctype="hermite";
-    xmin=-10;
-    xmax=10;
+    xmin=-3;
+    xmax=3;
     atol=1.e-8;
     a=unipc_decompose(myg,d,xmin,xmax,pctype,atol)
     //
     // Print the decomposition
-    mprintf("sin(x)",xpower)
+    mprintf("G(x)=")
     for i=1:d
         if (i>1) then
-            mprintf("+")
+            if (a(i)>0) then
+                mprintf("+")
+            end
         end
-        mprintf("%f * He_%d",i-1,a(i))
+        mprintf("%f * He_%d \n",a(i),i-1)
     end
     //
     // Plot the coefficients
@@ -188,10 +190,8 @@ if (%f) then
 
     //
     // Show a degree 9 PC
-    xmin=-3;
-    xmax=3;
-    nx=10;
-    x1=linspace(xmin,xmax,10);
+    nx=100;
+    x1=linspace(xmin,xmax,nx);
     y=zeros(d,nx);
     for i=1:d
         y(i,:)=unipc_eval(x1,a(1:i),pctype);
@@ -201,7 +201,7 @@ if (%f) then
         subplot(3,3,i)
         x2=linspace(xmin,xmax,100);
         plot(x2,myg(x2),"r-")
-        plot(x1,y(i,:),"bo")
+        plot(x1,y(i,:),"b-")
         xtitle(pctype+" PC - d="+string(i),"x","");
         legend(["g(x)","PC"]);
     end
