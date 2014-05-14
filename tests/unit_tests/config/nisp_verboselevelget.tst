@@ -19,5 +19,5 @@ assert_checkequal ( level , 0 );
 
 // Test wrong verbose level
 instr="nisp_verboselevelset ( -1 )";
-errmsg = "NISP: Error at the library level:";
+errmsg = ["NISP: Error at the library level:";"NISP - ERROR";"Unknown verbose level -1"];
 assert_checkerror(instr,errmsg);

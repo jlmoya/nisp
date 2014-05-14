@@ -13,7 +13,7 @@ rv2 = randvar_new("Uniforme",1.0,2.5);
 setrandvar_addrandvar ( srv , rv1 );
 setrandvar_addrandvar ( srv , rv2 );
 instr = "s = setrandvar_getsample ( srv , 12 , 13 )";
-errmsg = "NISP: Error at the library level:";
+errmsg = ["NISP: Error at the library level:";"Nisp(SetRandomVariable::GetSample) : There is no sample in database ; np= 0"];
 assert_checkerror ( instr, errmsg );
 setrandvar_destroy(srv);
 randvar_destroy(rv1);

@@ -186,5 +186,5 @@ randvar_destroy(rv);
 //
 // Check errors
 instr = "rv2 = randvar_new(""LogNormale"",-12.0,-12.0)";
-errmsg = "NISP: Error at the library level:";
+errmsg = ["NISP: Error at the library level:";"Nisp(RandomVariable::RandomVariable) : law LogNormale and b= -12 <=0"];
 assert_checkerror(instr,errmsg);
