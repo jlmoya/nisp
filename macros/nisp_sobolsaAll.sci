@@ -37,8 +37,8 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
     // Any optional input argument equal to the empty matrix will be set to its
     // default value.
     //
-    // See the <literal>nisp_sobolFirst</literal> function for the management of 
-    // <literal>func</literal> and <literal>randgen</literal>.
+    // See "Specifications of func" for the specifications 
+    // of the "func" and "randgen" arguments.
     //
     // Examples
     // // Compute the partial sensitivity indices of the ishigami function.
@@ -81,10 +81,10 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
 
     //
     // Proceed...
-    // Create a sampling A
-    A = nisp_getsampling ( n , nx , __sobolfo_randgen__ )
-    // Create a sampling B
-    B = nisp_getsampling ( n , nx , __sobolfo_randgen__ )
+    // Create a sample A
+    A = nisp_getsample ( n , nx , __sobolfo_randgen__ )
+    // Create a sample B
+    B = nisp_getsample ( n , nx , __sobolfo_randgen__ )
     // Perform the experiments in A
     ya = nisp_evalfunc ( A , __sobolfo_func__ )
     //

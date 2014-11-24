@@ -74,8 +74,8 @@ Any optional input argument equal to the empty matrix will be set to its
 default value.
    </para>
    <para>
-See the <literal>nisp_sobolFirst</literal> function for the management of
-<literal>func</literal> and <literal>randgen</literal>.
+See "Specifications of func" for the specifications
+of the "func" and "randgen" arguments.
    </para>
    <para>
 </para>

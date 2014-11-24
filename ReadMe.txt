@@ -87,9 +87,11 @@ Configuration Functions:
 Sensitivity Analysis
 
  * nisp_bruteforcesa : Compute sensitivity indices by brute force.
+ * nisp_plotsa : Plot sensitivity indices.
  * nisp_sobolsaAll : Compute sensitivity indices by Sobol, Ishigami, Homma.
  * nisp_sobolsaFirst : Compute sensitivity indices by Sobol, Ishigami, Homma.
  * nisp_sobolsaTotal : Compute sensitivity indices by Sobol, Ishigami, Homma.
+ * nisp_srcsa : Compute SRC sensitivity indices.
    
 Test functions:
 
@@ -112,7 +114,7 @@ Dependencies
 Authors
 =======
 
- * Copyright (C) 2012-2013 - Michael Baudin
+ * Copyright (C) 2012-2014 - Michael Baudin
  * Copyright (C) 2008-2011 - Jean-Marc Martinez - CEA
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
  * Copyright (C) 2004-2006 - John Burkardt

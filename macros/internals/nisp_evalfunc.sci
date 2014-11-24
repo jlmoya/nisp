@@ -16,4 +16,10 @@ function y = nisp_evalfunc ( x , __sobolfo_func__ )
         // Macro or compiled macro
         y = __sobolfo_func__ ( x );
     end
+    // Check the size of the output of func
+    n=size(x,"r")
+    ny=size(y,"c")
+    if (or(size(y)<>[n,ny])) then
+        error(sprintf(gettext("%s: Wrong size of output of function ""func"": %d-by-%d instead of %d-by-%d. Check the ""func"" argument.\n"), "nisp_evalfunc", size(y,"r"), size(y,"c"),n,ny));
+    end
 endfunction

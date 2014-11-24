@@ -23,19 +23,6 @@ macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 //
-// Generate the static functions help from the pseudo macros
-helpdir = fullfile(cwd,"nisp");
-funmat = [
-  "nisp_startup"
-  "nisp_shutdown"
-  "nisp_verboselevelset"
-  "nisp_verboselevelget"
-  "nisp_initseed"
-  ];
-macrosdir = fullfile(cwd,"nisp");
-demosdir = [];
-helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
-//
 // Generate the SA functions help pages
 helpdir = fullfile(cwd,"safunctions");
 funmat = [
@@ -44,6 +31,7 @@ funmat = [
   "nisp_sobolsaAll"
   "nisp_bruteforcesa"
   "nisp_plotsa"
+  "nisp_srcsa"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = [];
@@ -64,6 +52,16 @@ funmat = [
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
-
-  
-
+//
+// Generate the static functions help from the pseudo macros
+helpdir = fullfile(cwd,"nisp");
+funmat = [
+  "nisp_startup"
+  "nisp_shutdown"
+  "nisp_verboselevelset"
+  "nisp_verboselevelget"
+  "nisp_initseed"
+  ];
+macrosdir = fullfile(cwd,"nisp");
+demosdir = [];
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );

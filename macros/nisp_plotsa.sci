@@ -4,7 +4,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 function nisp_plotsa(varargin)
-    // Compute sensitivity indices by Sobol, Ishigami, Homma.
+    // Plot sensitivity indices.
     //
     // Calling Sequence
     //   nisp_plotsa(s)
@@ -30,11 +30,9 @@ function nisp_plotsa(varargin)
     // This is not true if the indices are estimates : this 
     // can be checked in the plot.
     //
-    //         <inlinemediaobject>
-    //           <imageobject>
-    //           <imagedata fileref="nisp_plotsa.png">
-    //         </imageobject>
-    //       </inlinemediaobject>
+    // <inlinemediaobject>
+    // <imageobject><imagedata fileref="nisp_plotsa.png"/></imageobject>
+    // </inlinemediaobject>
     //
     // Examples
     // function x=myrandgen(m, i)
@@ -49,10 +47,23 @@ function nisp_plotsa(varargin)
     // [st,nbevalf,stmin,stmax]=nisp_sobolsaTotal(..
     //   list(nisp_ishigami,a,b),nx,myrandgen,n);
     //
+    // scf();
     // nisp_plotsa(s);
+    // 
+    // scf();
+    // subplot(2,2,1)
     // nisp_plotsa([s,smin,smax]);
+    // title("[s,smin,smax]")
+    // subplot(2,2,2)
     // nisp_plotsa(s,st);
+    // title("s,st")
+    // subplot(2,2,3)
+    // title("[s,smin,smax],[st,stmin,stmax]")
     // nisp_plotsa([s,smin,smax],[st,stmin,stmax]);
+    // title("[s,smin,smax],[st,stmin,stmax]")
+    // subplot(2,2,4)
+    // nisp_plotsa([],st);
+    // title("[],st")
     //
     // Authors
     //   Michael Baudin - 2014
@@ -60,7 +71,7 @@ function nisp_plotsa(varargin)
     [lhs, rhs] = argn();
     apifun_checkrhs ( "nisp_plotsa" , rhs , 1:2 )
     //
-    firstind=varargin(1)
+    firstind = varargin(1)
     totalind = apifun_argindefault ( varargin , 2 , [] )
     //
     // Check input arguments
@@ -70,9 +81,11 @@ function nisp_plotsa(varargin)
     apifun_checktype ( "nisp_plotsa" , totalind ,   "st" ,  2 , "constant" )
     //
     // Check size
-    nx=size(firstind,"r")
-    if (and(size(firstind,"c")<>[1,3])) then
-        apifun_checkdims ( "nisp_plotsa", firstind, "s", [nx,1] )
+    if (firstind<>[]) then
+        nx=size(firstind,"r")
+        if (and(size(firstind,"c")<>[1,3])) then
+            apifun_checkdims ( "nisp_plotsa", firstind, "s", [nx,1] )
+        end
     end
     if (totalind<>[]) then
         if (size(totalind,"r")<>nx) then
@@ -105,39 +118,53 @@ function nisp_plotsa(varargin)
     else
         st=totalind(:,1)
         stmin=totalind(:,2)
-        stmax==totalind(:,3)
+        stmax=totalind(:,3)
         plotstbars=%t
     end
     // The x shift, so that the first order sensitivity 
     // indice do not overlap the total sensitivity indice
-    delta=0.3
+    if (firstind==[]) then
+        // There is no first order indice, 
+        // so there is no need to shift st.
+        delta=0.
+    else
+        delta=0.3
+    end
     //
-    h=scf();
     // Plot indices
-    plot((1:nx),s,"bo")
+    if (firstind<>[]) then
+        plot((1:nx),s,"bo")
+    end
     if (totalind<>[]) then
         plot((1:nx)+delta,st,"r^")
     end
     // Plot intervals
-    if (plotsbars) then
+    if (plotsbars & firstind<>[]) then
         for i=1:nx
             plot([i,i],[smin(i),smax(i)],"b-");
         end
     end
-    if (plotstbars) then
+    if (plotstbars & totalind<>[]) then
         for i=1:nx
             plot([i,i]+delta,[stmin(i),stmax(i)],"r-");
         end
     end
     if (totalind==[]) then
         legend("First Order");
-    else            
+    elseif (firstind==[]) then
+        legend(["Total Effect"]);
+    else
         legend(["First Order","Total Effect"]);
     end
+    
+    plot([1,nx],[0,0],"k-") // Min bound
+    plot([1,nx],[1,1],"k-") // Max bound
+
+    // Configure X-axis
     g=gca();
     ylabel("Sensitivy Indice");
     g.data_bounds(:,1)=[0.5;nx+0.5];
-    g.data_bounds(:,2)=[0;1];
+    g.data_bounds(:,2)=[-0.1;1.1];
     g.auto_ticks=["off","on","on"];
     drawaxis(x=1:nx,y=0,dir="d",tics="v",sub_int=0);
     g.children(1).tics_labels="X"+string(1:nx);

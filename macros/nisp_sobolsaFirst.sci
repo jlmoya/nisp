@@ -57,68 +57,8 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // Any optional input argument equal to the empty matrix will be set to its
     // default value.
     //
-    // The function must have the header 
-    //
-    // <screen>
-    // y = func ( x ) 
-    // </screen>
-    //
-    // where x is a m-by-nx matrix of doubles, 
-    // where m is the number of experiments to perform, nx is the number of input 
-    // random variables, and y is a m-by-1 matrix of doubles.
-    //
-    // It might happen that the function requires additionnal 
-    // arguments to be evaluated.
-    // In this case, we can use the following feature.
-    // The function func can also be the list (f,a1,a2,...), 
-    // where f is the function with header:
-    //
-    // <screen>
-    // y = f ( x , a1 , a2 , ... )
-    // </screen>
-    // 
-    // and the input arguments a1, a2, ... are automatically appended at the 
-    // end of the calling sequence of f.
-    //
-    // The random number generator must have the header 
-    //
-    // <screen>
-    // x = randgen ( m , i )
-    // </screen>
-    //
-    // where 
-    //   <itemizedlist>
-    // <listitem><para>m is a 1-by-1 matrix of floating point integers, the number of 
-    // experiments to perform</para></listitem>
-    // <listitem><para>i is a 1-by-1 matrix of floating point integers representing the index of the 
-    // input variable,</para></listitem>
-    // <listitem><para>x is a m-by-1 matrix of doubles. </para></listitem>
-    //   </itemizedlist>
-    // On output, x must contain random numbers sampled from the distribution 
-    // function associated with the input variable #i, where i is in the set {1,2,...,nx}.
-    //
-    // Since the input random variables are independent, we can generate 
-    // the samples associated with Xi independently from the samples for 
-    // Xj, for i not equal to j.
-    // This is why the callback randgen only needs the index i of the 
-    // input random variable.
-    // If there is some dependency between the inputs (e.g. correlation), 
-    // then the randgen callback would require to generate all the samples 
-    // dependently one from the other.
-    // In this case, the current function cannot be used.
-    //
-    // It might happen that the random number generator requires additionnal 
-    // arguments to be evaluated.
-    // In this case, we can use the following feature.
-    // The function randgen can also be the list (rg,a1,a2,...), 
-    // where rg is a function with header :
-    // 
-    // <screen>
-    // u = rg ( m , i , a1 , a2 , ... )
-    // </screen>
-    // 
-    // and the input arguments a1, a2, ... are automatically appended at the 
-    // end of the calling sequence of rg.
+    // See "Specifications of func" for the specifications 
+    // of the "func" and "randgen" arguments.
     //
     // Examples
     // // Compute the first order sensitivity indices of the ishigami function.
@@ -163,13 +103,13 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // end
     // scf();
     // subplot(2,2,1);
-    // histplot(10,sall(:,1));
+    // histo(sall(:,1));
     // xtitle("Variability of the sensitivity index for X1","S1","Frequency");
     // subplot(2,2,2);
-    // histplot(10,sall(:,2));
+    // histo(sall(:,2));
     // xtitle("Variability of the sensitivity index for X2","S2","Frequency");
     // subplot(2,2,3);
-    // histplot(10,sall(:,3));
+    // histo(sall(:,3));
     // xtitle("Variability of the sensitivity index for X3","S3","Frequency");
     //
     // // See the convergence of the sensitivity indices
@@ -249,10 +189,10 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     apifun_checkrange ( "nisp_sobolsaFirst", c ,  "c" ,  6, 0., 0.5 )
     //
     // Proceed...
-    // Create a sampling A
-    A = nisp_getsampling ( n , nx , __sobolfo_randgen__ )
-    // Create a sampling B
-    B = nisp_getsampling ( n , nx , __sobolfo_randgen__ )
+    // Create a sample A
+    A = nisp_getsample ( n , nx , __sobolfo_randgen__ )
+    // Create a sample B
+    B = nisp_getsample ( n , nx , __sobolfo_randgen__ )
     // Perform the experiments in A
     ya = nisp_evalfunc ( A , __sobolfo_func__ )
     //

@@ -3,6 +3,7 @@ changelog of the NISP Scilab Toolbox
 NISP (not released yet)
  * Created new nisp_plotsa to plot sensitivity indices.
  * Updated nisp_sobolsaTotal to compute confidence intervals.
+ * Created new nisp_srcsa to estimate SRC indices.
 
 NISP (2.6, April 2013)
  * Fixed bug #1008

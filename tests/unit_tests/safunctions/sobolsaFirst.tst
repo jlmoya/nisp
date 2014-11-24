@@ -1,4 +1,4 @@
-// Copyright (C) 2011-2013 - Michael Baudin
+// Copyright (C) 2011-2014 - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
@@ -104,4 +104,26 @@ assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 40000 );
 assert_checkalmostequal ( smin, [0.2873819  0.4287371  0.]', 1.e-1 , 1.e-2 );
 assert_checkalmostequal ( smax, [0.3229305  0.4601909  0.0114629]', 1.e-1 , 1.e-2 );
-
+//
+// Check error message - wrong function
+function y=funcWrong(x)
+    y=1
+    // Dimension of y must be [n,1]
+endfunction
+n = 1000;
+nx = 3;
+instr="[s,nbevalf]=nisp_sobolsaFirst(funcWrong,nx,myrandgen,n)";
+msg=msprintf(gettext("%s: Wrong size of output of function ""func"": %d-by-%d instead of %d-by-%d. Check the ""func"" argument.\n"), "nisp_evalfunc", 1, 1,n,1);
+assert_checkerror(instr, msg , 10000 );
+            
+//
+// Check error message - wrong random generator
+function x=myrandgenWrong(m, i)
+    x = distfun_unifrnd(-%pi,%pi,1,1)
+    // Dimension of x must be [n,1]
+endfunction
+n = 1000;
+nx = 3;
+instr="[s,nbevalf]=nisp_sobolsaFirst(ishigami,nx,myrandgenWrong,n)";
+msg = msprintf(gettext("%s: The size of the output of randgen is [%d,%d], which is different from [%d,%d]."), "nisp_getsample" , 1, 1, n , 1 );
+assert_checkerror(instr, msg , 10000 );

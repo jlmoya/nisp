@@ -17,7 +17,7 @@
 
   <refnamediv>
     <refname>nisp_plotsa</refname>
-    <refpurpose>Compute sensitivity indices by Sobol, Ishigami, Homma.</refpurpose>
+    <refpurpose>Plot sensitivity indices.</refpurpose>
   </refnamediv>
 
 
@@ -67,9 +67,7 @@ can be checked in the plot.
    </para>
    <para>
 <inlinemediaobject>
-<imageobject>
-&lt;imagedata fileref="nisp_plotsa.png"&gt;
-</imageobject>
+<imageobject><imagedata fileref="nisp_plotsa.png"/></imageobject>
 </inlinemediaobject>
    </para>
    <para>
@@ -91,10 +89,23 @@ list(nisp_ishigami,a,b),nx,myrandgen,n);
 [st,nbevalf,stmin,stmax]=nisp_sobolsaTotal(..
 list(nisp_ishigami,a,b),nx,myrandgen,n);
 
+scf();
 nisp_plotsa(s);
+
+scf();
+subplot(2,2,1)
 nisp_plotsa([s,smin,smax]);
+title("[s,smin,smax]")
+subplot(2,2,2)
 nisp_plotsa(s,st);
+title("s,st")
+subplot(2,2,3)
+title("[s,smin,smax],[st,stmin,stmax]")
 nisp_plotsa([s,smin,smax],[st,stmin,stmax]);
+title("[s,smin,smax],[st,stmin,stmax]")
+subplot(2,2,4)
+nisp_plotsa([],st);
+title("[],st")
 
    ]]></programlisting>
 </refsection>

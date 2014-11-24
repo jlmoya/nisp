@@ -51,12 +51,11 @@ function [st,nbevalf,stmin,stmax] = nisp_sobolsaTotal ( varargin )
     // This is done by the Fisher transformation of the sensitivity 
     // indices, as published by Martinez, 2005 (see below).
     //
-    //
     // Any optional input argument equal to the empty matrix will be set to its
     // default value.
     //
-    // See the <literal>nisp_sobolFirst</literal> function for the management of 
-    // <literal>func</literal> and <literal>randgen</literal>.
+    // See "Specifications of func" for the specifications 
+    // of the "func" and "randgen" arguments.
     //
     // Examples
     // // Compute the total sensitivity indices of the ishigami function.
@@ -108,10 +107,10 @@ function [st,nbevalf,stmin,stmax] = nisp_sobolsaTotal ( varargin )
     c = apifun_argindefault ( varargin , 6 , 1-0.95 )
     //
     // Proceed...
-    // Create a sampling A
-    A = nisp_getsampling ( n , nx , __sobolfo_randgen__ )
-    // Create a sampling B
-    B = nisp_getsampling ( n , nx , __sobolfo_randgen__ )
+    // Create a sample A
+    A = nisp_getsample ( n , nx , __sobolfo_randgen__ )
+    // Create a sample B
+    B = nisp_getsample ( n , nx , __sobolfo_randgen__ )
     // Perform the experiments in A
     ya = nisp_evalfunc ( A , __sobolfo_func__ )
     //
