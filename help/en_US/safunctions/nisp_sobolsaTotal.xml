@@ -51,13 +51,13 @@
    <varlistentry><term>c :</term>
       <listitem><para> a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval.</para></listitem></varlistentry>
    <varlistentry><term>st :</term>
-      <listitem><para> a nx-by-1 matrix of doubles, the total sensitivity indices</para></listitem></varlistentry>
+      <listitem><para> a nx-by-ny matrix of doubles, the total sensitivity indices, where nx is the number of input variables and ny is the number of output variables.</para></listitem></varlistentry>
    <varlistentry><term>nbevalf :</term>
       <listitem><para> a nx-by-1 matrix of doubles, the actual number of function evaluations.</para></listitem></varlistentry>
    <varlistentry><term>stmin :</term>
-      <listitem><para> a nx-by-1 matrix of doubles, the lower bound of the confidence interval.</para></listitem></varlistentry>
+      <listitem><para> a nx-by-ny matrix of doubles, the lower bound of the confidence interval.</para></listitem></varlistentry>
    <varlistentry><term>stmax :</term>
-      <listitem><para> a nx-by-1 matrix of doubles, the upper bound of the confidence interval.</para></listitem></varlistentry>
+      <listitem><para> a nx-by-ny matrix of doubles, the upper bound of the confidence interval.</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -78,6 +78,8 @@ The <literal>inrange</literal> option manages this situation.
    </para>
    <para>
 On output, the sensitivity indices are forced to be in the range [0,1].
+   </para>
+   <para>
 The confidence level 1-c is so that
    </para>
    <para>

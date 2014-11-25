@@ -4,6 +4,15 @@ NISP (not released yet)
  * Created new nisp_plotsa to plot sensitivity indices.
  * Updated nisp_sobolsaTotal to compute confidence intervals.
  * Created new nisp_srcsa to estimate SRC indices.
+ * Extended the SA functions for multiple outputs, 
+   i.e. the case where y=func(x), and y has dimension 
+   possibly greater than 1 :
+   * nisp_srcsa
+   * nisp_sobolsaFirst
+   * nisp_sobolsaAll
+   * nisp_sobolsaTotal
+   * nisp_bruteforcesa
+ * Added a confidence interval for nisp_srcsa
 
 NISP (2.6, April 2013)
  * Fixed bug #1008

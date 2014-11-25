@@ -25,9 +25,35 @@
       </screen>
     </para>
     <para>
-      where x is a m-by-nx matrix of doubles,
-      where m is the number of experiments to perform, nx is the number of input
-      random variables, and y is a m-by-1 matrix of doubles.
+      where 
+      <itemizedlist>
+        <listitem>
+          <para>
+            m is the number of experiments to perform, 
+          </para>
+        </listitem>
+        <listitem>
+          <para>
+            nx is the number of input random variables,
+          </para>
+        </listitem>
+        <listitem>
+          <para>
+		  ny is the number of output random variables, 
+		  </para>
+        </listitem>
+        <listitem>
+          <para>
+		  x is a m-by-nx matrix of doubles,
+		  </para>
+        </listitem>
+        <listitem>
+          <para>
+		  and y is a m-by-ny matrix of doubles.
+		  </para>
+        </listitem>
+      </itemizedlist>
+      
     </para>
     <para>
       It might happen that the function requires additionnal

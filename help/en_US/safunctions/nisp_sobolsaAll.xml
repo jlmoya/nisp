@@ -48,7 +48,7 @@
    <varlistentry><term>inrange :</term>
       <listitem><para> a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].</para></listitem></varlistentry>
    <varlistentry><term>si :</term>
-      <listitem><para> a m-by-1 matrix of doubles, the partial sensitivity indices.</para></listitem></varlistentry>
+      <listitem><para> a nx-by-ny matrix of doubles, the partial sensitivity indices, where nx is the number of input variables and ny is the number of output variables.</para></listitem></varlistentry>
    <varlistentry><term>nbevalf :</term>
       <listitem><para> a nx-by-1 matrix of doubles, the actual number of function evaluations.</para></listitem></varlistentry>
    <varlistentry><term>mi :</term>
@@ -114,7 +114,8 @@ sum(si) // expected = 1.
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
-   <member>Michael Baudin - 2011 - DIGITEO</member>
+   <member>Copyright (C) 2014 - Michael Baudin</member>
+   <member>Copyright (C) 2011 - Michael Baudin - DIGITEO</member>
    </simplelist>
 </refsection>
 </refentry>

@@ -13,10 +13,10 @@ n = 1000;
 nx = 3;
 [s,nbevalf,smin,smax]=nisp_sobolsaFirst(..
 list(nisp_ishigami,a,b),nx,myrandgen,n);
-[st,nbevalf,stmin,stmax]=nisp_sobolsaTotal(..
-list(nisp_ishigami,a,b),nx,myrandgen,n);
 scf();
 nisp_plotsa(s);
+[st,nbevalf,stmin,stmax]=nisp_sobolsaTotal(..
+list(nisp_ishigami,a,b),nx,myrandgen,n);
 scf();
 nisp_plotsa([s,smin,smax]);
 scf();

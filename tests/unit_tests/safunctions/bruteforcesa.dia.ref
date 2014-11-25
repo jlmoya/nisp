@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2014 - Michael Baudin
 // Copyright (C) 2008-2009 - INRIA - Michael Baudin
 // Copyright (C) 2010 - INRIA - Michael Baudin
 //
@@ -64,3 +64,54 @@ nx=3;
 s=nisp_bruteforcesa(list(nisp_sum,a),nx,..
 list(myrandgen3,mu,sigma),n);
 assert_checkalmostequal(s,exact.S,[],0.1);
+//
+// Test with default random number generator
+function y=ishigamiUniform(x)
+    x=2*%pi*x-%pi
+    a=7.
+    b=0.1
+    s1=sin(x(:,1))
+    s2=sin(x(:,2))
+    x34 = x(:,3).^4
+    y(:,1) = s1 + a.*s2.^2 + b.*x34.*s1
+endfunction
+distfun_seedset(0);
+a=7.;
+b=0.1;
+exact = nisp_ishigamisa(a,b);
+n = 500;
+nx = 3;
+[ s , nbevalf ] = nisp_bruteforcesa ( ishigamiUniform , nx , [] , n );
+assert_checkalmostequal ( s(1), exact.S1 , 1.e-1 );
+assert_checkalmostequal ( s(2), exact.S2 , 1.e-1 );
+assert_checkalmostequal ( s(3), exact.S3 , [] , 1.e-1 );
+assert_checkequal ( nbevalf , 750500 );
+////////////////////////////////////////////////////////////////
+//
+// Multiple output : ny=2
+function y=ishigaminy2(x,a1,b1,a2,b2)
+    y1=nisp_ishigami(x,a1,b1)
+    y2=nisp_ishigami(x,a2,b2)
+    y=[y1,y2]
+endfunction
+function checkIshigaminy2S(s,a1,b1,a2,b2)
+    // Check sensitivity indices for y1
+    exact1 = nisp_ishigamisa ( a1 , b1 );
+    SE1=[exact1.S1;exact1.S2;exact1.S3];
+    assert_checkalmostequal ( s(:,1), SE1 , [] , 1.e-1 );
+    // Check sensitivity indices for y2
+    exact2 = nisp_ishigamisa ( a2 , b2 );
+    SE2=[exact2.S1;exact2.S2;exact2.S3];
+    assert_checkalmostequal ( s(:,2), SE2 , [] , 1.e-1 );
+endfunction
+n = 500;
+nx = 3;
+a1=7.;
+b1=0.1;
+a2=1.;
+b2=1.;
+myfuncny1=list(ishigaminy2,a1,b1,a2,b2);
+s=nisp_bruteforcesa(myfuncny1, nx, myrandgen, n);
+checkIshigaminy2S(s,a1,b1,a2,b2);
+//
+////////////////////////////////////////////////////////////////
