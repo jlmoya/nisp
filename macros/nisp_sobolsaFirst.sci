@@ -25,10 +25,10 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //   n : a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index
     //   inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
     //   c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval.
-    //   s : a nx-by-1 matrix of doubles, the first order sensitivity indices
-    //   nbevalf : a nx-by-1 matrix of doubles, the actual number of function evaluations.
-    //   smin : a nx-by-1 matrix of doubles, the lower bound of the confidence interval.
-    //   smax : a nx-by-1 matrix of doubles, the upper bound of the confidence interval.
+    //   s : a nx-by-ny matrix of doubles, the first order sensitivity indices, where nx is the number of input variables and ny is the number of output variables.
+    //   nbevalf : a 1-by-1 matrix of doubles, the actual number of function evaluations.
+    //   smin : a nx-by-ny matrix of doubles, the lower bound of the confidence interval.
+    //   smax : a nx-by-ny matrix of doubles, the upper bound of the confidence interval.
     //
     // Description
     // The algorithm uses the Sobol method to compute the first order 
@@ -36,6 +36,11 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //
     // This method assumes that all the input random variables are 
     // independent.
+    //
+    // On output, the variable s(i,j) corresponds to the sensitivity 
+    // of the j-output for the i-th input, for i=1,...,nx, 
+    // j=1,...,ny. 
+    // The bounds smin and smax have the same specifications. 
     //
     // On output, if <literal>inrange</literal> is true, then 
     // the sensitivity indices are forced to be in the range [0,1]. 
@@ -51,8 +56,8 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // P(smin \leq s \leq smax)=1-c.
     // </latex>
     // 
-    // This is done by the Fisher transformation of the sensitivity 
-    // indices, as published by Martinez, 2005 (see below).
+    // This is done by the Fisher transformation of the correlation 
+    // coefficient, as published by Martinez, 2005 (see below).
     //
     // Any optional input argument equal to the empty matrix will be set to its
     // default value.
@@ -143,6 +148,21 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // legend(["S1","S2","S3"]);
     // h.children(1).log_flags="lnn";
     //
+    // // Example with ny=2 outputs
+    // function y=ishigaminy2(x,a1,b1,a2,b2)
+    //     y1=nisp_ishigami(x,a1,b1)
+    //     y2=nisp_ishigami(x,a2,b2)
+    //     y=[y1,y2]
+    // endfunction
+    // n = 1000;
+    // nx = 3;
+    // a1=7.;
+    // b1=0.1;
+    // a2=1.;
+    // b2=1.;
+    // s=nisp_sobolsaFirst(list(myfunc,a1,b1,a2,b2), ..
+    //     nx, myrandgen, n);
+    //
     // Authors
     // Copyright (C) 2014 - Michael Baudin
     // Copyright (C) 2011 - DIGITEO - Michael Baudin
@@ -195,6 +215,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     B = nisp_getsample ( n , nx , __sobolfo_randgen__ )
     // Perform the experiments in A
     ya = nisp_evalfunc ( A , __sobolfo_func__ )
+    ny=size(ya,"c")
     //
     // Compute the sensitivity indices
     for i = 1 : nx
@@ -202,7 +223,9 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
         C(:,i)=A(:,i);
         C(:,i+1:nx) = B(:,i+1:nx);
         yc = nisp_evalfunc ( C , __sobolfo_func__ )
-        s(i) = corrcoef ( ya , yc );
+        for j=1:ny
+            s(i,j) = corrcoef ( ya(:,j) , yc(:,j) );
+        end
     end
     //
     // Compute the confidence interval

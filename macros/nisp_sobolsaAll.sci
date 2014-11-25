@@ -1,3 +1,4 @@
+// Copyright (C) 2014 - Michael Baudin
 // Copyright (C) 2011 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
@@ -21,7 +22,7 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
     //   randgen : a function or a list, the random number generator. (default = uniform random variables)
     //   n : a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index
     //   inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
-    //   si : a m-by-1 matrix of doubles, the partial sensitivity indices.
+    //   si : a nx-by-ny matrix of doubles, the partial sensitivity indices, where nx is the number of input variables and ny is the number of output variables.
     //   nbevalf : a nx-by-1 matrix of doubles, the actual number of function evaluations.
     //   mi : a m-by-nx matrix of doubles, the multi-indices of the variables in si, where m=2^nx - 1. Each row in mi represents a group of variables. We have mi(k,i) = 1 if Xi is in the group of variables and 0 if not. 
     //
@@ -66,7 +67,8 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
     // sum(si) // expected = 1.
     //
     // Authors
-    //   Michael Baudin - 2011 - DIGITEO
+    //  Copyright (C) 2014 - Michael Baudin
+    //  Copyright (C) 2011 - Michael Baudin - DIGITEO
 
     // Load Internals lib
     path = nisp_getpath (  )
@@ -87,6 +89,7 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
     B = nisp_getsample ( n , nx , __sobolfo_randgen__ )
     // Perform the experiments in A
     ya = nisp_evalfunc ( A , __sobolfo_func__ )
+    ny=size(ya,"c")
     //
     // Compute all the combinations of variables Xi1, Xi2, ..., Xip.
     // If nx=3, the matrix is :
@@ -115,11 +118,13 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
     [s,nbevalf] = nisp_sobolsaFirst ( __sobolfo_func__ , nx , __sobolfo_randgen__ , n , inrange )
     // The first nx sensitivity indices are already 
     // computed: just store them.
-    for k = 1 : nx
-        // Get the variable i in this row: 
-        // there is a unique non-zero in the row k.
-        i = find(mi(k,:)==1)
-        si(k) = s(i)
+    for j=1:ny
+        for k = 1 : nx
+            // Get the variable i in this row: 
+            // there is a unique non-zero in the row k.
+            i = find(mi(k,:)==1)
+            si(k,j) = s(i,j)
+        end
     end
     // Compute the sensitivity indices for all these combinations
     // of at least two variables.
@@ -131,19 +136,21 @@ function [ si , nbevalf , mi ] = nisp_sobolsaAll ( varargin )
         kvar = find(mi(k,:)==1)
         C(:,kvar)=A(:,kvar);
         yc = nisp_evalfunc ( C , __sobolfo_func__ );
-        si(k) = corrcoef(ya,yc);
-        si(k) = nisp_sensitivityTorange(si(k),inrange)
-        // Remove the lower order sensitivity indices.
-        for i = 1 : k-1
-            ivar = find(mi(i,:)==1);
-            // The sensitivity index si(i) must be subtracted 
-            // from si(k) is all variables in ivar are in kvar.
-            tf = specfun_ismember ( ivar , kvar );
-            if ( and(tf) ) then
-                si(k) = si(k) - si(i);
+        for j=1:ny
+            si(k,j) = corrcoef(ya(:,j),yc(:,j));
+            // Remove the lower order sensitivity indices.
+            for i = 1 : k-1
+                ivar = find(mi(i,:)==1);
+                // The sensitivity index si(i) must be subtracted 
+                // from si(k) is all variables in ivar are in kvar.
+                tf = specfun_ismember ( ivar , kvar );
+                if ( and(tf) ) then
+                    si(k,j) = si(k,j) - si(i,j);
+                end
             end
         end
     end
     nbevalf = nbevalf + ( nrows - nx -1 ) * n
+    si = nisp_sensitivityTorange(si,inrange)
 endfunction
 

@@ -1,4 +1,4 @@
-// Copyright (C) 2013 - Michael Baudin
+// Copyright (C) 2013 - 2014 - Michael Baudin
 // Copyright (C) 2011 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
@@ -12,6 +12,7 @@ function varargout = nisp_bruteforcesa ( varargin )
     //   s=nisp_bruteforcesa(func,nx)
     //   s=nisp_bruteforcesa(func,nx,randgen)
     //   s=nisp_bruteforcesa(func,nx,randgen,n)
+    //   s=nisp_bruteforcesa(func,nx,randgen,n, inrange)
     //   [s,nbevalf]=nisp_bruteforcesa(...)
     //
     // Parameters
@@ -19,13 +20,20 @@ function varargout = nisp_bruteforcesa ( varargin )
     //   nx : a 1-by-1 matrix of floating point integers, the number of inputs of the function.
     //   randgen : a function or a list, the random number generator. (default = uniform random variables)
     //   n : a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index
+    //   inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
     //   s : a nx-by-1 matrix of doubles, the first order sensitivity indices
     //   nbevalf : a nx-by-1 matrix of doubles, the actual number of function evaluations.
     //
     // Description
-    // The algorithm uses the Sobol method to compute the first order 
-    // sensitivity indices.
+    // The algorithm uses the brute force method to compute the first order 
+    // sensitivity indices. 
+    // For i=1,...,nx, this corresponds to computing the conditionnal 
+    // expectation V(E(y|xi)), by sampling xi with simple Monte-Carlo.
+    // This requires the evaluation of func on n**2 inputs. 
+    // This method is always a slower than nisp_sobolsaFirst.
+    //
     // This function assumes that the input variables are independent. 
+    //
     // By design, the algorithm produces sensitivity indices which are 
     // positive.
     // If a computed indice is greater than 1, it is set to 1.
@@ -111,51 +119,22 @@ function varargout = nisp_bruteforcesa ( varargin )
     // legend(["Data","Exact"]);
     //
     // Authors
+    // Copyright (C) 2013 - 2014 - Michael Baudin
     // Copyright (C) 2011 - DIGITEO - Michael Baudin
-    // Copyright (C) 2013 - Michael Baudin
 
-    function x = getsampling ( nx , n , i , __brute_randgen__ )
-        if ( typeof( __brute_randgen__ ) == "list" ) then
-            // List
-            __brute_randgen__f = __brute_randgen__ (1);
-        end
-        if ( typeof( __brute_randgen__ ) == "list" ) then
-            // List
-            x = __brute_randgen__f ( n , i  , __brute_randgen__ (2:$));
-        else
-            // Macro or compiled macro
-            x = __brute_randgen__ ( n , i );
-        end
-
-        if ( size(x)<>[n nx] ) then
-            errmsg = msprintf(gettext("%s: The size of the output xi of randgen is [%d,%d], which is different from [%d,%d]."), "nisp_bruteforcesa" , size(x,"r") , size(x,"c") , n , nx );
-            error(errmsg)
-        end
-    endfunction
-
-    function x = __nisp_sobol_rgdef__ ( n , i )
-        x = unifrnd_(0,1,n,1)
-    endfunction
-
-    function y = getfvalue ( x , __brute_func__ )
-        if ( typeof( __brute_func__ ) == "list" ) then
-            // List
-            __brute_func__f = __brute_func__ (1);
-            y = __brute_func__f ( x , __brute_func__ (2:$));
-        else
-            // Macro or compiled macro
-            y = __brute_func__ ( x );
-        end
-    endfunction
+    // Load Internals lib
+    path = nisp_getpath (  )
+    nispinternallib  = lib(fullfile(path,"macros","internals"))
 
     [lhs, rhs] = argn();
-    apifun_checkrhs ( "nisp_bruteforcesa" , rhs , 2 : 4 )
+    apifun_checkrhs ( "nisp_bruteforcesa" , rhs , 2 : 5 )
     apifun_checklhs ( "nisp_bruteforcesa" , lhs , [0 1 2] )
     //
     __brute_func__ = varargin(1)
     nx = varargin(2)
-    __brute_randgen__ = apifun_argindefault ( varargin , 3 , __nisp_sobol_rgdef__ )
+    __brute_randgen__ = apifun_argindefault ( varargin , 3 , nisp_soboldefaultrgdef )
     n = apifun_argindefault ( varargin , 4 , 10000 )
+    inrange = apifun_argindefault ( varargin , 5 , %t )
     //
     // Check input arguments
     //
@@ -164,10 +143,12 @@ function varargout = nisp_bruteforcesa ( varargin )
     apifun_checktype ( "nisp_bruteforcesa" , nx ,      "nx" ,     2 , "constant" )
     apifun_checktype ( "nisp_bruteforcesa" , __brute_randgen__ ,  "randgen" , 3 , [ "function" "list" ] )
     apifun_checktype ( "nisp_bruteforcesa" , n ,  "n" , 4 , "constant" )
+    apifun_checktype ( "nisp_bruteforcesa" , inrange ,  "inrange" , 5 , "boolean" )
     //
     // Check size
     apifun_checkscalar ( "nisp_bruteforcesa" , nx ,       "nx" ,       2 )
     apifun_checkscalar ( "nisp_bruteforcesa" , n ,   "n" ,   4 )
+    apifun_checkscalar ( "nisp_sobolsaFirst", inrange, "inrange", 5 )
     //
     // Check content
     apifun_checkgreq ( "nisp_bruteforcesa" , nx ,  "nx" ,  2 , 1 )
@@ -176,14 +157,11 @@ function varargout = nisp_bruteforcesa ( varargin )
     // Proceed...
     // 1. Compute the variance of y.
     // Define a sampling for x
-    x=zeros(n,nx)
-    for i=1:nx
-        x(1:n,i) = getsampling ( nx , n , i, __brute_randgen__ )
-    end
+    x = nisp_getsample ( n , nx , __brute_randgen__ )
     // Perform the experiments
-    y = getfvalue ( x , __brute_func__ );
-    Ey= mean(y);
-    Vy= variance(y);
+    y = nisp_evalfunc ( x , __brute_func__ );
+    ny=size(y,"c")
+    Vy= variance(y,"r");
     //
     // 2. Compute E(y|xi) for several values of xi.
     for i = 1 : nx
@@ -191,26 +169,30 @@ function varargout = nisp_bruteforcesa ( varargin )
         x=zeros(n^2,nx)
         for j=1:nx
             if (j==i) then
-                xj = getsampling ( nx , n , j, __brute_randgen__ )
+                xj = nisp_getsample ( n , nx , __brute_randgen__ , j )
                 xj=xj.*.ones(n,1)
             else
-                xj = getsampling ( nx , n^2 , j, __brute_randgen__ )
+                xj = nisp_getsample ( n^2 , nx , __brute_randgen__ , j )
             end
             x(1:n^2,j)=xj
         end
         // Perform the experiments
-        y = getfvalue ( x , __brute_func__ );
+        y = nisp_evalfunc ( x , __brute_func__ );
         // Store E(y|xi) in Ey_all(k), for k=1,2,...,n.
         // Each block of n Y-values corresponds to one sample of xi.
         // Reshape y, so that each column correspond to one sample of xi.
-        y= matrix(y,n,n);
-        Ey_all = mean(y,"r")';
-        //
-        // Compute Si
-        s(i) = variance(Ey_all)/Vy;
-        s(i)=min(s(i),1)
+        for ll=1:ny
+            yll= matrix(y(:,ll),n,n);
+            Ey_all = mean(yll,"r")';
+            //
+            // Compute Si
+            s(i,ll) = variance(Ey_all)/Vy(ll);
+        end
     end
     nbevalf = n + nx*n^2
+    //
+    // Put indices into bounds.
+    s = nisp_sensitivityTorange(s,inrange)
     //
     // Set outputs
     varargout(1) = s

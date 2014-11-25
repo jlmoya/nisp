@@ -24,10 +24,10 @@ function [st,nbevalf,stmin,stmax] = nisp_sobolsaTotal ( varargin )
     //   n : a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index
     //   inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
     //   c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval.
-    //   st : a nx-by-1 matrix of doubles, the total sensitivity indices
+    //   st : a nx-by-ny matrix of doubles, the total sensitivity indices, where nx is the number of input variables and ny is the number of output variables.
     //   nbevalf : a nx-by-1 matrix of doubles, the actual number of function evaluations.
-    //   stmin : a nx-by-1 matrix of doubles, the lower bound of the confidence interval.
-    //   stmax : a nx-by-1 matrix of doubles, the upper bound of the confidence interval.
+    //   stmin : a nx-by-ny matrix of doubles, the lower bound of the confidence interval.
+    //   stmax : a nx-by-ny matrix of doubles, the upper bound of the confidence interval.
     //
     // Description
     // The algorithm uses the Sobol method to compute the total 
@@ -42,6 +42,7 @@ function [st,nbevalf,stmin,stmax] = nisp_sobolsaTotal ( varargin )
     // The <literal>inrange</literal> option manages this situation.
     //
     // On output, the sensitivity indices are forced to be in the range [0,1].
+    // 
     // The confidence level 1-c is so that 
     //
     // <latex>
@@ -113,13 +114,16 @@ function [st,nbevalf,stmin,stmax] = nisp_sobolsaTotal ( varargin )
     B = nisp_getsample ( n , nx , __sobolfo_randgen__ )
     // Perform the experiments in A
     ya = nisp_evalfunc ( A , __sobolfo_func__ )
+    ny=size(ya,"c")
     //
     for i = 1 : nx
         C(:,1:i-1) = A(:,1:i-1);
         C(:,i)=B(:,i);
         C(:,i+1:nx) = A(:,i+1:nx);
         yc = nisp_evalfunc ( C , __sobolfo_func__ )
-        st(i) = 1 - corrcoef ( ya , yc );
+        for j=1:ny
+            st(i,j) = 1 - corrcoef ( ya(:,j) , yc(:,j) );
+        end
     end
     //
     // Compute the confidence interval

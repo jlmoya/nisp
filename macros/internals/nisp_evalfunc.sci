@@ -1,3 +1,4 @@
+// Copyright (C) 2014 - Michael Baudin
 // Copyright (C) 2011 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
@@ -15,6 +16,14 @@ function y = nisp_evalfunc ( x , __sobolfo_func__ )
     else
         // Macro or compiled macro
         y = __sobolfo_func__ ( x );
+    end
+    // Check that the function changes.
+    // This may reveal a bug in the function, 
+    // and generates divisions by zero later in the 
+    // SA.
+    stdevy=stdev(y)
+    if (stdevy==0.) then
+        error(sprintf(gettext("%s: Standard deviation of output of function ""func"" is zero : cannot perform sensitivity analysis. Check the ""func"" argument.\n"), "nisp_evalfunc"));
     end
     // Check the size of the output of func
     n=size(x,"r")
