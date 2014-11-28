@@ -17,6 +17,8 @@ NISP (not released yet)
    nisp_cicorrcoef for direct computation 
    of a confidence interval of a sensitivity 
    indice based on a correlation coefficient.
+ * Fixed bug #1511.
+   nisp_cicorrcoef could produce a division by zero
  * Fixed bug #1512.
    When the function has s close to 1, nisp_sobolsaFirst failed.
 
