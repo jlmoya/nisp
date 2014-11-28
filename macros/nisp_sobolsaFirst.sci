@@ -229,12 +229,8 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     end
     //
     // Compute the confidence interval
-    [ smin , smax ] = nisp_sobolsaInterval ( s, nx, n, c )
-    //
-    // Put indices into bounds.
     s = nisp_sensitivityTorange(s,inrange)
-    smin = nisp_sensitivityTorange(smin,inrange)
-    smax = nisp_sensitivityTorange(smax,inrange)
+    [ smin , smax ] = nisp_sobolsaInterval ( s, n, inrange, c )
     //
     // Compute function evaluations
     nbevalf = n + nx * n

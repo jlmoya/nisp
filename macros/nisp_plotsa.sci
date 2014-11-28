@@ -36,7 +36,7 @@ function nisp_plotsa(varargin)
     //
     // Examples
     // function x=myrandgen(m, i)
-        // x = distfun_unifrnd(-%pi,%pi,m,1)
+    // x = distfun_unifrnd(-%pi,%pi,m,1)
     // endfunction
     // a=7.;
     // b=0.1;
@@ -107,7 +107,7 @@ function nisp_plotsa(varargin)
     else
         s=firstind(:,1)
         smin=firstind(:,2)
-        smax==firstind(:,3)
+        smax=firstind(:,3)
         plotsbars=%t
     end
     if (size(totalind,"c")==1) then
@@ -123,8 +123,8 @@ function nisp_plotsa(varargin)
     end
     // The x shift, so that the first order sensitivity 
     // indice do not overlap the total sensitivity indice
-    if (firstind==[]) then
-        // There is no first order indice, 
+    if (firstind==[]|totalind==[]) then
+        // There is no first or no total indice, 
         // so there is no need to shift st.
         delta=0.
     else
@@ -133,10 +133,10 @@ function nisp_plotsa(varargin)
     //
     // Plot indices
     if (firstind<>[]) then
-        plot((1:nx),s,"bo")
+        plot((1:nx)',s,"bo")
     end
     if (totalind<>[]) then
-        plot((1:nx)+delta,st,"r^")
+        plot((1:nx)'+delta,st,"r^")
     end
     // Plot intervals
     if (plotsbars & firstind<>[]) then
@@ -149,20 +149,22 @@ function nisp_plotsa(varargin)
             plot([i,i]+delta,[stmin(i),stmax(i)],"r-");
         end
     end
-    if (totalind==[]) then
-        legend("First Order");
-    elseif (firstind==[]) then
-        legend(["Total Effect"]);
-    else
-        legend(["First Order","Total Effect"]);
-    end
-    
+
     plot([1,nx],[0,0],"k-") // Min bound
     plot([1,nx],[1,1],"k-") // Max bound
 
+    // Legends and labels
+    if (totalind==[]) then
+        ylabel("First Order");
+    elseif (firstind==[]) then
+        ylabel(["Total Effect"]);
+    else
+        ylabel("Sensitivy Indice");
+        legend(["First Order","Total Effect"]);
+    end
+
     // Configure X-axis
     g=gca();
-    ylabel("Sensitivy Indice");
     g.data_bounds(:,1)=[0.5;nx+0.5];
     g.data_bounds(:,2)=[-0.1;1.1];
     g.auto_ticks=["off","on","on"];

@@ -34,15 +34,15 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>rho:</term>
-      <listitem><para> a 1-by-1 matrix of doubles, the correlation coefficient</para></listitem></varlistentry>
+      <listitem><para> a nx-by-ny matrix of doubles, the correlation coefficient. Should generally be in [0,1], but this is not mandatory.</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
       <listitem><para> a 1-by-1 matrix of doubles, the number of experiments</para></listitem></varlistentry>
    <varlistentry><term>c :</term>
       <listitem><para> a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval. Must be in the range [0,0.5].</para></listitem></varlistentry>
    <varlistentry><term>rhomin :</term>
-      <listitem><para> a 1-by-1 matrix of doubles, the lower bound of the confidence interval</para></listitem></varlistentry>
+      <listitem><para> a nx-by-ny matrix of doubles, the lower bound of the confidence interval</para></listitem></varlistentry>
    <varlistentry><term>rhomax :</term>
-      <listitem><para> a 1-by-1 matrix of doubles, the upper bound of the confidence interval</para></listitem></varlistentry>
+      <listitem><para> a nx-by-ny matrix of doubles, the upper bound of the confidence interval</para></listitem></varlistentry>
    </variablelist>
 </refsection>
 
@@ -117,9 +117,32 @@ n=100;
 c=1-0.99;
 [rhomin,rhomax] = nisp_cicorrcoef(rho,n,c)
 
-Copyright (C) 2014 - Michael Baudin
+// See C.I. depending on rho and n
+n=100;
+c=1-0.95;
+rho=linspace(0,1)';
+[rhomin10,rhomax10] = nisp_cicorrcoef(rho,10,c);
+[rhomin100,rhomax100] = nisp_cicorrcoef(rho,100,c);
+[rhomin1000,rhomax1000] = nisp_cicorrcoef(rho,1000,c);
+plot(rho,rhomin10,"g-")
+plot(rho,rhomin100,"b-")
+plot(rho,rhomin1000,"r-")
+plot(rho,rhomax10,"g-")
+plot(rho,rhomax100,"b-")
+plot(rho,rhomax1000,"r-")
+xlabel("rho");
+ylabel("95% Confidence Interval");
+title("Sensitivity of the C.I. to rho and n");
+legend(["n=10","n=100","n=1000"],"in_lower_right");
 
    ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2014 - Michael Baudin</member>
+   </simplelist>
 </refsection>
 
 <refsection>

@@ -15,7 +15,7 @@ function [ smin , smax ] = nisp_sobolsaInterval ( varargin )
     // [smin,smax]=nisp_sobolsaInterval(s,n,inrange,c)
     //
     // Parameters
-    // s: a nx-by-ny matrix of doubles, the sensitivity indices
+    // s: a nx-by-ny matrix of doubles, the sensitivity indices. Should generally be in [0,1], but this is not mandatory.
     // n: a 1-by-1 matrix of doubles, the number of experiments
     // inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
     // c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval. Must be in the range [0,0.5].
@@ -79,7 +79,6 @@ function [ smin , smax ] = nisp_sobolsaInterval ( varargin )
     apifun_checkrhs ( "nisp_sobolsaInterval" , rhs , 2:4 )
     apifun_checklhs ( "nisp_sobolsaInterval" , lhs , 2:2 )
     //
-    // s, nx, n, c
     s = varargin(1)
     n = varargin(2)
     inrange = apifun_argindefault ( varargin , 3 , %t )
@@ -100,22 +99,13 @@ function [ smin , smax ] = nisp_sobolsaInterval ( varargin )
     apifun_checkscalar ( "nisp_sobolsaInterval", c, "c", 4 )
     //
     // Check content
-    apifun_checkrange ( "nisp_sobolsaInterval" , s ,  "s" ,  1 , 0, 1)
+    // Do not check range of s : might be negative in some cases,
+    // depending on the accuracy of the estimate
     apifun_checkgreq ( "nisp_sobolsaInterval" , n ,   "n" , 2 , 1 )
     apifun_checkrange ( "nisp_sobolsaInterval", c ,  "c" , 4, 0., 0.5 )
 
     // Proceed..
-    nx=size(s,"r")
-    ny=size(s,"c")
-    smin=zeros(nx,ny)
-    smax=zeros(nx,ny)
-    for i = 1:nx
-        for j=1:ny
-            [rhomin,rhomax] = nisp_cicorrcoef(s(i,j),n,c)
-            smin(i,j) = rhomin
-            smax(i,j) = rhomax
-        end
-    end
+    [smin,smax] = nisp_cicorrcoef(s,n,c)
     smin = nisp_sensitivityTorange(smin,inrange)
     smax = nisp_sensitivityTorange(smax,inrange)
 endfunction

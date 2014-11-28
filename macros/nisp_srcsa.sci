@@ -171,14 +171,10 @@ function [s,smin,smax] = nisp_srcsa ( varargin )
     // Compute the confidence interval
     // Get the C.I. for the correlation coefficients,
     // convert them back into C.I. for SRC indices.
-    [ smin , smax ] = nisp_sobolsaInterval ( sqrt(s), nx, n, c )
+    s = nisp_sensitivityTorange(s,inrange)
+    [ smin , smax ] = nisp_sobolsaInterval ( sqrt(s), n, inrange, c )
     smin=smin.^2
     smax=smax.^2
-    //
-    // Put indices into bounds.
-    s = nisp_sensitivityTorange(s,inrange)
-    smin = nisp_sensitivityTorange(smin,inrange)
-    smax = nisp_sensitivityTorange(smax,inrange)
     
 endfunction
 

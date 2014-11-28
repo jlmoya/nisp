@@ -11,11 +11,11 @@ function [rhomin,rhomax] = nisp_cicorrcoef(varargin)
     //   [rhomin,rhomax] = nisp_cicorrcoef(rho,n,c)
     //
     // Parameters
-    // rho: a 1-by-1 matrix of doubles, the correlation coefficient
+    // rho: a nx-by-ny matrix of doubles, the correlation coefficient. Should generally be in [0,1], but this is not mandatory.
     // n: a 1-by-1 matrix of doubles, the number of experiments
     // c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval. Must be in the range [0,0.5].
-    // rhomin : a 1-by-1 matrix of doubles, the lower bound of the confidence interval
-    // rhomax : a 1-by-1 matrix of doubles, the upper bound of the confidence interval
+    // rhomin : a nx-by-ny matrix of doubles, the lower bound of the confidence interval
+    // rhomax : a nx-by-ny matrix of doubles, the upper bound of the confidence interval
     //
     // Description
     // Computes a confidence interval at level 1-c for the correlation 
@@ -69,6 +69,24 @@ function [rhomin,rhomax] = nisp_cicorrcoef(varargin)
     // c=1-0.99;
     // [rhomin,rhomax] = nisp_cicorrcoef(rho,n,c)
     //
+    // // See C.I. depending on rho and n
+    // n=100;
+    // c=1-0.95;
+    // rho=linspace(0,1)';
+    // [rhomin10,rhomax10] = nisp_cicorrcoef(rho,10,c);
+    // [rhomin100,rhomax100] = nisp_cicorrcoef(rho,100,c);
+    // [rhomin1000,rhomax1000] = nisp_cicorrcoef(rho,1000,c);
+    // plot(rho,rhomin10,"g-")
+    // plot(rho,rhomin100,"b-")
+    // plot(rho,rhomin1000,"r-")
+    // plot(rho,rhomax10,"g-")
+    // plot(rho,rhomax100,"b-")
+    // plot(rho,rhomax1000,"r-")
+    // xlabel("rho");
+    // ylabel("95% Confidence Interval");
+    // title("Sensitivity of the C.I. to rho and n");
+    // legend(["n=10","n=100","n=1000"],"in_lower_right");
+    //
     // Authors
     // Copyright (C) 2014 - Michael Baudin
     //
@@ -93,33 +111,37 @@ function [rhomin,rhomax] = nisp_cicorrcoef(varargin)
     apifun_checktype ( "nisp_cicorrcoef" , c ,  "c" , 3 , "constant" )
     //
     // Check size
-    apifun_checkscalar ( "nisp_cicorrcoef", rho, "rho", 1 )
+    // do not test rho : general matrix
     apifun_checkscalar ( "nisp_cicorrcoef", n, "n", 2 )
     apifun_checkscalar ( "nisp_cicorrcoef", c, "c", 3 )
     //
     // Check content
-    apifun_checkrange ( "nisp_cicorrcoef" , rho ,  "rho" ,  1 , 0, 1)
+    // Do not check range of s : might be negative in some cases,
+    // depending on the accuracy of the estimate
     apifun_checkgreq ( "nisp_cicorrcoef" , n ,   "n" , 2 , 1 )
     apifun_checkrange ( "nisp_cicorrcoef", c ,  "c" , 3, 0., 0.5 )
     //
     // Proceed...
-
-    if (rho>=1.) then
-        rhomin=1.
-        rhomax=1.
-        return
-    end
+    nx=size(rho,"r")
+    ny=size(rho,"c")
+    rhomin=zeros(nx,ny)
+    rhomax=zeros(nx,ny)
+    // 1. For rho>=1.
+    rhomin(rho>=1.)=1.
+    rhomax(rho>=1.)=1.
+    // 2. For rho<1.
     q = c/2
     x=distfun_norminv(q,0,1,%f)
     sigma = x/sqrt(n-3.)
     // Apply the Fisher transformation
     //z = 0.5 * log( (1 + rho) / (1 - rho) );
     // The following is more accurate for small rho.
-    z = 0.5 * (log1p(rho)-log1p(-rho));
+    k=find(rho<1)
+    z(k) = 0.5 * (log1p(rho(k))-log1p(-rho(k)));
     // Then z is Normal with variance sigma.
-    zmin = z - sigma
-    zmax = z + sigma
+    zmin(k) = z(k) - sigma
+    zmax(k) = z(k) + sigma
     // tanh is the inverse of 0.5*log((1+rho)/(1-rho))
-    rhomin = tanh(zmin)
-    rhomax = tanh(zmax)
+    rhomin(k) = tanh(zmin(k))
+    rhomax(k) = tanh(zmax(k))
 endfunction

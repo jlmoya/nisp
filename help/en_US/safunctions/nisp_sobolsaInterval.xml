@@ -35,7 +35,7 @@
    <title>Parameters</title>
    <variablelist>
    <varlistentry><term>s:</term>
-      <listitem><para> a nx-by-ny matrix of doubles, the sensitivity indices</para></listitem></varlistentry>
+      <listitem><para> a nx-by-ny matrix of doubles, the sensitivity indices. Should generally be in [0,1], but this is not mandatory.</para></listitem></varlistentry>
    <varlistentry><term>n:</term>
       <listitem><para> a 1-by-1 matrix of doubles, the number of experiments</para></listitem></varlistentry>
    <varlistentry><term>inrange :</term>
@@ -55,8 +55,8 @@
 Compute confidence interval for sensitivity indices by Sobol, Ishigami, Homma.
    </para>
    <para>
-This is done by the Fisher transformation of the correlation
-coefficient, as published by Martinez, 2005 (see below).
+This is done by the nisp_cicorrcoef functin,
+as published by Martinez (20011).
    </para>
    <para>
 </para>
@@ -105,9 +105,14 @@ n=1000;
 <refsection>
    <title>Bibliography</title>
    <para>GdR Ondes &amp; Mascot Num, "Analyse de sensibilite globale par decomposition de la variance", jean-marc.martinez@cea.fr, 13 janvier 2011, Institut Henri Poincare</para>
-   <para>Author</para>
-   <para>Copyright (C) 2013 - 2014 - Michael Baudin</para>
-   <para>Copyright (C) 2011 - DIGITEO - Michael Baudin</para>
-   <para>Copyright (C) 2011 - CEA - Jean-Marc Martinez</para>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2013 - 2014 - Michael Baudin</member>
+   <member>Copyright (C) 2011 - DIGITEO - Michael Baudin</member>
+   <member>Copyright (C) 2011 - CEA - Jean-Marc Martinez</member>
+   </simplelist>
 </refsection>
 </refentry>

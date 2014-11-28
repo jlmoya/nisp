@@ -127,14 +127,10 @@ function [st,nbevalf,stmin,stmax] = nisp_sobolsaTotal ( varargin )
     end
     //
     // Compute the confidence interval
-    [ tempmin , tempmax ] = nisp_sobolsaInterval(1-st, nx, n, c )
+    st = nisp_sensitivityTorange(st,inrange)
+    [ tempmin , tempmax ] = nisp_sobolsaInterval(1-st, n, inrange, c )
     stmin=1-tempmax
     stmax=1-tempmin
-    //
-    // Set into [0,1]
-    st = nisp_sensitivityTorange(st,inrange)
-    stmin = nisp_sensitivityTorange(stmin,inrange)
-    stmax = nisp_sensitivityTorange(stmax,inrange)
     //
     // Compute function evaluations
     nbevalf = n + nx * n
