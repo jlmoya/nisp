@@ -185,4 +185,16 @@ nx = 3;
 instr="s=nisp_sobolsaFirst(myconstantfunc, nx, myrandgen, n)";
 msg=msprintf(gettext("%s: Standard deviation of output of function ""func"" is zero : cannot perform sensitivity analysis. Check the ""func"" argument.\n"), "nisp_evalfunc");
 assert_checkerror(instr, msg , 10000 );
+////////////////////////////////////////////////////////////////
+//
+function y=funcx1(x)
+    y=x(:,1)
+endfunction
+function x=myrandgen(m, i)
+    x = distfun_unifrnd(-%pi,%pi,m,1)
+endfunction
+n = 100;
+nx = 3;
+s=nisp_sobolsaFirst(funcx1,nx,myrandgen,n);
+assert_checkalmostequal(s,[1;0;0],[],1.e-1);
 
