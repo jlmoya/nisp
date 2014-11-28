@@ -13,6 +13,10 @@ NISP (not released yet)
    * nisp_sobolsaTotal
    * nisp_bruteforcesa
  * Added a confidence interval for nisp_srcsa
+ * Created new nisp_sobolsaInterval and 
+   nisp_cicorrcoef for direct computation 
+   of a confidence interval of a sensitivity 
+   indice based on a correlation coefficient.
 
 NISP (2.6, April 2013)
  * Fixed bug #1008

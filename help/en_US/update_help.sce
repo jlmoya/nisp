@@ -32,6 +32,8 @@ funmat = [
   "nisp_bruteforcesa"
   "nisp_plotsa"
   "nisp_srcsa"
+  "nisp_sobolsaInterval"
+  "nisp_cicorrcoef"
   ];
 macrosdir = fullfile(cwd,"..","..","macros");
 demosdir = [];

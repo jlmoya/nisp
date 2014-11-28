@@ -22,7 +22,7 @@ function [s,smin,smax] = nisp_srcsa ( varargin )
     //   randgen : a function or a list, the random number generator. (default = uniform random variables)
     //   n : a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index
     //   inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
-    //   c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval.
+    //   c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval. Must be in the range [0,0.5].
     //   s : a nx-by-1 matrix of doubles, the SRC sensitivity indices
     //   smin : a nx-by-ny matrix of doubles, the lower bound of the confidence interval.
     //   smax : a nx-by-ny matrix of doubles, the upper bound of the confidence interval.

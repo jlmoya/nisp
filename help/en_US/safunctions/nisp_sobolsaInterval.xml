@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from nisp_sobolsaInterval.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_sobolsaInterval" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>nisp_sobolsaInterval</refname>
+    <refpurpose>Compute confidence interval for sensitivity indices</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   [smin,smax]=nisp_sobolsaInterval(s,n)
+   [smin,smax]=nisp_sobolsaInterval(s,n,inrange)
+   [smin,smax]=nisp_sobolsaInterval(s,n,inrange,c)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>s:</term>
+      <listitem><para> a nx-by-ny matrix of doubles, the sensitivity indices</para></listitem></varlistentry>
+   <varlistentry><term>n:</term>
+      <listitem><para> a 1-by-1 matrix of doubles, the number of experiments</para></listitem></varlistentry>
+   <varlistentry><term>inrange :</term>
+      <listitem><para> a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].</para></listitem></varlistentry>
+   <varlistentry><term>c :</term>
+      <listitem><para> a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval. Must be in the range [0,0.5].</para></listitem></varlistentry>
+   <varlistentry><term>smin :</term>
+      <listitem><para> a nx-by-ny matrix of doubles, the lower bound of the confidence interval.</para></listitem></varlistentry>
+   <varlistentry><term>smax :</term>
+      <listitem><para> a nx-by-ny matrix of doubles, the upper bound of the confidence interval.</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Compute confidence interval for sensitivity indices by Sobol, Ishigami, Homma.
+   </para>
+   <para>
+This is done by the Fisher transformation of the correlation
+coefficient, as published by Martinez, 2005 (see below).
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+s=[0.2;0.1;0.7];
+n=1000;
+[smin,smax]=nisp_sobolsaInterval(s,n)
+
+s=[0.2;0.1;0.7];
+n=1000;
+[smin,smax]=nisp_sobolsaInterval(s,n)
+//
+// nx=3, ny=1 - inrange=%t
+s=[0.2;0.;0.7];
+n=1000;
+inrange=%t;
+[smin,smax]=nisp_sobolsaInterval(s,n,inrange)
+//
+// nx=3, ny=1 - inrange=%f
+s=[0.2;0.;0.7];
+n=1000;
+inrange=%f;
+[smin,smax]=nisp_sobolsaInterval(s,n,inrange)
+//
+// nx=3, ny=1, 99%
+s=[0.2;0.;0.7];
+n=1000;
+c=1.-0.99;
+[smin,smax]=nisp_sobolsaInterval(s,n,[],c)
+
+s=[
+0.2 0.9 0.1
+0.  0.2 0.3
+0.7 0.6 0.5
+];
+n=1000;
+[smin,smax]=nisp_sobolsaInterval(s,n)
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Bibliography</title>
+   <para>GdR Ondes &amp; Mascot Num, "Analyse de sensibilite globale par decomposition de la variance", jean-marc.martinez@cea.fr, 13 janvier 2011, Institut Henri Poincare</para>
+   <para>Author</para>
+   <para>Copyright (C) 2013 - 2014 - Michael Baudin</para>
+   <para>Copyright (C) 2011 - DIGITEO - Michael Baudin</para>
+   <para>Copyright (C) 2011 - CEA - Jean-Marc Martinez</para>
+</refsection>
+</refentry>

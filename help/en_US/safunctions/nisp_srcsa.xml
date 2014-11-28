@@ -49,7 +49,7 @@
    <varlistentry><term>inrange :</term>
       <listitem><para> a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].</para></listitem></varlistentry>
    <varlistentry><term>c :</term>
-      <listitem><para> a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval.</para></listitem></varlistentry>
+      <listitem><para> a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval. Must be in the range [0,0.5].</para></listitem></varlistentry>
    <varlistentry><term>s :</term>
       <listitem><para> a nx-by-1 matrix of doubles, the SRC sensitivity indices</para></listitem></varlistentry>
    <varlistentry><term>smin :</term>
