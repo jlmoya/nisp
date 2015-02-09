@@ -173,16 +173,18 @@ if (%f) then
             if (a(i)>0) then
                 mprintf("+")
             end
+            if (abs(a(i))>0) then
+                mprintf("%f * He_%d \n",a(i),i-1)
+            end
         end
-        mprintf("%f * He_%d \n",a(i),i-1)
     end
     //
     // Plot the coefficients
     scf();
     plot(1:d+1,a,"bo")
-    plot(1:d+1,0,"r-")
+    plot(1:d+1,zeros(1,d+1),"r-")
     xtitle(pctype+", d="+string(d),"i","a(i)")
-    
+
 
     x=2
     myg(x)
@@ -310,9 +312,9 @@ if (%f) then
     //
     // Plot the coefficients
     scf();
-    plot(1:d+1,a,"bo")
+    plot(1:d+1,abs(a),"bo")
     plot(1:d+1,0,"r-")
-    xtitle(pctype+", d="+string(d),"i","a(i)")
+    xtitle(pctype+", d="+string(d),"i","abs(a(i))")
 
     x=2
     myg(x)
@@ -427,4 +429,40 @@ if (%f) then
     subplot(3,2,6)
     xtitle("g(x)=x^7","i","a(i)")
     plot(1:d+1,akx7,"bo")
+end
+
+if (%f) then
+
+    /////////////////////////////////////////////////////////////////
+    //
+    // Decompose G into Laguerre polynomials.
+    // Assume that X is standard exponential.
+    // See convergence when degree increases.
+    function y=myg(x)
+        //y=exp(x)
+        //y=3
+        //y=x
+        //y=x^2
+        //y=x^3
+        y=sin(x)
+    endfunction
+
+    pctype="laguerre";
+    xmin=0;
+    xmax=20;
+    atol=1.e-8;
+    nx=10;
+    x=linspace(xmin,xmax,nx);
+    dmax=20;
+    a=unipc_decompose(myg,dmax,xmin,xmax,pctype,atol);
+    abserr=zeros(1,dmax);
+    for d=1:10
+        ypc=unipc_eval(x,a(1:d),pctype);
+        yg=myg(x);
+        abserr(d)=max(abs(ypc-yg));
+    end
+    scf();
+    plot(1:dmax,abserr)
+    xlabel("Polynomial Degree")
+    ylabel("Absolute Error")
 end
