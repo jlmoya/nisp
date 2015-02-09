@@ -19,15 +19,17 @@ function m = multimonocount(p,d)
     m=specfun_nchoosek(p+d-1,d)
 endfunction
 
-// Print the table of number of monomials
-// lines: p=1,...,5
-// columns: d=1,...,5
-for p=1:5
-    d=0:5;
-    m = multimonocount(p,d);
-    s=[p, m];
-    //disp(s)
-    disp(strcat(string(s),"&"))
+if (%f) then
+    // Print the table of number of monomials
+    // lines: p=1,...,5
+    // columns: d=1,...,5
+    for p=1:5
+        d=0:5;
+        m = multimonocount(p,d);
+        s=[p, m];
+        //disp(s)
+        disp(strcat(string(s),"&"))
+    end
 end
 
 function m = multipolycount(p,d)
@@ -47,27 +49,29 @@ for p=1:6
     disp(strcat(string(s),"&"))
 end
 
-// Print the 3D graphics of number of polynomials
-// lines: p=1,...,6
-// columns: d=1,...,6
-// See p54, Fig. 4.7
-// Print the table of number of polynomials
-// lines: p=1,...,6
-// columns: d=1,...,6
-// See p54, Tab. 4.3
-m=[];
-for p=1:5
-    d=(0:15)';
-    m(1:16,p) = log10(multipolycount(p,d));
-end
-h=scf();
-surf(m);
-h.color_map=graycolormap(10);
-h.children.children.color_mode=0;
-xtitle("","d","p","$C_d^p$");;
-h.children.rotation_angles= [55,-137];
-for i=1:5
-    h.children.z_ticks.labels(i)=string(10^(i-1))
+if (%f) then
+    // Print the 3D graphics of number of polynomials
+    // lines: p=1,...,6
+    // columns: d=1,...,6
+    // See p54, Fig. 4.7
+    // Print the table of number of polynomials
+    // lines: p=1,...,6
+    // columns: d=1,...,6
+    // See p54, Tab. 4.3
+    m=[];
+    for p=1:5
+        d=(0:15)';
+        m(1:16,p) = log10(multipolycount(p,d));
+    end
+    h=scf();
+    surf(m);
+    h.color_map=graycolormap(10);
+    h.children.children.color_mode=0;
+    xtitle("","d","p","$C_d^p$");;
+    h.children.rotation_angles= [55,-137];
+    for i=1:5
+        h.children.z_ticks.labels(i)=string(10^(i-1))
+    end
 end
 
 // Appendix C 
@@ -111,11 +115,14 @@ function a=polymultiindex(p,d)
         end
     end
 endfunction
-p=3;
-d=3;
-a=polymultiindex(p,d)
 
-p=2;
-d=3;
-a=polymultiindex(p,d)
+if (%f) then
+    p=3;
+    d=3;
+    a=polymultiindex(p,d)
 
+    p=2;
+    d=3;
+    a=polymultiindex(p,d)
+
+end
