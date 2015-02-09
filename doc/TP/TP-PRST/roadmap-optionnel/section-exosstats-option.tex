@@ -1,0 +1,1534 @@
+% Copyright (C) 2013 - Michael Baudin
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Exercices Statistiques Optionnels}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimation de la moyenne}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Un peu de théorie}
+
+Soit $X$ une variable aléatoire. 
+Soit $n$ un entier positif et $x_i$ des réalisations indépendantes 
+de la variable $X$, pour $i=1,2,...,n$. 
+On considère la moyenne empirique
+$$
+\xbarn = \frac{x_1+x_2+...+x_n}{n}.
+$$
+Soit $X_1,\ldots,X_n$ des variables aléatoires indépendantes 
+et identiquement distribuées. 
+On s'intéresse à l'estimation de l'espérance $E(X)$ par son 
+estimateur $\xbarn$.
+Soit 
+$$
+\Xbarn = \frac{X_1+X_2+...+X_n}{n},
+$$
+la variable aléatoire associée à la moyenne empirique. 
+
+\begin{Exercise}[difficulty=0,label=estimmoy]
+Montrer que 
+\begin{eqnarray}
+E(\Xbarn) = E(X)
+\label{eqn-meanmean}
+\end{eqnarray}
+et
+\begin{eqnarray}
+V(\Xbarn)=\frac{V(X)}{n}.
+\label{eqn-varmean}
+\end{eqnarray}
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=estimmoy]
+Montrons l'égalité \ref{eqn-meanmean}. 
+On a 
+\begin{eqnarray*}
+E(\Xbarn) 
+&=&E\left(\frac{X_1+X_2+...+X_n}{n}\right) \\
+&=&\frac{E\left(X_1+X_2+...+X_n\right)}{n}
+\end{eqnarray*}
+Or, pour toutes variables aléatoires $X_1,\ldots,X_n$, 
+même dépendantes, on a 
+$$
+E\left(X_1+X_2+...+X_n\right) = 
+E(X_1)+E(X_2)+...+E(X_n).
+$$
+Par conséquent, 
+\begin{eqnarray*}
+E(\Xbarn) 
+&=&\frac{E(X_1)+E(X_2)+...+E(X_n)}{n} \\
+&=&\frac{nE(X)}{n} \\
+&=&E(X),
+\end{eqnarray*}
+ce qui conclut la preuve. \qed
+
+Montrons l'égalité \ref{eqn-varmean}. 
+On a 
+\begin{eqnarray*}
+V(\Xbarn) 
+&=&V\left(\frac{X_1+X_2+...+X_n}{n}\right) \\
+&=&\frac{V\left(X_1+X_2+...+X_n\right)}{n^2}.
+\end{eqnarray*}
+Or 
+$$
+V\left(X_1+X_2+...+X_n\right) = V(X_1)+V(X_2)+...+V(X_n),
+$$
+puisque les variables $X_1,\ldots,X_n$ sont indépendantes. 
+Par conséquent, 
+\begin{eqnarray*}
+V(\Xbarn) 
+&=&\frac{V(X_1)+V(X_2)+...+V(X_n)}{n^2} \\
+&=&\frac{nV(X)}{n^2} \\
+&=&\frac{V(X)}{n},
+\end{eqnarray*}
+ce qui conclut la preuve. \qed
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience C (*)}
+
+\begin{Exercise}[difficulty=0,label=exomoyC]
+
+On considère $X$ une variable de loi normale standard. 
+\begin{enumerate}
+\item Répéter l'expérience B. 
+\item Observer que l'adéquation entre l'histogramme empirique des 
+réalisations de $\xbarn$ et la densité est vraie pour toute valeur 
+de $n$ : reproduire la figure \ref{fig-sampleMeanNorm}. 
+\item Commenter le graphique.
+\end{enumerate}
+
+\end{Exercise}
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=16cm]{figures/sampleMeanNorm}
+\end{center}
+\caption{Histogramme empirique et distribution 
+de la moyenne empirique de $m$ 
+réalisations de variables standard normales.}
+\label{fig-sampleMeanNorm}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exomoyC]
+\lstinputlisting{../scripts/exercices-stats-estimmoyC.sce}
+
+La figure \ref{fig-sampleMeanNorm} montre que la variable aléatoire $M_n$ 
+suit une loi normale de moyenne $E(X)$ et de variance 
+$V(X)/n$. 
+C'est une conséquence du fait que, si $X_1$, $X_2$, ..., $X_n$ sont 
+deux variables normales de paramètres $\mu_i$ et $\sigma_i^2$, pour $i=1,2, ..., n$ 
+alors $X_1+X_2+...+X_n$ suit une loi normale de paramètres $\mu_1+\mu_2+...+\mu_n$ 
+et $\sigma_1^2+\sigma_2^2+...+\sigma_n^2$. 
+Si les variables ont la même espérance $\mu$ et variance $\sigma$, alors 
+$X_1+X_2+...+X_n$ suit une loi normale de paramètres $n\mu$ et $n\sigma^2$. 
+En conséquence, la variable $(X_1+X_2+...+X_n)/n$ suit une loi normale de paramètres 
+$\mu$ et $\sigma^2/n$.
+
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience D (*)}
+
+\begin{Exercise}[difficulty=0,label=exomoyD]
+
+On considère $X$ une variable de loi normale standard. 
+
+\begin{enumerate}
+\item Pour \scivar{n=2}, tracer la densité de probabilité de la moyenne empirique $\xbarn$, 
+c'est à dire, tracer la densité de probabilité d'une loi normale 
+de moyenne 0 et de variance $1/2$.
+\item Ajouter, sur le même graphique, la densité pour \scivar{n=1,4,8} : 
+reproduire la figure \ref{fig-sampleMeanPDFZ}.
+\item Voir que la densité se resserre autour de 0 : pourquoi ?
+\end{enumerate}
+
+\end{Exercise}
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/sampleMeanPDFZ}
+\end{center}
+\caption{Distribution de la moyenne empirique de $m$ 
+réalisations de variables standard normales.}
+\label{fig-sampleMeanPDFZ}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exomoyD]
+\lstinputlisting{../scripts/exercices-stats-estimmoyD.sce}
+
+La figure \ref{fig-sampleMeanPDFZ} montre la distribution de la moyenne 
+empirique de $m$ variables aléatoires normale standard, pour différentes 
+valeurs de $m$. 
+On vérifie que la variance de la variable aléatoire diminue lorsque 
+$m$ augment, de telle sorte que l'estimation est plus précise.
+
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimation de la variance}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Un peu de théorie}
+
+On considère l'estimateur biaisé de la variance:
+$$
+S_n^2=\frac{1}{n} \sum_{i=1}^n (x_i-\xbarn)^2
+$$
+et l'estimateur non biaisé:
+$$
+S_n^{\star 2}=\frac{1}{n-1} \sum_{i=1}^n (x_i-\xbarn)^2.
+$$
+
+\begin{Exercise}[difficulty=0,label=estimvariancetheo]
+Supposons que $X_1,\ldots,X_n$ sont des variables indépendantes 
+et identiquement distribuées, de moyenne $\mu$ 
+et de variance $\sigma^2$. 
+Montrer que 
+\begin{eqnarray}
+E\left(S_n^2\right)=\frac{n-1}{n} V(X), \quad 
+E\left(S_n^{\star 2}\right)=V(X).
+\label{eqn-espvarempri}
+\end{eqnarray}
+\end{Exercise}
+
+\begin{Answer}[ref=estimvariancetheo]
+On note 
+$$
+\Xbarn = \frac{1}{n} (X_1+\ldots+X_n).
+$$
+Par définition de la variance empirique, 
+\begin{eqnarray*}
+S_n^2
+&=&\frac{1}{n} \sum_{i=1}^n (X_i-\Xbarn)^2 \\
+&=&\frac{1}{n} \sum_{i=1}^n (X_i^2-2 X_i \Xbarn + \Xbarn^2) \\
+&=&\frac{1}{n} \sum_{i=1}^n X_i^2-2\Xbarn \frac{1}{n} \sum_{i=1}^n X_i + \Xbarn^2 \\
+&=&\frac{1}{n} \sum_{i=1}^n X_i^2-2\Xbarn \Xbarn + \Xbarn^2 \\
+&=&\frac{1}{n} \sum_{i=1}^n X_i^2-\Xbarn^2.
+\end{eqnarray*}
+L'espérance de $S_n^2$ est donc :
+\begin{eqnarray*}
+E\left(S_n^2\right)
+&=&E\left(\frac{1}{n} \sum_{i=1}^n X_i^2-\Xbarn^2\right) \\
+&=&\frac{1}{n} \sum_{i=1}^n E\left(X_i^2\right)-E\left(\Xbarn^2\right),
+\end{eqnarray*}
+puisque l'espérance d'une somme est la somme des espérances. 
+On sait que, pour toute variable aléatoire $Y$, on a 
+$$
+V(Y)=E(Y^2)-E(Y)^2,
+$$
+ce qui implique 
+$$
+E(Y^2) = V(Y)+E(Y)^2.
+$$
+Par conséquent, 
+\begin{eqnarray*}
+E\left(X_i^2\right) 
+&=& V(X_i)+E(X_i)^2 \\
+&=& \sigma^2+\mu^2,
+\end{eqnarray*}
+pour $i=1,\ldots,n$.
+De même, 
+\begin{eqnarray*}
+E\left(\Xbarn^2\right)
+&=& V(\Xbarn)+E(\Xbarn)^2 \\
+&=& \frac{\sigma^2}{n}+\mu^2.
+\end{eqnarray*}
+On utilise les deux égalités précédentes et on obtient, 
+\begin{eqnarray*}
+E\left(S_n^2\right)
+&=&\frac{1}{n} \sum_{i=1}^n (\sigma^2+\mu^2)-\left(\frac{\sigma^2}{n}+\mu^2\right), \\
+&=&\sigma^2+\mu^2-\frac{\sigma^2}{n}-\mu^2, \\
+&=&\frac{n-1}{n}\sigma^2,
+\end{eqnarray*}
+ce qui conclut la preuve pour la variance empirique. 
+
+On calcule maintenant l'espérance de la variance empirique 
+corrigée. 
+Par définition, on a 
+\begin{eqnarray*}
+S_n^{\star 2}
+&=&\frac{1}{n-1} \sum_{i=1}^n (x_i-\xbarn)^2 \\
+&=&\frac{n}{n-1} \frac{1}{n} \sum_{i=1}^n (x_i-\xbarn)^2 \\
+&=&\frac{n}{n-1} S_n^2.
+\end{eqnarray*}
+Par conséquent, 
+\begin{eqnarray*}
+E\left(S_n^{\star 2}\right)
+&=&\frac{n}{n-1} E\left(S_n^2\right) \\
+&=&\frac{n}{n-1} \frac{n-1}{n}\sigma^2, \\
+&=&\sigma^2, 
+\end{eqnarray*}
+ce qui conclut la preuve. \qed
+\end{Answer}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience C (*)}
+
+\begin{Exercise}[difficulty=0,label=exovarC]
+
+On considère $X$ une variable de loi exponentielle de moyenne $\mu=1$. 
+Avec un échantillon donné, on souhaite vérifier que la différence entre 
+la variance biaisée et la variance non biaisée se réduit lorsque $n$ augmente. 
+
+L'objectif est de reproduire la figure \ref{fig-varbiaiseevsn}.
+
+\begin{enumerate}
+\item Générer \scivar{Nsample=10000} réalisations de la variable aléatoire $X$. 
+\item Pour \scivar{n=1,2,...,Nsample}, calculer la variance empirique biaisée 
+et non biaisée des réa\-lisa\-tions de \scivar{1} à \scivar{n}.
+\item Faire un graphique permettant de comparer les deux variances. 
+Utiliser une échelle logarithmique pour $n$. 
+Calculer la variance exacte de la variable aléatoire, et la tracer sur le 
+même graphique. 
+
+\end{enumerate}
+
+\end{Exercise}
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/varbiaiseevsn}
+\end{center}
+\caption{
+Comparaison entre la variance empirique biaisée et la variance 
+empirique non biaisée lorsque $n$, le nombre de réalisations, augmente. 
+La ligne noire représente la variance exacte de la variable 
+aléatoire. 
+}
+\label{fig-varbiaiseevsn}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exovarC]
+\lstinputlisting{../scripts/exercices-stats-estimvarC.sce}
+
+On observe que la variance empirique biaisée est toujours 
+inférieure à la variance empirique non biaisée.
+On observe que la variance biaisée sous-estime systématiquement 
+la variance de l'échantil\-lon, mais que la différence se réduit 
+quand $n$ augmente et que les deux estimations convergent vers la valeur exacte. 
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimation d'une probabilité de dépassement}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience C (*)}
+
+\begin{Exercise}[difficulty=0,label=exoprobaC]
+
+On souhaite tester une technique de stabilisation de la variance 
+fondée sur la transformation 
+$$
+g(p)=\arcsin\left(\sqrt{p}\right)
+$$
+Soit $\tilde{p}_f$ une estimation Monte-Carlo de la proportion $p_f$. 
+Considérons l'intervalle 
+$$
+I_n = \left[\sin\left(a_n-\delta_n\right)^2,\sin\left(a_n+\delta_n\right)^2\right],
+$$
+avec
+\begin{eqnarray}
+a_n&=&\arcsin\left(\sqrt{\tilde{p}_f}\right), \\
+\delta_n &=& \frac{F^{-1}(1-\alpha/2)}{2\sqrt{n}},
+\end{eqnarray}
+où $F$ est la fonction de répartition de la loi normale standard. 
+Alors $I_n$ est un intervalle de confiance asymptotique (i.e. quand $n$ 
+est grand) à $1-\alpha$ pour la proportion $p_f$, c'est à dire que:
+$$
+P(I\ni p_f) \approx 1-\alpha.
+$$
+
+\begin{enumerate}
+\item Evaluer la probabilité $\alpha/2$ et inverser la queue 
+haute de la fonction de répartition de la loi normale standard pour 
+calculer $f$.
+\item Estimer les bornes de l'intervalle de confiance. 
+\item Faire varier la probabilité de défaillance entre $10^{-3}$ 
+et $10^{-2}$.
+\item Comparer avec l'intervalle de confiance obtenu par le 
+théorème central (c'est à dire celui de l'expérience B). 
+\item Tracer les bornes de l'intervalle issu du théorème centrale 
+limite en bleu et les bornes de l'intervalle 
+issu de Arcsin en rouge et reproduire la figure \ref{fig-pintconfarcsin}.
+\end{enumerate}
+
+\end{Exercise}
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/pintconfarcsin}
+\end{center}
+\caption{
+Estimation de l'intervalle de confiance pour une probabilité 
+de dépassement de seuil. 
+On considère une probabilité entre $10^{-3}$ 
+et $10^{-2}$ pour $n=1000$ réalisations.
+}
+\label{fig-pintconfarcsin}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoprobaC]
+\lstinputlisting{../scripts/exercices-stats-estimprobaC.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience D (*)}
+
+\begin{Exercise}[difficulty=0,label=exoprobaD]
+
+Le but de cette expérience est de vérifier la distribution de 
+$n p_f$ lorsque $X$ est une variable exponentielle de moyenne $\mu=3$. 
+On considère le seuil $s=8$ ainsi que $n=200$ réalisations. 
+On répète cette expérience \scivar{Nrepeat=500} fois.
+
+\begin{enumerate}
+\item Calculer la probabilité de dépassement exacte \scivar{pfExacte} du seuil $s$.
+\item Générer une matrice avec \scivar{n=200} lignes 
+et \scivar{Nrepeat=500} colonnes, contenant des réalisations 
+indépendantes de la variable $X$.
+\item Calculer la matrice \scivar{y}, qui vaut zéro si il n'y a 
+pas de dépassement et un sinon.
+\item En déduire le vecteur \scivar{b}, de \scivar{Nrepeat} lignes, 
+contenant le nombre de dépassements pour chaque expérience.
+Indication : utiliser la fonction \scifun{sum}.
+\item En déduire le vecteur \scivar{pf} de \scivar{Nrepeat} lignes, 
+contenant la proportion de dépassement pour chaque expérience.
+\item Calculer la densité de probabilité de la loi binomiale 
+de paramètres \scivar{pfExacte} et \scivar{n} aux points correspondants. 
+\item Tracer l'histogramme de la variable \scivar{pf*n}. 
+\item Ajouter sur le graphique la densité de la loi 
+binomiale correspondante.
+\item Ajouter sur le graphique la probabilité de dépassement 
+exacte $p_f$.
+\end{enumerate}
+
+A la fin de l'exercice, vous devriez pouvoir obtenir 
+la figure \ref{fig-pfbinodistrib}.
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=12cm]{figures/pfbinodistrib}
+\end{center}
+\caption{
+Distribution des probabilités de dépassement empiriques du seuil $s=8$, 
+pour $n=200$ réalisations d'une variable exponentielle de 
+moyenne $\mu=3$, avec une expérience répétée 500 fois.
+}
+\label{fig-pfbinodistrib}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoprobaD]
+\lstinputlisting{../scripts/exercices-stats-estimprobaD.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Intervalle de confiance de la moyenne d'une variable normale (théorie)}
+
+
+\begin{Exercise}[difficulty=0,label=intervconfmean]
+Soit $x_i$ des réalisations indépendantes de la variable aléatoire 
+$X$, pour $i=1,2,...,n$. 
+Soit $\alpha\in[1/2,1]$. 
+
+Si $X$ est une variable normale de moyenne $\mu$ 
+et de variance $\sigma^2$, alors l'intervalle 
+\begin{eqnarray*}
+I_n = \left[\xbarn-\delta_n,\xbarn+\delta_n\right], \quad 
+\delta_n = z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}}
+\end{eqnarray*}
+est un intervalle de confiance à $1-\alpha$ pour la moyenne. 
+Démontrer que 
+\begin{eqnarray}
+\label{eqn-intervconfmoyenne1}
+P\left(I_n \ni \mu \right) = 1-\alpha.
+\end{eqnarray}
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=intervconfmean]
+On sait que la moyenne empirique $\Xbarn$ suit une 
+loi normale, dont l'espérance et la variance sont 
+$$
+E(\Xbarn) = \mu, \quad V(\Xbarn)=\sigma^2/n.
+$$
+Par conséquent, la variable 
+$$
+\frac{\Xbarn-\mu}{\sigma/\sqrt{n}}
+$$
+suit une loi normale standard. 
+Soit $z_{1-\alpha/2}$ le quantile de la loi 
+normale standard d'ordre $1-\alpha/2$.
+Par conséquent, 
+$$
+P\left(-z_{1-\alpha/2}<\frac{\Xbarn-\mu}{\sigma/\sqrt{n}}<z_{1-\alpha/2}\right)
+= 1-\alpha, 
+$$
+ce qui implique :
+$$
+P\left(\mu-z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}
+<\Xbarn
+<\mu+z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}\right)
+= 1-\alpha.
+$$
+L'inégalité
+$$
+\Xbarn<\mu+z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}
+$$
+est équivalente à 
+$$
+\Xbarn-z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}<\mu.
+$$
+De même, l'inégalité 
+$$
+\mu-z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}} <\Xbarn
+$$
+est équivalente à 
+$$
+\mu < \Xbarn + z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}.
+$$
+Par conséquent, 
+$$
+P\left(\Xbarn-z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}}
+<\mu
+<\Xbarn+z_{1-\alpha/2}\frac{\sigma}{\sqrt{n}} \right)
+= 1-\alpha,
+$$
+ce qui conclut la preuve. 
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Distribution de la moyenne d'une variable normale (*)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A (variance connue)}
+
+\begin{Exercise}[difficulty=0,label=exodistmoynormA]
+
+Soit $X$ une variable aléatoire de loi normale de paramètres 
+$\mu$ et $\sigma$.
+Soit $x_i$ des réalisations indépendantes de la variable 
+$X$, pour $i=1,2,...,n$.
+Soit $I_n$ l'intervalle
+$$
+I_n = [\xbarn-\delta_n,\xbarn+\delta_n], \quad 
+\delta_n = z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}},
+$$
+où $z_{1-\alpha/2}$ est le quantile d'ordre $1-\alpha/2$ 
+de la loi normale standard. 
+Alors $I_n$ est un intervalle de confiance d'ordre $1-\alpha$ pour 
+l'espérance :
+$$
+P(I_n\ni E(X)) = 1-\alpha.
+$$
+On souhaite vérifier cette propriété pour une variable normale 
+de moyenne $\mu=2$ et $\sigma=3$.
+
+\begin{enumerate}
+\item Générer \scivar{Nsample=1000} réalisations de la variable $X$.
+\item Calculer la moyenne empirique.
+\item Calculer le quantile d'ordre $\alpha/2$ de la loi normale standard.
+\item Estimer les bornes de l'intervalle de confiance. 
+\end{enumerate}
+
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exodistmoynormA]
+\lstinputlisting{../scripts/exercices-stats-cimoynormA.sce}
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Variable normale, mu=2.000000, sigma=3.000000
+Number of samples:10000, level=0.050000 
+Moyenne empirique: 2.018341
+Int. Conf.:[1.959542,2.077140]
+\end{lstlisting}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience B (variance inconnue)}
+
+\begin{Exercise}[difficulty=0,label=exodistmoynormB]
+
+Soit $X$ une variable aléatoire de loi normale de paramètres 
+$\mu$ et de variance inconnue. 
+Considérons l'intervalle
+$$
+I_n = [\xbarn-\delta_n,\xbarn+\delta_n], \quad 
+\delta_n = t_{1-\alpha/2,n-1} \frac{S_n}{\sqrt{n-1}},
+$$
+où $t_{1-\alpha/2,n-1}$ est le quantile d'ordre $1-\alpha/2$ 
+de la loi de Student à $n-1$ degrés de liberté 
+et $S_n$ est l'écart-type empirique (biaisé).
+Alors $I_n$ est un intervalle de confiance d'ordre $1-\alpha$ pour 
+l'espérance $E(X)$.
+
+\begin{enumerate}
+\item Pour le même échantillon que celui calculé dans l'expérience A, 
+calculer la variance empirique (biaisée). 
+\item Calculer le quantile d'ordre $\alpha/2$ de la loi de Student 
+à $n-1$ degrés de liberté.
+\item Estimer les bornes de l'intervalle de confiance. 
+\item Comparer avec l'intervalle calculé dans l'expérience A.
+\end{enumerate}
+
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exodistmoynormB]
+\lstinputlisting{../scripts/exercices-stats-cimoynormB.sce}
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Int. Conf.:[1.959713,2.076968]
+\end{lstlisting}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience C}
+
+\begin{Exercise}[difficulty=0,label=exodistmoynormC]
+
+On considère $X$ une variable de loi normale  de paramètres $\mu$ et 
+$\sigma$. 
+On souhaite vérifier que la variable
+$$
+Q=\frac{nS_n^2}{\sigma^2}
+$$
+suit une loi du chi-deux de paramètre $n-1$. 
+Cette loi est notée $\chi^2_{n-1}$.
+
+\begin{enumerate}
+\item Générer une matrice de \scivar{Nsample=10000} par \scivar{n=5} 
+réalisations de la variable aléatoire $X$. 
+\item Calculer \scivar{Nsample=10000} réalisations de la variance empirique biaisée.
+\item En déduire \scivar{Nsample=10000} réalisations de la variable $Q$. 
+\item Tracer un histogramme avec 50 classes dans l'intervalle $[0,10]$ 
+de la variable aléatoire $Q$.
+\item Calculer la densité de la loi du chi-deux à $n-1=4$ degrés de liberté, 
+dans l'intervalle $[0,10]$.
+Indication : utiliser la fonction \scifun{distfun\_chi2pdf}. 
+\item Reproduire la figure \ref{fig-histoQ}.
+\end{enumerate}
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/histoQ}
+\end{center}
+\caption{
+Estimation de la moyenne empirique. 
+Distribution de la variable $Q=(nS_n^2)/\sigma^2$ 
+lorsque $X$ suit une loi normale, dans le cas $n=5$. 
+Comparaison avec la loi du chi-deux à $n-1$ degrés de liberté.
+}
+\label{fig-histoQ}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exodistmoynormC]
+\lstinputlisting{../scripts/exercices-stats-cimoynormC.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience D}
+
+\begin{Exercise}[difficulty=0,label=exodistmoynormD]
+
+On considère $X$ une variable de loi normale de paramètres $\mu$ et 
+$\sigma$. 
+On souhaite vérifier que la variable
+$$
+T=\frac{\xbarn-\mu}{\sqrt{S_n^2/(n-1)}}
+$$
+suit une loi de Student de paramètre $n-1$. 
+Cette loi est notée $T_{n-1}$.
+
+\begin{enumerate}
+\item Générer une matrice de \scivar{Nsample=10000} par \scivar{n=5} 
+réalisations de la variable aléatoire $X$. 
+\item Calculer \scivar{Nsample=10000} réalisations de $T$.
+\item Tracer un histogramme avec 50 classes dans l'intervalle $[-5,5]$ 
+de la variable aléatoire $T$.
+\item Calculer la densité de la loi du T de Student à $n-1=4$ degrés de liberté, 
+dans l'intervalle $[-5,5]$.
+Indication : utiliser la fonction \scifun{distfun\_tpdf}.
+\item Reproduire la figure \ref{fig-histoT}.
+\end{enumerate}
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/histoT}
+\end{center}
+\caption{
+Estimation de la moyenne empirique. 
+Distribution de la variable $T=(\xbarn-\mu)/\sqrt{S_n^2/(n-1)}$ 
+lorsque $X$ suit une loi normale, dans le cas $n=5$. 
+Comparaison avec la loi du T de Student à $n-1$ degrés de liberté.
+}
+\label{fig-histoT}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exodistmoynormD]
+\lstinputlisting{../scripts/exercices-stats-cimoynormD.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimation d'un quantile}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience C (*)}
+
+\begin{Exercise}[difficulty=0,label=exoquantileC]
+
+On considère $X$ une variable de loi log-normale de paramètres 
+$\mu=2$ et $\sigma=3$.
+On se fixe un seuil $\alpha=10^{-3}$ et on souhaite calculer $x$ tel que 
+$$
+P(X>x)=\alpha.
+$$
+
+\begin{enumerate}
+\item Calculer le quantile exact, par inversion de la 
+fonction de répartition. 
+\item Pour \scivar{Nsample=}$2^{10},2^{11},...,2^{20}$ , 
+estimer le quantile correspondant par Monte-Carlo. 
+\item Tracer un graphique qui montre la convergence de l'estimateur 
+Monte-Carlo vers la valeur exacte : 
+reproduire la figure \ref{fig-quantileNgrand}.
+\end{enumerate}
+
+Constater qu'il faut un grand nombre de simulations 
+pour que l'estimateur converge, lorsque $\alpha$ est soit petit, 
+en tête ou en queue de distribution.
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{figures/quantileNgrand}
+\end{center}
+\caption{
+Convergence du quantile empirique à $10^{-3}$ lorsque 
+le nombre de simulations $n$ augmente.
+}
+\label{fig-quantileNgrand}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoquantileC]
+\lstinputlisting{../scripts/exercices-stats-estimquantileC.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience D (*)}
+
+\begin{Exercise}[difficulty=0,label=exoquantileD]
+
+On considère $X$ une variable uniforme dans $[0,1]$ et 
+on estime son quantile à 95\%. 
+Le quantile exact est $x=0.95$. 
+On utilise une simulation de Monte-Carlo comportant \scivar{Nsample=200} 
+réalisations. 
+On répète l'expérience \scivar{nRepeat=10000} fois. 
+On souhaite voir la distribution des quantiles à 95\%.
+
+\begin{enumerate}
+\item Générer une matrice de nombres aléatoires uniformes dans $[0,1]$ 
+avec \scivar{nRepeat=10000} lignes et \scivar{Nsample=200}  colonnes. 
+\item Calculer l'indice correspondant au quantile à 95\%.
+\item Trier la matrice \scivar{X} par colonnes croissantes.
+\item Extraire la colonne correspondant au quantile empirique. 
+\item Tracer son histogramme et superposer le quantile exact : 
+reproduire la figure \ref{fig-quantileMonteCarlo}.
+\end{enumerate}
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/quantileMonteCarlo}
+\end{center}
+\caption{
+Distribution du quantile empirique à 95\% d'une variable uniforme, 
+par une méthode de Monte-Carlo simple sur 200 réalisations, 
+répétée 10000 fois.
+}
+\label{fig-quantileMonteCarlo}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoquantileD]
+\lstinputlisting{../scripts/exercices-stats-estimquantileD.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience E}
+
+\begin{Exercise}[difficulty=0,label=statsquantileE]
+On cherche à voir la distribution du quantile empirique $y_{\alpha,n}$ 
+lorsque $X$ est une variable normale de moyenne 4 et d'écart-type 7. 
+Pour cela on considère le quantile empirique associé à 
+un échantillon de taille \scivar{Nsample}. 
+On répète le calcul \scivar{nRepeat} fois, et on observe 
+la distribution du quantile empirique. 
+
+\begin{enumerate}
+\item Générer une matrice \scivar{X} de nombres aléatoires normales 
+de moyenne 4 et d'écart-type 7 avec \scivar{nRepeat=10000} 
+lignes et \scivar{Nsample=200}  colonnes. 
+\item Trier la matrice \scivar{X} par colonnes croissantes.
+\item Calculer l'indice \scivar{i} correspondant au quantile à 95\% 
+et extraire la colonne d'indice \scivar{i} correspondant au quantile 
+empirique. 
+\item Tracer l'histogramme du quantile empirique 
+et dessiner le quantile exact.
+\item Calculer la variance de la distribution asymptotique du quantile. 
+\item Tracer la densité de probabilité de la distribution 
+asymptotique du quantile empirique : 
+reproduire la figure \ref{fig-quantileAsymp}.
+\end{enumerate}
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/quantileAsymp}
+\end{center}
+\caption{
+Distribution du quantile empirique à 95\% d'une variable normale, 
+par une méthode de Monte-Carlo simple sur 200 réalisations, 
+répétée 10000 fois.
+On compare avec la distribution asymptotique.
+}
+\label{fig-quantileAsymp}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsquantileE]
+\lstinputlisting{../scripts/exercices-stats-estimquantileE.sce}
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Moyenne Empirique(X)=15.651964
+E(X)=15.513975
+Variance Empirique(X)=1.112914
+V(X)=1.094063
+\end{lstlisting}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Quantile de Wilks (*)}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A}
+
+\begin{Exercise}[difficulty=0,label=exowilksA]
+
+Calculer les rangs des quantiles de Wilks associés à 
+$n=100$ et $\alpha=0.5$ (médiane) pour:
+\begin{enumerate}
+\item $\beta=0.5$
+\item $\beta=0.95$
+\end{enumerate}
+
+Calculer les rangs des quantiles de Wilks associés à 
+$\alpha=0.95$ et $\beta=0.95$ pour:
+\begin{enumerate}
+\item $n=53$
+\item $n=59$
+\item $n=124$
+\item $n=153$
+\end{enumerate}
+
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exowilksA]
+\lstinputlisting{../scripts/exercices-stats-wilksA.sce}
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->wilks(0.5,0.5,100) 
+ ans  =
+    51.  
+-->wilks(0.5,0.95,100) 
+ ans  =
+    59.  
+-->wilks(0.95,0.95,53) 
+ ans  =
+    0.  
+-->wilks(0.95,0.95,59) 
+ ans  =
+    59.  
+-->wilks(0.95,0.95,124) 
+ ans  =
+    122.  
+-->wilks(0.95,0.95,153) 
+ ans  =
+    150.  
+\end{lstlisting}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience B}
+
+\begin{Exercise}[difficulty=0,label=exowilksB]
+
+On considère une variable $X$ uniforme dans $[0,1]$. 
+On calcule le quantile empirique sur 200 réalisations indépendantes 
+de la variable $X$. 
+
+\begin{enumerate}
+\item Générer 10000 réalisations du quantile empirique et tracer 
+son histogramme.
+\item Générer 10000 réalisations du quantile de Wilks à 95\% de 
+confiance et tracer son histogramme.
+\item Reproduire la figure \ref{fig-quantileWilks}.
+\end{enumerate}
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/quantileWilks}
+\end{center}
+\caption{
+Distribution du quantile à 95\% d'une variable uniforme, 
+par une méthode de Monte-Carlo simple sur 200 réalisations, 
+répétée 10000 fois.
+Comparaison avec le quantile de Wilks.
+}
+\label{fig-quantileWilks}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exowilksB]
+\lstinputlisting{../scripts/exercices-stats-wilksB.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Fonction de répartition empirique}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A}
+
+\begin{Exercise}[difficulty=0,label=exoecdfA]
+
+On considère une variable $X$ de loi normale standard. 
+On souhaite comparer la fonction de répartition empirique 
+avec \scivar{n=100} réalisations indépendantes et la fonction 
+de répartition.
+
+\begin{enumerate}
+\item Générer \scivar{n=100} réalisations de la variable $X$. 
+\item Ordonner les réalisations par ordre croissant.
+\item Evaluer la fonction de répartition pour les réalisations.
+\item Créer un graphique présentant la fonction de répartition 
+empirique et la fonction de répar\-tition.
+\item Reproduire la figure \ref{fig-ecdfNormale}.
+\end{enumerate}
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/ecdfNormale}
+\end{center}
+\caption{
+Fonction de répartition de la loi normale standard 
+et fonction de répartition empirique avec 100 réalisations 
+indépendantes.
+}
+\label{fig-ecdfNormale}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoecdfA]
+\lstinputlisting{../scripts/exercices-stats-ecdfA.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience B}
+
+\begin{Exercise}[difficulty=0,label=exoecdfB]
+
+\begin{enumerate}
+\item Répéter l'expérience A, avec $X$ une variable exponentielle de 
+moyenne $\mu=5$.
+
+\item Reproduire la figure \ref{fig-ecdfExp}.
+\end{enumerate}
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/ecdfExp}
+\end{center}
+\caption{
+Fonction de répartition de la loi exponentielle de paramètre $\mu=5$
+et fonction de répartition empirique avec 100 réalisations 
+indépendantes.
+}
+\label{fig-ecdfExp}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoecdfB]
+\lstinputlisting{../scripts/exercices-stats-ecdfB.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience C (*)}
+
+\begin{Exercise}[difficulty=0,label=exoecdfC]
+
+On souhaite évaluer la convergence de la fonction de répartition 
+empirique sur \scivar{n} réalisations, lorsque \scivar{n} augmente.
+
+\begin{enumerate}
+\item Répéter l'expérience B, avec \scivar{n=100,200,500,1000}.
+
+\item Voir la figure \ref{fig-ecdfConvergence}.
+\end{enumerate}
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=16cm]{figures/ecdfConvergence}
+\end{center}
+\caption{
+Convergence de la fonction de répartition empirique de la 
+loi exponentielle de paramètre $\mu=5$ vers 
+la fonction de répartition.
+}
+\label{fig-ecdfConvergence}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoecdfC]
+\lstinputlisting{../scripts/exercices-stats-ecdfC.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{QQ-Plot}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+Soit $X$ et $Y$ deux variables aléatoires, de fonctions de répartion 
+$F_X$ et $F_Y$. 
+Soit $x_i$ et $y_i$ des réalisations indépendantes de $X$ et $Y$, 
+pour $i=1,2,...,n$. 
+Le QQ-plot (quantile empirique,quantile empirique) permet 
+de voir si la distribution $F_X$ est proche de $F_Y$, 
+en calculant les distributions empiriques des deux échantillons.
+On ordonne les réalisations par ordre croissant, de telle sorte que
+$$
+x_1 < x_2 < ... < x_n
+$$
+et
+$$
+y_1 < y_2 < ... < y_n.
+$$
+Alors $x_1$ est le quantile empirique associé à la probabilité $p_1=0$, 
+puisqu'il n'y a pas de réalisation strictement inférieure à $x_1$. 
+De même, $x_2$ est le quantile empirique associé à la probabilité $p_2=1/n$, 
+puisqu'il y a une seule réalisation strictement inférieure à $x_2$ (c'est $x_1$).  
+
+De manière générale, $x_i$ est le quantile empirique associé à la probabilité 
+$p_i=(i-1)/n$, pour $i=1,2,...,n$. 
+En effet, il y a $i-1$ réalisations strictement inférieures à $x_i$, 
+puisqu'il s'agit des réalisations $x_1$, $x_2$, ..., $x_{i-1}$.
+
+Le QQ-plot est le graphique présentant les couples $(x_i,y_i)$, 
+pour $i=1,2,...,n$. 
+Si les distributions de $X$ et $Y$ sont les mêmes, alors les couples 
+devraient être placés dans le voisinage d'une droite. 
+Pour le vérifier, on peut tracer une droite qui relie les premiers et 
+troisièmes quartiles.
+
+Le QQ-plot (quantile empirique,quantile théorique) permet de comparer 
+la distribution empirique d'un échantillon avec une distribution 
+de test $F_Y$. 
+En effet, si on ne dispose que d'un échantillon 
+$$
+x_1,\ldots,x_n,
+$$
+alors on peut calculer les quantiles théoriques 
+$$
+y_i=F_Y^{-1}(p_i),
+$$
+où $F_Y^{-1}$ est la fonction de répartition inverse 
+(quantile) que l'on souhaite tester. 
+Si les points $(x_i,y_i)$ sont proches de la diagonale, 
+alors la distribution de $X$ est proche de $F_Y$. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A1}
+
+\begin{Exercise}[difficulty=0,label=statsqqplotA1]
+On souhaite tracer le QQ-plot d'un échantillon de 50 
+réalisations d'une variable normale de moyenne $\mu=1$ 
+et d'écart-type $\sigma=3$. 
+L'objectif est de reproduire la figure \ref{fig-qqplotNormal}.
+
+\begin{enumerate}
+\item Générer les réalisations \scivar{x}.
+\item Ordonner les réalisations par ordre croissant. 
+\item Calculer les probabilités \scivar{p} associées à chaque réalisation.
+\item Calculer les quantiles de la loi normale de moyenne $\mu=1$ 
+et d'écart-type $\sigma=3$, en inversant la fonction de répartition 
+pour les probabilités \scivar{p}. 
+\item Tracer le QQ-plot des réalisations, ainsi que la diagonale.
+\end{enumerate}
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/qqplotNormal}
+\end{center}
+\caption{
+QQ-plot pour 50 réalisations d'une variable normale 
+de moyenne $\mu=1$ et d'écart-type $\sigma=3$.
+}
+\label{fig-qqplotNormal}
+\end{figure}
+
+\subsubsection{Squelette}
+\lstinputlisting{../scripts/exercices-stats-qqplotA1-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsqqplotA1]
+
+\lstinputlisting{../scripts/exercices-stats-qqplotA1.sce}
+
+On observe que l'adéquation est proche au centre du domaine. 
+L'adéquation est un peu moins bonne pour les quantiles extrêmes, 
+mais remarquablement acceptable pour des évènements aussi rares.
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A2}
+
+\begin{Exercise}[difficulty=0,label=statsqqplotA2]
+On souhaite observer le QQ-plot d'une variable normale standard, 
+lorsqu'on considère des probabilités $p$ régulièrement espacées. 
+L'objectif est de reproduire la figure \ref{fig-qqplotNormal01}. 
+
+\begin{enumerate}
+\item Calculer les quantiles $q$ d'une variable normale standard, 
+pour 20 valeurs de probabilité $p$ uniformément réparties 
+entre 0.01 et 0.99.
+\item Dessiner ces quantiles sur un QQ-plot, en traçant les 
+couples de points $(q_i,q_i)$. 
+\item Tracer les verticales et les horizontales correspondantes.
+\end{enumerate}
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=8cm]{figures/qqplotNormal01}
+\end{center}
+\caption{
+QQ-plot pour 20 quantiles d'une variable normale 
+de moyenne $\mu=0$ et d'écart-type $\sigma=1$.
+}
+\label{fig-qqplotNormal01}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsqqplotA2]
+\lstinputlisting{../scripts/exercices-stats-qqplotA2.sce}
+
+On observe qu'il y a plus de points lorsque $q=0$, ce qui 
+est attendu pour une variable normale standard. 
+Les points sont plus espacés au fur et à mesure qu'on 
+s'éloigne du centre.
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience B (*)}
+
+\begin{Exercise}[difficulty=0,label=exoqqplotB]
+
+Répéter l'expérience A, avec la fonction \scifun{qqplot} du 
+module Stixbox.
+
+Reproduire la figure \ref{fig-qqplotConvergence}.
+
+\end{Exercise}
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=16cm]{figures/qqplotConvergence}
+\end{center}
+\caption{
+QQ-plot pour 10, 50, 100 et 1000 réalisations d'une variable normale 
+de moyenne $\mu=1$ et d'écart-type $\sigma=3$.
+}
+\label{fig-qqplotConvergence}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoqqplotB]
+\lstinputlisting{../scripts/exercices-stats-qqplotB.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience C (*)}
+
+\begin{Exercise}[difficulty=0,label=exoqqplotC]
+
+On souhaite observer un QQ-plot sur des données réelles, et non 
+des données simulées comme dans les expériences précédentes. 
+On s'intéresse aux données de température corporelle et de pulsations 
+cardiaques issues des articles suivants :
+\begin{enumerate}
+\item Mackowiak, P. A., Wasserman, S. S., and Levine, M. M.  (1992), 
+"A Critical Appraisal of 98.6 Degrees F, the Upper Limit of the Normal Body Temperature, and
+Other Legacies of Carl Reinhold August Wunderlich", Journal of the
+American Medical Association, 268, 1578-1580.
+\item "Datasets and Stories", "What's Normal? -- Temperature, Gender, and Heart
+Rate" in the Journal of Statistics Education (Shoemaker 1996).
+\end{enumerate}
+Les données sont fournies dans le fichier \scivar{"normtemp.dat.txt"}. 
+Il y a trois colonnes:
+\begin{enumerate}
+\item Body temperature (degrees Fahrenheit),
+\item Gender (1 = male, 2 = female),
+\item Heart rate (beats per minute).
+\end{enumerate}
+
+\begin{enumerate}
+\item Lire les données dans la matrice \scivar{x}. 
+Indication : utiliser \scifun{fscanfMat}.
+\item Retirer la seconde colonne de la matrice \scivar{x} (c'est le sexe 
+des participants, qui ne nous intéresse pas ici).
+\item Faire l'hypothèse que les deux variables (température et pulsations) 
+suivent une loi normale, et estimer la moyenne et la variance de chaque variable.
+\item Tracer le qq-plot de la température et des pulsations, 
+en faisant l'hypothèse de normalité.
+\item Tracer l'histogramme empirique pour chaque variable.
+\item Reproduire la figure \ref{fig-qqplotTemp}.
+\item Identifier les zones où l'hypothèse de normalité est discutable.
+\end{enumerate}
+
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=16cm]{figures/qqplotTemp}
+\end{center}
+\caption{
+Température du corps et pulsations cardiaques de 130 individus. 
+}
+\label{fig-qqplotTemp}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoqqplotC]
+\lstinputlisting{../scripts/exercices-stats-qqplotC.sce}
+
+
+On constate que l'adéquation à la loi normale est assez satisfaisante, 
+sauf, peut-être, pour des températures corporelles élevées. 
+On constate que les températures supérieures à 99.5 (F) ou 
+inférieures à 97 (F) semblent moins correspondre à la loi 
+normale. 
+Cela se voit sur l'histogramme, qui est asymétrique, avec 
+davantage de réalisations inférieures à la moyenne.
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience D (*)}
+
+\begin{Exercise}[difficulty=0,label=exoqqplotD]
+
+On s'intéresse aux données extraites de 
+"Les 500 premiers groupes français et européens", Enjeux-Les Echos, hors-série, 
+novembre 1998 issues de "La France en faits et chiffres" (2000), INSEE.
+
+On dispose de 45 groupes francais de l'industrie et des
+services pour l'annee 1997 : 
+\begin{enumerate}
+\item chiffre d'affaire en milliards de francs (1ère colonne), 
+\item nombre de salariés en milliers (2ème colonne),
+\item revenu net en milliards de francs (3ème colonne).
+\end{enumerate}
+
+Les données sont fournies par le 23ième dataset de la 
+fonction \scifun{getdata} du module Stixbox.
+On cherche à voir si le nombre de salariés et le revenu net suivent 
+une loi normale.
+
+\begin{enumerate}
+\item Lire les données. 
+Indication : utiliser la fonction \scifun{getdata}.
+\item Retirer la colonne numéro (Chiffre d'Affaire), qui ne nous intéresse 
+pas dans cette étude. 
+\item Estimer la moyenne empirique et la variance empirique 
+des deux variables.
+\item Tracer le qq-plot et l'histogramme pour chacune des deux variables.
+\item Reproduire la figure \ref{fig-qqplotEntreprises}.
+\item Identifier les zones des données où l'hypothèse de normalité 
+est discutable.
+\end{enumerate}
+
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=16cm]{figures/qqplotEntreprises}
+\end{center}
+\caption{
+Nombre de salariés (en milliers) et revenu net (en milliards de Francs) 
+de 45 entreprises françaises et européennes (1998).
+}
+\label{fig-qqplotEntreprises}
+\end{figure}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoqqplotD]
+\lstinputlisting{../scripts/exercices-stats-qqplotD.sce}
+
+
+On constate qu'aucune des deux variables ne semble s'ajuster à 
+une distribution normale. 
+
+Pour la variable "Nombre de salariés", les quantiles extrêmes sont trop 
+fréquents, tandis que les valeurs moyennes sont trop rares. 
+On peut le voir facilement sur l'histogramme, qui est très asymétrique. 
+Le QQ-plot a une forme de U, très éloigné de la diagonale.
+
+Pour la variable "Revenu net", les quantiles extrêmes sont trop 
+fréquents, tandis que les valeurs moyennes semblent s'ajuster assez 
+bien à une distribution normale. 
+L'histogramme, est asymétrique, avec trop de quantiles élevés. 
+Le QQ-plot a une forme de S, assez éloignée de la diagonale.
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience E (*)}
+
+\begin{Exercise}[difficulty=0,label=exoqqplotE]
+
+Tracer le qq-plot et l'histogramme empirique de 10 000 réalisations 
+d'une variable uniforme dans $[0,1]$, en 
+faisant l'hypothèse que les données suivent une loi normale.
+
+Reproduire la figure \ref{fig-qqplotU01}.
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=16cm]{figures/qqplotU01}
+\end{center}
+\caption{
+QQ-plot et histogramme de 10 000 réalisations d'une variable 
+uniforme dans $[0,1]$.
+}
+\label{fig-qqplotU01}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoqqplotE]
+\lstinputlisting{../scripts/exercices-stats-qqplotE.sce}
+
+On constate que le QQ-plot a une forme de "S".
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience F (*)}
+
+\begin{Exercise}[difficulty=0,label=exoqqplotF]
+
+Tracer le qq-plot et l'histogramme empirique de 10 000 réalisations 
+d'une variable exponentielle de moyenne $\mu=1$, en 
+faisant l'hypothèse que les données suivent une loi normale.
+
+Reproduire la figure \ref{fig-qqplotExp1}. 
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=16cm]{figures/qqplotExp1}
+\end{center}
+\caption{
+QQ-plot et histogramme de 10 000 réalisations d'une variable 
+exponentielle de moyenne $\mu=1$.
+}
+\label{fig-qqplotExp1}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoqqplotF]
+\lstinputlisting{../scripts/exercices-stats-qqplotF.sce}
+
+On constate que le QQ-plot a une forme de "U".
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience G (*)}
+
+\begin{Exercise}[difficulty=0,label=exoqqplotG]
+
+Tracer le qq-plot et les histogrammes empiriques de 10 000 réalisations 
+de deux variables normales:
+\begin{itemize}
+\item une variable $X$ de moyenne $\mu=0$ et d'écart-type $\sigma=1$,
+\item une variable $Y$ de moyenne $\mu=0$ et d'écart-type $\sigma=2$.
+\end{itemize}
+Reproduire la figure \ref{fig-qqplotNormal12}.
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/qqplotNormal12}
+\end{center}
+\caption{
+QQ-plot et histogramme de 10 000 réalisations 
+d'une variable normale de moyenne $\mu=0$ et d'écart-type $\sigma=1$ et 
+d'une variable normale de moyenne $\mu=0$ et d'écart-type $\sigma=2$.
+}
+\label{fig-qqplotNormal12}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoqqplotG]
+\lstinputlisting{../scripts/exercices-stats-qqplotG.sce}
+
+On constate que les données sont sur une droite qui relie 
+des premiers et troisième quartiles.
+
+
+\end{Answer}
+

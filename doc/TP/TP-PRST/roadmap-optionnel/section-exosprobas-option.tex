@@ -1,0 +1,665 @@
+% Copyright (C) 2013 - Michael Baudin
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Exercices Probabilités Optionnels}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Loi binomiale (théorie)}
+
+Soit $N$ un entier positif et $p_r$ une probabilité dans l'intervalle 
+$(0,1)$. 
+On réalise une expérience de Bernoulli, dans laquelle on obtient un succès 
+avec une probabilité $p_r$ et un échec avec une probabilité $1-p_r$. 
+On répète cette expérience $N$ fois. 
+Soit $X$ le nombre de succès. 
+Alors $X$ suit une loi binomiale de paramètres $p_r$ et $N$. 
+Sa densité de probabilité est:
+\begin{eqnarray}
+\label{eqn-loibernoulli}
+f(x,N,p_r)=\nchoosek{N}{x} p_r^x (1-p_r)^{N-x},
+\end{eqnarray}
+pour $x=0,1,2,...$, où $\nchoosek{N}{x}$ est le coefficient 
+binomial :
+$$
+\nchoosek{N}{x} = \frac{N!}{x!(N-x)!}
+$$
+
+\begin{Exercise}[difficulty=0,label=loibernoulli]
+Démontrer l'équation \ref{eqn-loibernoulli}.
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=loibernoulli]
+Nous devons montrer que 
+$$
+P(X=x) = \nchoosek{N}{x} p_r^x (1-p_r)^{N-x},
+$$
+pour $x=0,1,2,...$.
+En effet, comme la probabilité d'un succès est $p_r$, 
+et comme les évènements sont indépendants 
+la probabilité de $x$ succès est le produit 
+des $x$ probabilités $p_r$, ce qui conduit à $p_r^x$. 
+Comme le nombre d'essais est $N$, le nombre d'échecs est 
+$N-x$. 
+De plus, la probabilité d'un échec est $1-p_r$, 
+de telle sorte que la probabilité de $N-x$ échecs 
+est $(1-p_r)^{N-x}$. 
+Enfin, la taille de l'ensemble $\{X=x\}$ est donné 
+par le coefficient binomial 
+$$
+\nchoosek{N}{x},
+$$
+ce qui conclut la preuve. 
+\end{Answer}
+
+\begin{Exercise}[difficulty=0,label=mombernoulli]
+Soit $X$ une variable aléatoire distribuée selon 
+la loi binomiale de paramètres $N$ et $p_r$. 
+Montrer que 
+\begin{eqnarray}
+\label{eqn-espbernoulli}
+E(X)=np_r, \quad V(X)=np_r(1-p_r).
+\end{eqnarray}
+\end{Exercise}
+
+\noindent\makebox[\linewidth]{\rule{\textwidth}{1pt}} 
+{\bf Rappel} : 
+
+On rappelle que, pour une variable discrète, 
+l'espérance est définie par 
+$$
+E(X) = \sum_{i} x_i P(X=x_i).
+$$
+De plus, la variance est définie par :
+$$
+V(X) = E((X-\mu)^2),
+$$
+où $\mu=E(X)$.
+La variance de $X$ peut se calculer en fonction 
+de $\mu$ et $E(X^2)$. 
+En effet, 
+\begin{eqnarray*}
+V(X) 
+&=& E(X^2-2\mu X+\mu^2) \\
+&=& E(X^2)-2\mu E(X)+\mu^2 \\
+&=& E(X^2)-2\mu^2+\mu^2 \\
+&=& E(X^2)-\mu^2.
+\end{eqnarray*}
+\noindent\makebox[\linewidth]{\rule{\textwidth}{1pt}} 
+
+\begin{Answer}[ref=mombernoulli]
+Soit $X_i$ la variable aléatoire définie par 
+$$
+X_i = \left\{
+\begin{array}{l}
+1 \textrm{ si l'essai i est un succès,} \\
+0 \textrm{ sinon}.
+\end{array}
+\right.
+$$
+pour $i=1,\ldots,N$. 
+Nous allons calculer l'espérance et la variance 
+de cette variable aléatoire. 
+
+Alors, par définition de l'espérance, 
+\begin{eqnarray*}
+E(X_i)
+&=0\times P(X=0) + 1\times P(X=1) \\
+&= p_r,
+\end{eqnarray*}
+et 
+\begin{eqnarray*}
+V(X_i)
+&=E(X_i^2) - E(X_i)^2 \\
+&= E(X_i^2) - p_r^2.
+\end{eqnarray*}
+De plus, 
+\begin{eqnarray*}
+E(X_i^2) 
+&= 0^2 \times P(X=0) + 1^2 \times P(X=1) \\
+&= p_r,
+\end{eqnarray*}
+ce qui implique 
+\begin{eqnarray*}
+V(X_i)
+&= p_r - p_r^2 \\
+&= p_r(1 - p_r).
+\end{eqnarray*}
+
+On peut en déduire l'espérance et la variance de la 
+variable $X$. 
+En effet, par la propriété de l'espérance, on a  
+\begin{eqnarray*}
+E(X)
+&= \sum_{i=1}^N E(X_i) \\
+&= np_r.
+\end{eqnarray*}
+De plus, 
+\begin{eqnarray*}
+V(X)
+&= \sum_{i=1}^N V(X_i) \\
+&= p_r(1 - p_r),
+\end{eqnarray*}
+puisque les variables $X_i$ sont indépendantes. 
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Loi uniforme (théorie)}
+
+Soit $a$ et $b$ deux réels tels que $a<b$. 
+La variable $X$ suit une loi uniforme de paramètres $a$ et $b$ si 
+sa densité est:
+$$
+f(x,a,b)=\frac{1}{b-a}
+$$
+si $x\in[a,b]$ et zéro sinon. 
+En d'autres termes, toutes les valeurs dans l'intervalle 
+$[a,b]$ ont la même chance de se réaliser. 
+L'espérance de $X$ et sa variance sont 
+\begin{eqnarray}
+E(X)&=&\frac{a+b}{2}, \label{eq-meanunif} \\
+V(X)&=&\frac{(b-a)^2}{12}. \label{eq-varunif}
+\end{eqnarray}
+
+\begin{Exercise}[difficulty=0,label=loiuniforme]
+Démontrer les équations \ref{eq-meanunif} et 
+\ref{eq-varunif}.
+\end{Exercise}
+
+\noindent\makebox[\linewidth]{\rule{\textwidth}{1pt}} 
+{\bf Rappel} : 
+
+Pour une variable aléatoire $X$ continue, 
+l'espérance est définie par 
+$$
+E(X) = \int_x x f(x) dx,
+$$
+où $f$ est la densité de probabilité de $X$. 
+
+\noindent\makebox[\linewidth]{\rule{\textwidth}{1pt}} 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=loiuniforme]
+Par définition de l'espérance, 
+\begin{eqnarray*}
+E(X)
+&=& \int_a^b \frac{x}{b-a} dx \\ 
+&=& \frac{1}{b-a} \int_a^b x dx \\ 
+&=& \frac{b^2-a^2}{2(b-a)} \\ 
+&=& \frac{a+b}{2},
+\end{eqnarray*}
+puisque 
+$$
+b^2-a^2 = (a+b)(b-a).
+$$
+De plus, 
+\begin{eqnarray*}
+E(X^2)
+&=& \int_a^b \frac{x^2}{b-a} dx \\ 
+&=& \frac{1}{b-a} \int_a^b x^2 dx \\ 
+&=& \frac{b^3-a^3}{3(b-a)} \\ 
+&=& \frac{a^2+ab+b^2}{3},
+\end{eqnarray*}
+puisque 
+$$
+b^3-a^3 = (a^2+ab+b^2)(b-a).
+$$
+Par conséquent, 
+\begin{eqnarray*}
+V(X) 
+&=& E(X^2)-E(X)^2 \\
+&=& \frac{a^2+ab+b^2}{3} - \frac{(a+b)^2}{4} \\
+&=& \frac{4a^2+4ab+4b^2-3a^2-6ab-3b^2}{12} \\
+&=& \frac{a^2-2ab+b^2}{12} \\
+&=& \frac{(a-b)^2}{12},
+\end{eqnarray*}
+ce qui conclut la preuve. \qed
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Loi normale (théorie)}
+
+\begin{Exercise}[difficulty=0,label=momentgen]
+Soit $X$ une variable aléatoire. 
+On appelle fonction génératrice des moments la fonction 
+$M$ définie par 
+$$
+M(t)=E\left(e^{tX}\right),
+$$ 
+pour tout $t\in\RR$. 
+\begin{enumerate}
+\item Montrer que 
+\begin{eqnarray}
+\label{eqn-momgenfun1}
+M^\prime(0)=E(X).
+\end{eqnarray}
+
+\item Montrer que 
+\begin{eqnarray}
+\label{eqn-momgenfun2}
+M^{\prime\prime}(0)=E(X^2).
+\end{eqnarray}
+
+\item Montrer que 
+\begin{eqnarray}
+\label{eqn-momgenfun3}
+M^{(n)}(0)=E(X^n),
+\end{eqnarray}
+pour tout entier $n$.
+\end{enumerate}
+\end{Exercise}
+
+\begin{Answer}[ref=momentgen]
+Par définition de la fonction $M$, on a 
+\begin{eqnarray*}
+M^\prime(t)
+&=&\frac{d}{dt} E\left(e^{tX}\right) \\
+&=&\frac{d}{dt} \int_x e^{tX} f(x) dx \\
+&=& \int_x \frac{d}{dt} (e^{tX}) f(x) dx \\
+&=& E\left(\frac{d}{dt} (e^{tX})\right) \\
+&=& E\left(X e^{tX}\right),
+\end{eqnarray*}
+ce qui conduit directement à l'équation \ref{eqn-momgenfun1}.
+De même, 
+\begin{eqnarray*}
+M^{\prime\prime}(t)
+&=&\frac{d^2}{dt^2} E\left(e^{tX}\right) \\
+&=& E\left(\frac{d^2}{dt^2} (e^{tX})\right) \\
+&=& E\left(X^2 e^{tX}\right),
+\end{eqnarray*}
+ce qui conduit directement à l'équation \ref{eqn-momgenfun2}.
+De manière générale, 
+\begin{eqnarray*}
+M^{(n)}(t)
+&=&\frac{d^n}{dt^n} E\left(e^{tX}\right) \\
+&=& E\left(\frac{d^n}{dt^n} (e^{tX})\right) \\
+&=& E\left(X^n e^{tX}\right),
+\end{eqnarray*}
+ce qui conduit directement à l'équation \ref{eqn-momgenfun3}, 
+et conclut la preuve. \qed
+\end{Answer}
+
+\begin{Exercise}[difficulty=0,label=momgenfunnormal]
+Soit $X$ une variable aléatoire normale de paramètres 
+$\mu$ et $\sigma$. 
+Montrer que la fonction génératrice des moments de $X$ 
+est 
+$$
+M(t)=\exp\left( \mu t + \frac{\sigma^2 t^2}{2} \right).
+$$
+En déduire que 
+$$
+E(X)=\mu, \quad V(X)=\sigma^2.
+$$
+\end{Exercise}
+
+Indication : on utilisera le changement 
+de variable 
+$$
+z=\frac{x-\mu}{\sigma}
+$$
+et on démontrera l'égalité 
+$$
+t\sigma z-\frac{z^2}{2}
+=  \frac{t^2 \sigma^2}{2} -\frac{(z-t\sigma)^2}{2},
+$$
+pour tout $t\in\RR$.
+
+\begin{Answer}[ref=momgenfunnormal]
+Par définition de la fonction génératrice des moments, 
+\begin{eqnarray*}
+M(t)
+&=&E\left(e^{tX}\right) \\
+&=& \frac{1}{\sqrt{2\pi}\sigma} \int_{-\infty}^{\infty} 
+e^{tx} e^{-\frac{(x-\mu)^2}{2\sigma^2}}dx.
+\end{eqnarray*}
+On considère le changement de variable permettant 
+de transformer la variable $x$ en une variable $z$ 
+de loi normale de moyenne zéro et de variance unité, 
+c'est à dire 
+$$
+z=\frac{x-\mu}{\sigma}.
+$$
+Cela implique
+$$
+x=\mu+\sigma z.
+$$
+Par conséquent, 
+\begin{eqnarray*}
+M(t)
+&=& \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} 
+e^{t(\mu+\sigma z)} e^{-\frac{z^2}{2}}dz \\
+&=& \frac{e^{t\mu}}{\sqrt{2\pi}} \int_{-\infty}^{\infty} 
+e^{t\sigma z} e^{-\frac{z^2}{2}} dz \\
+&=& \frac{e^{t\mu}}{\sqrt{2\pi}} \int_{-\infty}^{\infty} 
+e^{t\sigma z -\frac{z^2}{2}} dz.
+\end{eqnarray*}
+
+Or 
+\begin{eqnarray*}
+(z-t\sigma)^2
+&=& z^2-2zt\sigma + t^2 \sigma^2,
+\end{eqnarray*}
+ce qui implique 
+\begin{eqnarray*}
+-\frac{(z-t\sigma)^2}{2}
+&=& -\frac{z^2}{2}+zt\sigma - \frac{t^2 \sigma^2}{2}. 
+\end{eqnarray*}
+Par conséquent, 
+\begin{eqnarray*}
+t\sigma z-\frac{z^2}{2}
+&=&  \frac{t^2 \sigma^2}{2} -\frac{(z-t\sigma)^2}{2}. 
+\end{eqnarray*}
+
+Cela implique 
+\begin{eqnarray*}
+M(t)
+&=& \frac{e^{t\mu}}{\sqrt{2\pi}} \int_{-\infty}^{\infty} 
+e^{\frac{t^2 \sigma^2}{2} -\frac{(z-t\sigma)^2}{2}} dz \\
+&=& \frac{e^{t\mu + \frac{t^2 \sigma^2}{2}}}{\sqrt{2\pi}} \int_{-\infty}^{\infty} 
+e^{-\frac{(z-t\sigma)^2}{2}} dz.
+\end{eqnarray*}
+Or 
+$$
+\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} 
+e^{-\frac{(z-t\sigma)^2}{2}} dz = 1,
+$$
+puisque c'est l'intégrale de la densité de probabilité 
+de la variable $z-t\sigma$ de moyenne $t\sigma$ 
+et d'écart-type unité.
+On obtient alors 
+\begin{eqnarray*}
+M(t)
+&=& e^{t\mu + \frac{t^2 \sigma^2}{2}}
+\end{eqnarray*}
+ce qui conclut la preuve pour le calcul 
+de la fonction génératrice des moments de $X$. \qed
+
+La dérivée de la fonction génératrice est 
+\begin{eqnarray*}
+M^\prime(t)
+&=& \left(\mu + t \sigma^2\right) e^{t\mu + \frac{t^2 \sigma^2}{2}} \\
+&=& \left(\mu + t \sigma^2\right) M(t),
+\end{eqnarray*}
+ce qui implique 
+\begin{eqnarray*}
+E(X)=M^\prime(0) = \mu M(0) = \mu,
+\end{eqnarray*}
+puisque $M(0)=1$, 
+ce qui conclut la preuve pour le calcul 
+de l'espérance de $X$. \qed
+
+La dérivée seconde de la fonction génératrice est 
+\begin{eqnarray*}
+M^{\prime\prime}(t)
+&=& \sigma^2 M(t) + \left(\mu + t \sigma^2\right) M^\prime(t) \\
+&=& \sigma^2 M(t) + \left(\mu + t \sigma^2\right)^2 M(t),
+\end{eqnarray*}
+ce qui implique 
+\begin{eqnarray*}
+E(X^2)
+&=& M^{\prime\prime}(0) \\
+&=& \sigma^2 M(0) + \mu^2 M(0) \\
+&=& \sigma^2 + \mu^2.
+\end{eqnarray*}
+Par conséquent, la variance de $X$ est 
+$$
+V(X)=E(X^2)-E(X)^2 = \sigma^2 + \mu^2 - \mu^2 = \sigma^2,
+$$
+ce qui conclut la preuve pour le calcul 
+de la variance de $X$. \qed
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Produits défaillants sur une ligne de production (*)}
+
+Source : Section 4.3 - Binomial Distribution, 
+"Introductory Probability and Statistical Applications" par Paul L. Meyer.
+
+\begin{Exercise}[difficulty=0,label=exoproduction]
+Supposons que des objets sont produits par une ligne de production, 
+et classés comme défai\-llants ou non-défaillants, indépendamment les 
+uns des autres.
+La probabilité qu'un objet soit non-défaillant est pr=0.8. 
+A un moment dans la ligne de production, on sélectionne un échantillon 
+en prenant trois objets au hasard. 
+Calculer la probabilité que l'échantillon contienne 0, 1, 2 ou 3 
+objets non-défaillants. 
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Squelette}
+
+Pour vous aider dans votre progression, vous pouvez vous inspirer 
+du modèle de script suivant.
+
+\lstinputlisting{../scripts/exercices-probas-production-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoproduction]
+\lstinputlisting{../scripts/exercices-probas-production.sce}
+
+\begin{lstlisting}
+-->P0 = distfun_binopdf(0,3,0.8)
+ s0  =
+    0.008  
+-->P1 = distfun_binopdf(1,3,0.8)
+ s1  =
+    0.096  
+-->P2 = distfun_binopdf(2,3,0.8)
+ s2  =
+    0.384  
+-->P3 = distfun_binopdf(3,3,0.8)
+ s3  =
+    0.512  
+\end{lstlisting}
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Puissance dissipée par une résistance (*)}
+
+\begin{Exercise}[difficulty=0,label=exoresis]
+Source: Section 5.5 "Normal Random Variables", Example 5.5c
+"Introduction to Probability and Statistics for Engineers and Scientists", 
+3rd ed, S. Ross (Elsevier, 2004) 
+
+Considérons la puissance $W$ dissipée par 
+une résistance (en watts). 
+Elle satisfait l'équation 
+$$
+W=\frac{U^2}{R}
+$$
+où $R$ est la résistance du conducteur (en ohms) 
+et $U$ est la tension (en volts). 
+Supposons que $R=1/3$ et que $W$ est une variable 
+aléatoire de loi normale de moyenne $\mu=6$ et d'écart-type $\sigma=1$.
+\begin{itemize}
+\item Calculer $E(W)$.
+\item Calculer $P(W>120)$.
+\item Dessiner $P(W>s)$, pour $s>0$ et 
+reproduire la figure \ref{fig-puiss}.
+\end{itemize}
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/puissancedissipee}
+\end{center}
+\caption{Probabilité que la puissance $W$ dépasse un seuil.}
+\label{fig-puiss}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exoresis]
+On a 
+$$
+E(W)=E\left(\frac{U^2}{R}\right)=\frac{1}{R} E(U^2),
+$$
+puisque $R$ est une constante. 
+Par conséquent, 
+$$
+E(W)=\frac{1}{R} (V(U)+E(U)^2) =\frac{1}{R} (\sigma^2+\mu^2).
+$$
+Avec les valeurs numériques, l'espérance de $W$ est :
+$$
+E(W)
+= 3 (1^2+6^2)
+= 111
+$$
+et la probabilité que la puissance dépasse 120 est :
+$$
+P(W>120)
+= P\left(\frac{U^2}{R} > 120\right)
+= P(U^2 > 120 R)
+= P(U > \sqrt{120 R}).
+$$
+D'une manière générale, la probabilité pour que la 
+puissance dépasse $s$ est :
+$$
+P(W>s)= P(U > \sqrt{sR}).
+$$
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Lien entre la loi de Poisson et la loi normale (*)}
+
+Supposons que des événements aléatoires se produisent indépendamment 
+les uns des autres. 
+Soit $\lambda>0$ le nombre moyen d'apparition de ces événements par unité 
+de temps (ou d'espace).
+La variable $X$ suit une loi de Poisson si sa densité de probabilité est
+$$
+f(x,\lambda)=\frac{\lambda^x \exp(-\lambda)}{x!},
+$$
+pour $x=0,1,2,...$.
+
+\begin{Exercise}[difficulty=0,label=exopoissnorm]
+Quand $\lambda$ augmente, la distribution de Poisson 
+de paramètre $\lambda$ approche la distribution normale 
+de moyenne $\lambda$ et d'écart-type $\sqrt{\lambda}$.
+
+Vérifier avec Scilab: avec les valeurs 
+suivantes \scivar{lambda=[4 16 32 10000]}. 
+Indication : utiliser 
+\begin{itemize}
+\item \scivar{distfun\_poisspdf}
+\item \scivar{distfun\_normpdf}
+\end{itemize}
+et reproduire la figure \ref{fig-poiss2norm}.
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/poiss2norm}
+\end{center}
+\caption{Convergence de la loi de Poisson vers la loi normale 
+lorsque la moyenne $\lambda$ de la loi de Poisson 
+augmente.}
+\label{fig-poiss2norm}
+\end{figure}
+
+Reference: \url{http://en.wikipedia.org/wiki/Poisson\_distribution}, section "Related distributions"
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exopoissnorm]
+\lstinputlisting{../scripts/exercices-probas-poi2norm.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Changement de loi : uniforme vers exponentielle (*)}
+
+\begin{Exercise}[difficulty=0,label=exounifexp]
+
+Soit $U$ une variable uniforme dans $[0,1]$. 
+Considérons la variable 
+$$
+X=-\mu \ln(1-U)
+$$
+
+\begin{itemize}
+\item Quelle est la fonction de répartition de $X$ ?
+\item Quelle est la densité de probabilité de $X$ ?
+\item Quelle est la loi de $X$ ?
+\item Générer un échantillon de taille \scivar{N=10000} 
+de réalisations d'une variable aléatoire uniforme de 
+paramètres \scivar{a=0} et \scivar{b=1}. 
+\item Appliquer la transformation $R=-\mu \exp(U)$, 
+avec \scivar{mu=5}. ($U$ et $1-U$ sont de même loi).
+\item Créer l'histogramme empirique des valeurs de \scivar{R}. 
+\item Superposer la densité de la variable exponentielle, 
+de moyenne \scivar{mu=5} et reproduire la figure \ref{fig-unif2exp}.
+\end{itemize}
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/unif2exp}
+\end{center}
+\caption{Transformation des réalisation d'une variable uniforme dans 
+$[0,1]$ vers une variable exponentielle de moyenne 
+$\mu=5$.}
+\label{fig-unif2exp}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exounifexp]
+\lstinputlisting{../scripts/exercices-probas-uni2exp.sce}
+
+Soit $U$ une variable uniforme dans $[0,1]$. 
+Considérons la variable 
+$$
+X=-\mu \ln(1-U)
+$$
+
+\begin{eqnarray}
+P(X\leq x)
+&=& P(-\mu \ln(1-U) \leq x) \\
+&=& P(\ln(1-U) \leq -x/\mu) \\
+&=& P(1-U \leq \exp(-x/\mu)) \\
+&=& P(U \leq 1-\exp(-x/\mu)).
+\end{eqnarray}
+Or, pour la loi uniforme, on a:
+\begin{eqnarray}
+P(U \leq u)
+&=& u,
+\end{eqnarray}
+pour tout $u\in[0,1]$.
+Donc la fonction de répartition de $X$ est:
+\begin{eqnarray}
+F_X(x)
+&=& 1-\exp(-x/\mu).
+\end{eqnarray}
+Par dérivation par rapport à x, on obtient:
+\begin{eqnarray}
+f_X(x)
+&=& F_X(x)^\prime \\
+&=& -\frac{x}{\mu} \exp(-x/\mu),
+\end{eqnarray}
+qui est la densité de probabilité d'une variable exponentielle 
+de moyenne $\mu$.
+
+\end{Answer}

@@ -1,0 +1,435 @@
+% Copyright (C) 2013 - Michael Baudin
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Exercices Probabilités}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Loi binomiale}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+Soit $N$ un entier positif et $p_r$ une probabilité dans l'intervalle 
+$(0,1)$. 
+On réalise une expérience de Bernoulli, dans laquelle on obtient un succès 
+avec une probabilité $p_r$ et un échec avec une probabilité $1-p_r$. 
+On répète cette expérience $N$ fois. 
+Soit $X$ le nombre de succès. 
+Alors $X$ suit une loi binomiale de paramètres $p_r$ et $N$. 
+Sa densité de probabilité est:
+\begin{eqnarray}
+\label{eqn-loibernoulli}
+f(x,N,p_r)=\nchoosek{N}{x} p_r^x (1-p_r)^{N-x},
+\end{eqnarray}
+pour $x=0,1,2,...$, où $\nchoosek{N}{x}$ est le coefficient 
+binomial :
+$$
+\nchoosek{N}{x} = \frac{N!}{x!(N-x)!}
+$$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Exercice}
+
+Dans cet exercice, on calcule la probabilité d'obtenir 
+$x$ succès avec différentes fonctions Scilab : 
+la fonction \scifun{factorial}, 
+la fonction \scifun{specfun\_nchoosek} 
+et la fonction \scifun{distfun\_binopdf}. 
+Bien sûr, vous devez obtenir les mêmes résultats, 
+mais l'exercice montre que la fonction \scifun{distfun\_binopdf} 
+est la plus facile à utiliser (et aussi la plus robuste). 
+
+\begin{Exercise}[difficulty=0,label=exobino]
+Calculer la probabilité d'observer \scivar{x=1} succès 
+dans une expérience de Bernoulli avec \scivar{N=20} expériences, 
+dans laquelle chaque expérience a une probabilité de succès \scivar{pr=0.5}. 
+Pour ce faire, suivez les instructions suivantes.
+\begin{itemize}
+\item Voir la page d'aide \scifun{help factorial}. 
+Voir les paramètres d'entrée, de sortie. 
+
+\item Voir la page d'aide \scifun{help specfun\_nchoosek}.
+Cette fonction calcule le coefficient binomial. 
+Voir les paramètres d'entrée, de sortie. 
+
+\item Voir la page d'aide \scifun{help distfun\_binopdf}. 
+Cette fonction calcule la densité de probabilité (Probability Distribution Function) 
+de la loi binomiale.
+
+\item Calculer la probabilité d'observer \scivar{x=1} succès 
+dans une expérience de Bernoulli avec \scivar{N=20} expériences, 
+dans laquelle chaque expérience a une probabilité de succès \scivar{pr=0.5} :
+\begin{itemize}
+\item avec \scifun{factorial},
+\item avec \scifun{specfun\_nchoosek}, 
+\item avec la fonction \scifun{distfun\_binopdf}.
+\end{itemize}
+
+\end{itemize}
+
+Enfin, dessiner la densité de probabilité pour les paramètres suivants :
+\begin{itemize}
+\item \scivar{pr=0.5}, \scivar{N=20},
+\item \scivar{pr=0.7}, \scivar{N=20},
+\item \scivar{pr=0.5}, \scivar{N=40}.
+\end{itemize}
+Pour cela, utiliser la fonction \scifun{distfun\_binopdf} ainsi que la 
+fonction \scifun{plot} et reproduire la figure~\ref{fig-binopdf}.
+Notez qu'un seul appel à la fonction \scifun{distfun\_binopdf} est suffisant. 
+En effet, la séquence d'appel~:
+\begin{lstlisting}
+P=distfun_binopdf(0:N,N,pr)
+\end{lstlisting}
+calcule le vecteur ligne \scifun{P}, qui contient les probabilités 
+pour $x=0,1,...,N$. 
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=12cm]{figures/binopdf}
+\end{center}
+\caption{Loi Binomiale.}
+\label{fig-binopdf}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Squelette}
+
+Pour vous aider dans votre progression, vous pouvez vous inspirer 
+du modèle de script suivant.
+
+\lstinputlisting{../scripts/exercices-probas-bino-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Sortie}
+
+Le script précédent produit les sorties suivantes.
+
+\begin{lstlisting}
+ P(X=1) (factorial)   
+    0.0000191  
+ P(X=1) (nchoosek)   
+    0.0000191  
+ P(X=1) (binopdf)   
+    0.0000191  
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exobino]
+\lstinputlisting{../scripts/exercices-probas-bino.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Loi uniforme}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+Soit $a$ et $b$ deux réels tels que $a<b$. 
+La variable $X$ suit une loi uniforme de paramètres $a$ et $b$ si 
+sa densité est:
+$$
+f(x,a,b)=\frac{1}{b-a}
+$$
+si $x\in[a,b]$ et zéro sinon. 
+En d'autres termes, toutes les valeurs dans l'intervalle 
+$[a,b]$ ont la même chance de se réaliser. 
+L'espérance de $X$ et sa variance sont 
+\begin{eqnarray}
+E(X)&=&\frac{a+b}{2}, \label{eq-meanunif} \\
+V(X)&=&\frac{(b-a)^2}{12}. \label{eq-varunif}
+\end{eqnarray}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Exercice}
+
+\begin{Exercise}[difficulty=0,label=exounif]
+\begin{itemize}
+\item Voir la page d'aide \scifun{help distfun\_unifrnd}.
+Cette fonction génère des réalisations pseudo-aléatoires 
+("Random") indépendantes, de loi uniforme. 
+\item Générer \scivar{N=1000} réalisations d'une variable 
+uniforme de paramètres \scivar{a=6} et \scivar{b=13}. 
+\item Calculer l'espérance et la variance de la variable aléatoire, avec les 
+équations \ref{eq-meanunif} et \ref{eq-varunif}. 
+\item Utiliser la fonction \scifun{distfun\_unifstat} et comparer.
+\item Voir les pages d'aide des fonctions \scifun{help mean} et 
+\scifun{help variance}.
+Estimer la moyenne empirique et la variance empirique de la 
+variable.
+\item Voir les pages d'aide des fonctions \scifun{help histplot} et 
+\scifun{help distfun\_unifpdf}.
+\item Créer un graphique en comparant l'histogramme empirique et  
+la densité de probabilité. 
+\end{itemize}
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Squelette}
+
+Pour vous aider dans votre progression, vous pouvez vous inspirer 
+du modèle de script suivant.
+
+\lstinputlisting{../scripts/exercices-probas-unif-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exounif]
+
+\lstinputlisting{../scripts/exercices-probas-unif.sce}
+
+Le script précédent produit les sorties suivantes.
+
+\begin{lstlisting}
+-->m = (a+b)/2
+ m  =
+    9.5  
+-->v = (b-a)^2/12
+ v  =
+    4.0833333  
+-->[M,V]=distfun_unifstat(a,b)
+ V  =
+    4.0833333  
+ M  =
+    9.5  
+-->R = distfun_unifrnd(a,b,N,1);
+-->mean(R)
+ ans  =
+    9.4004015  
+-->variance(R)
+ ans  =
+    3.9338764  
+\end{lstlisting}
+
+Voir la figure \ref{fig-unifpdf}.
+\end{Answer}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/unifpdf}
+\end{center}
+\caption{Densité de probabilité de la loi uniforme.}
+\label{fig-unifpdf}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Loi normale}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+Soit $\mu\in\RR$ et $\sigma>$ deux paramètres. 
+La variable $X$ suit la loi normale de moyenne $\mu$ et 
+d'écart-type $\sigma$ si sa densité de probabilité est
+$$
+f(x,\mu,\sigma)=\frac{1}{\sigma\sqrt{2\pi}} \exp\left(-\frac{(x-\mu)^2}{2\sigma^2}\right),
+$$
+pour $x\in\RR$.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Exercice}
+
+\begin{Exercise}[difficulty=0,label=exonorm]
+\begin{itemize}
+\item Dessiner la densité de probabilité de la loi normale 
+de paramètres \scivar{mu=5} et \scivar{sigma=7} en 
+utilisant la fonction \scifun{exp}.
+\item Voir la page d'aide \scifun{help distfun\_normpdf}. 
+Cette fonction calcule la densité de probabilité (PDF) de la 
+loi normale. 
+\item Dessiner la densité de probabilité de la loi normale 
+de paramètres \scivar{mu=5} et \scivar{sigma=7} en 
+utilisant \scifun{distfun\_normpdf}. 
+Reproduire la partie gauche de la figure \ref{fig-normpdf}.
+\item Voir la page d'aide \scifun{help distfun\_normcdf}. 
+Cette fonction calcule la fonction de répartition (CDF) de la 
+loi normale. 
+\item Dessiner la fonction de répartition de la loi normale 
+de paramètres \scivar{mu=5} et \scivar{sigma=7}. 
+Reproduire la partie droite de la figure \ref{fig-normpdf}.
+\end{itemize}
+
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.45\textwidth]{figures/normpdf}
+\includegraphics[width=0.45\textwidth]{figures/normcdf}
+\end{center}
+\caption{
+La loi de distribution normale de paramètres 
+$\mu=5$ et $\sigma=7$. 
+A gauche, la densité de probabilité. 
+A droite, la fonction de répartition. 
+}
+\label{fig-normpdf}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Squelette}
+
+Pour vous aider dans votre progression, vous pouvez vous inspirer 
+du modèle de script suivant.
+
+\lstinputlisting{../scripts/exercices-probas-norm-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exonorm]
+\lstinputlisting{../scripts/exercices-probas-norm.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Règle des trois sigmas}
+
+Source:: 68-95-99.7 rule, (2012), 
+In Wikipedia, The Free Encyclopedia,  
+from \url{http://en.wikipedia.org/wiki/68-95-99.7\_rule}.
+
+\begin{Exercise}[difficulty=0,label=exotroissigmas]
+Supposons que $X$ est une variable aléatoire 
+de loi normale, où $\mu$ est la moyenne et $\sigma$ 
+l'écart-type. 
+Alors :
+\begin{eqnarray*}
+P(\mu-\sigma \le X \le \mu+\sigma)   &\approx& 0.6827 \\
+P(\mu-2\sigma \le X \le \mu+2\sigma) &\approx& 0.9545 \\
+P(\mu-3\sigma \le X \le \mu+3\sigma) &\approx& 0.9973
+\end{eqnarray*}
+
+Vérifier avec Scilab en utilisant la fonction \scivar{distfun\_normcdf}.
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Squelette}
+
+Pour vous aider dans votre progression, vous pouvez vous inspirer 
+du modèle de script suivant.
+
+\lstinputlisting{../scripts/exercices-probas-threes-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exotroissigmas]
+Supposons que $f$ est la densité de probabilité de la variable 
+$X$. 
+Supposons que $F$ est sa fonction de répartition. 
+On a :
+$$
+P(a \le X \le b)
+= \int_a^b f(x)dx 
+= F(b)-F(a),
+$$
+puisque 
+$$
+F(b) = \int_{-\infty}^b f(x)dx.
+$$
+Avec $a=\mu-\sigma$ et 
+$b=\mu+\sigma$, on obtient 
+$$
+P(\mu-\sigma \le X \le \mu+\sigma) 
+= F(\mu+\sigma) - F(\mu-\sigma)
+$$
+et les deux autres calculs se dérivent de la même manière.
+
+\lstinputlisting{../scripts/exercices-probas-threes.sce}
+
+\begin{lstlisting}
+-->distfun_normcdf(1,0,1)-distfun_normcdf(-1,0,1)
+ ans  =
+    0.6826895  
+-->distfun_normcdf(2,0,1)-distfun_normcdf(-2,0,1)
+ ans  =
+    0.9544997  
+-->distfun_normcdf(3,0,1)-distfun_normcdf(-3,0,1)
+ ans  =
+    0.9973002  
+\end{lstlisting}
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Théorème limite central}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+Soit $X$ une variable aléatoire uniforme dans $[-4,2]$. 
+Soit $x_i$ des réalisations indépendantes de la variable $X$, 
+pour $i=1,2,...,n$. 
+On considère la variable aléatoire:
+$$
+Z_n = \frac{x_1+x_2+...x_n-n\mu}{\sqrt{n}\sigma}
+$$
+La loi de $Z_n$ converge vers la loi normale standard, lorsque 
+$n$ est grand.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Exercice}
+On veut vérifier que la loi de $Z_n$ converge vers la loi normale 
+standard.
+
+\begin{Exercise}[difficulty=0,label=exotcl]
+\begin{itemize}
+\item Avec la fonction \scifun{distfun\_unifrnd}, 
+générer un échantillon \scivar{R} avec \scivar{N=10000} lignes
+et \scivar{k=1} colonne, de loi 
+uniforme de paramètres \scivar{a=-4} et \scivar{b=2}.
+\item Avec la fonction \scifun{sum(R,"c")}, faire la somme des 
+colonnes et calculer \scivar{Z}.
+\item Avec la fonction \scifun{histplot}, tracer l'histogramme 
+empirique de \scivar{Z}.
+\item Répéter avec \scivar{k=2,4,8} et reproduire la 
+figure \ref{fig-tcl-unif2norm}.
+\item Optionnel. Superposer la densité de probabilité normale 
+standard.
+\end{itemize}
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{figures/tcl-unif2norm}
+\end{center}
+\caption{
+Illustration du théorème central limite. 
+Convergence de la convergence de $Z_n$ vers une 
+variable de loi normale standard, lorsque 
+$X$ est de loi uniforme de paramètres $a=-4$.
+}
+\label{fig-tcl-unif2norm}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Squelette}
+
+Pour vous aider dans votre progression, vous pouvez vous inspirer 
+du modèle de script suivant.
+
+\lstinputlisting{../scripts/exercices-probas-tcl-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=exotcl]
+\lstinputlisting{../scripts/exercices-probas-tcl.sce}
+
+\end{Answer}

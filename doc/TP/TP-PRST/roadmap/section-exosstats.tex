@@ -1,0 +1,931 @@
+% Copyright (C) 2013 - Michael Baudin
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Exercices Statistiques}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimation de la moyenne}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+Avant de présenter quelques éléments théoriques associés à l'estimation 
+de la moyenne, nous présentons un cours rappel sur les propriétés 
+d'une variable aléatoire de loi normale. 
+
+\noindent\makebox[\linewidth]{\rule{\textwidth}{1pt}} 
+{\bf Rappel} : 
+Supposons que $X$ est une variable aléatoire de loi normale, de moyenne 
+$E(X)$ et de variance $V(X)$. 
+Soit $\alpha$ un réel. 
+Alors la variable aléatoire $X+\alpha$ est telle que 
+$$
+E(X+\alpha) = E(X)+\alpha, \quad V(X+\alpha)=V(X).
+$$
+D'autre part, la variable aléatoire $\alpha X$ est telle que 
+$$
+E(\alpha X)=\alpha E(X), \quad V(\alpha X)=\alpha^2 V(X).
+$$
+\noindent\makebox[\linewidth]{\rule{\textwidth}{1pt}} 
+
+Soit $X$ une variable aléatoire. 
+Soit $n$ un entier positif et $x_i$ des réalisations indépendantes 
+de la variable $X$, pour $i=1,2,...,n$. 
+On considère la moyenne empirique
+$$
+\xbarn = \frac{x_1+x_2+...+x_n}{n}.
+$$
+On s'intéresse à l'estimation de l'espérance $E(X)$ par son 
+estimateur $\xbarn$.
+Soit $X_1,\ldots,X_n$ des variables aléatoires indépendantes 
+et identiquement distribuées. 
+Soit 
+$$
+\Xbarn = \frac{X_1+X_2+...+X_n}{n},
+$$
+la variable aléatoire associée à la moyenne empirique. 
+On veut vérifier que
+$$
+E(\Xbarn) = E(X), \quad 
+V(\Xbarn)=\frac{V(X)}{n}.
+$$
+
+Supposons désormais que $n$ est grand. 
+D'après le théorème central limite, on a 
+$$
+\frac{X_1+\ldots+X_n - nE(X)}{\sqrt{nV(X)}} \sim {\mathcal N}(0,1).
+$$
+Cela implique 
+$$
+X_1+\ldots+X_n - nE(X) \sim {\mathcal N}(0,nV(X)),
+$$
+et, par conséquent, 
+$$
+X_1+\ldots+X_n \sim {\mathcal N}(nE(X),nV(X)).
+$$
+C'est pourquoi
+$$
+\Xbarn \sim {\mathcal N}(E(X),V(X)/n).
+$$
+En d'autres termes, la distribution de la moyenne empirique est 
+normale, de moyenne $E(X)$ et de variance $V(X)/n$. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A1}
+
+\begin{Exercise}[difficulty=0,label=statsmoyA1]
+Supposons que $X$ est de loi exponentielle, de paramètre 
+$\mu=12$ (moyenne). 
+L'objectif de cet exercice est d'observer que la moyenne 
+empirique $\Xbarn$ est une variable aléatoire. 
+Les propriétés de ses réalisations peuvent être prédites 
+par les résultats présentés précédemment.
+
+\begin{enumerate}
+
+\item Calculer l'espérance \scivar{M} et la variance \scivar{V} 
+de $X$ en utilisant les équations :
+$$
+E(X)=\mu, \quad V(X)=\mu^2.
+$$
+
+\item Utiliser la fonction \scifun{distfun\_expstat} pour 
+calculer $E(X)$ et $V(X)$ et vérifier que le résultat est 
+identique au résultat de la question précédente.
+
+\item Prendre \scivar{n=1000} et générer le vecteur \scivar{X}, contenant 
+\scivar{n} réalisations de la variable $X$. 
+Pour cela, utiliser la fonction \scifun{distfun\_exprnd}. 
+
+\item Calculer la moyenne empirique $\Xbarn$ en utilisant l'instruction 
+\scivar{Mn=mean(X)}. 
+Afficher $E(X)$, $V(X)$, $E(\Xbarn)$, $V(\Xbarn)$, 
+ainsi que la moyenne empirique \scivar{Mn}.
+
+\item Exécuter le script plusieurs fois, et 
+observer la variabilité de la moyenne empirique. 
+Répéter avec des valeurs de \scivar{n} plus grandes et 
+vérifier que la variabilité est réduite. 
+Répéter avec des valeurs de \scivar{n} plus petites et 
+vérifier que la variabilité est augmentée. 
+\end{enumerate}
+\end{Exercise}
+
+\subsubsection{Squelette}
+
+\lstinputlisting{../scripts/exercices-stats-estimmoyA1-squelette.sce}
+
+\subsubsection{Sortie}
+Le script produit la sortie suivante. 
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+mu=12.000000
+E(X)=12.000000, V(X)=144.000000
+E(Mn)=12.000000, V(Mn)=0.144000
+Mean(X)=12.618887
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsmoyA1]
+
+\lstinputlisting{../scripts/exercices-stats-estimmoyA1.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A2}
+
+\begin{Exercise}[difficulty=0,label=statsmoyA2]
+Supposons que $X$ est de loi exponentielle, de paramètre 
+$\mu=12$ (moyenne). 
+L'objectif de cet exercice est d'observer que, 
+lorsque le nombre de réalisations $n$ augmente, 
+la variance de la moyenne empirique diminue. 
+Pour cela, dans l'exercice qui suit, 
+on génère \scivar{Nsample} réalisations de $\Xbarn$. 
+
+\begin{enumerate}
+
+\item Calculer l'espérance \scivar{M} et la variance \scivar{V} 
+de $X$ en utilisant les équations :
+$$
+E(X)=\mu, \quad V(X)=\mu^2.
+$$
+
+\item Utiliser la fonction \scifun{distfun\_expstat} pour 
+calculer $E(X)$ et $V(X)$ et vérifier que le résultat est 
+identique au résultat de la question précédente.
+
+\item Prendre \scivar{n=2} et générer le vecteur \scivar{Mn}, contenant 
+\scivar{Nsample=10000} réalisations de la variable $\Xbarn$. 
+Pour cela, utiliser la fonction \scifun{distfun\_exprnd} pour calculer 
+la matrice \scivar{X} contenant \scivar{Nsample=10000} lignes 
+et \scivar{n} colonnes. 
+Ensuite, calculer la moyenne empirique $\Xbarn$ en utilisant l'instruction 
+\scivar{Mn=mean(X,"c")}.
+
+\item Estimer la moyenne empirique de \scivar{Mn}, sa variance, 
+et comparer avec \scivar{M} et \scivar{V/n}.
+Indication : voir la fonction \scifun{variance}.
+
+\item Répéter avec \scivar{n=1,2,4,8}.
+\end{enumerate}
+\end{Exercise}
+
+\subsubsection{Squelette}
+
+\lstinputlisting{../scripts/exercices-stats-estimmoyA2-squelette.sce}
+
+\subsubsection{Sortie}
+Le script produit la sortie suivante. 
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+mu=12.000000
+n=2
+E(Mn)=12.000000, V(Mn)=72.000000
+Mean(Mn)=12.073910, Variance(Mn)=71.219129
+Variable Exponentielle (mu=12)
+n=1
+E(Mn)=12.000000, V(Mn)=144.000000
+Mean(Mn)=11.999513, Variance(Mn)=143.258739
+n=2
+E(Mn)=12.000000, V(Mn)=72.000000
+Mean(Mn)=12.020114, Variance(Mn)=72.727774
+n=4
+E(Mn)=12.000000, V(Mn)=36.000000
+Mean(Mn)=12.020695, Variance(Mn)=36.679829
+n=8
+E(Mn)=12.000000, V(Mn)=18.000000
+Mean(Mn)=12.061005, Variance(Mn)=18.432936
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsmoyA2]
+
+\lstinputlisting{../scripts/exercices-stats-estimmoyA2.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience B}
+
+\begin{Exercise}[difficulty=0,label=statsmoyB]
+Supposons que $X$ est de loi exponentielle, de paramètre 
+$\mu=12$ (moyenne).
+On veut maintenant voir la distribution des réalisations de $\Xbarn$, 
+et observer que, quand $n$ augmente, alors la distribution de $\Xbarn$ 
+s'approche de la distribution normale, de moyenne $E(X)$ 
+et de variance $V(X)/n$.
+\begin{enumerate}
+\item Calculer l'espérance \scivar{M} et la variance \scivar{V} 
+de $X$ avec la fonction \scifun{distfun\_expstat}.
+\item Prendre \scivar{n=2} et générer le vecteur \scivar{Mn}, contenant 
+\scivar{Nsample=1000} réalisations de la variable $\Xbarn$  
+avec la fonction \scifun{distfun\_exprnd}.
+\item Tracer l'histogramme empirique des réalisations de $\xbarn$, avec 
+20 classes en utilisant la fonction \scivar{histplot}. 
+\item Tracer la densité de probabilité de la loi normale de paramètres 
+\scivar{M} et \scivar{V/n} en utilisant la fonction \scivar{distfun\_normpdf}.
+\item Répéter l'expérience pour \scivar{n=1,2,4,8} et placer 
+les 4 sous-graphiques précédents dans un seul graphique : 
+reproduire la figure \ref{fig-sampleMeanExp}. 
+Indication : voir la fonction \scivar{subplot}.
+\end{enumerate}
+\end{Exercise}
+
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=\textwidth]{figures/sampleMeanExp}
+\end{center}
+\caption{
+Distribution empirique et théorique de la moyenne empirique de $n=1,2,4,8$ 
+réalisations de variables exponentielles de moyenne $\mu=12$. 
+La distribution théorique est celle de la loi normale de 
+moyenne $\mu$ et de variance $\mu^2/n$. 
+La distribution empirique utilise 1000 réalisations de $\Xbarn$. 
+}
+\label{fig-sampleMeanExp}
+\end{figure}
+
+\subsubsection{Squelette}
+
+\lstinputlisting{../scripts/exercices-stats-estimmoyB-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsmoyB]
+\lstinputlisting{../scripts/exercices-stats-estimmoyB.sce}
+
+La figure \ref{fig-sampleMeanExp} montre que, lorsque 
+$n$ augmente, la distribution de $M_n$ est de plus en plus proche de 
+la distribution normale de moyenne $E(X)$ et de variance 
+$V(X)/n$. 
+C'est une conséquence du théorème central limite. 
+
+On constate aussi que la distribution se resserre autour de la 
+valeur moyenne. 
+C'est parce que la variance $V(X)/n$ tend vers zéro lorsque $n$ augmente.
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Intervalle de confiance d'une moyenne}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+Soit $x_i$ des réalisations indépendantes de la variable aléatoire 
+$X$, pour $i=1,2,...,n$. 
+Soit $\alpha\in[1/2,1]$. 
+
+Si $X$ est une variable normale de moyenne $\mu$ 
+et de variance $\sigma^2$, alors l'intervalle 
+\begin{eqnarray*}
+I_n = \left[\xbarn-\delta_n,\xbarn+\delta_n\right], \quad 
+\delta_n = z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}}
+\end{eqnarray*}
+est un intervalle de confiance à $1-\alpha$ pour la moyenne. 
+En d'autres termes, on a 
+\begin{eqnarray}
+\label{eqn-intervconfmoyenne1}
+P\left(I_n \ni \mu \right) = 1-\alpha.
+\end{eqnarray}
+
+Si $X$ est une variable normale de moyenne $\mu$ 
+et de variance inconnue, alors on considère l'intervalle 
+\begin{eqnarray}
+I_n = \left[\xbarn-\delta_n,\xbarn+\delta_n\right], \quad 
+\delta_n = t_{n-1,1-\alpha/2} \frac{S_n}{\sqrt{n-1}},
+\label{eqn-interconfmoy1}
+\end{eqnarray}
+où $t_{n-1,1-\alpha/2}$ est le quantile d'ordre $1-\alpha/2$ de la 
+loi de Student à $n-1$ degrés de libertés, 
+et $S_n$ est l'écart-type empirique biaisé.
+Alors l'intervalle $I_n$ est un intervalle de 
+confiance à $1-\alpha$ pour l'espérance. 
+En d'autres termes, on a 
+\begin{eqnarray*}
+P\left(I_n \ni E(X) \right) = 1-\alpha.
+\end{eqnarray*}
+On peut également utiliser la variance corrigée (non biaisée) 
+$S_n^{*2}$, ce qui mène à 
+$$
+\delta_n = t_{n-1,1-\alpha/2} \frac{S_n^*}{\sqrt{n}}.
+$$
+Lorsque $n$ est grand, la loi de Student est approchée par la loi normale 
+standard, de telle sorte que:
+$$
+\delta_n = z_{1-\alpha/2} \frac{S_n}{\sqrt{n-1}},
+$$
+où $z_{1-\alpha/2}$ est le quantile d'ordre $1-\alpha/2$ de 
+la fonction de répartition de la loi normale standard.
+
+La notation $I_n \ni E(X)$ permet de mettre en valeur le fait que les bornes 
+de l'intervalle $I_n$ sont des variables aléatoires, tandis que $E(X)$ est 
+l'espérance de la variable. 
+
+Lorsque $n$ est grand, alors le théorème central limite 
+implique que la distribution de la moyenne empirique est 
+normale, de moyenne $E(X)$ et de variance 
+$V(X)/n$. 
+De plus, en général, la distribution de la variable $X$ 
+est inconnue (elle ne suit pas nécessairement la loi normale) et 
+la variance $V(X)$ est inconnue, 
+c'est pourquoi on l'estime par la variance empirique. 
+Dans ce cas, on peut utiliser l'intervalle de confiance 
+asymptotique approché 
+\begin{eqnarray*}
+P\left(I_n \ni E(X) \right) \approx 1-\alpha, \quad 
+\delta_n = z_{1-\alpha/2} \frac{S_n}{\sqrt{n-1}}.
+\end{eqnarray*}
+L'approximation est, dans cette situation, le fruit de trois 
+approximations : 
+\begin{enumerate}
+\item la distribution de $\overline{X_n}$ n'est normale 
+que quand $n$ est grand, de telle sorte que la 
+probabilité n'est qu'approximativement égale à $1-\alpha$, 
+\item la variance $V(X)$ est estimée par la variance empirique $S_n^2$, 
+qui ne sont proches que lorsque $n$ est grand, 
+\item le quantile de la loi de Student $t_{n-1,1-\alpha/2}$ n'est approché 
+par le quantile de la loi normale $z_{1-\alpha/2}$ que si $n$ est grand.
+\end{enumerate}
+En pratique, si le nombre de réalisation $n$ est modéré ($n<100$) 
+ou faible ($n<10$), l'intervalle de confiance précédent 
+peut être incorrect. 
+
+Plus de détails sur ce thème sont donnés, par exemple, 
+dans \cite{Ross2004}, section 7.3 "Interval Estimates", ou 
+encore dans \cite{Saporta2010}, section 13.5.2 "Espérance 
+d'une variable normale".
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A}
+
+Considérons la variable $X$ de loi log-normale de paramètres 
+$\mu=2$ et $\sigma=1$. 
+Cela signifie que $Y=\log(X)$ est de loi normale de paramètres 
+$\mu$ et $\sigma$.
+On cherche à estimer un intervalle de confiance à 95\% pour la moyenne 
+de $X$. 
+Cela correspond à $1-\alpha=0.95$, c'est à dire $\alpha=0.05$.
+
+\begin{Exercise}[difficulty=0,label=statsmoyciA]
+\begin{enumerate}
+\item Calculer l'espérance de la variable $X$ avec 
+la fonction \scifun{distfun\_lognstat}.
+\item Générer \scivar{n=100} réalisations de la variable $X$ 
+avec la fonction \scifun{distfun\_lognrnd}.
+\item Calculer la moyenne empirique et la variance (biaisée) de 
+l'échantillon.
+Indication : utiliser \scivar{variance(y,"r",1)} pour 
+estimer la variance biaisée de \scivar{y}.
+\item Calculer le quantile à 0.025 de la loi de Student à \scivar{n-1} 
+degrés de liberté. 
+Indication : utiliser \scifun{distfun\_tinv}.
+\item En déduire des réalisations des bornes de l'intervalle de confiance.
+\item Répéter l'expérience en calculant le quantile à 0.025 de la loi 
+Normale standard avec la fonction \scifun{distfun\_norminv}.
+\item Estimer les bornes de l'intervalle de confiance. 
+\item Voir la différence entre l'intervalle utilisant la loi de Student 
+et l'intervalle utilisant la loi normale.
+\end{enumerate}
+\end{Exercise}
+
+\subsubsection{Squelette}
+
+\lstinputlisting{../scripts/exercices-stats-moyciA-squelette.sce}
+
+\subsubsection{Sortie}
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Moyenne exacte = 12.182494
+Moyenne empirique = 9.194240
+Intervalle a 0.95%: [7.309435,11.079045]
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsmoyciA]
+\lstinputlisting{../scripts/exercices-stats-moyciA.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience B}
+
+Considérons la variable $X$ de loi log-normale de paramètres 
+$\mu=2$ et $\sigma=1$. 
+On cherche à estimer un intervalle de confiance à 95\% pour la moyenne 
+de $X$. 
+
+\begin{Exercise}[difficulty=0,label=statsmoyciB]
+L'objectif de cette expérience est de vérifier que 95 \% 
+environ des intervalles de confiances $I_n$ contiennent 
+l'espérance $E(X)$.
+
+\begin{enumerate}
+\item Générer une matrice de \scivar{n=100}-par-\scivar{Nsample} 
+réalisations de la variable $X$.
+\item Calculer la moyenne empirique sur les lignes et la variance (biaisée) 
+sur les lignes de l'échanti\-llon. 
+\item En déduire des réalisations des bornes de l'intervalle de confiance à 95%.
+\item Créer un graphique présentant un histogramme des réalisations de 
+la borne inférieure, un histogramme des réalisations de la borne 
+supérieure et une ligne correspondant à l'espérance de $X$ : 
+reproduire la figure \ref{fig-intconfMean}.
+\item Calculer la proportion de réalisations de l'intervalle 
+$I_n$ qui contiennent l'espérance $E(X)$. 
+Vérifier que cette proportion est proche de 95\%. 
+\end{enumerate}
+\end{Exercise}
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=10cm]{figures/intconfMean}
+\end{center}
+\caption{
+Histogrammes empiriques de 10000 réalisations des 
+bornes inférieures et supérieures de l'intervalle de confiance à 95\% 
+de la moyenne empirique de 100 réalisations d'une variable 
+log-Normale de paramètres $\mu=1$ et $\sigma=2$.
+}
+\label{fig-intconfMean}
+\end{figure}
+
+\subsubsection{Squelette}
+\lstinputlisting{../scripts/exercices-stats-moyciB-squelette.sce}
+
+\subsubsection{Sortie}
+
+Le script produit la sortie suivante.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+P(I contains E(X))=0.920900
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsmoyciB]
+\lstinputlisting{../scripts/exercices-stats-moyciB.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimation de la variance}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+On considère l'estimateur biaisé de la variance:
+$$
+S_n^2=\frac{1}{n} \sum_{i=1}^n (x_i-\xbarn)^2
+$$
+et l'estimateur non biaisé:
+$$
+S_n^{\star 2}=\frac{1}{n-1} \sum_{i=1}^n (x_i-\xbarn)^2.
+$$
+On sait que:
+\begin{eqnarray}
+E(S_n^2)=\frac{n-1}{n} V(X), \quad E(S_n^{\star 2})=V(X).
+\label{eqn-espvarempri}
+\end{eqnarray}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A}
+
+\begin{Exercise}[difficulty=0,label=statsvarianceA]
+On considère $X$ une variable de loi exponentielle de moyenne $\mu=5$. 
+Sa variance est $\mu^2=25$. 
+On veut comparer l'espérance de la variable aléatoire $S_n^{\star 2}$ 
+(estimateur non biaisé) et sa valeur attendue $\mu^2$. 
+
+\begin{enumerate}
+\item Générer une matrice de \scivar{Nsample=10000} par \scivar{n=2} 
+réalisations de la variable aléatoire $X$. 
+Indication : utiliser \scifun{distfun\_exprnd}. 
+\item Calculer la variable aléatoire $S_n^{\star 2}$ (estimateur non biaisé) 
+correspondant à cette matrice (elle a \scivar{Nsample=10000} lignes 
+et une colonne). 
+\item Calculer la moyenne empirique de $S_n^{\star 2}$ et comparer avec 
+la valeur attendue $\mu^2$.
+\item Répéter l'expérience 5 fois.
+\item Répéter l'expérience avec \scivar{n=4,8,16}.
+\end{enumerate}
+\end{Exercise}
+
+\subsubsection{Sortie}
+
+Le script produit la sortie suivante. 
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Variable Exponentielle (mu=5.000000)
+n=2
+E(Sn)=25.000000
+#1, Mean(Sn)=24.662395
+#2, Mean(Sn)=23.851125
+#3, Mean(Sn)=25.149188
+#4, Mean(Sn)=24.674425
+#5, Mean(Sn)=25.280204
+n=4
+E(Sn)=25.000000
+#1, Mean(Sn)=24.370294
+#2, Mean(Sn)=25.297186
+#3, Mean(Sn)=24.649946
+#4, Mean(Sn)=24.681216
+#5, Mean(Sn)=25.144950
+n=8
+E(Sn)=25.000000
+#1, Mean(Sn)=25.334876
+#2, Mean(Sn)=25.020715
+#3, Mean(Sn)=25.123817
+#4, Mean(Sn)=24.668120
+#5, Mean(Sn)=24.943173
+n=16
+E(Sn)=25.000000
+#1, Mean(Sn)=24.939115
+#2, Mean(Sn)=24.817960
+#3, Mean(Sn)=24.991745
+#4, Mean(Sn)=25.198029
+#5, Mean(Sn)=25.151239
+\end{lstlisting}
+
+\subsubsection{Squelette}
+\lstinputlisting{../scripts/exercices-stats-estimvarA-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsvarianceA]
+\lstinputlisting{../scripts/exercices-stats-estimvarA.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience B}
+
+\begin{Exercise}[difficulty=0,label=statsvarianceB]
+On considère $X$ une variable de loi exponentielle de moyenne $\mu=5$. 
+Sa variance est $\mu^2=25$. 
+On veut comparer l'espérance de la variable aléatoire $S_n^{\star 2}$ (estimateur non biaisé) 
+et l'espérance de la variable aléatoire $S_n^2$ (estimateur biaisé). 
+On appelle cette correction la "correction de Bessel".
+
+\begin{enumerate}
+\item Pour \scivar{n=2}, générer \scivar{Nsample=10000} 
+réalisations de la variable aléatoire $S_n^{\star 2}$ (estimateur non biaisé). 
+Indication : utiliser la fonction \scivar{variance(X,"c",0)}, 
+ou bien,  plus simplement, \scivar{vari\-ance(X,"c")}, pour 
+obtenir l'estimateur non biaisé. 
+\item Calculer la variance empirique de $S_n^{\star 2}$ et comparer avec 
+la valeur attendue $\mu^2$.
+\item Pour \scivar{n=2}, générer \scivar{Nsample=10000} 
+réalisations de la variable aléatoire $S_n^2$ (estimateur biaisé). 
+Indication : utiliser la fonction \scivar{variance(X,"c",1)} pour 
+obtenir l'estimateur biaisé. 
+\item Calculer la variance empirique de $S_n^2$ et comparer avec 
+la valeur attendue $\mu^2$.
+\end{enumerate}
+
+Vérifier que la variance biaisée est proche de la valeur attendue pour 
+cet estimateur, mais qu'elle est assez loin de la variance de la variable. 
+Toutefois, le cas $n=2$ est un cas extrême: lorsque $n$ augmente, 
+la différence entre la variance empirique biaisée et non biaisée 
+tend vers zéro.
+\end{Exercise}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsvarianceB]
+\lstinputlisting{../scripts/exercices-stats-estimvarB.sce}
+
+Le script produit la sortie suivante. 
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Variable Exponentielle (mu=5.000000)
+E(X)=5.000000
+V(X)=25.000000
+Esperance(Variance non biaisee):25.000000
+Moyenne(Variance non biaisee):24.816369
+Esperance(Variance biaisee):12.500000
+Moyenne(Variance biaisee):12.408184
+\end{lstlisting}
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimation d'une probabilité de dépassement}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+Soit $X$ une variable aléatoire et $x_i$ des réalisations indépendantes 
+de la variable $X$, pour $i=1,2,...,n$. 
+Soit $s\in\RR$ un seuil. 
+On souhaite estimer la probabilité de dépassement:
+$$
+p_f=P(X>s).
+$$
+Soit $Y_i$ la variable dont les réalisations sont 
+$$
+y_i=
+\left\{
+\begin{array}{l}
+1\textrm{ si } x_i>s\\
+0\textrm{ sinon.}
+\end{array}
+\right.
+$$
+Soit $b$ la variable définie par:
+$$
+b_n=y_1+y_2+...+y_n.
+$$
+La probabilité de dépassement $p_f$ est estimée par
+$$
+\tilde{p}_f=\frac{b_n}{n}.
+$$
+La variable 
+$$
+B_n = Y_1+Y_2+\ldots+Y_n
+$$ 
+est une variable binomiale de paramètres $p_f$ et $n$. 
+Par conséquent, son espérance est $np_f$ et sa variance est $np_f(1-p_f)$. 
+L'espérance de la variable 
+$$
+\tilde{P}_f=\frac{B_n}{n}
+$$
+est donc $p_f$ et sa variance est $p_f(1-p_f)/n$. 
+
+Soit $\tilde{p}_f$ une estimation Monte-Carlo de la probabilité $p_f$.
+Soit $f$ le quantile d'ordre $\alpha/2$ de la loi normale standard:
+$$
+f=\Phi^{-1}(\alpha/2).
+$$
+Soit l'intervalle 
+$$
+I_n = \left[\tilde{p}_f-\Delta_n,\tilde{p}_f+\Delta_n\right].
+$$
+avec
+$$
+\Delta_n = f\sqrt{\frac{\tilde{p}_f(1-\tilde{p}_f)}{n}}.
+$$
+Alors $I_n$ est un intervalle de confiance approché à $1-\alpha$ 
+pour la proportion $p_f$, c'est à dire que
+$$
+P(I_n\ni p_f) \approx 1-\alpha.
+$$
+L'approximation vient du fait qu'on remplace la variance 
+exacte $p_f(1-p_f)/n$ qui dépend de la valeur 
+inconnue $p_f$ par son estimation $\tilde{p}_f(1-\tilde{p}_f)/n$. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A}
+
+\begin{Exercise}[difficulty=0,label=statsprobaA]
+On considère $X$ une variable de loi log-normale de paramètres 
+$\mu=2$ et $\sigma=3$.
+On se fixe un seuil $s=10^4$ et on souhaite estimer
+$$
+p_f = P(X>s).
+$$
+
+\begin{enumerate}
+\item Calculer la probabilité de dépassement exacte \scivar{pfExacte}. 
+Indication : utiliser la fonction \scifun{distfun\_logncdf}, 
+ainsi que l'option \scivar{lowertail=\%f} (pour obtenir 
+la queue haute de distribution $P(X>s)$, et non pas la 
+queue basse $P(X<s)$). 
+\item Générer un vecteur de \scivar{Nsample=10000} 
+réalisations de la variable aléatoire $X$. 
+Indication : utiliser \scivar{distfun\_lognrnd}. 
+\item Calculer le nombre de réalisations au dessus du seuil. 
+Indication : utiliser la fonction \scivar{find}. 
+\item Calculer la proportion de réalisations qui sont au dessus 
+du seuil.
+\end{enumerate}
+\end{Exercise}
+
+Note : l'utilisation de l'option \scivar{lowertail} 
+est importante pour la précision du résultat : 
+\begin{itemize}
+\item lorsque la probabilité $p$ est entre 0 et 0.5, 
+on devrait utiliser la queue basse (i.e. l'option \scivar{lowertail=\%t},
+\item lorsque la probabilité $p$ est entre 0.5 et 1, 
+alors $q=1-p$ est entre 0 et 0.5 et 
+on devrait utiliser la queue haute (i.e. \scivar{lowertail=\%f}.
+\end{itemize}
+
+\subsubsection{Sortie}
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Variable Log-normale
+mu=2.000000
+sigma:3.000000e+000
+seuil:1.000000e+004
+Pf (exact):8.120665e-003
+Nombre de simulations:100000
+Nombre de dépassements:819
+Pf (estimation):8.190000e-003
+\end{lstlisting}
+
+\subsubsection{Squelette}
+
+\lstinputlisting{../scripts/exercices-stats-estimprobaA-squelette.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsprobaA]
+
+\lstinputlisting{../scripts/exercices-stats-estimprobaA.sce}
+
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience B}
+
+\begin{Exercise}[difficulty=0,label=statsprobaB]
+Pour les mêmes données que l'expérience A, on souhaite estimer 
+un intervalle de confiance à $1-\alpha=95\%$ pour la probabilité $p_f$. 
+
+\begin{enumerate}
+\item Evaluer la probabilité $\alpha/2$ et inverser la queue 
+haute de la fonction de répartition de la loi normale standard.
+\item Estimer les bornes de l'intervalle de confiance.
+\end{enumerate}
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsprobaB]
+\lstinputlisting{../scripts/exercices-stats-estimprobaB.sce}
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+95% Int. de Conf.:[7.631396e-003,8.748604e-003]
+\end{lstlisting}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{Estimation d'un quantile}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Rappel de cours}
+
+Soit $X$ une variable aléatoire de densité de probabilité 
+$f$ et de fonction de répartition $F$. 
+
+Soit $\alpha\in[0,1]$ une probabilité. 
+Soit $y_\alpha$ le quantile exact d'ordre $\alpha$, défini par l'équation 
+$$
+y_\alpha=F^{-1}(\alpha).
+$$
+
+Soit $x_i$ des réalisations indépendantes de la variable $X$, 
+pour $i=1,2,...,n$. 
+On suppose que les réalisations sont triées par ordre croissant, i.e.
+$$
+x_1 < x_2 < ... < x_n.
+$$
+
+Le quantile empirique d'ordre $1-\alpha$ est 
+$$
+y_{\alpha,n} = x_i,
+$$
+où $i=\lceil \alpha n\rceil$.
+Asymptotiquement, la distribution du quantile empirique $y_{\alpha,n}$ est 
+celle d'une loi normale de moye\-nne $\mu=y_\alpha$ et de variance
+$$
+\sigma^2 = \frac{\alpha(1-\alpha)}{n f(y_\alpha)^2}.
+$$
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience A}
+
+\begin{Exercise}[difficulty=0,label=statsquantileA]
+On considère $X$ une variable de loi log-normale de paramètres 
+$\mu=2$ et $\sigma=3$.
+On se fixe un seuil $\alpha\in[0,0.5]$ et on souhaite calculer $x$ tel que 
+$$
+P(X<x)=\alpha.
+$$
+
+\begin{enumerate}
+\item Calculer le quantile exact \scivar{xExact}. 
+Indication : utiliser \scifun{distfun\_logninv}. 
+\item Générer un vecteur de \scivar{Nsample=10000} 
+réalisations de la variable aléatoire $X$. 
+Indication : utiliser \scivar{distfun\_lognrnd}. 
+\item Trier les réalisations par ordre croissant. 
+Indication : utiliser \scivar{gsort}. 
+\item Calculer le rang, puis le quantile.
+\item Comparer la valeur exacte et la valeur estimée.
+\end{enumerate}
+\end{Exercise}
+
+\subsubsection{Squelette}
+\lstinputlisting{../scripts/exercices-stats-estimquantileA-squelette.sce}
+
+
+\subsubsection{Sortie}
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Variable Log-normale
+mu=2.000000
+sigma:3.000000e+000
+alpha:1.000000e-001
+x (exact):1.580799e-001
+Nombre de simulations:100000
+x (estimation):1.576264e-001
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsquantileA]
+
+\lstinputlisting{../scripts/exercices-stats-estimquantileA.sce}
+
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Expérience B}
+
+\begin{Exercise}[difficulty=0,label=statsquantileB]
+On considère $X$ une variable de loi log-normale de paramètres 
+$\mu=2$ et $\sigma=3$.
+On se fixe un seuil $\alpha=10^{-4}$ et on souhaite calculer $x$ tel que 
+$$
+P(X>x)=\alpha.
+$$
+Notons que le quantile associé est différent de 
+celui calculé dans l'expérience A précédente.
+
+\begin{enumerate}
+\item Calculer le quantile exact \scivar{xExact}. 
+Indication : utiliser la fonction \scifun{distfun\_logninv} et 
+l'option \scivar{lowertail=\%f}. 
+\item Générer un vecteur de \scivar{Nsample=10000} 
+réalisations de la variable aléatoire $X$. 
+Indication : utiliser \scivar{distfun\_lognrnd}. 
+\item Trier les réalisations par ordre décroissant. 
+Indication : utiliser \scivar{gsort}. 
+\item Calculer le rang, puis le quantile.
+\item Comparer la valeur exacte et la valeur estimée.
+\end{enumerate}
+\end{Exercise}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+\begin{Answer}[ref=statsquantileB]
+\lstinputlisting{../scripts/exercices-stats-estimquantileB.sce}
+
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+Variable Log-normale
+mu=2.000000
+sigma:3.000000e+000
+alpha:1.000000e-003
+x (exact):7.848768e+004
+Nombre de simulations:100000
+x (estimation):7.972644e+004
+\end{lstlisting}
+
+\end{Answer}
+
