@@ -31,6 +31,7 @@ function y=ChebyshevPoly(n)
     end
 endfunction
 
+if (%f) then
 for n=0:10
     y=ChebyshevPoly(n);
     disp(y)
@@ -52,6 +53,7 @@ h.children.data_bounds(1:2,2)=[-1.05;1.05];
 h.children.children(4).children.thickness=3;
 h.children.children(5).children.thickness=2;
 h.children.children(5).children.line_style=5;
+end
 
 ///////////////////////////////////
 //
@@ -69,8 +71,10 @@ function y=ChebyshevNorm(n)
     y=%pi/2
 endfunction
 
+if (%f) then
 for n = 1:5
     [v,err]=intg(-1,1,list(sqCw,n));
     I=ChebyshevNorm(n);
     disp([n,I,v])
+end
 end
