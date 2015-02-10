@@ -6,14 +6,14 @@
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
-\chapter{The \scifun{setrandvar} class}
+\section{The \scifun{setrandvar} class}
 
 In this chapter, we presen the \scifun{setrandvar} class.
 The first section gives a brief outline of the features of this 
 class and the second section present several examples.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Introduction}
+\subsection{Introduction}
 
 The \scifun{setrandvar} class allows to manage a collection 
 of random variables and to build a Design Of Experiments (DOE).
@@ -79,7 +79,7 @@ can be found in the section \ref{section-nisp-oo-system}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Examples}
+\subsection{Examples}
 
 In this section, we present examples of use of the \scifun{setrandvar}
 class. In the first example, we present a Scilab session where we create 
@@ -87,7 +87,7 @@ a Latin Hypercube Sampling. In the second part, we present various
 types of DOE which can be generated with this class.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{A Monte-Carlo design with 2 variables}
+\subsubsection{A Monte-Carlo design with 2 variables}
 
 
 In the following example, we build a Monte-Carlo design of experiments, with 2 input random variables. 
@@ -218,7 +218,7 @@ The previous script produces the figure \ref{fig-setrandvar-demoMC2var-x2-compar
 \end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{A Monte-Carlo design with 2 variables}
+\subsubsection{A Monte-Carlo design with 2 variables}
 
 In this section, we create a Monte-Carlo design with 2 variables.
 
@@ -296,7 +296,7 @@ The previous script produces the figures \ref{fig-setrandvar-MonteCarlo2-x1} and
 \end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{A LHS design}
+\subsubsection{A LHS design}
 
 In this section, we present the creation of a Latin Hypercube Sampling.
 In our example, the DOE is based on two random variables, the first 
@@ -433,7 +433,7 @@ setrandvar_destroy(srv)
 \end{lstlisting}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{A note on the LHS samplings}
+\subsubsection{A note on the LHS samplings}
 
 We emphasize that the LHS sampling which is provided by the 
 \scifun{setrandvar\_buildsample} function is so that the points 
@@ -528,7 +528,7 @@ The previous script produces the figure \ref{fig-setrandvar-LHSbuild}.
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Other types of DOEs}
+\subsubsection{Other types of DOEs}
 
 The following Scilab session allows to generate a Monte-Carlo
 sampling with two uniform variables in the interval $[-1,1]$.

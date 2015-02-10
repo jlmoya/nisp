@@ -6,11 +6,11 @@
 % http://creativecommons.org/licenses/by-sa/3.0/
 
 %% Introduction
-\chapter{Introduction}
+\section{Introduction}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{The OPUS project}
+\subsection{The OPUS project}
 
 The goal of this toolbox is to provide a tool to manage uncertainties
 in simulated models. This toolbox is based on the NISP library, where 
@@ -32,7 +32,7 @@ This module was presented in the "42\`emes Journ\'ees de Statistique, du
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{The NISP library}
+\subsection{The NISP library}
 
 The NISP library is based on a set of 3 C++ classes so that 
 it provides an object-oriented framework for uncertainty analysis.
@@ -86,7 +86,7 @@ $y_k$ are computed by integration or regression.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=14cm]{introduction/nisp-method.pdf}
+\includegraphics[width=0.5\textwidth]{introduction/nisp-method.pdf}
 \end{center}
 \caption{The NISP methodology}
 \label{NISP-methodology}
@@ -94,7 +94,7 @@ $y_k$ are computed by integration or regression.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{The NISP module}
+\subsection{The NISP module}
 
 The NISP toolbox is available under the following operating systems:
 \begin{itemize}
@@ -161,7 +161,7 @@ helps page presented in figure
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=14cm]{introduction/help-randvar.png}
+\includegraphics[width=0.5\textwidth]{introduction/help-randvar.png}
 \end{center}
 \caption{The online help of the randvar function.}
 \label{NISP-helprandvar}
@@ -174,7 +174,7 @@ Scilab console.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=14cm]{introduction/nisp_demos.png}
+\includegraphics[width=0.5\textwidth]{introduction/nisp_demos.png}
 \end{center}
 \caption{Demonstrations provided with the NISP toolbox.}
 \label{NISP-demos}
@@ -187,7 +187,7 @@ answer.
 See in the section \ref{sec-archi} for details on the internal structure of the toolbox.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Installing the toolbox from ATOMS}
+\subsection{Installing the toolbox from ATOMS}
 
 There are two possible ways of installing the NISP toolbox 
 in Scilab:
@@ -231,7 +231,7 @@ used to install the toolbox for all the users of this computer.
 Then we restart Scilab, and the NISP toolbox is automaticall loaded.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Configuration functions}
+\subsection{Configuration functions}
 
 In this section, we present functions which allow to configure the NISP
 toolbox. 
@@ -280,5 +280,10 @@ called automatically by the \emph{etc/NISP.start} and \emph{etc/NISP.quit}
 scripts, located in the toolbox directory structure.
 See the section \ref{sec-archi} for details on this topic.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Thanks}
+
+Many thanks to Allan Cornet.
 
 

@@ -5,7 +5,7 @@
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
 % http://creativecommons.org/licenses/by-sa/3.0/
 
-\chapter{The \scifun{randvar} class}
+\section{The \scifun{randvar} class}
 
 In this section, we present the \scifun{randvar} class, which allows 
 to define a random variable, and to generate random numbers from a 
@@ -13,14 +13,14 @@ given distribution function.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{The distribution functions}
+\subsection{The distribution functions}
 
 In this section, we present the distribution functions provided by the 
 \scifun{randvar} class. 
 We especially present the Log-normal distribution function.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Overview}
+\subsubsection{Overview}
 
 The table \ref{fig-randvar-distributionsfunctions} gives the list of 
 distribution functions which are available with the \scifun{randvar} class \cite{pelat2006}.
@@ -69,10 +69,10 @@ variance is denoted by $V(X)$.}
 \label{fig-randvar-distributionsfunctions}
 \end{figure}
 
-Each distribution functions have zero, one or two parameters.
-One random variable can be specified by giving explicitely 
+Each distribution function has zero, one or two parameters.
+One random variable can be specified by giving explicitly 
 its parameters or by using default parameters. 
-The parameters for all distribution function are presented in the 
+The parameters for all distribution functions are presented in the 
 figure \ref{fig-randvar-distributionsdefault}, 
 which also presents the conditions which must be satisfied by 
 the parameters.
@@ -100,12 +100,12 @@ Name & Parameter \#1 : $a$ & Parameter \#2 : $b$ & Conditions\\
 \end{figure}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{The Log-Normal distribution}
+\subsubsection{The Log-Normal distribution}
 
-A log-normal distribution is a probability distribution of a random variable 
-whose logarithm is normally distributed. 
-If $X$ is a random variable with a normal distribution, then $Y = \exp(X)$ has a 
-log-normal distribution.
+A log-normal distributed random variable 
+is so that its logarithm is normally distributed. 
+In other words, if $X$ is a random variable with a normal 
+distribution, then $Y = \exp(X)$ has a log-normal distribution.
 
 The "LogNormale" law is defined by the 
 expected value $\mu$ and the standard deviation $\sigma$ of the underlying Normal 
@@ -118,9 +118,7 @@ E(X) &=& \exp\left(\mu + \frac{1}{2} \sigma^2\right)\\
 V(X) &=& \left(\exp(\sigma^2) - 1\right)\exp\left(2\mu + \sigma^2\right).
 \end{eqnarray}
 
-It is possible to invert these formulas, in the situation where the 
-given parameters are the expected value and the variance of the Log Normal random variable.
-We can invert completely the previous equations and get
+We can invert the previous equations and get
 \begin{eqnarray}
 \mu &=& \ln(E(X)) - \frac{1}{2} \ln \left( 1 + \frac{V(X)}{E(X)^2} \right)\\
 \sigma^2 &=& \ln \left( 1 + \frac{V(X)}{E(X)^2}\right).
@@ -136,12 +134,12 @@ See the changelog.txt file in your toolbox to see how to update
 your scripts.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{The Log-Uniform distribution}
+\subsubsection{The Log-Uniform distribution}
 
-A log-uniform distribution is a probability distribution of a random variable 
-whose logarithm has a uniform distribution. 
-If $X$ is a random variable with a uniform distribution, then $Y = \exp(X)$ has a 
-log-uniform distribution.
+A log-uniform distributed random variable 
+is so that its logarithm has a uniform distribution. 
+In other words, if $X$ is a random variable with a uniform 
+distribution, then $Y = \exp(X)$ has a log-uniform distribution.
 
 The "LogUniforme" law is defined by the 
 minimum $a$ and the maximum $b$ of the underlying Uniform  
@@ -164,26 +162,23 @@ your scripts.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Uniform random number generation}
+\subsubsection{Uniform random number generation}
 
 In this section, we present the generation of uniform random numbers.
 
 Since v2.5, the library uses the Mersenne-Twister pseudo-random number 
-generator. 
-This generator is from M. Matsumoto and T. Nishimura,
-"Mersenne Twister: A 623-dimensionally equidistributed uniform pseudorandom
-number generator", ACM Trans. on Modeling and Computer Simulation Vol. 8, No. 1, January, pp.3-30 1998.
+generator \cite{Matsumoto1998}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Methods}
+\subsection{Methods}
 
 In this section, we give an overview of the methods which are available in
 the \scifun{randvar} class. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Overview}
+\subsubsection{Overview}
 
 The figure \ref{fig-randvar-methodsoutline} presents the methods available in the \scifun{randvar} class.
 The inline help contains the detailed calling sequence for each function and will 
@@ -215,7 +210,7 @@ not be repeated here.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{The Oriented-Object system}
+\subsubsection{The Oriented-Object system}
 \label{section-nisp-oo-system}
 
 In this section, we present the token system which allows to 
@@ -364,7 +359,7 @@ allows to clean the memory space properly, without memory loss.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\section{Examples}
+\subsection{Examples}
 
 In this section, we present to examples of use of the 
 \scifun{randvar} class. The first example presents the simulation
@@ -374,7 +369,7 @@ into a LogUniform outcome.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{A sample session}
+\subsubsection{A sample session}
 
 We present a sample Scilab session, where the 
 \scifun{randvar} class is used to generate samples from the Normale law.
@@ -440,7 +435,7 @@ The previous script also produces the figure \ref{fig-randvar-demonormalpdf}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Variable transformations}
+\subsubsection{Variable transformations}
 
 In this section, we present the transformation of a random variable 
 with given distribution into a variable with another distribution. 
