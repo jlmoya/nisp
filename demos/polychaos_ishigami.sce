@@ -10,6 +10,8 @@
 // Create a Petras sampling and compute the coefficients of the polynomial 
 // by integration.
 //
+// Requires : Stixbox (histo)
+//
 
 // 3 random variable uniform in [-pi,pi]
 a=7.;
@@ -53,16 +55,8 @@ polychaos_computeexp(pc,srvx,"Integration");
 average = polychaos_getmean(pc);
 var = polychaos_getvariance(pc);
 
-mprintf("Mean        = %f (expected=%f)\n",average,exact.expectation);
-mprintf("Variance    = %f (expected=%f)\n",var,exact.var);
-S = polychaos_getindexfirst (pc);
-mprintf("S1    = %f (expected=%f)\n",S(1),exact.S1);
-mprintf("S2    = %f (expected=%f)\n",S(2),exact.S2);
-mprintf("S3    = %f (expected=%f)\n",S(3),exact.S3);
-ST = polychaos_getindextotal (pc);
-mprintf("ST1    = %f (expected=%f)\n",ST(1),exact.ST1);
-mprintf("ST2    = %f (expected=%f)\n",ST(2),exact.ST2);
-mprintf("ST3    = %f (expected=%f)\n",ST(3),exact.ST3);
+// Print summary
+polychaos_sasummary(pc);
 
 // Consider the group {X1,X2}
 groupe = [1 3];
@@ -74,29 +68,27 @@ ST13=exact.S1+exact.S3+exact.S13;
 mprintf("    ST13 =%f (expected=%f)\n",polychaos_getgroupind(pc),ST13);
 mprintf("    S13  =%f (expected=%f)\n",polychaos_getgroupinter(pc),exact.S13);
 
-// Compute all sensitivity indices.
-// The line [1 0 1] is associated with the group {X1,X3}.
-// The sum of all sensitivity indices is equal to 1.
-mprintf("Anova decomposition of the normalized variance.\n");
-polychaos_getanova(pc);
-
 // Compute the histogram of the output of the chaos polynomial.
 polychaos_buildsample(pc,"Lhs",10000);
 sample_output = polychaos_getsample(pc);
-my_handle = scf(10001);
-histplot(50,sample_output)
+h = scf();
+histo(sample_output,"Normalization","pdf")
+xlabel("Y");
+ylabel("Frequency");
 xtitle("Ishigami - Histogram");
+h.children.ticks_format(2)="%.2f";
 
 // Plot the sensitivity indices.
 for i=1:nx
   indexfirst(i)=polychaos_getindexfirst(pc,i);
   indextotal(i)=polychaos_getindextotal(pc,i);
 end
-my_handle = scf(10002);
+h = scf();
 bar(indextotal,0.2,'blue');
 bar(indexfirst,0.15,'yellow');
 legend(["Total" "First order"],pos=1);
 xtitle("Ishigami - Sensitivity index");
+h.children.ticks_format(2)="%.1f";
 //
 // Clean-up
 //
