@@ -47,7 +47,7 @@ The mapping $\modelg$ is presented in figure \ref{fig-sa-globallocal}.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=5cm]{theory/localglobal.pdf}
+\includegraphics[width=0.2\textwidth]{theory/localglobal.pdf}
 \end{center}
 \caption{Global analysis.}
 \label{fig-sa-globallocal}
@@ -146,11 +146,11 @@ E(Y)
 &=& E(\beta_0) + \sum_{i=1,2,\ldots,p} E(\beta_i X_i) \\
 &=& \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i E(X_i).
 \end{eqnarray*}
-Notice that the previous computation can be performend 
+Notice that the previous computation can be performed 
 even when the variables are dependent. 
-As we are going to see, we can derive a similar equality for the variance, 
-but, in the case of the variance, the independence of the variable is 
-a strict requirement. 
+As we are going to see, we can derive a similar equality for the 
+variance, although, the independence of the variable is 
+then a strict requirement. 
 
 \begin{definition}
 (\emph{Standardized Regression Coefficient})
@@ -162,6 +162,10 @@ SRC_i = \frac{\beta_i^2 V(X_i)}{V(Y)},
 \end{eqnarray}
 for $i=1,2,\ldots,p$.
 \end{definition}
+
+Obviously, we have $SRC_i\geq 0$, for $i=1,...,p$. 
+Moreover, the following proposition shows that the sum of 
+standardized regression coefficients is equal to one.
 
 \begin{proposition}
 (\emph{Sum of SRC})
@@ -222,12 +226,8 @@ Corr(Y,X) = \frac{Cov(Y,X)}{\sqrt{V(X)}\sqrt{V(Y)}}.
 \begin{proposition}
 \label{prop-sicorr}
 (\emph{Linear correlation coefficient and SRC indices})
-Assume that the output $Y$ is an affine model:
-\begin{eqnarray}
-\label{prop-sicorr1}
-Y = \beta_0 + \sum_{i=1,2,\ldots,p} \beta_i X_i,
-\end{eqnarray}
-where $\beta_i \in \RR$, for $i=0,1,2,\ldots,p$.
+Assume that the output $Y$ is the affine model 
+defined by the equation \ref{eq-YlinearXindep}.
 Assume that the input variables $X_i$ are independent. 
 Therefore 
 \begin{eqnarray}
@@ -243,13 +243,15 @@ By definition, the linear correlation coefficient between $Y$ and $X_i$ is
 Corr(Y,X_i) = \frac{Cov(Y,X_i)}{\sqrt{V(Y)} \sqrt{V(X_i)}},
 \end{eqnarray*}
 for $i=1,2,\ldots,p$.
-In the particular case of the affine model \ref{prop-sicorr1}, we 
-have 
+In the particular case of the affine model \ref{eq-YlinearXindep}, 
+we have 
 \begin{eqnarray*}
 Cov(Y,X_i) 
 &=& Cov(\beta_0,X_i) + \beta_1 Cov(X_1,X_i)+ \beta_2 Cov(X_2,X_i) + \ldots  \\
-&& + \beta_i Cov(X_i,X_i) + \ldots + \beta_p Cov(X_p,X_i).\\
+&& + \beta_i Cov(X_i,X_i) + \ldots + \beta_p Cov(X_p,X_i),
 \end{eqnarray*}
+because the covariance function is linear with respect to 
+its arguments. 
 Obviously, we have $Cov(\beta_0,X_i)=0$ since $\beta_0$ is a constant. 
 Moreover, the random variables $X_i$ are independent, which implies that $Cov(X_j,X_i) = 0$, 
 for any $j \neq i$. 
@@ -312,7 +314,7 @@ As we are going to see, all the input random variables do not
 have the same effect on the variability of the output $Y$.
 
 We can immediately compute the expectation of the output $Y$. 
-Since the input random variables are independent, we have
+The linearity of the expectation implies :
 \begin{eqnarray*}
 E(Y) = E(X_1) + E(X_2) + E(X_3) + E(X_4).
 \end{eqnarray*}
@@ -515,11 +517,16 @@ $Y|X=x_i$.
 \end{proposition}
 
 \begin{proof}
-The proof is similar to the proof of \ref{def-condistdiscrprobfun}.
 Obviously, the function $\pdff_{Y|X=x_i}$ is positive. 
 Therefore, all we have to prove is that $\pdff_{Y|X=x_i}$ 
 sums to one. 
-We have
+By definition of the marginal distribution of the joint 
+random variable $(X=x_i,Y=y_j)$, we have 
+$$
+\sum_j P(X=x_i,Y=y_j) = P(X=x_i),
+$$
+for any $i$. 
+This implies 
 \begin{eqnarray*}
 \sum_j \pdff_{Y|X=x_i}(y_j)
 &=& \sum_j P(Y=y_j|X=x_i) \\
@@ -554,7 +561,13 @@ Obviously, the function $\pdff_{Y|X}$ is positive,
 since both $\pdff_{X,Y}(x,y)$ and $\pdff_X(x)$ are positive. 
 Therefore, all we have to prove is that $\pdff_{Y|X=x}$ 
 integrates to one. 
-We have
+By definition of the marginal distribution of the joint 
+random variable $(X,Y)$, we have :
+$$
+\int f_{X,Y}(x,y) dy = f_X(x),
+$$
+for any $x$. 
+This implies :
 \begin{eqnarray*}
 \int \pdff_{Y|X}(y) dy 
 &=& \int \frac{\pdff_{X,Y}(x,y)}{\pdff_X(x)} dy \\
@@ -565,31 +578,32 @@ We have
 which concludes the proof.
 \end{proof}
 
-The following proposition presents a property of the 
-conditional distribution $P(Y|X)$ of two jointly distribute 
-discrete random variables.
+Let $y_j$ be an outcome of $Y$. 
+Then $P(Y=y_j|X)$ is a random variable, since $X$ is random. 
+The following proposition presents its expectation. 
 
 \begin{proposition}
 \label{def-lawtotprobdiscr}
 (\emph{Law of total probability of a discrete random variable})
 Assume that $X$ and $Y$ are two jointly distributed 
 discrete random variables. 
-Therefore, for any outcome $x_i$ of the random variable $X$ 
-such that $P(X=x_i)>0$, 
-we have
+Assume that, for any outcome $x_i$ of the random variable $X$, 
+we have $P(X=x_i)>0$. 
+Therefore, 
 \begin{eqnarray}
 \label{eq-lawtotprobdiscr}
 P(Y=y_j)= E(P(Y=y_j|X)).
 \end{eqnarray}
 \end{proposition}
 
-The equation \ref{eq-lawtotprobdiscr} can be written
+Notice that the equation \ref{eq-lawtotprobdiscr} can be written
 \begin{eqnarray*}
 P(Y=y_j)= \sum_i P(Y=y_j|X=x_i) P(X=x_i).
 \end{eqnarray*}
 
 \begin{proof}
-By definition of $P(Y=y_j|X=x_i)$, we have,
+By definition of the conditional probability $P(Y=y_j|X=x_i)$, 
+we have,
 \begin{eqnarray*}
 \sum_i P(Y=y_j|X=x_i) P(X=x_i)
 &=& \sum_i \frac{P(Y=y_j,X=x_i)}{P(X=x_i)} P(X=x_i) \\
@@ -599,7 +613,7 @@ By definition of $P(Y=y_j|X=x_i)$, we have,
 which concludes the proof.
 \end{proof}
 
-In terms of the event $A$, the equation \ref{eq-lawtotprobdiscr} 
+In terms of a given event $A$, the equation \ref{eq-lawtotprobdiscr} 
 implies that
 \begin{eqnarray*}
 P(A)= E(P(A|X)).
@@ -614,19 +628,18 @@ Assume that $X$ and $Y$ are two jointly distributed
 continuous random variables. 
 Assume that $\pdff_X$ is the probability density function of $X$ and 
 that $\pdff_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
-We assume that, for any event $X=x$, we have $\pdff_X(x)>0$. 
+We assume that, for any outcome $X=x$, we have $\pdff_X(x)>0$. 
 Therefore, 
 \begin{eqnarray}
 \label{eq-lawtotprobcont}
-\pdff_Y(y) = E(\pdff_{Y|X=x}(y))
+\pdff_Y(y) = E(\pdff_{Y|X}(y))
 \end{eqnarray}
 \end{proposition}
 
 The equation \ref{eq-lawtotprobcont} can be written 
-\begin{eqnarray}
-\label{eq-lawtotprobcont}
+\begin{eqnarray*}
 \pdff_Y(y) = \int \pdff_{Y|X=x}(y) \pdff_X(x) dx.
-\end{eqnarray}
+\end{eqnarray*}
 
 \begin{proof}
 From the definition of the conditional distribution $\pdff_{Y|X=x}$, we have
@@ -654,8 +667,7 @@ We also present the law of total expectation.
 Assume that $X$ and $Y$ are two jointly distributed discrete random variables. 
 We assume that $P(X=x_i)>0$ for any event $X=x_i$. 
 Therefore, for any outcome $x_i$ of the random variable $X$, 
-the expectation of the random variable $Y|X=x_i$ is denoted by
-$E(Y|X=x_i)$ and is defined by the equation 
+the expectation of the random variable $Y|X=x_i$ is :
 \begin{eqnarray}
 \label{eq-conexpdiscr1}
 E(Y|X=x_i)=\sum_j y_j P(Y=y_j|X=x_i).
@@ -672,13 +684,13 @@ E(Y|X=x_i)= \frac{\sum_j y_j P(X=x_i,Y=y_i)}{P(X=x_i)}.
 \begin{definition}
 \label{def-conexpcontin}
 (\emph{Conditional expectation of a continuous random variable})
-Assume that $X$ and $Y$ are two continuous random variables. 
+Assume that $X$ and $Y$ are two jointly distributed 
+continuous random variables. 
 Assume that $\pdff_X$ is the probability density function of $X$ and 
 that $\pdff_{X,Y}$ is the joint probability density function of $X$ and $Y$. 
 We assume that, for any event $X=x$, we have $\pdff_X(x)>0$. 
 Therefore, for any outcome $x$ of the random variable $X$, 
-the expectation of the random variable $Y|X=x$ is denoted by
-$E(Y|X=x)$ and is defined by the equation 
+the expectation of the random variable $Y|X=x$ is :
 \begin{eqnarray}
 \label{eq-conexpcontin1}
 E(Y|X=x)=\int y \pdff_{Y|X=x}(y) dy.
@@ -691,10 +703,8 @@ is that the expectation of $Y|X=x$ is
 E(Y|X=x)= \frac{\int y \pdff_{X,Y}(x,y) dy}{\pdff_X(x)}.
 \end{eqnarray*}
 
-Let us consider the particular case of two jointly distributed 
-random variables $X$ and $Y$. 
-The expectation $E(Y|X=x)$ depends on the particular outcome $x$ of the 
-random variable $X$.
+The expectation $E(Y|X=x)$ depends on the particular 
+outcome $x$.
 Therefore, we may consider $E(Y|X)$ as a random variable. 
 In the following proposition, we are interested in the expectation of this 
 random variable.
@@ -729,6 +739,7 @@ We switch the sums on $i$ and $j$ and get
 \begin{eqnarray*}
 E(E(Y|X)) 
 &=& \sum_j y_j \sum_i P(Y=y_j|X=x_i) P(X=x_i) \\
+&=& \sum_j y_j E(P(Y=y_k|X)) \\
 &=& \sum_j y_j P(Y=y_j),
 \end{eqnarray*}
 where the last equality comes from the law of total 
@@ -753,6 +764,7 @@ We switch the integrals and get
 \begin{eqnarray*}
 E(E(Y|X)) 
 &=& \int y \left( \int \pdff_{Y|X=x}(y) \pdff_X(x) dx \right) dy \\
+&=& \int y E(f_{Y|X}(y)) dy \\
 &=& \int y \pdff_Y(y) dy,
 \end{eqnarray*}
 where the last equality comes from the law of total 
@@ -805,10 +817,11 @@ V(Y|X=x)=E\left( \left( (Y|X=x) - E(Y|X=x)\right)^2 \right).
 \end{eqnarray}
 \end{definition}
 
-We know that, for a discrete or continuous random variable $Y$, we have
+We know that, for any discrete or continuous random variable $Z$, 
+we have
 \begin{eqnarray}
 \label{eq-varexpprop1}
-V(Y)=E(Y^2) - E(Y)^2.
+V(Z)=E(Z^2) - E(Z)^2.
 \end{eqnarray}
 Similarily, the same property can be derived for the conditional 
 variance of jointly distributed discrete and continuous variables.
@@ -827,7 +840,8 @@ V(Y|X=x_i)=E(Y^2|X=x_i) - E(Y|X=x_i)^2.
 \end{proposition}
 
 We will not derive the proof of this proposition, which 
-can be easily derived from the proof of the continuous case.
+can be easily derived from the proof of the continuous case, 
+which is given below.
 
 \begin{proposition}
 \label{prop-vardiffexpsquarescont}
@@ -842,19 +856,19 @@ V(Y|X=x)=E(Y^2|X=x) - E(Y|X=x)^2.
 \end{eqnarray}
 \end{proposition}
 
-This proof is very similar to the proof of the unconditional equality. 
+This proof is very similar to the proof of the unconditional 
+variance. 
 Still, it is made a little more complicated because any confusion on what 
 is constant and what is random leads to a false conclusion. 
 Hence, we emphasize that, in the equation \ref{eq-varexpprop3}, 
 the expression $E(Y|X=x)$ is a constant, since the outcome $x$ is given. 
 
 \begin{proof}
-By definition of the conditional variance, the equation \ref{eq-convarcont} 
+We expand the square in the equation \ref{eq-convarcont}, which  
 implies 
 \begin{eqnarray}
 V(Y|X=x)
-&=&E\left( \left((Y|X=x) - E(Y|X=x)\right)^2\right) \\
-&=&E\left( (Y^2|X=x) - 2 (Y|X=x) E(Y|X=x) + E(Y|X=x)^2\right) \\
+&=&E\left( (Y^2|X=x) - 2 (Y|X=x) E(Y|X=x) + E(Y|X=x)^2\right) \nonumber \\
 &=&E(Y^2|X=x) - 2 E\left( (Y|X=x) E(Y|X=x) \right) + E\left(E(Y|X=x)^2\right).
 \label{eq-varexpprop4}
 \end{eqnarray}
@@ -863,27 +877,25 @@ previous equation.
 On one hand, we have
 \begin{eqnarray}
 2 E\left( (Y|X=x) E(Y|X=x) \right)
-&=& 2 E(Y|X=x) E(Y|X=x) \\
+&=& 2 E(Y|X=x) E(Y|X=x) \nonumber \\
 &=& 2 E(Y|X=x)^2,
 \label{eq-varexpprop5}
 \end{eqnarray}
-because, as already discussed, the expectation $E(Y|X=x)$ is a constant.
+because the expectation $E(Y|X=x)$ is a constant.
 On the other hand, we have
 \begin{eqnarray}
 E(E(Y|X=x)^2)= E(Y|X=x)^2
 \label{eq-varexpprop6}
 \end{eqnarray}
-because, again, the expectation $E(Y|X=x)$ is a constant.
+for the same reason.
 We plug \ref{eq-varexpprop5} and \ref{eq-varexpprop6} into 
 \ref{eq-varexpprop4} and get
 \begin{eqnarray*}
 V(Y|X=x)
-&=&E(Y^2|X=x) - 2 E(Y|X=x)^2 + E(Y|X=x)^2 \\
-&=&E(Y^2|X=x) - E(Y|X=x)^2,
+&=&E(Y^2|X=x) - 2 E(Y|X=x)^2 + E(Y|X=x)^2,
 \end{eqnarray*}
-which concludes the proof.
+which leads to \ref{eq-varexpprop3} and concludes the proof.
 \end{proof}
-
 
 \begin{proposition}
 \label{prop-lawtotvar}
@@ -897,47 +909,37 @@ V(Y) = E(V(Y|X)) + V(E(Y|X)).
 \end{eqnarray}
 \end{proposition}
 
-
 \begin{proof}
 First, we compute simplified expressions of $E(V(Y|X))$ and 
 $V(E(Y|X))$. 
 Then, we sum the two expressions and show that we get $V(Y)$.
 We derive the proof for two jointly distributed continuous 
-random variables: the proof can then be directly derived for 
+random variables: the proof can be derived similarly for 
 discrete random variables.
 
-The equation \ref{eq-varexpprop3} implies:
+The expectation of the equation \ref{eq-varexpprop3} is:
 \begin{eqnarray}
-\label{prop-lawtotvar2}
-E(V(Y|X)) = E(E(Y^2|X)) - E(E(Y|X)^2).
+E(V(Y|X)) 
+&=& E(E(Y^2|X)) - E(E(Y|X)^2) \nonumber \\
+&=& E(Y^2) - E(E(Y|X)^2), \label{prop-lawtotvar3}
 \end{eqnarray}
-The law of total expectation \ref{prop-lawtotexp} 
+since the law of total expectation \ref{prop-lawtotexp} 
 applied to the variable $Y^2$ implies that $E(E(Y^2|X)) = E(Y^2)$. 
-Therefore, 
-\begin{eqnarray}
-\label{prop-lawtotvar3}
-E(V(Y|X)) = E(Y^2) - E(E(Y|X)^2).
-\end{eqnarray}
 By the definition of the variance of $E(Y|X)$, we have 
 \begin{eqnarray}
-\label{prop-lawtotvar4}
-V(E(Y|X)) = E(E(Y|X)^2) - E(E(Y|X))^2.
+V(E(Y|X)) 
+&=& E(E(Y|X)^2) - E(E(Y|X))^2 \nonumber \\
+&=& E(E(Y|X)^2) - E(Y)^2. \label{prop-lawtotvar5}
 \end{eqnarray}
-The law of total expectation \ref{prop-lawtotexp} 
-applied to the variable $Y$ implies 
-\begin{eqnarray}
-\label{prop-lawtotvar5}
-V(E(Y|X)) = E(E(Y|X)^2) - E(Y)^2.
-\end{eqnarray}
+using the law of total expectation \ref{prop-lawtotexp} 
+applied to the variable $Y$.
 We sum the two equations \ref{prop-lawtotvar3} and 
 \ref{prop-lawtotvar5} and get
-\begin{eqnarray}
-\label{prop-lawtotvar6}
+\begin{eqnarray*}
 E(V(Y|X)) + V(E(Y|X)) 
 &=& E(Y^2) - E(E(Y|X)^2) + E(E(Y|X)^2) - E(Y)^2 \\
-&=& E(Y^2) - E(Y)^2 \\
-&=& V(Y),
-\end{eqnarray}
+&=& E(Y^2) - E(Y)^2,
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
@@ -1064,7 +1066,7 @@ Y = \modelg(X_1,X_2,\ldots,X_p)
 \end{eqnarray*}
 where the input variables $X_i$ are independent jointly distributed 
 random variables. 
-For some $i=1,2,\ldots,p$, the output variable $Y$ does depend only 
+For some $i=1,2,...,p$, the output variable $Y$ does depend only 
 on $X_i$ if and only if $S_i=1$. 
 \end{proposition}
 
@@ -1830,7 +1832,8 @@ y = \modelg(x_1,x_2),
 \end{eqnarray*}
 where $x_1,x_2\in[0,1]$.
 The Sobol' decomposition theorem states that there exists 
-4 functions $\sobolh_0,\sobolh_1,\sobolh_2,\sobolh_{1,2}$ such that 
+4 functions $\sobolh_0$, $\sobolh_1$, $\sobolh_2$, 
+$\sobolh_{1,2}$ such that 
 \begin{eqnarray*}
 \modelg(x_1,x_2) 
 &=& \sobolh_0 + \sobolh_1(x_1) + \sobolh_2(x_2) + \sobolh_{1,2}(x_1,x_2).
@@ -1860,7 +1863,9 @@ y = \modelg(x_1,x_2,x_3),
 \end{eqnarray*}
 where $x_1,x_2,x_3\in[0,1]$.
 The Sobol' decomposition theorem states that there exists 
-8 functions $\sobolh_0,\sobolh_1,\sobolh_2,\sobolh_3,\sobolh_{1,2},\sobolh_{1,3},\sobolh_{2,3}$ and $\sobolh_{1,2,3}$ such that 
+8 functions $\sobolh_0$, $\sobolh_1$, $\sobolh_2$, $\sobolh_3$, 
+$\sobolh_{1,2}$, $\sobolh_{1,3}$, $\sobolh_{2,3}$ and 
+$\sobolh_{1,2,3}$ such that 
 \begin{eqnarray*}
 \modelg(x_1,x_2,x_3) 
 &=& \sobolh_0 + \sobolh_1(x_1) + \sobolh_2(x_2) + \sobolh_3(x_3) + \sobolh_{1,2}(x_1,x_2)+ \\
@@ -2156,7 +2161,7 @@ which concludes the proof.
 \label{prop-fundecsqintegr}
 (\emph{Square integrability of $\sobolh_\bu$})
 If $\modelg$ is square integrable, therefore  
-for any $\bu\subseteq \{1,2,\ldots,p\}$, the function $\sobolh_\bu$ 
+for any $\bu\subseteq \{1,2,$ $...,p\}$, the function $\sobolh_\bu$ 
 of the decomposition of the proposition \ref{prop-fundecomp} is 
 also square integrable.
 \end{proposition}
