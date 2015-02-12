@@ -63,8 +63,7 @@ function y=nisp_laguerreeval(x,n)
     apifun_checkflint("nisp_laguerreeval",n,"n",2)
 
     if (n==0) then
-        nrows=size(x,"r")
-        y=ones(nrows,1)
+        y=ones(x)
     elseif (n==1) then
         y=1-x
     else

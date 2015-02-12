@@ -4,10 +4,11 @@
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
+
 // Check the accuracy of Ln(x), evaluated from the polynomial, 
 // or from the recurrence.
-//
-//
+
+
 // With one single x, n
 // Reference
 // http://www.wolframalpha.com/input/?i=laguerre%28100%2C10%29
