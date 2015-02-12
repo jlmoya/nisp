@@ -160,8 +160,8 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // b1=0.1;
     // a2=1.;
     // b2=1.;
-    // s=nisp_sobolsaFirst(list(myfunc,a1,b1,a2,b2), ..
-    //     nx, myrandgen, n);
+    // s=nisp_sobolsaFirst(list(ishigaminy2,a1,b1,a2,b2), ..
+    //     nx, myrandgen, n)
     //
     // Authors
     // Copyright (C) 2014 - Michael Baudin

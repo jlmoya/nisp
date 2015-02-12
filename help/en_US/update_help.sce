@@ -35,7 +35,7 @@ funmat = [
   "nisp_sobolsaInterval"
   "nisp_cicorrcoef"
   ];
-macrosdir = fullfile(cwd,"..","..","macros");
+macrosdir = fullfile(cwd,"..","..","macros","safunctions");
 demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 
@@ -51,7 +51,7 @@ funmat = [
   "nisp_product"
   "nisp_productsa"
   ];
-macrosdir = fullfile(cwd,"..","..","macros");
+macrosdir = fullfile(cwd,"..","..","macros","testfuns");
 demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
 //
@@ -65,5 +65,19 @@ funmat = [
   "nisp_initseed"
   ];
 macrosdir = fullfile(cwd,"nisp");
+demosdir = [];
+helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
+//
+// Generate the Laguerre help pages
+helpdir = fullfile(cwd,"laguerre");
+funmat = [
+  "nisp_laguerreweight"
+  "nisp_laguerrepdf"
+  "nisp_laguerrepoly"
+  "nisp_laguerreeval"
+  "nisp_laguerrenorm"
+  "nisp_laguerrevariance"
+  ];
+macrosdir = fullfile(cwd,"..","..","macros","laguerre");
 demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );

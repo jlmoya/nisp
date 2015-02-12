@@ -1,4 +1,4 @@
-
+// Copyright (C) 2015 - Michael Baudin
 // Copyright (C) 2008 - INRIA - Michael Baudin
 // Copyright (C) 2009 - Digiteo - Michael Baudin
 //
@@ -24,14 +24,9 @@ extern "C" {
 //
 int sci_polychaos_printgroup (char *fname)
 {
-	int nRows, nCols;
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 	PolynomialChaos * pc = NULL;
-	int ovar;
-	double quantile;
-	int ny;
-	double threshold;
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;

@@ -1,10 +1,10 @@
-// Copyright (C) 2012 - Michael Baudin
+// Copyright (C) 2012 - 2015 - Michael Baudin
 // Copyright (C) 2009 - 2011 - INRIA - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
-function nisplib = nisp_load()
+function [nisplib,nispsafunclib,nisptestfunslib,nisplaguerrelib] = nisp_load()
 
     TOOLBOX_NAME = "NISP"
     TOOLBOX_TITLE = "Nisp"
@@ -19,9 +19,10 @@ function nisplib = nisp_load()
     // =============================================================================
 
     mprintf("\tLoad macros\n");
-    pathmacros = pathconvert( root_tlbx ) + "macros" + filesep();
-    nisplib  = lib(pathmacros);
-    clear pathmacros;
+    nisplib  = lib(fullfile(root_tlbx,"macros"));
+    nispsafunclib = lib(fullfile(root_tlbx,"macros","safunctions"));
+    nisptestfunslib  = lib(fullfile(root_tlbx,"macros","testfuns"));
+    nisplaguerrelib  = lib(fullfile(root_tlbx,"macros","laguerre"));
 
     // load gateways
     // =============================================================================
@@ -70,9 +71,9 @@ function nisplib = nisp_load()
 endfunction 
 
 if ( isdef("nisplib") ) then
-    warning("	Library is already loaded (""ulink(); clear nisplib;"" to unload.)");
+    warning("	Library is already loaded (""ulink(); clear nisplib; clear nispsafunclib; clear nisptestfunslib; clear nisplaguerrelib;"" to unload.)");
     return;
 end
 
-nisplib = nisp_load ();
+[nisplib,nispsafunclib,nisptestfunslib,nisplaguerrelib] = nisp_load ();
 clear nisp_load;

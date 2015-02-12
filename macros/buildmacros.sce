@@ -1,4 +1,4 @@
-// Copyright (C) 2010-2011 - Michael Baudin
+// Copyright (C) 2010-2015 - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
 // This source file is licensed as described in the file COPYING, which
@@ -6,10 +6,14 @@
 // are also available at
 // http://www.cecill.info/licences/Licence_CeCILL_V2-en.txt
 
-path = get_absolute_file_path("buildmacros.sce")
+function nisp_macrosbuild()
+    path = get_absolute_file_path("buildmacros.sce")
+    tbx_build_macros("NISP", path);
+    exec(fullfile(path,"internals","buildmacros.sce"));
+    exec(fullfile(path,"safunctions","buildmacros.sce"));
+    exec(fullfile(path,"testfuns","buildmacros.sce"));
+    exec(fullfile(path,"laguerre","buildmacros.sce"));
+endfunction
 
-tbx_build_macros("NISP", path);
-
-exec(fullfile(path,"internals","buildmacros.sce"));
-
-clear tbx_build_macros;
+nisp_macrosbuild();
+clear nisp_macrosbuild;

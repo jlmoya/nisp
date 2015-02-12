@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from nisp_laguerreeval.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_laguerreeval" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>nisp_laguerreeval</refname>
+    <refpurpose>Evaluate Laguerre polynomial</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   y=nisp_laguerreeval(x,n)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>x :</term>
+      <listitem><para> a matrix of doubles</para></listitem></varlistentry>
+   <varlistentry><term>n :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, n>=0.</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a matrix of doubles, the function value</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Evaluates a Laguerre polynomial of degree n at point x.
+   </para>
+   <para>
+The first Laguerre polynomials are
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+L_0(x)&amp;=&amp;1, \\
+L_1(x)&amp;=&amp;-x+1
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+The remaining Laguerre polynomials satisfy the recurrence:
+   </para>
+   <para>
+<latex>
+\begin{eqnarray}
+(n+1) L_{n+1}(x) = (2n+1-x) L_n(x) - n L_{n-1}(x),
+\end{eqnarray}
+</latex>
+   </para>
+   <para>
+for n=1,2,....
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+x=linspace(0,10,100);
+y0=nisp_laguerreeval(x,0);
+y1=nisp_laguerreeval(x,1);
+y2=nisp_laguerreeval(x,2);
+y3=nisp_laguerreeval(x,3);
+h=scf();
+plot(x,y0,"r-")
+plot(x,y1,"g-")
+plot(x,y2,"b-")
+plot(x,y3,"c:")
+xtitle("Laguerre Polynomials","x","He(x)")
+legend(["n=0","n=1","n=2","n=3"]);
+h.children.data_bounds(1:2,1)=[0;7];
+h.children.data_bounds(1:2,2)=[-5;5];
+h.children.children(4).children.thickness=3;
+h.children.children(5).children.thickness=2;
+h.children.children(5).children.line_style=5;
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2013-2015 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

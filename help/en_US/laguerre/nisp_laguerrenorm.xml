@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from nisp_laguerrenorm.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_laguerrenorm" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>nisp_laguerrenorm</refname>
+    <refpurpose>Compute Laguerre L2 norm</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   y=nisp_laguerrenorm(n)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>n :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, n>=0.</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a matrix of doubles, the norm</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Returns the integral:
+   </para>
+   <para>
+<latex>
+\int_{-1}^1 L_n(x)^2 w(x) dx
+</latex>
+   </para>
+   <para>
+where Ln is Laguerre polynomial.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// Check that int Ln(x)^2 w(x) dx=1
+// for w(x)=exp(-x)
+function y=sqLw(x,n)
+w=nisp_laguerreweight(x)
+Px=nisp_laguerreeval(x,n)
+y=Px^2*w
+endfunction
+
+for n = 1:5
+[v,err]=intg(0,100,list(sqLw,n));
+I=nisp_laguerrenorm(n);
+disp([n,I,v])
+end
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2013 - 2015 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>

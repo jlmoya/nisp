@@ -1,6 +1,9 @@
 changelog of the NISP Scilab Toolbox
 
 NISP (not released yet)
+ * Added Laguerre Polynomials.
+
+NISP (2.7, July 2014)
  * Created new nisp_plotsa to plot sensitivity indices.
  * Updated nisp_sobolsaTotal to compute confidence intervals.
  * Created new nisp_srcsa to estimate SRC indices.

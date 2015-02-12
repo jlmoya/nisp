@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+ *
+ * This help file was generated from nisp_laguerrepoly.sci using help_from_sci().
+ *
+ -->
+
+<refentry version="5.0-subset Scilab" xml:id="nisp_laguerrepoly" xml:lang="en"
+          xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:svg="http://www.w3.org/2000/svg"
+          xmlns:ns3="http://www.w3.org/1999/xhtml"
+          xmlns:mml="http://www.w3.org/1998/Math/MathML"
+          xmlns:scilab="http://www.scilab.org"
+          xmlns:db="http://docbook.org/ns/docbook">
+
+  <refnamediv>
+    <refname>nisp_laguerrepoly</refname>
+    <refpurpose>Create Laguerre polynomial</refpurpose>
+  </refnamediv>
+
+
+<refsynopsisdiv>
+   <title>Calling Sequence</title>
+   <synopsis>
+   y=nisp_laguerrepoly(n)
+   
+   </synopsis>
+</refsynopsisdiv>
+
+<refsection>
+   <title>Parameters</title>
+   <variablelist>
+   <varlistentry><term>n :</term>
+      <listitem><para> a 1-by-1 matrix of doubles, integer value, n>=0.</para></listitem></varlistentry>
+   <varlistentry><term>y :</term>
+      <listitem><para> a polynomial</para></listitem></varlistentry>
+   </variablelist>
+</refsection>
+
+<refsection>
+   <title>Description</title>
+   <para>
+Create a Laguerre polynomial of degree n at point x.
+   </para>
+   <para>
+</para>
+</refsection>
+
+<refsection>
+   <title>Examples</title>
+   <programlisting role="example"><![CDATA[
+// for n=0:10
+y=nisp_laguerrepoly(n);
+disp(factorial(n)*y)
+end
+
+x=linspace(0,10,100);
+y0=horner(nisp_laguerrepoly(0),x);
+y1=horner(nisp_laguerrepoly(1),x);
+y2=horner(nisp_laguerrepoly(2),x);
+y3=horner(nisp_laguerrepoly(3),x);
+h=scf();
+plot(x,y0,"r-")
+plot(x,y1,"g-")
+plot(x,y2,"b-")
+plot(x,y3,"c:")
+xtitle("Laguerre Polynomials","x","Ln(x)")
+legend(["n=0","n=1","n=2","n=3"]);
+h.children.data_bounds(1:2,1)=[0;7];
+h.children.data_bounds(1:2,2)=[-5;5];
+h.children.children(4).children.thickness=3;
+h.children.children(5).children.thickness=2;
+h.children.children(5).children.line_style=5;
+
+// Check the values.
+x=linspace(0,10,10)';
+//
+y1=nisp_laguerreeval(x,0);
+L=nisp_laguerrepoly(0);
+y2=horner(L,x);
+mprintf("n=0\n");
+disp([y1 y2])
+//
+y1=nisp_laguerreeval(x,1);
+L=nisp_laguerrepoly(1);
+y2=horner(L,x);
+mprintf("n=1\n");
+disp([y1 y2])
+//
+y1=nisp_laguerreeval(x,4);
+L=nisp_laguerrepoly(4);
+y2=horner(L,x);
+mprintf("n=4\n");
+disp([y1 y2])
+
+   ]]></programlisting>
+</refsection>
+
+<refsection>
+   <title>Authors</title>
+   <simplelist type="vert">
+   <member>Copyright (C) 2013-2015 - Michael Baudin</member>
+   </simplelist>
+</refsection>
+</refentry>
