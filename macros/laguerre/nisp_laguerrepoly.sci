@@ -20,7 +20,7 @@ function y=nisp_laguerrepoly(n)
     // the scalar product :
     //
     // <latex>
-    // <f,g>=\int_{0}^{\infty} f(x) g(x) w(x) dx
+    // (f,g)=\int_{0}^{\infty} f(x) g(x) w(x) dx
     // </latex>
     //
     // where w(x) is the Laguerre weight.

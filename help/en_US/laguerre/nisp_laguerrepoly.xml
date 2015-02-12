@@ -50,7 +50,7 @@ the scalar product :
    </para>
    <para>
 <latex>
-<f,g>=\int_{0}^{\infty} f(x) g(x) w(x) dx
+(f,g)=\int_{0}^{\infty} f(x) g(x) w(x) dx
 </latex>
    </para>
    <para>

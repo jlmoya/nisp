@@ -13,6 +13,7 @@ function nisp_macrosbuild()
     exec(fullfile(path,"safunctions","buildmacros.sce"));
     exec(fullfile(path,"testfuns","buildmacros.sce"));
     exec(fullfile(path,"laguerre","buildmacros.sce"));
+    exec(fullfile(path,"hermite","buildmacros.sce"));
 endfunction
 
 nisp_macrosbuild();

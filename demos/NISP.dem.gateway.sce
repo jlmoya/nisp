@@ -21,5 +21,6 @@ subdemolist = [
 "product_scatter", "product_scatter.sce"; ..
 "product_scatter2", "product_scatter2.sce"; ..
 "AxialStressedBeam" , "AxialStressedBeam.sce";..
+"Laguerre polynomials", "ortho/laguerre.sce"; ..
 ];
 subdemolist(:,2) = demopath + subdemolist(:,2)
