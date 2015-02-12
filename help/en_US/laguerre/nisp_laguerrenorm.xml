@@ -46,11 +46,11 @@ Returns the integral:
    </para>
    <para>
 <latex>
-\int_{-1}^1 L_n(x)^2 w(x) dx
+\int_{0}^{\infty} L_n(x)^2 w(x) dx
 </latex>
    </para>
    <para>
-where Ln is Laguerre polynomial.
+where Ln is Laguerre polynomial and w is the Laguerre weight.
    </para>
    <para>
 </para>

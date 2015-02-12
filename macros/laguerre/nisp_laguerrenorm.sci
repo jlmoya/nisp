@@ -20,7 +20,7 @@ function y=nisp_laguerrenorm(n)
     // \int_{0}^{\infty} L_n(x)^2 w(x) dx
     // </latex>
     //
-    // where Ln is Laguerre polynomial.
+    // where Ln is Laguerre polynomial and w is the Laguerre weight.
     //
     // Examples
     //    // Check that int Ln(x)^2 w(x) dx=1

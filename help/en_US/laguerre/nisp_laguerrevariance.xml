@@ -65,7 +65,7 @@ m=1000000;
 for n=0:5
 mprintf("n=%d\n",n)
 x=distfun_exprnd(1,m,1);
-y=laguerre_eval(x,n);
+y=nisp_laguerreeval(x,n);
 mprintf("    Empirical Variance(Ln(X))=%f\n",variance(y))
 mprintf("    Exact Variance(Ln(X))=%f\n",nisp_laguerrevariance(n))
 end
@@ -75,7 +75,7 @@ m=100000;
 R=[];
 for i=1:200
 x=distfun_exprnd(1,m,1);
-y=laguerre_eval(x,n);
+y=nisp_laguerreeval(x,n);
 R(i)=variance(y);
 end
 scf();
@@ -87,7 +87,7 @@ X = distfun_exprnd(1,m,1);
 k=1;
 scf();
 for n=0:5
-y=laguerre_eval(X,n);
+y=nisp_laguerreeval(X,n);
 v=perctl(y,1);
 xmin=v(1);
 v=perctl(y,99);

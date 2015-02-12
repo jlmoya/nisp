@@ -47,3 +47,16 @@ h.children.data_bounds(1:2,2)=[-5;5];
 h.children.children(4).children.thickness=3;
 h.children.children(5).children.thickness=2;
 h.children.children(5).children.line_style=5;
+
+// Check that int Ln(x)^2 w(x) dx=1
+// for w(x)=exp(-x)
+function y=sqLw(x, n)
+    w=nisp_laguerreweight(x)
+    Px=nisp_laguerreeval(x,n)
+    y=Px^2*w
+endfunction
+
+for n = 1:5
+    [v,err]=intg(0,30,list(sqLw,n),1.e-4,1.e-4);
+    assert_checkalmostequal(v,1,[],1.e-3);
+end
