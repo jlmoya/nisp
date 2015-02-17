@@ -14,7 +14,10 @@
 //
 // where Pi are orthogonal polynomials.
 
-
+// Reference
+// An introduction to polynomial interpolation
+// Eric Gourgoulhon
+// Meudon, 14-18 November 2005
 function y=unipc_integralNumerator(x,myfunction,i,pctype)
     // Evaluates the numerator integral for 1D PC decomposition
     // on orthogonal polynomials:
@@ -76,25 +79,6 @@ function a=unipc_decompose(myg,d,xmin,xmax,pctype,atol)
     end
 endfunction
 
-function y=unipc_orthocheck_f(x,i,j,pctype)
-    if (pctype=="hermite") then
-        Pix = hermite_eval(x,i)
-        Pjx = hermite_eval(x,j)
-        wx = hermite_weight(x)
-    elseif (pctype=="legendre")
-        Pix = legendre_eval(x,i)
-        Pjx = legendre_eval(x,j)
-        wx = legendre_weight(x)
-    elseif (pctype=="laguerre")
-        Pix = laguerre_eval(x,i)
-        Pjx = laguerre_eval(x,j)
-        wx = laguerre_weight(x)
-    else
-        error(msprintf(gettext("%s: Unknown orthogonal polynomial: %s"),..
-        "unipc_orthocheck_f",pctype))
-    end
-    y=Pix*Pjx*wx
-endfunction
 
 function y=unipc_norm(i,pctype)
     // Norm of the i-th univariate polynomial
@@ -125,6 +109,26 @@ function y=unipc_variance(i,pctype)
 endfunction
 
 function unipc_orthocheck(xmin,xmax,imax,pctype,atol)
+
+    function y=unipc_orthocheck_f(x,i,j,pctype)
+        if (pctype=="hermite") then
+            Pix = hermite_eval(x,i)
+            Pjx = hermite_eval(x,j)
+            wx = hermite_weight(x)
+        elseif (pctype=="legendre")
+            Pix = legendre_eval(x,i)
+            Pjx = legendre_eval(x,j)
+            wx = legendre_weight(x)
+        elseif (pctype=="laguerre")
+            Pix = laguerre_eval(x,i)
+            Pjx = laguerre_eval(x,j)
+            wx = laguerre_weight(x)
+        else
+            error(msprintf(gettext("%s: Unknown orthogonal polynomial: %s"),..
+            "unipc_orthocheck_f",pctype))
+        end
+        y=Pix*Pjx*wx
+    endfunction
     mprintf("Polynomials: %s\n",pctype)
     for i=0:imax
         for j=0:imax
@@ -455,8 +459,10 @@ if (%f) then
     x=linspace(xmin,xmax,nx);
     dmax=20;
     a=unipc_decompose(myg,dmax,xmin,xmax,pctype,atol);
+    //
+    // Plot error in infinite norm
     abserr=zeros(1,dmax);
-    for d=1:10
+    for d=1:dmax
         ypc=unipc_eval(x,a(1:d),pctype);
         yg=myg(x);
         abserr(d)=max(abs(ypc-yg));
@@ -465,4 +471,35 @@ if (%f) then
     plot(1:dmax,abserr)
     xlabel("Polynomial Degree")
     ylabel("Absolute Error")
+    //
+    // Plot error in L2w norm
+    function y=shift(x,a,pctype)
+        ypc=unipc_eval(x,a,pctype)
+        yg=myg(x)
+        if (pctype=="hermite") then
+            w = hermite_weight(x)
+        elseif (pctype=="legendre")
+            w = legendre_weight(x)
+        elseif (pctype=="laguerre")
+            w = laguerre_weight(x)
+        else
+            error(msprintf(gettext("%s: Unknown orthogonal polynomial: %s"),..
+            "unipc_weight",pctype))
+        end
+        y=(ypc-yg).^2.*w
+    endfunction
+    
+    l2werr=zeros(1,dmax);
+    for d=1:dmax
+        mprintf("Degree %d\n",d)
+        intfunc=list(shift,a(1:d),pctype);
+        I=intg(xmin,xmax,intfunc);
+        l2werr(d)=sqrt(I);
+    end
+    scf();
+    plot(1:dmax,l2werr)
+    xlabel("Polynomial Degree")
+    ylabel("L2w Error")
+    a=gca()
+    a.log_flags="nln"
 end
