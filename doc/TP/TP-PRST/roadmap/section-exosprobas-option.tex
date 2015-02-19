@@ -17,16 +17,8 @@ avec une probabilité $p_r$ et un échec avec une probabilité $1-p_r$.
 On répète cette expérience $N$ fois. 
 Soit $X$ le nombre de succès. 
 Alors $X$ suit une loi binomiale de paramètres $p_r$ et $N$. 
-Sa densité de probabilité est:
-\begin{eqnarray}
-\label{eqn-loibernoulli}
-f(x,N,p_r)=\nchoosek{N}{x} p_r^x (1-p_r)^{N-x},
-\end{eqnarray}
-pour $x=0,1,2,...$, où $\nchoosek{N}{x}$ est le coefficient 
-binomial :
-$$
-\nchoosek{N}{x} = \frac{N!}{x!(N-x)!}
-$$
+Sa densité de probabilité est donnée par l'équation \ref{eqn-loibernoulli}, 
+page \pageref{eqn-loibernoulli}.
 
 \begin{Exercise}[difficulty=0,label=loibernoulli]
 Démontrer l'équation \ref{eqn-loibernoulli}.
@@ -52,10 +44,7 @@ De plus, la probabilité d'un échec est $1-p_r$,
 de telle sorte que la probabilité de $N-x$ échecs 
 est $(1-p_r)^{N-x}$. 
 Enfin, la taille de l'ensemble $\{X=x\}$ est donné 
-par le coefficient binomial 
-$$
-\nchoosek{N}{x},
-$$
+par le coefficient binomial $\nchoosek{N}{x}$, 
 ce qui conclut la preuve. 
 \end{Answer}
 
@@ -155,18 +144,9 @@ puisque les variables $X_i$ sont indépendantes.
 
 Soit $a$ et $b$ deux réels tels que $a<b$. 
 La variable $X$ suit une loi uniforme de paramètres $a$ et $b$ si 
-sa densité est:
-$$
-f(x,a,b)=\frac{1}{b-a}
-$$
-si $x\in[a,b]$ et zéro sinon. 
-En d'autres termes, toutes les valeurs dans l'intervalle 
-$[a,b]$ ont la même chance de se réaliser. 
-L'espérance de $X$ et sa variance sont 
-\begin{eqnarray}
-E(X)&=&\frac{a+b}{2}, \label{eq-meanunif} \\
-V(X)&=&\frac{(b-a)^2}{12}. \label{eq-varunif}
-\end{eqnarray}
+sa densité est donnée par l'équation \ref{eq-pdfunif}, page \pageref{eq-pdfunif}. 
+L'espérance de $X$ et sa variance sont donnés par les équations 
+\ref{eq-meanunif} et \ref{eq-varunif}, page \pageref{eq-meanunif}.
 
 \begin{Exercise}[difficulty=0,label=loiuniforme]
 Démontrer les équations \ref{eq-meanunif} et 
@@ -575,13 +555,14 @@ augmente.}
 \label{fig-poiss2norm}
 \end{figure}
 
-Reference: \url{http://en.wikipedia.org/wiki/Poisson\_distribution}, section "Related distributions"
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
 % Solution
 %
 \begin{Answer}[ref=exopoissnorm]
+Reference: \cite{wiki:poissondistr}.
+
 \lstinputlisting{../scripts/exercices-probas-poi2norm.sce}
 
 \end{Answer}

@@ -14,7 +14,7 @@
 \subsubsection{Rappel de cours}
 
 Avant de présenter quelques éléments théoriques associés à l'estimation 
-de la moyenne, nous présentons un cours rappel sur les propriétés 
+de la moyenne, nous pré\-sen\-tons un cours rappel sur les propriétés 
 d'une variable aléatoire de loi normale. 
 
 \noindent\makebox[\linewidth]{\rule{\textwidth}{1pt}} 
@@ -294,10 +294,11 @@ Soit $\alpha\in[1/2,1]$.
 
 Si $X$ est une variable normale de moyenne $\mu$ 
 et de variance $\sigma^2$, alors l'intervalle 
-\begin{eqnarray*}
+\begin{eqnarray}
+\label{eqn-intervconfmoyenne2}
 I_n = \left[\xbarn-\delta_n,\xbarn+\delta_n\right], \quad 
 \delta_n = z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}}
-\end{eqnarray*}
+\end{eqnarray}
 est un intervalle de confiance à $1-\alpha$ pour la moyenne. 
 En d'autres termes, on a 
 \begin{eqnarray}
@@ -391,7 +392,7 @@ la fonction \scifun{distfun\_lognstat}.
 avec la fonction \scifun{distfun\_lognrnd}.
 \item Calculer la moyenne empirique et la variance (biaisée) de 
 l'échantillon.
-Indication : utiliser \scivar{variance(y,"r",1)} pour 
+Indication : utiliser l'instruction \scivar{variance(y,"r",1)} pour 
 estimer la variance biaisée de \scivar{y}.
 \item Calculer le quantile à 0.025 de la loi de Student à \scivar{n-1} 
 degrés de liberté. 
@@ -458,7 +459,7 @@ Vérifier que cette proportion est proche de 95\%.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures/intconfMean}
+\includegraphics[width=0.5\textwidth]{figures/intconfMean}
 \end{center}
 \caption{
 Histogrammes empiriques de 10000 réalisations des 
@@ -497,13 +498,15 @@ P(I contains E(X))=0.920900
 \subsubsection{Rappel de cours}
 
 On considère l'estimateur biaisé de la variance:
-$$
+\begin{eqnarray}
 S_n^2=\frac{1}{n} \sum_{i=1}^n (x_i-\xbarn)^2
-$$
+\label{eqn-varempbiaisee}
+\end{eqnarray}
 et l'estimateur non biaisé:
-$$
+\begin{eqnarray}
 S_n^{\star 2}=\frac{1}{n-1} \sum_{i=1}^n (x_i-\xbarn)^2.
-$$
+\label{eqn-varempnonbiaisee}
+\end{eqnarray}
 On sait que:
 \begin{eqnarray}
 E(S_n^2)=\frac{n-1}{n} V(X), \quad E(S_n^{\star 2})=V(X).
@@ -715,10 +718,12 @@ $$
 
 \begin{enumerate}
 \item Calculer la probabilité de dépassement exacte \scivar{pfExacte}. 
+
 Indication : utiliser la fonction \scifun{distfun\_logncdf}, 
 ainsi que l'option \scivar{lowertail=\%f} (pour obtenir 
 la queue haute de distribution $P(X>s)$, et non pas la 
 queue basse $P(X<s)$). 
+
 \item Générer un vecteur de \scivar{Nsample=10000} 
 réalisations de la variable aléatoire $X$. 
 Indication : utiliser \scivar{distfun\_lognrnd}. 
@@ -733,10 +738,10 @@ Note : l'utilisation de l'option \scivar{lowertail}
 est importante pour la précision du résultat : 
 \begin{itemize}
 \item lorsque la probabilité $p$ est entre 0 et 0.5, 
-on devrait utiliser la queue basse (i.e. l'option \scivar{lowertail=\%t},
+on devrait utiliser la queue basse (c'est à dire l'option \scivar{lowertail=\%t}),
 \item lorsque la probabilité $p$ est entre 0.5 et 1, 
 alors $q=1-p$ est entre 0 et 0.5 et 
-on devrait utiliser la queue haute (i.e. \scivar{lowertail=\%f}.
+on devrait utiliser la queue haute (c'est à dire \scivar{lowertail=\%f}).
 \end{itemize}
 
 \subsubsection{Sortie}

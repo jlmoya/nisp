@@ -28,10 +28,10 @@ plot(x,y1,"bo-")
 N2 = 20;
 x = 0:N2;
 y2 = distfun_binopdf(x,N2,0.7);
-plot(x,y2,"go-")
+plot(x,y2,"go--")
 N3 = 40;
 x = 0:N3;
 y3 = distfun_binopdf(x,N3,0.5);
-plot(x,y3,"ro-")
+plot(x,y3,"ro:")
 legend(["pr=0.5, N=20","pr=0.7, N=20","pr=0.5, N=40"]);
 xtitle("Binomial PDF","x","P(x)")

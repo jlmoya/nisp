@@ -25,11 +25,11 @@ Sa densité de probabilité est:
 \label{eqn-loibernoulli}
 f(x,N,p_r)=\nchoosek{N}{x} p_r^x (1-p_r)^{N-x},
 \end{eqnarray}
-pour $x=0,1,2,...$, où $\nchoosek{N}{x}$ est le coefficient 
-binomial :
-$$
+pour $x=0,1,2,...$, où le coefficient binomial est défini par :
+\begin{eqnarray}
+\label{eqn-coeffbino}
 \nchoosek{N}{x} = \frac{N!}{x!(N-x)!}
-$$
+\end{eqnarray}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Exercice}
@@ -61,11 +61,11 @@ Cette fonction calcule la densité de probabilité (Probability Distribution Funct
 de la loi binomiale.
 
 \item Calculer la probabilité d'observer \scivar{x=1} succès 
-dans une expérience de Bernoulli avec \scivar{N=20} expériences, 
+dans une expérience de Bernoulli avec \scivar{N=20} expéri\-ences, 
 dans laquelle chaque expérience a une probabilité de succès \scivar{pr=0.5} :
 \begin{itemize}
-\item avec \scifun{factorial},
-\item avec \scifun{specfun\_nchoosek}, 
+\item avec la fonction \scifun{factorial},
+\item avec la fonction \scifun{specfun\_nchoosek}, 
 \item avec la fonction \scifun{distfun\_binopdf}.
 \end{itemize}
 
@@ -90,7 +90,7 @@ pour $x=0,1,...,N$.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=12cm]{figures/binopdf}
+\includegraphics[width=0.6\textwidth]{figures/binopdf}
 \end{center}
 \caption{Loi Binomiale.}
 \label{fig-binopdf}
@@ -136,9 +136,10 @@ Le script précédent produit les sorties suivantes.
 Soit $a$ et $b$ deux réels tels que $a<b$. 
 La variable $X$ suit une loi uniforme de paramètres $a$ et $b$ si 
 sa densité est:
-$$
+\begin{eqnarray}
+\label{eq-pdfunif}
 f(x,a,b)=\frac{1}{b-a}
-$$
+\end{eqnarray}
 si $x\in[a,b]$ et zéro sinon. 
 En d'autres termes, toutes les valeurs dans l'intervalle 
 $[a,b]$ ont la même chance de se réaliser. 

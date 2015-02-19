@@ -111,7 +111,7 @@ de $n$ : reproduire la figure \ref{fig-sampleMeanNorm}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=16cm]{figures-option/sampleMeanNorm}
+\includegraphics[width=0.9\textwidth]{figures-option/sampleMeanNorm}
 \end{center}
 \caption{Histogramme empirique et distribution 
 de la moyenne empirique de $m$ 
@@ -162,7 +162,7 @@ reproduire la figure \ref{fig-sampleMeanPDFZ}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/sampleMeanPDFZ}
+\includegraphics[width=0.5\textwidth]{figures-option/sampleMeanPDFZ}
 \end{center}
 \caption{Distribution de la moyenne empirique de $m$ 
 réalisations de variables standard normales.}
@@ -191,25 +191,14 @@ $m$ augment, de telle sorte que l'estimation est plus précise.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Un peu de théorie}
 
-On considère l'estimateur biaisé de la variance:
-$$
-S_n^2=\frac{1}{n} \sum_{i=1}^n (x_i-\xbarn)^2
-$$
-et l'estimateur non biaisé:
-$$
-S_n^{\star 2}=\frac{1}{n-1} \sum_{i=1}^n (x_i-\xbarn)^2.
-$$
+On considère les estimateurs biaisé de la variance donné par l'équation 
+\ref{eqn-varempbiaisee} et l'estimateur non biaisé donné par l'équation 
+\ref{eqn-varempnonbiaisee}, page \pageref{eqn-varempnonbiaisee}.
 
 \begin{Exercise}[difficulty=0,label=estimvariancetheo]
 Supposons que $X_1,\ldots,X_n$ sont des variables indépendantes 
-et identiquement distribuées, de moyenne $\mu$ 
-et de variance $\sigma^2$. 
-Montrer que 
-\begin{eqnarray}
-E\left(S_n^2\right)=\frac{n-1}{n} V(X), \quad 
-E\left(S_n^{\star 2}\right)=V(X).
-\label{eqn-espvarempri}
-\end{eqnarray}
+et identiquement distribuées, de moyenne $\mu$ et de variance $\sigma^2$. 
+Montrer les équations \ref{eqn-espvarempri}, page \pageref{eqn-espvarempri}.
 \end{Exercise}
 
 \begin{Answer}[ref=estimvariancetheo]
@@ -310,7 +299,7 @@ même graphique.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/varbiaiseevsn}
+\includegraphics[width=0.5\textwidth]{figures-option/varbiaiseevsn}
 \end{center}
 \caption{
 Comparaison entre la variance empirique biaisée et la variance 
@@ -385,7 +374,7 @@ issu de Arcsin en rouge et reproduire la figure \ref{fig-pintconfarcsin}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/pintconfarcsin}
+\includegraphics[width=0.7\textwidth]{figures-option/pintconfarcsin}
 \end{center}
 \caption{
 Estimation de l'intervalle de confiance pour une probabilité 
@@ -419,7 +408,7 @@ On répète cette expérience \scivar{Nrepeat=500} fois.
 \item Calculer la probabilité de dépassement exacte \scivar{pfExacte} du seuil $s$.
 \item Générer une matrice avec \scivar{n=200} lignes 
 et \scivar{Nrepeat=500} colonnes, contenant des réalisations 
-indépendantes de la variable $X$.
+indépen\-dan\-tes de la variable $X$.
 \item Calculer la matrice \scivar{y}, qui vaut zéro si il n'y a 
 pas de dépassement et un sinon.
 \item En déduire le vecteur \scivar{b}, de \scivar{Nrepeat} lignes, 
@@ -443,7 +432,7 @@ la figure \ref{fig-pfbinodistrib}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=12cm]{figures-option/pfbinodistrib}
+\includegraphics[width=0.7\textwidth]{figures-option/pfbinodistrib}
 \end{center}
 \caption{
 Distribution des probabilités de dépassement empiriques du seuil $s=8$, 
@@ -472,17 +461,9 @@ $X$, pour $i=1,2,...,n$.
 Soit $\alpha\in[1/2,1]$. 
 
 Si $X$ est une variable normale de moyenne $\mu$ 
-et de variance $\sigma^2$, alors l'intervalle 
-\begin{eqnarray*}
-I_n = \left[\xbarn-\delta_n,\xbarn+\delta_n\right], \quad 
-\delta_n = z_{1-\alpha/2} \frac{\sigma}{\sqrt{n}}
-\end{eqnarray*}
-est un intervalle de confiance à $1-\alpha$ pour la moyenne. 
-Démontrer que 
-\begin{eqnarray}
-\label{eqn-intervconfmoyenne1}
-P\left(I_n \ni \mu \right) = 1-\alpha.
-\end{eqnarray}
+et de variance $\sigma^2$, alors l'intervalle donné par l'équation \ref{eqn-intervconfmoyenne2}, 
+page \pageref{eqn-intervconfmoyenne2}, est un intervalle de confiance à $1-\alpha$ pour la moyenne. 
+Démontrer l'équation \ref{eqn-intervconfmoyenne1}, page \pageref{eqn-intervconfmoyenne1}.
 \end{Exercise}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -550,7 +531,7 @@ ce qui conclut la preuve.
 
 Soit $X$ une variable aléatoire de loi normale de paramètres 
 $\mu$ et $\sigma$.
-Soit $x_i$ des réalisations indépendantes de la variable 
+Soit $x_i$ des réalisations indépendan\-tes de la variable 
 $X$, pour $i=1,2,...,n$.
 Soit $I_n$ l'intervalle
 $$
@@ -667,7 +648,7 @@ Indication : utiliser la fonction \scifun{distfun\_chi2pdf}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/histoQ}
+\includegraphics[width=0.5\textwidth]{figures-option/histoQ}
 \end{center}
 \caption{
 Estimation de la moyenne empirique. 
@@ -717,7 +698,7 @@ Indication : utiliser la fonction \scifun{distfun\_tpdf}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/histoT}
+\includegraphics[width=0.5\textwidth]{figures-option/histoT}
 \end{center}
 \caption{
 Estimation de la moyenne empirique. 
@@ -815,7 +796,7 @@ reproduire la figure \ref{fig-quantileMonteCarlo}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/quantileMonteCarlo}
+\includegraphics[width=0.5\textwidth]{figures-option/quantileMonteCarlo}
 \end{center}
 \caption{
 Distribution du quantile empirique à 95\% d'une variable uniforme, 
@@ -864,7 +845,7 @@ reproduire la figure \ref{fig-quantileAsymp}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/quantileAsymp}
+\includegraphics[width=0.5\textwidth]{figures-option/quantileAsymp}
 \end{center}
 \caption{
 Distribution du quantile empirique à 95\% d'une variable normale, 
@@ -971,7 +952,7 @@ confiance et tracer son histogramme.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/quantileWilks}
+\includegraphics[width=0.5\textwidth]{figures-option/quantileWilks}
 \end{center}
 \caption{
 Distribution du quantile à 95\% d'une variable uniforme, 
@@ -1016,7 +997,7 @@ empirique et la fonction de répar\-tition.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/ecdfNormale}
+\includegraphics[width=0.5\textwidth]{figures-option/ecdfNormale}
 \end{center}
 \caption{
 Fonction de répartition de la loi normale standard 
@@ -1050,7 +1031,7 @@ moyenne $\mu=5$.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=10cm]{figures-option/ecdfExp}
+\includegraphics[width=0.5\textwidth]{figures-option/ecdfExp}
 \end{center}
 \caption{
 Fonction de répartition de la loi exponentielle de paramètre $\mu=5$
@@ -1087,7 +1068,7 @@ empirique sur \scivar{n} réalisations, lorsque \scivar{n} augmente.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=16cm]{figures-option/ecdfConvergence}
+\includegraphics[width=0.9\textwidth]{figures-option/ecdfConvergence}
 \end{center}
 \caption{
 Convergence de la fonction de répartition empirique de la 
@@ -1228,7 +1209,7 @@ couples de points $(q_i,q_i)$.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=8cm]{figures-option/qqplotNormal01}
+\includegraphics[width=0.5\textwidth]{figures-option/qqplotNormal01}
 \end{center}
 \caption{
 QQ-plot pour 20 quantiles d'une variable normale 
@@ -1265,7 +1246,7 @@ Reproduire la figure \ref{fig-qqplotConvergence}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=16cm]{figures-option/qqplotConvergence}
+\includegraphics[width=0.9\textwidth]{figures-option/qqplotConvergence}
 \end{center}
 \caption{
 QQ-plot pour 10, 50, 100 et 1000 réalisations d'une variable normale 
@@ -1327,7 +1308,7 @@ en faisant l'hypothèse de normalité.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=16cm]{figures-option/qqplotTemp}
+\includegraphics[width=0.9\textwidth]{figures-option/qqplotTemp}
 \end{center}
 \caption{
 Température du corps et pulsations cardiaques de 130 individus. 
@@ -1391,7 +1372,7 @@ est discutable.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=16cm]{figures-option/qqplotEntreprises}
+\includegraphics[width=0.9\textwidth]{figures-option/qqplotEntreprises}
 \end{center}
 \caption{
 Nombre de salariés (en milliers) et revenu net (en milliards de Francs) 
@@ -1437,7 +1418,7 @@ Reproduire la figure \ref{fig-qqplotU01}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=16cm]{figures-option/qqplotU01}
+\includegraphics[width=0.9\textwidth]{figures-option/qqplotU01}
 \end{center}
 \caption{
 QQ-plot et histogramme de 10 000 réalisations d'une variable 
@@ -1472,7 +1453,7 @@ Reproduire la figure \ref{fig-qqplotExp1}.
 
 \begin{figure}
 \begin{center}
-\includegraphics[width=16cm]{figures-option/qqplotExp1}
+\includegraphics[width=0.9\textwidth]{figures-option/qqplotExp1}
 \end{center}
 \caption{
 QQ-plot et histogramme de 10 000 réalisations d'une variable 
