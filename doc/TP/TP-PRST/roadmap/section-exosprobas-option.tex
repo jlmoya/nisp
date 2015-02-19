@@ -48,16 +48,10 @@ par le coefficient binomial $\nchoosek{N}{x}$,
 ce qui conclut la preuve. 
 \end{Answer}
 
-\begin{Exercise}[difficulty=0,label=mombernoulli]
-Soit $X$ une variable aléatoire distribuée selon 
-la loi binomiale de paramètres $N$ et $p_r$. 
-Montrer que 
-\begin{eqnarray}
-\label{eqn-espbernoulli}
-E(X)=np_r, \quad V(X)=np_r(1-p_r).
-\end{eqnarray}
-\end{Exercise}
-
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Rappel
+%
 \noindent\makebox[\linewidth]{\rule{\textwidth}{1pt}} 
 {\bf Rappel} : 
 
@@ -83,7 +77,85 @@ V(X)
 \end{eqnarray*}
 \noindent\makebox[\linewidth]{\rule{\textwidth}{1pt}} 
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Exercice : Bernoulli
+%
+
+\begin{Exercise}[difficulty=0,label=mombernoulli]
+Soit $X$ une variable aléatoire distribuée selon 
+la loi de Bernoulli de paramètre $p_r$. 
+En d'autres termes, 
+$$
+X = \left\{
+\begin{array}{l}
+1 \textrm{ si l'essai i est un succès,} \\
+0 \textrm{ sinon}.
+\end{array}
+\right.
+$$
+avec $P(X=1)=p_r$ et $P(X=0)=1-p_r$.
+
+Montrer que 
+\begin{eqnarray}
+\label{eqn-espbernoulli}
+E(X)=p_r, \quad V(X)=p_r(1-p_r).
+\end{eqnarray}
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+
 \begin{Answer}[ref=mombernoulli]
+Par définition de l'espérance, 
+\begin{eqnarray*}
+E(X)
+&=&0\times P(X=0) + 1\times P(X=1) \\
+&=&p_r,
+\end{eqnarray*}
+et 
+\begin{eqnarray*}
+V(X)
+&=&E(X^2) - E(X)^2 \\
+&=& E(X^2) - p_r^2.
+\end{eqnarray*}
+De plus, 
+\begin{eqnarray*}
+E(X^2) 
+&=& 0^2 \times P(X=0) + 1^2 \times P(X=1) \\
+&=& p_r,
+\end{eqnarray*}
+ce qui implique 
+\begin{eqnarray*}
+V(X)
+&=& p_r - p_r^2 \\
+&=& p_r(1 - p_r).
+\end{eqnarray*}
+\end{Answer}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Exercice : binomiale
+%
+
+\begin{Exercise}[difficulty=0,label=mombinomiale]
+Soit $X$ une variable aléatoire distribuée selon 
+la loi binomiale de paramètres $N$ et $p_r$. 
+Montrer que 
+\begin{eqnarray}
+\label{eqn-espbinomiale}
+E(X)=Np_r, \quad V(X)=Np_r(1-p_r).
+\end{eqnarray}
+\end{Exercise}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+% Solution
+%
+
+\begin{Answer}[ref=mombinomiale]
 Soit $X_i$ la variable aléatoire définie par 
 $$
 X_i = \left\{
@@ -94,47 +166,28 @@ X_i = \left\{
 \right.
 $$
 pour $i=1,\ldots,N$. 
-Nous allons calculer l'espérance et la variance 
-de cette variable aléatoire. 
-
-Alors, par définition de l'espérance, 
-\begin{eqnarray*}
-E(X_i)
-&=0\times P(X=0) + 1\times P(X=1) \\
-&= p_r,
-\end{eqnarray*}
-et 
-\begin{eqnarray*}
-V(X_i)
-&=E(X_i^2) - E(X_i)^2 \\
-&= E(X_i^2) - p_r^2.
-\end{eqnarray*}
-De plus, 
-\begin{eqnarray*}
-E(X_i^2) 
-&= 0^2 \times P(X=0) + 1^2 \times P(X=1) \\
-&= p_r,
-\end{eqnarray*}
-ce qui implique 
-\begin{eqnarray*}
-V(X_i)
-&= p_r - p_r^2 \\
-&= p_r(1 - p_r).
-\end{eqnarray*}
+Alors $X_i$ est une variable de Bernoulli de paramètre 
+$p_r$. 
+Comme nous l'avons montré dans l'exercice 
+précédent, cela implique $E(X_i)= p_r$ 
+et $V(X_i) = p_r(1 - p_r)$.
 
 On peut en déduire l'espérance et la variance de la 
-variable $X$. 
-En effet, par la propriété de l'espérance, on a  
+variable $X$, puisque :
+$$
+X = X_1 + X_2 + \ldots + X_N.
+$$
+La propriété de linéarité de l'espérance implique :
 \begin{eqnarray*}
 E(X)
-&= \sum_{i=1}^N E(X_i) \\
-&= np_r.
+&=& \sum_{i=1}^N E(X_i) \\
+&=& N p_r.
 \end{eqnarray*}
 De plus, 
 \begin{eqnarray*}
 V(X)
-&= \sum_{i=1}^N V(X_i) \\
-&= p_r(1 - p_r),
+&=& \sum_{i=1}^N V(X_i) \\
+&=& Np_r(1 - p_r),
 \end{eqnarray*}
 puisque les variables $X_i$ sont indépendantes. 
 \end{Answer}
@@ -175,13 +228,10 @@ Par définition de l'espérance,
 E(X)
 &=& \int_a^b \frac{x}{b-a} dx \\ 
 &=& \frac{1}{b-a} \int_a^b x dx \\ 
-&=& \frac{b^2-a^2}{2(b-a)} \\ 
-&=& \frac{a+b}{2},
+&=& \frac{b^2-a^2}{2(b-a)}.
 \end{eqnarray*}
-puisque 
-$$
-b^2-a^2 = (a+b)(b-a).
-$$
+Or $b^2-a^2 = (a+b)(b-a)$,
+ce qui mène à l'équation \ref{eq-meanunif}.
 De plus, 
 \begin{eqnarray*}
 E(X^2)
@@ -200,10 +250,9 @@ V(X)
 &=& E(X^2)-E(X)^2 \\
 &=& \frac{a^2+ab+b^2}{3} - \frac{(a+b)^2}{4} \\
 &=& \frac{4a^2+4ab+4b^2-3a^2-6ab-3b^2}{12} \\
-&=& \frac{a^2-2ab+b^2}{12} \\
-&=& \frac{(a-b)^2}{12},
+&=& \frac{a^2-2ab+b^2}{12},
 \end{eqnarray*}
-ce qui conclut la preuve. \qed
+ce qui mène à l'équation \ref{eq-varunif}. \qed
 \end{Answer}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -239,13 +288,17 @@ pour tout entier $n$.
 \end{enumerate}
 \end{Exercise}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+%
 \begin{Answer}[ref=momentgen]
 Par définition de la fonction $M$, on a 
 \begin{eqnarray*}
 M^\prime(t)
-&=&\frac{d}{dt} E\left(e^{tX}\right) \\
-&=&\frac{d}{dt} \int_x e^{tX} f(x) dx \\
-&=& \int_x \frac{d}{dt} (e^{tX}) f(x) dx \\
+&=&\frac{d}{dt} E\left(e^{tx}\right) \\
+&=&\frac{d}{dt} \int e^{tx} f(x) dx \\
+&=& \int \frac{d}{dt} (e^{tX}) f(x) dx \\
 &=& E\left(\frac{d}{dt} (e^{tX})\right) \\
 &=& E\left(X e^{tX}\right),
 \end{eqnarray*}
@@ -268,48 +321,60 @@ M^{(n)}(t)
 ce qui conduit directement à l'équation \ref{eqn-momgenfun3}, 
 et conclut la preuve. \qed
 \end{Answer}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+%
 
 \begin{Exercise}[difficulty=0,label=momgenfunnormal]
 Soit $X$ une variable aléatoire normale de paramètres 
-$\mu$ et $\sigma$. 
-Montrer que la fonction génératrice des moments de $X$ 
+$\mu$ et $\sigma$.
+\begin{enumerate} 
+\item Montrer que la fonction génératrice des moments de $X$ 
 est 
-$$
+\begin{eqnarray}
+\label{eq-momgenfunnormal1}
 M(t)=\exp\left( \mu t + \frac{\sigma^2 t^2}{2} \right).
-$$
-En déduire que 
-$$
+\end{eqnarray}
+\item En déduire que 
+\begin{eqnarray}
+\label{eq-momgenfunnormal2}
 E(X)=\mu, \quad V(X)=\sigma^2.
-$$
+\end{eqnarray}
+\end{enumerate} 
 \end{Exercise}
 
 Indication : on utilisera le changement 
 de variable 
-$$
+\begin{eqnarray}
+\label{eq-momgenfunnormal3}
 z=\frac{x-\mu}{\sigma}
-$$
+\end{eqnarray}
 et on démontrera l'égalité 
-$$
+\begin{eqnarray}
+\label{eq-momgenfunnormal4}
 t\sigma z-\frac{z^2}{2}
 =  \frac{t^2 \sigma^2}{2} -\frac{(z-t\sigma)^2}{2},
-$$
+\end{eqnarray}
 pour tout $t\in\RR$.
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%
+%
+%
 \begin{Answer}[ref=momgenfunnormal]
-Par définition de la fonction génératrice des moments, 
+\begin{enumerate} 
+\item Par définition de la fonction génératrice des moments, 
 \begin{eqnarray*}
 M(t)
 &=&E\left(e^{tX}\right) \\
 &=& \frac{1}{\sqrt{2\pi}\sigma} \int_{-\infty}^{\infty} 
 e^{tx} e^{-\frac{(x-\mu)^2}{2\sigma^2}}dx.
 \end{eqnarray*}
-On considère le changement de variable permettant 
-de transformer la variable $x$ en une variable $z$ 
-de loi normale de moyenne zéro et de variance unité, 
-c'est à dire 
-$$
-z=\frac{x-\mu}{\sigma}.
-$$
+Considérons le changement de variable donné par 
+l'équation \ref{eq-momgenfunnormal3}. 
+Il permet de transformer la variable $x$ de loi normale 
+en une variable $z$ de loi normale standard. 
 Cela implique
 $$
 x=\mu+\sigma z.
@@ -333,13 +398,9 @@ Or
 ce qui implique 
 \begin{eqnarray*}
 -\frac{(z-t\sigma)^2}{2}
-&=& -\frac{z^2}{2}+zt\sigma - \frac{t^2 \sigma^2}{2}. 
+&=& -\frac{z^2}{2}+zt\sigma - \frac{t^2 \sigma^2}{2}, 
 \end{eqnarray*}
-Par conséquent, 
-\begin{eqnarray*}
-t\sigma z-\frac{z^2}{2}
-&=&  \frac{t^2 \sigma^2}{2} -\frac{(z-t\sigma)^2}{2}. 
-\end{eqnarray*}
+ce qui mène à l'équation \ref{eq-momgenfunnormal4}.
 
 Cela implique 
 \begin{eqnarray*}
@@ -357,15 +418,9 @@ $$
 puisque c'est l'intégrale de la densité de probabilité 
 de la variable $z-t\sigma$ de moyenne $t\sigma$ 
 et d'écart-type unité.
-On obtient alors 
-\begin{eqnarray*}
-M(t)
-&=& e^{t\mu + \frac{t^2 \sigma^2}{2}}
-\end{eqnarray*}
-ce qui conclut la preuve pour le calcul 
-de la fonction génératrice des moments de $X$. \qed
+On obtient alors l'équation \ref{eq-momgenfunnormal1}.
 
-La dérivée de la fonction génératrice est 
+\item La dérivée de la fonction génératrice est 
 \begin{eqnarray*}
 M^\prime(t)
 &=& \left(\mu + t \sigma^2\right) e^{t\mu + \frac{t^2 \sigma^2}{2}} \\
@@ -398,13 +453,12 @@ V(X)=E(X^2)-E(X)^2 = \sigma^2 + \mu^2 - \mu^2 = \sigma^2,
 $$
 ce qui conclut la preuve pour le calcul 
 de la variance de $X$. \qed
+\end{enumerate} 
+
 \end{Answer}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Produits défaillants sur une ligne de production (*)}
-
-Source : Section 4.3 - Binomial Distribution, 
-"Introductory Probability and Statistical Applications" par Paul L. Meyer.
 
 \begin{Exercise}[difficulty=0,label=exoproduction]
 Supposons que des objets sont produits par une ligne de production, 
@@ -430,7 +484,13 @@ du modèle de script suivant.
 % Solution
 %
 \begin{Answer}[ref=exoproduction]
+Source : Section 4.3 - Binomial Distribution \cite{Meyer1970}.
+
 \lstinputlisting{../scripts/exercices-probas-production.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Sortie}
+Le script précédent produit la sortie suivante. 
 
 \begin{lstlisting}
 -->P0 = distfun_binopdf(0,3,0.8)
@@ -452,10 +512,6 @@ du modèle de script suivant.
 \subsection{Puissance dissipée par une résistance (*)}
 
 \begin{Exercise}[difficulty=0,label=exoresis]
-Source: Section 5.5 "Normal Random Variables", Example 5.5c
-"Introduction to Probability and Statistics for Engineers and Scientists", 
-3rd ed, S. Ross (Elsevier, 2004) 
-
 Considérons la puissance $W$ dissipée par 
 une résistance (en watts). 
 Elle satisfait l'équation 
@@ -464,7 +520,7 @@ W=\frac{U^2}{R}
 $$
 où $R$ est la résistance du conducteur (en ohms) 
 et $U$ est la tension (en volts). 
-Supposons que $R=1/3$ et que $W$ est une variable 
+Supposons que $R=1/3$ et que $U$ est une variable 
 aléatoire de loi normale de moyenne $\mu=6$ et d'écart-type $\sigma=1$.
 \begin{itemize}
 \item Calculer $E(W)$.
@@ -487,6 +543,9 @@ reproduire la figure \ref{fig-puiss}.
 % Solution
 %
 \begin{Answer}[ref=exoresis]
+Source: Section 5.5 "Normal Random Variables", Example 5.5c
+\cite{Ross2004}.
+
 On a 
 $$
 E(W)=E\left(\frac{U^2}{R}\right)=\frac{1}{R} E(U^2),
@@ -616,30 +675,31 @@ $$
 X=-\mu \ln(1-U)
 $$
 
-\begin{eqnarray}
+\begin{eqnarray*}
 P(X\leq x)
 &=& P(-\mu \ln(1-U) \leq x) \\
-&=& P(\ln(1-U) \leq -x/\mu) \\
-&=& P(1-U \leq \exp(-x/\mu)) \\
+&=& P(\ln(1-U) \geq -x/\mu) \\
+&=& P(1-U \geq \exp(-x/\mu)) \\
 &=& P(U \leq 1-\exp(-x/\mu)).
-\end{eqnarray}
+\end{eqnarray*}
 Or, pour la loi uniforme, on a:
-\begin{eqnarray}
-P(U \leq u)
-&=& u,
-\end{eqnarray}
+$$
+P(U \leq u)= u,
+$$
 pour tout $u\in[0,1]$.
-Donc la fonction de répartition de $X$ est:
-\begin{eqnarray}
-F_X(x)
-&=& 1-\exp(-x/\mu).
-\end{eqnarray}
+Donc $$
+P(X\leq x) = 1-\exp(-x/\mu) 
+$$
+ce qui implique que la fonction de répartition de $X$ est:
+$$
+F_X(x) = 1-\exp(-x/\mu).
+$$
 Par dérivation par rapport à x, on obtient:
-\begin{eqnarray}
+\begin{eqnarray*}
 f_X(x)
 &=& F_X(x)^\prime \\
 &=& -\frac{x}{\mu} \exp(-x/\mu),
-\end{eqnarray}
+\end{eqnarray*}
 qui est la densité de probabilité d'une variable exponentielle 
 de moyenne $\mu$.
 

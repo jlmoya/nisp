@@ -69,9 +69,7 @@ dans laquelle chaque expérience a une probabilité de succès \scivar{pr=0.5} :
 \item avec la fonction \scifun{distfun\_binopdf}.
 \end{itemize}
 
-\end{itemize}
-
-Enfin, dessiner la densité de probabilité pour les paramètres suivants :
+\item Enfin, dessiner la densité de probabilité pour les paramètres suivants :
 \begin{itemize}
 \item \scivar{pr=0.5}, \scivar{N=20},
 \item \scivar{pr=0.7}, \scivar{N=20},
@@ -86,6 +84,14 @@ P=distfun_binopdf(0:N,N,pr)
 \end{lstlisting}
 calcule le vecteur ligne \scifun{P}, qui contient les probabilités 
 pour $x=0,1,...,N$. 
+
+\item Pour comprendre le sel de l'implémentation de 
+\scifun{distfun\_binopdf}, considérez les paramètres 
+\scivar{N=1030} et \scivar{pr=0.5} et tentez de calculer 
+$P(X=500)=0.016063$ \cite{Yalta2008}.
+
+\end{itemize}
+
 \end{Exercise}
 
 \begin{figure}
@@ -141,8 +147,6 @@ sa densité est:
 f(x,a,b)=\frac{1}{b-a}
 \end{eqnarray}
 si $x\in[a,b]$ et zéro sinon. 
-En d'autres termes, toutes les valeurs dans l'intervalle 
-$[a,b]$ ont la même chance de se réaliser. 
 L'espérance de $X$ et sa variance sont 
 \begin{eqnarray}
 E(X)&=&\frac{a+b}{2}, \label{eq-meanunif} \\
@@ -189,6 +193,9 @@ du modèle de script suivant.
 
 \lstinputlisting{../scripts/exercices-probas-unif.sce}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Sortie}
+
 Le script précédent produit les sorties suivantes.
 
 \begin{lstlisting}
@@ -212,14 +219,17 @@ Le script précédent produit les sorties suivantes.
     3.9338764  
 \end{lstlisting}
 
-Voir la figure \ref{fig-unifpdf}.
+Le script précédent produit, de plus, 
+la figure \ref{fig-unifpdf}.
 \end{Answer}
 
 \begin{figure}
 \begin{center}
 \includegraphics[width=0.6\textwidth]{figures/unifpdf}
 \end{center}
-\caption{Densité de probabilité de la loi uniforme.}
+\caption{Densité de probabilité théorique 
+et histogramme empirique de 1000 réalisations d'une variable 
+aléatoire de loi uniforme.}
 \label{fig-unifpdf}
 \end{figure}
 
@@ -298,10 +308,6 @@ du modèle de script suivant.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Règle des trois sigmas}
 
-Source:: 68-95-99.7 rule, (2012), 
-In Wikipedia, The Free Encyclopedia,  
-from \url{http://en.wikipedia.org/wiki/68-95-99.7\_rule}.
-
 \begin{Exercise}[difficulty=0,label=exotroissigmas]
 Supposons que $X$ est une variable aléatoire 
 de loi normale, où $\mu$ est la moyenne et $\sigma$ 
@@ -330,6 +336,8 @@ du modèle de script suivant.
 % Solution
 %
 \begin{Answer}[ref=exotroissigmas]
+Cet exercice est inspiré de \cite{wiki:68rule}.
+
 Supposons que $f$ est la densité de probabilité de la variable 
 $X$. 
 Supposons que $F$ est sa fonction de répartition. 
@@ -352,6 +360,12 @@ $$
 et les deux autres calculs se dérivent de la même manière.
 
 \lstinputlisting{../scripts/exercices-probas-threes.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsubsection{Sortie}
+
+Le script précédent produit la sortie suivante. 
 
 \begin{lstlisting}
 -->distfun_normcdf(1,0,1)-distfun_normcdf(-1,0,1)
