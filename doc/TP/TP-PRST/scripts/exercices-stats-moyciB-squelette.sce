@@ -1,14 +1,17 @@
+mu=2;
+sigma=1;
+n=100;
 Nsample=10000;
 X = distfun_lognrnd(TODO);
 Mn = mean(X,"r");
-Sn2 = variance(X,"r",1); // variance empirique
-borne = TODO
-low=Mn-borne;
-up=Mn+borne;
+Sn2 = variance(X,"r",%nan); // variance empirique (biaisée)
+delta = TODO
+low=Mn-delta;
+up=Mn+delta;
 x=linspace(5,25,50);
 scf();
-histplot(x,low,style=1);
-histplot(x,up,style=2);
+histo(low,x,%t,1);
+histo(up,x,%t,2);
 plot([mux,mux],[0,0.3],"r-");
 legend(["Lower Bound","Upper Bound","E(X)"]);
 xtitle("Invervalle de confiance a 95% - X~Log-Normale",..

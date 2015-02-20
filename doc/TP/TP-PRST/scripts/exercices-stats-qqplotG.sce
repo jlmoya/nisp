@@ -19,8 +19,10 @@ qqplot(q1,q2,"bo");
 plot([q1(25),q1(75)],[q2(25),q2(75)],"r-")
 xtitle("n=10 000","Normal(0,1)","Normal(0,2)");
 subplot(1,2,2)
-histplot(20,x1,style=1);
-histplot(20,x2,style=2);
+histo(x1,[],%t,1);
+histo(x2,[],%t,2);
+e=gce();
+e.children.line_style=2;
 xtitle("n=10 000","X","Frequency");
 legend(["Normal(0,1)","Normal(0,2)"]);
 

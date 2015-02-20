@@ -9,11 +9,11 @@ level=0.05; // =1-0.95
 al=level/2;
 // Quand n n'est pas tres grand:
 q = distfun_tinv(TODO);
-// Quand n et grand:
+// Quand n est grand:
 // q = distfun_norminv(TODO);
-borne = TODO;
-low=Mn-borne;
-up=Mn+borne;
+delta = TODO;
+low=Mn-delta;
+up=Mn+delta;
 mprintf("Moyenne exacte = %f\n",mux);
 mprintf("Moyenne empirique = %f\n",Mn);
 mprintf("Intervalle a 0.95%%: [%f,%f]\n",low,up);

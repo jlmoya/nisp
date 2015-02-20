@@ -31,6 +31,6 @@ for i=1:m
     //
     k=k+1;
     subplot(m,2,k)
-    histplot(nbclasses,x(:,i));
+    histo(x(:,i),[],%t);
     xtitle(strtitle,"X","Frequency");
 end

@@ -16,16 +16,16 @@ sigma = 1;
 mux=distfun_lognstat(mu,sigma); // esperance de X
 X = distfun_lognrnd(mu,sigma,n,1); // Echantillon X
 Mn = mean(X); // moyenne empirique
-Sn2 = variance(X,"r",1); // variance empirique (biaisee)
+Sn2 = variance(X,"r",%nan); // variance empirique (biaisee)
 level=0.05; // =1-0.95
 al=level/2;
 // Quand n n'est pas tres grand:
 q = distfun_tinv(al,n-1,%f); // quantile 0.025 ~ 1.98
-// Quand n et grand:
+// Quand n est grand:
 //q = distfun_norminv(al,0,1,%f); // quantile 0.025 ~ 1.96
-borne = q * sqrt(Sn2/(n-1));
-low=Mn-borne;
-up=Mn+borne;
+delta = q * sqrt(Sn2/(n-1));
+low=Mn-delta;
+up=Mn+delta;
 mprintf("Moyenne exacte = %f\n",mux);
 mprintf("Moyenne empirique = %f\n",Mn);
 mprintf("Intervalle a 0.95%%: [%f,%f]\n",low,up);

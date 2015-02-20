@@ -27,8 +27,8 @@ for n=[1,2,4,8]
     legend(["Data","PDF"]);
 end
 //
-//h.children(1).data_bounds(:,2)=[0;1.2];
-//h.children(2).data_bounds(:,2)=[0;1.2];
-//h.children(3).data_bounds(:,2)=[0;1.2];
-//h.children(4).data_bounds(:,2)=[0;1.2];
-//
+h.children(1).data_bounds(:,2)=[0;1.2];
+h.children(2).data_bounds(:,2)=[0;1.2];
+h.children(3).data_bounds(:,2)=[0;1.2];
+h.children(4).data_bounds(:,2)=[0;1.2];
+

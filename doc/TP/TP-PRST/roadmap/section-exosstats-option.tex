@@ -13,34 +13,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Un peu de théorie}
 
-Soit $X$ une variable aléatoire. 
-Soit $n$ un entier positif et $x_i$ des réalisations indépendantes 
-de la variable $X$, pour $i=1,2,...,n$. 
-On considère la moyenne empirique
-$$
-\xbarn = \frac{x_1+x_2+...+x_n}{n}.
-$$
-Soit $X_1,\ldots,X_n$ des variables aléatoires indépendantes 
-et identiquement distribuées. 
-On s'intéresse à l'estimation de l'espérance $E(X)$ par son 
-estimateur $\xbarn$.
-Soit 
-$$
-\Xbarn = \frac{X_1+X_2+...+X_n}{n},
-$$
-la variable aléatoire associée à la moyenne empirique. 
-
 \begin{Exercise}[difficulty=0,label=estimmoy]
-Montrer que 
-\begin{eqnarray}
-E(\Xbarn) = E(X)
-\label{eqn-meanmean}
-\end{eqnarray}
-et
-\begin{eqnarray}
-V(\Xbarn)=\frac{V(X)}{n}.
-\label{eqn-varmean}
-\end{eqnarray}
+\begin{enumerate}
+\item Montrer l'équation \ref{eqn-meanmean}.
+\item Montrer l'équation \ref{eqn-varmean}.
+\end{enumerate}
 \end{Exercise}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -48,7 +25,8 @@ V(\Xbarn)=\frac{V(X)}{n}.
 % Solution
 %
 \begin{Answer}[ref=estimmoy]
-Montrons l'égalité \ref{eqn-meanmean}. 
+\begin{enumerate}
+\item Montrons l'égalité \ref{eqn-meanmean}. 
 On a 
 \begin{eqnarray*}
 E(\Xbarn) 
@@ -70,7 +48,7 @@ E(\Xbarn)
 \end{eqnarray*}
 ce qui conclut la preuve. \qed
 
-Montrons l'égalité \ref{eqn-varmean}. 
+\item Montrons l'égalité \ref{eqn-varmean}. 
 On a 
 \begin{eqnarray*}
 V(\Xbarn) 
@@ -90,6 +68,7 @@ V(\Xbarn)
 &=&\frac{V(X)}{n},
 \end{eqnarray*}
 ce qui conclut la preuve. \qed
+\end{enumerate}
 \end{Answer}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -105,7 +84,6 @@ réalisations de $\xbarn$ et la densité est vraie pour toute valeur
 de $n$ : reproduire la figure \ref{fig-sampleMeanNorm}. 
 \item Commenter le graphique.
 \end{enumerate}
-
 \end{Exercise}
 
 
@@ -152,7 +130,8 @@ On considère $X$ une variable de loi normale standard.
 \item Pour \scivar{n=2}, tracer la densité de probabilité de la moyenne empirique $\xbarn$, 
 c'est à dire, tracer la densité de probabilité d'une loi normale 
 de moyenne 0 et de variance $1/2$.
-\item Ajouter, sur le même graphique, la densité pour \scivar{n=1,4,8} : 
+\item Ajouter, sur le même graphique, la densité pour 
+\scivar{n=1,2,4,10} : 
 reproduire la figure \ref{fig-sampleMeanPDFZ}.
 \item Voir que la densité se resserre autour de 0 : pourquoi ?
 \end{enumerate}
@@ -198,24 +177,30 @@ On considère les estimateurs biaisé de la variance donné par l'équation
 \begin{Exercise}[difficulty=0,label=estimvariancetheo]
 Supposons que $X_1,\ldots,X_n$ sont des variables indépendantes 
 et identiquement distribuées, de moyenne $\mu$ et de variance $\sigma^2$. 
-Montrer les équations \ref{eqn-espvarempri}, page \pageref{eqn-espvarempri}.
+\begin{enumerate}
+\item Montrer que 
+\begin{eqnarray}
+S_n^2
+&=&\frac{1}{n} \sum_{i=1}^n X_i^2-\Xbarn^2. \label{eqn-esvatheo}
+\end{eqnarray}
+\item Montrer l'équation \ref{eqn-espvarempri1}, page \pageref{eqn-espvarempri1}.
+\item Montrer l'équation \ref{eqn-espvarempri2}.
+\end{enumerate}
 \end{Exercise}
 
 \begin{Answer}[ref=estimvariancetheo]
-On note 
-$$
-\Xbarn = \frac{1}{n} (X_1+\ldots+X_n).
-$$
+\begin{enumerate}
+\item On note 
 Par définition de la variance empirique, 
 \begin{eqnarray*}
 S_n^2
-&=&\frac{1}{n} \sum_{i=1}^n (X_i-\Xbarn)^2 \\
 &=&\frac{1}{n} \sum_{i=1}^n (X_i^2-2 X_i \Xbarn + \Xbarn^2) \\
 &=&\frac{1}{n} \sum_{i=1}^n X_i^2-2\Xbarn \frac{1}{n} \sum_{i=1}^n X_i + \Xbarn^2 \\
-&=&\frac{1}{n} \sum_{i=1}^n X_i^2-2\Xbarn \Xbarn + \Xbarn^2 \\
-&=&\frac{1}{n} \sum_{i=1}^n X_i^2-\Xbarn^2.
+&=&\frac{1}{n} \sum_{i=1}^n X_i^2-2\Xbarn \Xbarn + \Xbarn^2,
 \end{eqnarray*}
-L'espérance de $S_n^2$ est donc :
+ce qui mène à l'équation \ref{eqn-esvatheo}.
+
+\item L'espérance de $S_n^2$ est donc :
 \begin{eqnarray*}
 E\left(S_n^2\right)
 &=&E\left(\frac{1}{n} \sum_{i=1}^n X_i^2-\Xbarn^2\right) \\
@@ -250,14 +235,13 @@ E\left(S_n^2\right)
 &=&\sigma^2+\mu^2-\frac{\sigma^2}{n}-\mu^2, \\
 &=&\frac{n-1}{n}\sigma^2,
 \end{eqnarray*}
-ce qui conclut la preuve pour la variance empirique. 
+ce qui mène à l'équation \ref{eqn-espvarempri1}. 
 
-On calcule maintenant l'espérance de la variance empirique 
+\item On calcule maintenant l'espérance de la variance empirique 
 corrigée. 
 Par définition, on a 
 \begin{eqnarray*}
 S_n^{\star 2}
-&=&\frac{1}{n-1} \sum_{i=1}^n (x_i-\xbarn)^2 \\
 &=&\frac{n}{n-1} \frac{1}{n} \sum_{i=1}^n (x_i-\xbarn)^2 \\
 &=&\frac{n}{n-1} S_n^2.
 \end{eqnarray*}
@@ -268,7 +252,8 @@ E\left(S_n^{\star 2}\right)
 &=&\frac{n}{n-1} \frac{n-1}{n}\sigma^2, \\
 &=&\sigma^2, 
 \end{eqnarray*}
-ce qui conclut la preuve. \qed
+ce qui mène à l'équation \ref{eqn-espvarempri2} et conclut la preuve. \qed
+\end{enumerate}
 \end{Answer}
 
 
@@ -551,7 +536,7 @@ de moyenne $\mu=2$ et $\sigma=3$.
 \begin{enumerate}
 \item Générer \scivar{Nsample=1000} réalisations de la variable $X$.
 \item Calculer la moyenne empirique.
-\item Calculer le quantile d'ordre $\alpha/2$ de la loi normale standard.
+\item Calculer le quantile d'ordre $1-\alpha/2$ de la loi normale standard.
 \item Estimer les bornes de l'intervalle de confiance. 
 \end{enumerate}
 
@@ -563,6 +548,9 @@ de moyenne $\mu=2$ et $\sigma=3$.
 %
 \begin{Answer}[ref=exodistmoynormA]
 \lstinputlisting{../scripts/exercices-stats-cimoynormA.sce}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Sortie}
 
 \lstset{language=scilabscript}
 \begin{lstlisting}
@@ -595,7 +583,7 @@ l'espérance $E(X)$.
 \begin{enumerate}
 \item Pour le même échantillon que celui calculé dans l'expérience A, 
 calculer la variance empirique (biaisée). 
-\item Calculer le quantile d'ordre $\alpha/2$ de la loi de Student 
+\item Calculer le quantile d'ordre $1-\alpha/2$ de la loi de Student 
 à $n-1$ degrés de liberté.
 \item Estimer les bornes de l'intervalle de confiance. 
 \item Comparer avec l'intervalle calculé dans l'expérience A.
@@ -609,6 +597,8 @@ calculer la variance empirique (biaisée).
 %
 \begin{Answer}[ref=exodistmoynormB]
 \lstinputlisting{../scripts/exercices-stats-cimoynormB.sce}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsubsection{Sortie}
 
 \lstset{language=scilabscript}
 \begin{lstlisting}

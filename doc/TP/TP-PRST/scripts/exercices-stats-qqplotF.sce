@@ -21,5 +21,5 @@ qqplot(y,q,"bo");
 plot([y(25),y(75)],[q(25),q(75)],"r-")
 xtitle("Exp(1) - n=10 000","Normal Quantile","Data Quantile");
 subplot(1,2,2)
-histplot(nbclasses,x);
+histo(x,[],%t);
 xtitle("Exp(1) - n=10 000","X","Frequency");

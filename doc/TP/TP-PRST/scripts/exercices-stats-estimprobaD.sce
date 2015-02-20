@@ -33,6 +33,8 @@ ymax=max(y);
 scf();
 histo(pf*n,unique(pf*n),%t);
 plot([pfExacte*n,pfExacte*n],[0,ymax],"r-");
+e=gce();
+e.children.thickness=2;
 plot(x,y,"b*-")
 legend(["Donnees","Exact","Binomial"]);
 strtitle=msprintf("%d realisations, %d repetitions",n,Nrepeat);

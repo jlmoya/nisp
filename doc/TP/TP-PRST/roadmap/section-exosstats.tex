@@ -50,12 +50,18 @@ Soit
 \Xbarn = \frac{X_1+X_2+...+X_n}{n},
 \end{eqnarray}
 la variable aléatoire associée à la moyenne empirique. 
-On veut vérifier que
+
+Dans l'exercice \ref{estimmoy}, on montre que :
 \begin{eqnarray}
-\label{eq-estimmoy3}
-E(\Xbarn) = E(X), \quad 
-V(\Xbarn)=\frac{V(X)}{n}.
+E(\Xbarn) = E(X)
+\label{eqn-meanmean}
 \end{eqnarray}
+et
+\begin{eqnarray}
+V(\Xbarn)=\frac{V(X)}{n}.
+\label{eqn-varmean}
+\end{eqnarray}
+
 
 Supposons désormais que $n$ est grand. 
 D'après le théorème central limite, on a 
@@ -357,8 +363,9 @@ que quand $n$ est grand, de telle sorte que la
 probabilité n'est qu'approximativement égale à $1-\alpha$, 
 \item la variance $V(X)$ est estimée par la variance empirique $S_n^2$, 
 qui ne sont proches que lorsque $n$ est grand, 
-\item le quantile de la loi de Student $t_{n-1,1-\alpha/2}$ n'est approché 
-par le quantile de la loi normale $z_{1-\alpha/2}$ que si $n$ est grand.
+\item le quantile de la loi de Student $t_{n-1,1-\alpha/2}$ 
+est approché par le quantile de la loi normale $z_{1-\alpha/2}$, 
+qui ne sont proches que si $n$ est grand.
 \end{enumerate}
 En pratique, si le nombre de réalisation $n$ est modéré ($n<100$) 
 ou faible ($n<10$), l'intervalle de confiance précédent 
@@ -438,8 +445,9 @@ environ des intervalles de confiances $I_n$ contiennent
 l'espérance $E(X)$.
 
 \begin{enumerate}
-\item Générer une matrice de \scivar{n=100}-par-\scivar{Nsample} 
-réalisations de la variable $X$.
+\item Générer une matrice de \scivar{n}-par-\scivar{Nsample} 
+réalisations de la variable $X$, où 
+\scivar{n=100} et \scivar{Nsample=10000}.
 \item Calculer la moyenne empirique sur les lignes et la variance (biaisée) 
 sur les lignes de l'échanti\-llon. 
 \item En déduire des réalisations des bornes de l'intervalle de confiance à 95%.
@@ -493,6 +501,9 @@ P(I contains E(X))=0.920900
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsubsection{Rappel de cours}
 
+Supposons que $X_1,\ldots,X_n$ sont des variables indépendantes 
+et identiquement distribuées, de moyenne $\mu$ et de variance $\sigma^2$. 
+
 On considère l'estimateur biaisé de la variance:
 \begin{eqnarray}
 S_n^2=\frac{1}{n} \sum_{i=1}^n (x_i-\xbarn)^2
@@ -505,8 +516,11 @@ S_n^{\star 2}=\frac{1}{n-1} \sum_{i=1}^n (x_i-\xbarn)^2.
 \end{eqnarray}
 On sait que:
 \begin{eqnarray}
-E(S_n^2)=\frac{n-1}{n} V(X), \quad E(S_n^{\star 2})=V(X).
-\label{eqn-espvarempri}
+E(S_n^2)=\frac{n-1}{n} V(X), \label{eqn-espvarempri1}
+\end{eqnarray}
+et 
+\begin{eqnarray}
+E(S_n^{\star 2})=V(X). \label{eqn-espvarempri2}
 \end{eqnarray}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -707,7 +721,7 @@ inconnue $p_f$ par son estimation $\tilde{p}_f(1-\tilde{p}_f)/n$.
 \begin{Exercise}[difficulty=0,label=statsprobaA]
 On considère $X$ une variable de loi log-normale de paramètres 
 $\mu=2$ et $\sigma=3$.
-On se fixe un seuil $s=10^4$ et on souhaite estimer
+On se fixe le seuil $s=10^4$ et on souhaite estimer
 $$
 p_f = P(X>s).
 $$
@@ -836,7 +850,7 @@ $$
 \begin{Exercise}[difficulty=0,label=statsquantileA]
 On considère $X$ une variable de loi log-normale de paramètres 
 $\mu=2$ et $\sigma=3$.
-On se fixe un seuil $\alpha\in[0,0.5]$ et on souhaite calculer $x$ tel que 
+On se fixe le seuil $\alpha=0.1$ et on souhaite calculer $x$ tel que 
 $$
 P(X<x)=\alpha.
 $$
@@ -887,7 +901,7 @@ x (estimation):1.576264e-001
 \begin{Exercise}[difficulty=0,label=statsquantileB]
 On considère $X$ une variable de loi log-normale de paramètres 
 $\mu=2$ et $\sigma=3$.
-On se fixe un seuil $\alpha=10^{-4}$ et on souhaite calculer $x$ tel que 
+On se fixe le seuil $\alpha=10^{-3}$ et on souhaite calculer $x$ tel que 
 $$
 P(X>x)=\alpha.
 $$

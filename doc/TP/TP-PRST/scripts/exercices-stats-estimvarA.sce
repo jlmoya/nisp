@@ -10,13 +10,6 @@
 // Calcul de la variance non biaisee
 mu=5;
 [M,V] = distfun_expstat(mu);
-Nsample=10;
-n=2;
-X=distfun_exprnd(mu,Nsample,n);
-Sn=variance(X,"c")
-disp(Sn)
-//
-[M,V] = distfun_expstat(mu);
 Nsample=10000;
 mprintf("Variable Exponentielle (mu=%f)\n",mu);
 for n=[2 4 8 16]
@@ -25,7 +18,6 @@ for n=[2 4 8 16]
     for i=1:5
         X=distfun_exprnd(mu,Nsample,n);
         Sn=variance(X,"c");
-        mprintf("#%d, Mean(Sn)=%f\n",.. 
-        i, mean(Sn));
+        mprintf("#%d, Mean(Sn)=%f\n",i, mean(Sn));
     end
 end

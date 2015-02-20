@@ -31,11 +31,13 @@ for i=1:n
     lowAS(i)=sin(max(0,t-s))^2;
     upAS(i)=sin(t+s)^2;
 end
-h=scf();
-plot(ptab,lowTCL,"b-");
+scf();
+plot(ptab,lowTCL,"b--");
 plot(ptab,lowAS,"r-");
 plot(ptab,ptab,"k-");
-plot(ptab,upTCL,"b-");
+e=gce();
+e.children.thickness=2;
+plot(ptab,upTCL,"b--");
 plot(ptab,upAS,"r-");
 xtitle("1000 realisations","p","Intervalle de confiance à 95%");
 legend(["TCL","Arcsin","pn"],"in_upper_left");

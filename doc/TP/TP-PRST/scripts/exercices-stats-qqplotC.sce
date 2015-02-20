@@ -30,7 +30,7 @@ for i=1:m
     //
     k=k+1;
     subplot(m,2,k)
-    histplot(nbclasses,x(:,i));
+    histo(x(:,i),[],%t);
     xtitle(strtitle,"X","Frequency");
 end
 //
@@ -44,10 +44,10 @@ end
 // constantes.
 scf();
 subplot(1,2,1);
-plot(1:n,x(:,1),"ro-");
+plot(1:n,x(:,1)',"ro-");
 xtitle("","Indice","Temp. Corps (F)")
 subplot(1,2,2);
-plot(1:n,x(:,2),"ro-");
+plot(1:n,x(:,2)',"ro-");
 xtitle("","Indice","Pulsations Cardiaques (batt/min)")
 //
 // Lag Plot
