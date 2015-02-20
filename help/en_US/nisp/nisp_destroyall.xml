@@ -17,7 +17,7 @@
 
   <refnamediv>
     <refname>nisp_destroyall</refname>
-    <refpurpose>Destroy all current objects.</refpurpose>
+    <refpurpose>Destroy all current objects in NISP environment.</refpurpose>
   </refnamediv>
 
 
@@ -32,9 +32,10 @@
 <refsection>
    <title>Description</title>
    <para>
-This function allows to stop all fast sequences. This
-might be handy in case of interactive plouf and may allow
-to reset all "lost" sequences.
+This function allows to destroy all objects in the
+NISP environment.
+This might be handy in case of error in the management
+of objects, and may allow to destroy all "lost" tokens.
    </para>
    <para>
 </para>
@@ -65,6 +66,7 @@ setrandvar_tokens() // Must be []
 <refsection>
    <title>Authors</title>
    <simplelist type="vert">
+   <member>Copyright (C) 2015 - Michael Baudin</member>
    <member>Copyright (C) 2008-2011 - INRIA - Michael Baudin</member>
    </simplelist>
 </refsection>
