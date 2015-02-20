@@ -8,7 +8,7 @@ n=1;
 X = distfun_exprnd(TODO);
 Mn=mean(TODO);
 subplot(2,2,1);
-histplot(TODO)
+histo(TODO)
 y=distfun_normpdf(TODO);
 plot(x,y,"r-");
 xtitle("Sample Mean - n=1","M","Frequency");

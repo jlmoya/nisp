@@ -14,42 +14,15 @@ Nsample=1000;
 x=linspace(0,40,100);
 scf();
 //
-n=1;
-X = distfun_exprnd(mu,Nsample,n);
-Mn=mean(X,"c");
-subplot(2,2,1);
-histplot(20,Mn)
-y=distfun_normpdf(x,M,sqrt(V/n));
-plot(x,y,"r-");
-xtitle("Sample Mean - n=1","M","Frequency");
-legend(["Data","Normal PDF"]);
-//
-n=2;
-X = distfun_exprnd(mu,Nsample,n);
-Mn=mean(X,"c");
-subplot(2,2,2);
-histplot(20,Mn)
-y=distfun_normpdf(x,M,sqrt(V/n));
-plot(x,y,"r-");
-xtitle("Sample Mean - n=2","M","Frequency");
-legend(["Data","Normal PDF"]);
-//
-n=4;
-X = distfun_exprnd(mu,Nsample,n);
-Mn=mean(X,"c");
-subplot(2,2,3);
-histplot(20,Mn)
-y=distfun_normpdf(x,M,sqrt(V/n));
-plot(x,y,"r-");
-xtitle("Sample Mean - n=4","M","Frequency");
-legend(["Data","Normal PDF"]);
-//
-n=8;
-X = distfun_exprnd(mu,Nsample,n);
-Mn=mean(X,"c");
-subplot(2,2,4);
-histplot(20,Mn)
-y=distfun_normpdf(x,M,sqrt(V/n));
-plot(x,y,"r-");
-xtitle("Sample Mean - n=8","M","Frequency");
-legend(["Data","Normal PDF"]);
+k=0;
+for n=[1,2,4,8]
+    k=k+1;
+    X = distfun_exprnd(mu,Nsample,n);
+    Mn=mean(X,"c");
+    subplot(2,2,k);
+    histo(Mn,[],%t);
+    y=distfun_normpdf(x,M,sqrt(V/n));
+    plot(x,y,"r-");
+    xtitle("Sample Mean - n="+string(k),"M","Frequency");
+    legend(["Data","Normal PDF"]);
+end

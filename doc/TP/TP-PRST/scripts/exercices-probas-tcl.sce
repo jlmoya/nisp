@@ -17,7 +17,7 @@ for k=[1,2,4,8]
     subplot(2,2,i);
     R=distfun_unifrnd(a,b,N,k);
     S=(sum(R,"c")-k*M)/(sqrt(k*V));
-    histplot(20,S);
+    histo(S,[],%t);
     x=linspace(-3,3,100);
     y=distfun_normpdf(x,0,1);
     plot(x,y,"b-")

@@ -7,10 +7,10 @@ P=TODO
 mprintf("P(X=1) (factorial)=%f\n",P)
 // Avec nchoosek:
 P=specfun_nchoosek(TODO)*TODO
-disp("P(X=1) (nchoosek)=%f\n",P)
+mprintf("P(X=1) (nchoosek)=%f\n",P)
 // Avec binopdf:
 P=distfun_binopdf(TODO)
-disp("P(X=1) (binopdf)=%f\n",P)
+mprintf("P(X=1) (binopdf)=%f\n",P)
 //
 scf();
 y1 = distfun_binopdf(TODO);

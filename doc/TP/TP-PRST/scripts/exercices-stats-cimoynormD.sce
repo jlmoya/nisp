@@ -14,11 +14,12 @@ n=5;
 Nsample=10000;
 X=distfun_normrnd(mu,sigma,Nsample,n);
 M=mean(X,"c");
-S=variance(X,"c",1);
+S=variance(X,"c",%nan);
 T=(M-mu)./(sqrt(S/(n-1)));
+//
 scf();
 x=linspace(-5,5,50);
-histplot(x,T);
+histo(T,x,%t);
 x=linspace(-5,5,100);
 y=distfun_tpdf(x,n-1);
 plot(x,y,"r-");

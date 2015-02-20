@@ -10,10 +10,10 @@ mu=5;
 U=distfun_unifrnd(0,1,N,1);
 R=-mu*log(U);
 scf();
-histplot(20,R)
+histo(R,[],%t);
 x=linspace(0,40,100);
 y=distfun_exppdf(x,mu);
 plot(x,y);
-legend(["Random","Density"])
+legend(["Random","Density"]);
 xtitle("Uniforme vers Exponentielle","R","Densite")
 

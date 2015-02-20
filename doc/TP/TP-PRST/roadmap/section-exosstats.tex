@@ -36,23 +36,26 @@ Soit $X$ une variable aléatoire.
 Soit $n$ un entier positif et $x_i$ des réalisations indépendantes 
 de la variable $X$, pour $i=1,2,...,n$. 
 On considère la moyenne empirique
-$$
+\begin{eqnarray}
+\label{eq-estimmoy1}
 \xbarn = \frac{x_1+x_2+...+x_n}{n}.
-$$
+\end{eqnarray}
 On s'intéresse à l'estimation de l'espérance $E(X)$ par son 
 estimateur $\xbarn$.
 Soit $X_1,\ldots,X_n$ des variables aléatoires indépendantes 
 et identiquement distribuées. 
 Soit 
-$$
+\begin{eqnarray}
+\label{eq-estimmoy2}
 \Xbarn = \frac{X_1+X_2+...+X_n}{n},
-$$
+\end{eqnarray}
 la variable aléatoire associée à la moyenne empirique. 
 On veut vérifier que
-$$
+\begin{eqnarray}
+\label{eq-estimmoy3}
 E(\Xbarn) = E(X), \quad 
 V(\Xbarn)=\frac{V(X)}{n}.
-$$
+\end{eqnarray}
 
 Supposons désormais que $n$ est grand. 
 D'après le théorème central limite, on a 
@@ -154,15 +157,8 @@ on génère \scivar{Nsample} réalisations de $\Xbarn$.
 
 \begin{enumerate}
 
-\item Calculer l'espérance \scivar{M} et la variance \scivar{V} 
-de $X$ en utilisant les équations :
-$$
-E(X)=\mu, \quad V(X)=\mu^2.
-$$
-
 \item Utiliser la fonction \scifun{distfun\_expstat} pour 
-calculer $E(X)$ et $V(X)$ et vérifier que le résultat est 
-identique au résultat de la question précédente.
+calculer $E(X)=\mu$ et $V(X)=\mu^2$.
 
 \item Prendre \scivar{n=2} et générer le vecteur \scivar{Mn}, contenant 
 \scivar{Nsample=10000} réalisations de la variable $\Xbarn$. 
@@ -234,8 +230,8 @@ de $X$ avec la fonction \scifun{distfun\_expstat}.
 \item Prendre \scivar{n=2} et générer le vecteur \scivar{Mn}, contenant 
 \scivar{Nsample=1000} réalisations de la variable $\Xbarn$  
 avec la fonction \scifun{distfun\_exprnd}.
-\item Tracer l'histogramme empirique des réalisations de $\xbarn$, avec 
-20 classes en utilisant la fonction \scivar{histplot}. 
+\item Tracer l'histogramme empirique des réalisations de $\xbarn$ 
+en utilisant la fonction \scivar{histo}. 
 \item Tracer la densité de probabilité de la loi normale de paramètres 
 \scivar{M} et \scivar{V/n} en utilisant la fonction \scivar{distfun\_normpdf}.
 \item Répéter l'expérience pour \scivar{n=1,2,4,8} et placer 

@@ -22,7 +22,7 @@ a = 6;
 b = 13;
 data = distfun_unifrnd(a,b,1,1000);
 scf();
-histplot(10,data)
+histo(data,[],%t);
 x = linspace(a-1,b+1,1000);
 y = distfun_unifpdf(x,a,b);
 plot(x,y)

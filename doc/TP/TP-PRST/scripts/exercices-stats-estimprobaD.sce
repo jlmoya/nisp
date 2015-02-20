@@ -31,9 +31,9 @@ y=distfun_binopdf(x,n,pfExacte);
 ymax=max(y);
 //
 scf();
-histplot(unique(pf*n),pf*n);
+histo(pf*n,unique(pf*n),%t);
 plot([pfExacte*n,pfExacte*n],[0,ymax],"r-");
 plot(x,y,"b*-")
 legend(["Donnees","Exact","Binomial"]);
-strtitle=msprintf("%d realisations, %d repetitions",n,Nrepeat)
+strtitle=msprintf("%d realisations, %d repetitions",n,Nrepeat);
 xtitle(strtitle,"Pf*n","Frequence");

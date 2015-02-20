@@ -14,7 +14,7 @@ a = 6;
 b = 13;
 data = distfun_unifrnd(TODO);
 scf();
-histplot(TODO)
+histo(TODO)
 x = linspace(a-1,b+1,1000);
 y = distfun_unifpdf(TODO);
 plot(TODO)

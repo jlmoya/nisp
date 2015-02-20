@@ -8,7 +8,7 @@ k=1;
 subplot(2,2,1);
 R=distfun_unifrnd(TODO);
 S=(sum(R,"c")-k*M)/(sqrt(k*V));
-histplot(TODO);
+histo(TODO);
 x=linspace(TODO);
 y=distfun_normpdf(TODO);
 plot(x,y,"b-")

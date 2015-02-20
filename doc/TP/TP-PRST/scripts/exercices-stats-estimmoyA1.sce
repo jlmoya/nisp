@@ -17,7 +17,6 @@
 // X : matrice de taille n-par-1, 
 //     realisations de la variable aleatoire
 // Mn : moyenne empirique de X
-// Mn : variance empirique de X
 //
 mu=12;
 mprintf("mu=%f\n",mu);
