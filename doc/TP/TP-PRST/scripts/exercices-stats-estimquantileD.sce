@@ -24,9 +24,8 @@ i=floor(Nsample*al);
 x=X(:,i);
 //
 h=scf();
-histplot(20,x);
-plot([xExact,xExact],[0,30]);
-plot(s,y,"r-");
+histo(x,[],%t);
+plot([xExact,xExact],[0,30],"r-");
 xtitle("10000 quantiles a 95% sur 200 realisations",..
 "Quantile","Frequence");
 legend(["Data","Exact"]);

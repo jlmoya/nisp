@@ -34,11 +34,11 @@ mprintf("V(X)=%f\n",V)
 //
 t=linspace(12,19,20);
 h=scf();
-histplot(t,x);
+histo(x,[],%t);
 plot([xExact,xExact],[0,0.4]);
 s=linspace(xExact-3*sqrt(V),xExact+3*sqrt(V),100);
 y=distfun_normpdf(s,xExact,sqrt(V));
-plot(s,y,"r-")
+plot(s,y,"r--")
 xtitle("10000 quantiles a 95% sur 200 realisations",..
 "Quantile","Frequence");
 legend(["Data","Exact","Asymp. Normal"]);
