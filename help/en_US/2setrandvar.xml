@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
- * Copyright (C) 2012 - Michael Baudin
+ * Copyright (C) 2012 - 2015 - Michael Baudin
  * Copyright (C) 2008-2011 - INRIA - Michael Baudin
  * Copyright (C) 2008-2011 - CEA - Jean-Marc Martinez
 -->
@@ -52,16 +52,9 @@
     <title>Methods: Samples</title>
 
     <synopsis>
-      setrandvar_setsample(srv,name,np)
-      setrandvar_setsample(srv,k,i,value)
-      setrandvar_setsample(srv,k,value)
-      setrandvar_setsample(srv,value)
-      sampling=setrandvar_getsample(srv,k,i)
-      sampling=setrandvar_getsample(srv,k)
-      sampling=setrandvar_getsample(srv)
-      setrandvar_buildsample(srv,srv2)
-      setrandvar_buildsample(srv,name,np)
-      setrandvar_buildsample(srv,name,np,ne)
+      sampling=setrandvar_buildsample(srv,srv2)
+      sampling=setrandvar_buildsample(srv,name,np)
+      sampling=setrandvar_buildsample(srv,name,np,ne)
     </synopsis>
   </refsection>
 
@@ -69,7 +62,6 @@
     <title>Methods: Miscellaneous</title>
 
     <synopsis>
-      setrandvar_save(srv,file)
       setrandvar_getlog(srv)
       setrandvar_freememory(srv)
     </synopsis>
@@ -197,7 +189,7 @@
 
         <listitem>
           <para>
-            Returns the number of experiments of the set random
+            Returns the number of experiments.
             variable
           </para>
         </listitem>
@@ -220,95 +212,8 @@
     <title>Methods: Samples</title>
 
     <variablelist>
-
       <varlistentry>
-        <term>setrandvar_setsample(srv,name,np)</term>
-
-        <listitem>
-          <para>
-            Set the type of the sampling to <literal>name</literal> 
-			and set the number of simulations to <literal>np</literal>. 
-			The value of <literal>name</literal> must be 
-			one of the available samplings in <literal>setrandvar_buildsample</literal>.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>setrandvar_setsample(srv,k,i,value)</term>
-
-        <listitem>
-          <para>
-            Set the value of the the sample input #i with 1&#8804;
-            i&#8804; nx where nx is the number of input random variables of the
-            sample #k with 1&#8804; k&#8804; np, where np is the number of
-            simulations.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>setrandvar_setsample(srv,k,value)</term>
-
-        <listitem>
-          <para>
-            Set the sample #k with 1&#8804; k&#8804; np, where np is the
-            number of simulations and value is a matrix with size 1 x (nx) where
-            nx is the number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>setrandvar_setsample(srv,value)</term>
-
-        <listitem>
-          <para>
-            Set the experiment matrix, where value is a matrix with size
-            (np) x (nx), where np is the number of experiments and nx is the
-            number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>sampling=setrandvar_getsample(srv,k,i)</term>
-
-        <listitem>
-          <para>
-            returns the sample input #i=1,...nx where nx is the number of
-            random variables of the sample #k, where 1&#8804; k&#8804; np, where
-            np is the number of experiments.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>sampling=setrandvar_getsample(srv,k)</term>
-
-        <listitem>
-          <para>
-            Returns the sample #k as a matrix with size 1 x (nx), where
-            1&#8804; k&#8804; np, np is the number of experiments and nx is the
-            number of input random variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>sampling=setrandvar_getsample(srv)</term>
-
-        <listitem>
-          <para>
-            Returns the sampling matrix with size np-by-nx, where np is
-            the number of experiments and nx is the number of input random
-            variables.
-          </para>
-        </listitem>
-      </varlistentry>
-
-      <varlistentry>
-        <term>setrandvar_buildsample(srv,srv2)</term>
+        <term>sampling=setrandvar_buildsample(srv,srv2)</term>
 
         <listitem>
           <para>
@@ -320,7 +225,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_buildsample(srv,name,np)</term>
+        <term>sampling=setrandvar_buildsample(srv,name,np)</term>
 
         <listitem>
           <para>
@@ -442,7 +347,7 @@
       </varlistentry>
 
       <varlistentry>
-        <term>setrandvar_buildsample(srv,"LhsMaxMin",np,ntry)</term>
+        <term>sampling=setrandvar_buildsample(srv,"LhsMaxMin",np,ntry)</term>
 
         <listitem>
           <para>
@@ -461,53 +366,10 @@
 
   </refsection>
 
-
   <refsection>
     <title>Methods: Miscellaneous</title>
 
     <variablelist>
-
-      <varlistentry>
-        <term>setrandvar_save(srv,file)</term>
-
-        <listitem>
-          <para>
-            Save the set into the file.
-          </para>
-          <para>
-		  The file can be used to create a new <literal>setrandvar</literal> variable, 
-		  with the <literal>srv2=setrandvar_new(file)</literal> calling sequence. 
-		  This can be useful in order to build a sample in a first session, 
-		  save the sample on the disk and use it in another session. 
-          </para>
-          <para>
-            The file is made of two parts: the header and the body.
-          </para>
-          <para>
-            In the header, the first character of each line is "<literal>#</literal>". 
-            This header describes the body of the file, i.e. the type of sampling (e.g. "Petras"),
-            the number of simulations <literal>np</literal>,
-            the number of variables <literal>nx</literal>,
-            the maximum degree of the quadrature (if this can
-            be applied),
-            the type of each distribution (e.g. "Normale")
-            and its parameters (e.g. the actual mean and standard deviation).
-          </para>
-          <para>
-            The body of the file is a <literal>np-by-(nx+1)</literal> matrix of doubles,
-            where np is the number of simulations and <literal>nx</literal> is the number of
-            variables.
-            Each row of the body of the file corresponds to a sample.
-            The columns 1, 2, ..., nx of the body of the file contains
-            the value of the variables and the column <literal>nx+1</literal>
-            contains the weight of the sample in the integration.
-            For quadrature designs (e.g. Petras), the weights are non equal, and
-            are all equal to 1/np for other designs (e.g. Monte-Carlo, LHS).
-          </para>
-        </listitem>
-      </varlistentry>
-
-
 
       <varlistentry>
         <term>setrandvar_getlog(srv)</term>
@@ -524,7 +386,6 @@
           <para>Free the memory of the current set.</para>
         </listitem>
       </varlistentry>
-
 
     </variablelist>
   </refsection>
@@ -546,8 +407,7 @@
       is used to create a new set of random variables. Then we create two new
       random variables with the randvar_new function. These two variables are
       added to the set with the setrandvar_addrandvar function. The
-      setrandvar_buildsample allows to build the design of experiments, which
-      can be retrieved as matrix with the setrandvar_getsample function. The
+      setrandvar_buildsample allows to build the design of experiments. The
       sampling matrix has np=1000 rows and 2 columns (one for each input
       variable).
     </para>
@@ -562,8 +422,7 @@
       setrandvar_addrandvar(srvu, rvu2);
       //
       np = 5000;
-      setrandvar_buildsample(srvu, "MonteCarlo",np);
-      sampling=setrandvar_getsample(srvu);
+      sampling=setrandvar_buildsample(srvu, "MonteCarlo",np);
       // Check sampling of random variable #1
       mean(sampling(1:np,1))
       // Check sampling of random variable #2
@@ -594,8 +453,7 @@
       srv=setrandvar_new(2);
       np = 1000;
       ntry = 10;
-      setrandvar_buildsample(srv,"LhsMaxMin",np,ntry);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,"LhsMaxMin",np,ntry);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("LHS Max Min Design","X1","X2");
@@ -617,8 +475,7 @@
     <programlisting role="example">
       srv=setrandvar_new(2);
       np = 10;
-      setrandvar_buildsample(srv,"Lhs",np);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,"Lhs",np);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("LHS Design","X1","X2");
@@ -647,12 +504,11 @@
       nx = 3;
       srvx=setrandvar_new( nx);
       degre = 9;
-      setrandvar_buildsample(srvx,"Petras",degre);
-      filename=fullfile(TMPDIR,"PetrasDesign.txt");
-      setrandvar_save(srvx,filename);
-      path = nisp_getpath();
-      editor(filename);
+      sampling=setrandvar_buildsample(srvx,"Petras",degre);
       setrandvar_destroy(srvx);
+      filename=fullfile(TMPDIR,"PetrasDesign.txt");
+      fprintfMat(filename,sampling)
+      editor(filename);
     </programlisting>
 
   </refsection>

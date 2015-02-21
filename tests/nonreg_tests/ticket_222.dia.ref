@@ -26,13 +26,11 @@ pc = polychaos_new ( srvx , ny );
 degre = 6;
 setrandvar_buildsample(srvx,"Petras",degre);
 np = setrandvar_getsize(srvx);
-planx = setrandvar_getsample(srvx);
-setrandvar_buildsample( srvu , srvx );
-planu = setrandvar_getsample(srvu);
+planu = setrandvar_buildsample( srvu , srvx );
 np = setrandvar_getsize(srvx);
 polychaos_setsizetarget(pc, np);
 for k=1:np
-  inputdata = setrandvar_getsample(srvu,k);
+  inputdata = planu(k,:);
   outputdata = Ishigami(inputdata);
   polychaos_settarget(pc,k,outputdata);
 end

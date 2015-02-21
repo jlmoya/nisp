@@ -31,13 +31,13 @@ function [ pc , srvx , rvx1 , rvx2 , srvu , vu1 , vu2 ] = createMyPolychaos2 ()
  pc = polychaos_new ( srvx , ny );
  degre = 4;
  setrandvar_buildsample(srvx,"Quadrature",degre);
- setrandvar_buildsample( srvu , srvx );
+ sampling=setrandvar_buildsample( srvu , srvx );
  np = setrandvar_getsize(srvx);
  polychaos_setsizetarget(pc,np);
  nx = polychaos_getdiminput(pc);
  ny = polychaos_getdimoutput(pc);
  for k=1:np
-    inputdata = setrandvar_getsample(srvu,k);
+    inputdata = sampling(k,:);
     outputdata = Exemple(inputdata);
     polychaos_settarget(pc,k,outputdata);
   end

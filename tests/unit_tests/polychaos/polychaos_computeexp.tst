@@ -32,12 +32,11 @@ function pc = buildPC(samplingMethod,samplingNp,expansionMethod,expansionDegre)
     ny = 1;
     pc = polychaos_new ( srv2 , ny );
     setrandvar_buildsample(srv2,samplingMethod,samplingNp);
-    setrandvar_buildsample( srv , srv2 );
+    inputdata=setrandvar_buildsample( srv , srv2 );
     np = setrandvar_getsize(srv);
     polychaos_setsizetarget(pc,np);
     nx = polychaos_getdiminput(pc);
     ny = polychaos_getdimoutput(pc);
-    inputdata = setrandvar_getsample(srv);
     outputdata = Exemple(inputdata);
     polychaos_settarget(pc,outputdata);
     polychaos_setdegree(pc,expansionDegre);

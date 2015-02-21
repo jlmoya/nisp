@@ -17,7 +17,7 @@ function y = Ishigami (x)
   y(2) = 2. * y(1);
 endfunction
 
-// 4.1 Représentation des paramètres incertains
+// 4.1 ReprÃ©sentation des paramÃ¨tres incertains
 srvu = setrandvar_new();
 for i=1:3
   vu(i) = randvar_new("Uniforme", -%pi, +%pi);
@@ -26,35 +26,26 @@ end
 setrandvar_getlog(srvu)
 nx = setrandvar_getdimension ( srvu ); 
 
-// Représentation des variables stochastiques
+// ReprÃ©sentation des variables stochastiques
 srvx = setrandvar_new(nx);
 setrandvar_getlog(srvx)
 ny = 2;
 pc = polychaos_new ( srvx , ny );
 
-// 4.3 Plan d'expériences numériques
+// 4.3 Plan d'expÃ©riences numÃ©riques
 degre = 6;
-setrandvar_buildsample(srvx,"Petras",degre);
+planx = setrandvar_buildsample(srvx,"Petras",degre);
 np = setrandvar_getsize(srvx);
-mprintf("Nombre de simulations %d\n",np);
-planx = setrandvar_getsample(srvx);
-fprintfMat("planx.dat",planx);
-setrandvar_save(srvx, "planx2.dat");
 
-setrandvar_buildsample( srvu , srvx );
-planu = setrandvar_getsample(srvu);
-fprintfMat("planu.dat",planu);
-setrandvar_save(srvu, "planu2.dat");
+planu = setrandvar_buildsample( srvu , srvx );
 
-// 4.4 Réalisation du plan d'expériences numériques
+// 4.4 RÃ©alisation du plan d'expÃ©riences numÃ©riques
 np = setrandvar_getsize(srvx);
 polychaos_setsizetarget(pc, np);
 for k=1:np
-  inputdata = setrandvar_getsample(srvu,k);
+  inputdata = planu(k,:);
   outputdata = Ishigami(inputdata);
-  for j=1:ny
-    polychaos_settarget(pc,k,j,outputdata(j));
-  end
+  polychaos_settarget(pc,k,outputdata');
 end
 
 // 4.5 Calcul des coefficients

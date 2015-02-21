@@ -21,11 +21,11 @@ extern "C" {
 
 /* ==================================================================== */
 // 
-// setrandvar_buildsample ( token , token2 )
+// sample=setrandvar_buildsample ( token , token2 )
 //   build a sampling from another set
-// setrandvar_buildsample ( token , name , np )
+// sample=setrandvar_buildsample ( token , name , np )
 //   build a sampling with sampling method "name" and np samples
-// setrandvar_buildsample ( token , name , np , ne )
+// sample=setrandvar_buildsample ( token , name , np , ne )
 //   build a sampling with sampling method "name" and np samples, with selected ne samples
 //   name = "MonteCarlo"
 //   name = "Lhs"
@@ -48,6 +48,10 @@ int sci_setrandvar_buildsample (char *fname)
 	int np;
 	int ne;
 	int token2;
+	int nx;
+	int m;
+	int n;
+	double *pdblFinalVar = NULL; //SCILAB return Var
 
 	CheckRhs(2,4) ;
 	CheckLhs(0,1) ;
@@ -75,7 +79,18 @@ int sci_setrandvar_buildsample (char *fname)
 	{
 		srv->BuildSample ( name , np , ne );
 	}
-	nispgw_CreateLhsInteger ( 1 , token );
+	// Get the sample
+	nx = srv->GetDimension();
+	np = srv->GetSize();
+	m=np;
+	n=nx;
+	iAllocMatrixOfDouble(Rhs+1, m, n, &pdblFinalVar);
+	for(int i=1;i<=nx;i++) {
+		for(int k = 1; k <= np; k++) {
+			*(pdblFinalVar + (i-1) * np + (k-1)) = srv->GetSample(k, i);
+		}
+	}
+	LhsVar(1) = Rhs+1;
 	return 0;
 }
 /* ==================================================================== */

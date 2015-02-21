@@ -4,7 +4,7 @@
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
 
-function [nisplib,nispsafunclib,nisptestfunslib,nisplaguerrelib] = nisp_load()
+function [nisplib,nispsafunclib,nisptestfunslib] = nisp_load()
 
     TOOLBOX_NAME = "NISP"
     TOOLBOX_TITLE = "Nisp"
@@ -22,7 +22,6 @@ function [nisplib,nispsafunclib,nisptestfunslib,nisplaguerrelib] = nisp_load()
     nisplib  = lib(fullfile(root_tlbx,"macros"));
     nispsafunclib = lib(fullfile(root_tlbx,"macros","safunctions"));
     nisptestfunslib  = lib(fullfile(root_tlbx,"macros","testfuns"));
-    nisplaguerrelib  = lib(fullfile(root_tlbx,"macros","laguerre"));
 
     // load gateways
     // =============================================================================
@@ -71,9 +70,9 @@ function [nisplib,nispsafunclib,nisptestfunslib,nisplaguerrelib] = nisp_load()
 endfunction 
 
 if ( isdef("nisplib") ) then
-    warning("	Library is already loaded (""ulink(); clear nisplib; clear nispsafunclib; clear nisptestfunslib; clear nisplaguerrelib;"" to unload.)");
+    warning("	Library is already loaded (""ulink(); clear nisplib; clear nispsafunclib; clear nisptestfunslib;"" to unload.)");
     return;
 end
 
-[nisplib,nispsafunclib,nisptestfunslib,nisplaguerrelib] = nisp_load ();
+[nisplib,nispsafunclib,nisptestfunslib] = nisp_load ();
 clear nisp_load;

@@ -15,8 +15,7 @@ setrandvar_addrandvar ( srv , rv1 );
 setrandvar_addrandvar ( srv , rv2 );
 np = 1000;
 name = "MonteCarlo";
-setrandvar_buildsample ( srv , name , np );
-sampling = setrandvar_getsample ( srv );
+sampling = setrandvar_buildsample ( srv , name , np );
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;
@@ -38,8 +37,7 @@ setrandvar_addrandvar ( srv , rv1 );
 setrandvar_addrandvar ( srv , rv2 );
 np = 1000;
 name = "Lhs";
-setrandvar_buildsample ( srv , name , np );
-sampling = setrandvar_getsample ( srv );
+sampling = setrandvar_buildsample ( srv , name , np );
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;
@@ -61,8 +59,7 @@ setrandvar_addrandvar ( srv , rv1 );
 setrandvar_addrandvar ( srv , rv2 );
 np = 1000;
 name = "QmcSobol";
-setrandvar_buildsample ( srv , name , np );
-sampling = setrandvar_getsample ( srv );
+sampling = setrandvar_buildsample ( srv , name , np );
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;
@@ -106,8 +103,7 @@ setrandvar_addrandvar ( srv , rv2 );
 np = 1000;
 ne = 10;
 name = "LhsMaxMin";
-setrandvar_buildsample ( srv , name , np , ne ); 
-sampling = setrandvar_getsample ( srv );
+sampling = setrandvar_buildsample ( srv , name , np , ne ); 
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;
@@ -129,12 +125,11 @@ setrandvar_addrandvar ( srv , rv1 );
 setrandvar_addrandvar ( srv , rv2 );
 np = 1000;
 name = "MonteCarlo";
-setrandvar_buildsample ( srv , name , np ); 
+sampling = setrandvar_buildsample ( srv , name , np ); 
 srv2 = setrandvar_new ( );
 setrandvar_addrandvar ( srv2 , rv1 );
 setrandvar_addrandvar ( srv2 , rv2 );
-setrandvar_buildsample ( srv2 , srv ); 
-sampling = setrandvar_getsample ( srv2 );
+sampling = setrandvar_buildsample ( srv2 , srv ); 
 // Check sampling of random variable #1
 computed = mean(sampling(1:np,1));
 expected = 1.0;

@@ -1,7 +1,36 @@
 changelog of the NISP Scilab Toolbox
 
 NISP (not released yet)
- * Added Laguerre Polynomials.
+ * Updated setrandvar_buildsample. 
+The new calling sequence is :
+
+sampling=setrandvar_buildsample(srv,...)
+
+This allows to directly get the sample.
+This fixed bug #1042:
+http://forge.scilab.org/index.php/p/nisp/issues/1042/
+
+ * Removed setrandvar_getsample. 
+To updated your code, please replace :
+
+setrandvar_buildsample(srv,...); 
+sampling=setrandvar_getsample(srv);
+
+with :
+
+sampling=setrandvar_buildsample(srv,...); 
+
+ * Removed setrandvar_setsample. 
+ To update the sample, please update directly 
+ the sample matrix.
+ * Removed setrandvar_save. 
+ To update your code, please replace :
+
+setrandvar_save(srv,file)
+
+with :
+
+fprintfMat(file,sampling)
 
 NISP (2.7, July 2014)
  * Created new nisp_plotsa to plot sensitivity indices.

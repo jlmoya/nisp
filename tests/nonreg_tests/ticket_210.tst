@@ -42,7 +42,7 @@ setrandvar_addrandvar(srvu,rvu3);
 
 degre=12;
 setrandvar_buildsample(srvx,"Petras",degre);
-setrandvar_buildsample(srvu,srvx);
+sampling=setrandvar_buildsample(srvu,srvx);
 
 // Chaos polynomial
 pc=polychaos_new(srvx,1);
@@ -52,7 +52,7 @@ polychaos_setsizetarget(pc,np);
 
 // Perform the Design of Experiments
 for k=1:np
-  inputdata=setrandvar_getsample(srvu,k);
+  inputdata=sampling(k,:);
   outputdata(k)=ishigami(inputdata);
   polychaos_settarget(pc,k,outputdata(k));
 end

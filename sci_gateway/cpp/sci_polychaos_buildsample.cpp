@@ -21,7 +21,7 @@ extern "C" {
 /* ==================================================================== */
 // 
 // polychaos_buildsample ( token , type , np )
-//   build an internal sampling of given type, with np simulations with order
+//   build an internal sampling of given type, with np simulations
 //
 int sci_polychaos_buildsample (char *fname)
 {

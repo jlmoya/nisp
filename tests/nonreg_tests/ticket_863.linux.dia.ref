@@ -59,26 +59,16 @@ ny = 2;
 pc = polychaos_new ( srvx , ny );
 // 4.3 Plan d'expériences numériques
 degre = 6;
-setrandvar_buildsample(srvx,"Petras",degre);
+planx = setrandvar_buildsample(srvx,"Petras",degre);
 np = setrandvar_getsize(srvx);
-mprintf("Nombre de simulations %d\n",np);
-Nombre de simulations 207
-planx = setrandvar_getsample(srvx);
-fprintfMat("planx.dat",planx);
-setrandvar_save(srvx, "planx2.dat");
-setrandvar_buildsample( srvu , srvx );
-planu = setrandvar_getsample(srvu);
-fprintfMat("planu.dat",planu);
-setrandvar_save(srvu, "planu2.dat");
+planu = setrandvar_buildsample( srvu , srvx );
 // 4.4 Réalisation du plan d'expériences numériques
 np = setrandvar_getsize(srvx);
 polychaos_setsizetarget(pc, np);
 for k=1:np
-  inputdata = setrandvar_getsample(srvu,k);
+  inputdata = planu(k,:);
   outputdata = Ishigami(inputdata);
-  for j=1:ny
-    polychaos_settarget(pc,k,j,outputdata(j));
-  end
+  polychaos_settarget(pc,k,outputdata');
 end
 // 4.5 Calcul des coefficients
 polychaos_setdegree(pc,degre);
