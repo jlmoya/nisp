@@ -1,3 +1,4 @@
+// Copyright (C) 2015 - Michael Baudin
 // Copyright (C) 2010 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -65,19 +66,5 @@ funmat = [
   "nisp_initseed"
   ];
 macrosdir = fullfile(cwd,"nisp");
-demosdir = [];
-helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );
-//
-// Generate the Laguerre help pages
-helpdir = fullfile(cwd,"laguerre");
-funmat = [
-  "nisp_laguerreweight"
-  "nisp_laguerrepdf"
-  "nisp_laguerrepoly"
-  "nisp_laguerreeval"
-  "nisp_laguerrenorm"
-  "nisp_laguerrevariance"
-  ];
-macrosdir = fullfile(cwd,"..","..","macros","laguerre");
 demosdir = [];
 helptbx_helpupdate ( funmat , helpdir , macrosdir , demosdir , modulename , %t );

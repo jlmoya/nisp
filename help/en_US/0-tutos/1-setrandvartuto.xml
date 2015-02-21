@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="ISO-8859-1"?>
 <!--
- * Copyright (C) 2013 - Michael Baudin
+ * Copyright (C) 2013 - 2015 - Michael Baudin
 -->
 <refentry version="5.0-subset Scilab" 
           xml:id="setrandvar_tutorial" 
@@ -28,8 +28,7 @@
 
     <programlisting role="example">
       srv=setrandvar_new(2);
-      setrandvar_buildsample(srv,"MonteCarlo",100);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,"MonteCarlo",100);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("MonteCarlo Design","X1","X2");
@@ -85,8 +84,7 @@
     <programlisting role="example">
       srv=setrandvar_new(2);
       np = 63;
-      setrandvar_buildsample(srv,"QmcSobol",np);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,"QmcSobol",np);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("Sobol Design","X1","X2");
@@ -141,8 +139,7 @@
     <programlisting role="example">
       srv=setrandvar_new(2);
       np = 10;
-      setrandvar_buildsample(srv,"Lhs",np);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,"Lhs",np);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("LHS Design","X1","X2");
@@ -199,8 +196,7 @@
     <programlisting role="example">
       srv=setrandvar_new(2);
       np = 10;
-      setrandvar_buildsample(srv,"LhsMaxMin",np,1000);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,"LhsMaxMin",np,1000);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("LHS Maximin Design","X1","X2");
@@ -247,8 +243,7 @@
     <programlisting role="example">
       srv=setrandvar_new(2);
       np=10;
-      setrandvar_buildsample(srv,"Quadrature",np);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,"Quadrature",np);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("Quadrature Design","X1","X2");
@@ -288,8 +283,7 @@
     <programlisting role="example">
       srv=setrandvar_new(2);
       maxdegree=5;
-      setrandvar_buildsample(srv,"Petras",maxdegree);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,"Petras",maxdegree);
       scf();
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle("Petras Design - degree:5","X1","X2");
@@ -363,8 +357,7 @@
       for i=1:4
       subplot(2,2,i);
       srv=setrandvar_new(2);
-      setrandvar_buildsample(srv,names(i),maxdegree);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,names(i),maxdegree);
       plot(sampling(:,1),sampling(:,2),"bo");
       xtitle(names(i)+" Design - degree:"+string(maxdegree),..
       "X1","X2");
@@ -411,8 +404,7 @@
       mprintf("maxdegree=%d\n",maxdegree)
       for i=1:6
       srv=setrandvar_new(2);
-      setrandvar_buildsample(srv,names(i),maxdegree);
-      sampling=setrandvar_getsample(srv);
+      sampling=setrandvar_buildsample(srv,names(i),maxdegree);
       np=size(sampling,"r");
       setrandvar_destroy(srv);
       mprintf("    %s, np=%d\n",names(i),np)
