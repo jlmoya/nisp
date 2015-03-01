@@ -1,4 +1,4 @@
-% Copyright (C) 2013 - Michael Baudin
+% Copyright (C) 2013 - 2015 - Michael Baudin
 %
 % This file must be used under the terms of the 
 % Creative Commons Attribution-ShareAlike 3.0 Unported License :
@@ -53,7 +53,7 @@ for the proof).
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/gaussw.pdf}
+\includegraphics[width=0.6\textwidth]{figures/gaussw.pdf}
 \end{center}
 \caption{The Gaussian weight function $f(x)=\exp(-x^2/2)$.}
 \label{fig-gaussw}
@@ -216,7 +216,7 @@ because the function $He_n(x)$ is antysymmetric, i.e. $He_n(-x)=-He_n(x)$.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=18cm]{figures/HermiteW05}
+\includegraphics[width=\textwidth]{figures/HermiteW05}
 \end{center}
 \caption{
 The function $He_n(x)w(x)$, for $n=0,1,...,5$, 
@@ -270,7 +270,7 @@ The function $f(x)$ is presented in the figure \ref{fig-gaussf}.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/gausspdf.pdf}
+\includegraphics[width=0.6\textwidth]{figures/gausspdf.pdf}
 \end{center}
 \caption{The Gaussian distribution function $f(x)=\frac{1}{\sqrt{2\pi}} \exp(-x^2/2)$.}
 \label{fig-gaussf}
@@ -347,7 +347,7 @@ where the first equality is implied by the equation \ref{eq-expecpoly2}.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=18cm]{figures/HermiteHisto}
+\includegraphics[width=\textwidth]{figures/HermiteHisto}
 \end{center}
 \caption{
 Histogram of $N=10000$ outcomes of $He_n(X)$, 
@@ -444,6 +444,164 @@ $\mathcal{E}(1)$ & $\RR^+$ & Laguerre & $\exp(-x)$ & $\exp(-x)$ & $1$ & $1$ \\
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
+\subsection{Quadrature and the Lagrange polynomial}
+\label{sec-lagrangepoly}
+
+Assume that we want to compute :
+\begin{eqnarray}
+\label{eq-quadinteg}
+I(f)=\int_I f(x)w(x)dx.
+\end{eqnarray}
+
+\begin{definition}
+(\emph{Quadrature rule})
+\label{def-quadrule}
+Let $x_1,x_2,...,x_{n+1}$ be $n+1$ real numbers in the interval 
+$I$ called the \emph{quadrature nodes}. 
+Let $\alpha_1,\alpha_2,...,\alpha_{n+1}$ be $n+1$ nonnegative 
+real numbers called the \emph{weights}. 
+A quadrature rule is a formula :
+\begin{eqnarray}
+\label{eq-quadrule}
+I_n(f)=\sum_{i=1}^{n+1} \alpha_i f(x_i),
+\end{eqnarray}
+to approximate $I(f)$.
+\end{definition}
+
+\begin{definition}
+(\emph{Lagrange interpolation polynomial})
+\label{def-lagrangepoly}
+Let $l_i$ be the polynomial :
+\begin{eqnarray}
+\label{eq-lagli}
+l_i(x) = \prod_{\substack{j=1\\j\neq i}}^{n+1} \frac{x-x_j}{x_i-x_j},
+\end{eqnarray}
+for any $x\in I$.
+The Lagrange interpolating polynomial is 
+\begin{eqnarray}
+\label{eq-lagpoly}
+\pi_n(x) = \sum_{i=1}^{n+1} f(x_i) l_i(x),
+\end{eqnarray}
+for any $x\in I$.
+\end{definition}
+
+\begin{definition}
+(\emph{Degree of exactness})
+\label{def-degexact}
+The degree of exactness of a quadrature rule is $d$ if 
+$d$ is the largest degree for which, for any polynomial 
+$p_d\in\PP_d$, we have 
+\begin{eqnarray}
+\label{eq-degexact}
+I(p_d)=I_n(p_d).
+\end{eqnarray}
+\end{definition}
+
+In other words, the degree of exactness of a quadrature rule 
+is the degree of the polynomial of largest degree that the 
+rule integrates exactly. 
+
+\begin{proposition}
+(\emph{Degree of exactness of Lagrange interpolation})
+\label{def-degexactlagrange}
+If 
+\begin{eqnarray}
+\label{eq-degexactlagrange}
+\alpha_i = \int_I l_i(x)w(x) dx
+\end{eqnarray}
+for $i=1,2,...,n+1$, therefore the degree of exactness of the 
+associated quadrature rule is at least $n$. 
+
+In this case, we say that the quadrature rule is interpolatory. 
+\end{proposition}
+
+The previous proposition implies that the weights of Lagrange 
+integration must be chosen according to the equation 
+\ref{eq-degexactlagrange}, but this does not impose any 
+condition on the nodes. 
+
+\begin{proof}
+Let $p_n\in\PP_n$ be a degree $n$ polynomial. 
+Let $\pi_n$ be the Lagrange interpolating polynomial for 
+$p_n$. 
+Since these are two degree $n$ polynomials 
+equal at $n+1$ points, the polynomial $\pi_n$ is equal to $p_n$, 
+i.e. $p_n(x) = \pi_n(x)$, for any $x\in I$. 
+Therefore, the equation \ref{eq-lagpoly} implies :
+\begin{eqnarray*}
+I(p_n)
+&=& \int_I p_n(x) w(x) dx \\
+&=& \int_I \pi_n(x) w(x) dx \\
+&=& \int_I \left( \sum_{i=1}^{n+1} p_n(x_i) l_i(x) \right) w(x) dx \\
+&=& \sum_{i=1}^{n+1} p_n(x_i)  \int_I l_i(x)  w(x) dx \\
+&=& \sum_{i=1}^{n+1} p_n(x_i)  \alpha_i \\
+&=& I_n(p_n)
+\end{eqnarray*}
+where we have use the equation \ref{eq-degexactlagrange} in the 
+next to last equality. 
+\end{proof}
+
+\begin{definition}
+(\emph{Nodal polynomial})
+\label{def-nodalpoly}
+The nodal polynomial is 
+\begin{eqnarray}
+\label{eq-nodalpoly}
+\omega_{n+1}(x) = \prod_{i=1}^{n+1} (x-x_i),
+\end{eqnarray}
+for any $x\in I$. 
+\end{definition}
+
+
+\begin{proposition}
+(\emph{Polynomial division})
+\label{def-polydiv}
+Let $n$ and $m$ be two integers. 
+Let $a_{n+m} \in\PP_{n+m}$ and $b_m\in\PP_m$. 
+There exists a quotient $q_n\in\PP_n$ and a remainder $r_{m-1}\in\PP_{m-1}$ 
+such that the division of the polynomial $a_{n+m}$ by the 
+polynomial $b_m$ is 
+\begin{eqnarray}
+\label{eq-polydiv}
+a_{n+m} = q_nb_m + r_{m-1}.
+\end{eqnarray}
+\end{proposition}
+
+This proposition will not be proved here. 
+
+The following proposition is due to Jacobi (1826).
+
+\begin{proposition}
+(\emph{Conditions for maximum degree of exactness})
+\label{def-maximalquad}
+Let $m>0$ be and integer. 
+The quadrature rule \ref{eq-quadrule} has degree of exactness 
+$n+m$ is and only if 
+\begin{enumerate}
+\item the formula \ref{eq-quadrule} is interpolatory, 
+\item for any $p_{m-1} \in \PP_{m-1}$, we have 
+\begin{eqnarray}
+\label{eq-maximalquad}
+\int_I \omega_{n+1}(x) p_{m-1}(x) w(x) dx = 0.
+\end{eqnarray}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first prove that the conditions 1 and 2 imply that the quadrature 
+rule has degree of exactness equal to $n+m$. 
+Let $f\in\PP_{n+m}$. 
+We must prove that  
+\begin{eqnarray}
+\label{eq-maximalquad1}
+I(f)=I_n(f).
+\end{eqnarray}
+TODO : finish this.
+\end{proof}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
 \subsection{Hermite polynomials}
 \label{sec-hermitepoly}
 
@@ -523,7 +681,7 @@ The figure \ref{fig-Hermite03} plots the Hermite polynomials $He_n$, for $n=0,1,
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/hermite0-3.pdf}
+\includegraphics[width=0.6\textwidth]{figures/hermite0-3.pdf}
 \end{center}
 \caption{The Hermite polynomials $He_n$, for $n=0,1,2,3$.}
 \label{fig-Hermite03}
@@ -728,7 +886,7 @@ The figure \ref{fig-Legendre03} plots the Legendre polynomials $P_n$, for $n=0,1
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/legendre0-3.pdf}
+\includegraphics[width=0.6\textwidth]{figures/legendre0-3.pdf}
 \end{center}
 \caption{The Legendre polynomials $P_n$, for $n=0,1,2,3$.}
 \label{fig-Legendre03}
@@ -777,7 +935,7 @@ The figure \ref{fig-LaguerreW} plots the exponential weight function.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=8cm]{figures/ExpW.pdf}
+\includegraphics[width=0.5\textwidth]{figures/ExpW.pdf}
 \end{center}
 \caption{The Exponential weight.}
 \label{fig-LaguerreW}
@@ -863,7 +1021,7 @@ The figure \ref{fig-Laguerre03} plots the Laguerre polynomials $L_n$, for $n=0,1
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/laguerre0-3.pdf}
+\includegraphics[width=0.6\textwidth]{figures/laguerre0-3.pdf}
 \end{center}
 \caption{The Laguerre polynomials $L_n$, for $n=0,1,2,3$.}
 \label{fig-Laguerre03}
@@ -978,7 +1136,7 @@ The figure \ref{fig-Chebyshev03} plots the Chebyshev polynomials $T_n$, for $n=0
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/chebyshev0-3.pdf}
+\includegraphics[width=0.6\textwidth]{figures/chebyshev0-3.pdf}
 \end{center}
 \caption{The Chebyshev polynomials $T_n$, for $n=0,1,2,3$.}
 \label{fig-Chebyshev03}
@@ -1091,7 +1249,7 @@ when $n$ ranges from 1 to 100 and $x$ ranges from 1 to 21.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=10cm]{figures/laguerredigits.pdf}
+\includegraphics[width=0.5\textwidth]{figures/laguerredigits.pdf}
 \end{center}
 \caption{
 The number of common digits in the evaluation of Laguerre polynomials, 
@@ -1527,7 +1685,7 @@ p\textbackslash d & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=12cm]{figures/multidpoly-Cdp.pdf}
+\includegraphics[width=0.6\textwidth]{figures/multidpoly-Cdp.pdf}
 \end{center}
 \caption{Number of degree $d$ polynomials with $p$ variables.}
 \label{fig-polycount2}
@@ -1915,7 +2073,7 @@ Multivariate Hermite polynomials of $p=2$ variables and degree $d=3$.
 
 \begin{figure}[htbp]
 \begin{center}
-\includegraphics[width=16cm]{figures/multipoly2D}
+\includegraphics[width=0.9\textwidth]{figures/multipoly2D}
 \end{center}
 \caption{
 The multivariate Hermite polynomials, with degree $d=2$ and $p=2$ 
@@ -2850,10 +3008,6 @@ This table is similar to the table 22.12 in the chapter 22 of \cite{abramowitz+s
 But our table presents the coefficients for the probabilist's Hermite polynomials 
 $He_n$, while the table 22.12 presents the coefficients of the physicist's Hermite polynomials $H_n$. 
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Thanks}
-
-TODO
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix 
@@ -2919,7 +3073,7 @@ The previous proof does not take into account the improper integrals
 which appear during the computation. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Weighted integral of $x^n$}
+\subsection{Weighted integral of powers of x}
 \label{sec-wintx2}
 
 \begin{proposition}
