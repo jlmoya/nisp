@@ -965,10 +965,11 @@ Then we consider higher order sensitivity indices and, finally, total sensitivit
 
 Let us focus on one particular input $X_i$ of the model $\modelg$, with 
 $i=1,2,\ldots,p$. 
-If we set $X_i$ to a particular value, say $x_i$ for example, 
+If we set $X_i$ to a particular value, say $x_i$, 
 then the variance of the output $Y$ may decrease or 
 increase, depending on the value of 
-$x_i$ : the variable $X_i$ is not random anymore. 
+$x_i$ : 
+in both cases, the variable $X_i$ is not random anymore. 
 We can then measure the conditional variance given $X_i=x_i$, 
 denoted by $V(Y|X_i=x_i)$.
 
@@ -1008,6 +1009,7 @@ This leads to the following definition.
 \begin{definition}
 (\emph{First order sensitivity indices})
 \label{def-firstoindices}
+Assume that $V(Y)>0$. 
 The first order sensivity indice of $Y$ to the variable $X_i$ is defined by 
 \begin{eqnarray}
 \label{eq-firstoindices}
@@ -1016,9 +1018,23 @@ S_i  = \frac{V(E(Y|X_i))}{V(Y)},
 for $i=1,2,\ldots,p$.
 \end{definition}
 
+The equation \ref{eq-totalcondvar} immediately implies the 
+following proposition. 
+
+\begin{proposition}
+(\emph{First order sensitivity indices})
+The first order sensivity indices satisfy the 
+inequality:
+\begin{eqnarray}
+\label{eq-fosiineq}
+0\leq S_i \leq 1,
+\end{eqnarray}
+for $i=1,2,\ldots,p$.
+\end{proposition}
+
 The sensitivity indice measures the part of the variance which 
 is caused by the uncertainty in $X_i$. 
-When this uncertainty is large, then $S_i$ is large.
+When this uncertainty is large, then $S_i$ is close to 1.
 
 We now discuss various particular values of the first order sensitivity indices 
 of a general function $\modelg$. 
@@ -1027,8 +1043,9 @@ The following proposition allows to support the idea that,
 if $S_i=0$, then $Y$ is uncorrelated to $X_i$ \emph{on average}. 
 
 \begin{proposition}
+\label{prop-fosizero}
 (\emph{First order sensitivity indice equal to 0})
-Assume that the output $Y$ depends on the input $X_i$:
+Assume that 
 \begin{eqnarray*}
 Y = \modelg(X_1,X_2,\ldots,X_p)
 \end{eqnarray*}
@@ -1042,30 +1059,27 @@ independent, then $S_i=0$.
 This is an immediate consequence of the definition of $S_i$. 
 Assume that $i$ is an integer in the set $\{1,2,\ldots,p\}$ and 
 assume that $Y$ and $X_i$ are independent. 
-Then the random variable $E(Y|X_i)$ does not depend on $X_i$. 
-Therefore, the conditional expectation $E(Y|X_i)$ is a constant. 
+In other words, the random variables $Y|X_i$ and $Y$ have the 
+same distribution. 
+Therefore, the conditional expectation $E(Y|X_i)=E(Y)$ 
+is a constant. 
 Hence, its variance $V(E(Y|X_i))$ is zero, which implies that 
 $S_i=0$.
 \end{proof}
 
-We emphasize that the previous result is true only \emph{on average}. 
-We also emphasize that the converse is not true, i.e. 
+We emphasize that the converse is not true, i.e. 
 the equality $S_i=0$ does not imply that $Y$ and $X_i$ are independent. 
 This is because it might happen that the variable $X_i$ interact with 
 some other variable $X_j$, with $j\neq i$. 
 In this case, the variable $X_i$ will be influential to the output $Y$ by 
 the mean of the interaction. 
-In the section \ref{section-productvariables}, we present a counter-example.
+In the section \ref{section-productvariables}, we present 
+such a counter-example.
 
 \begin{proposition}
 \label{prop-unitfosi}
 (\emph{First order sensitivity indice equal to 1})
-Assume that the output $Y$ depends on the input $X_i$:
-\begin{eqnarray*}
-Y = \modelg(X_1,X_2,\ldots,X_p)
-\end{eqnarray*}
-where the input variables $X_i$ are independent jointly distributed 
-random variables. 
+Consider the same hypotheses as in the proposition \ref{prop-fosizero}.
 For some $i=1,2,...,p$, the output variable $Y$ does depend only 
 on $X_i$ if and only if $S_i=1$. 
 \end{proposition}
@@ -1074,36 +1088,28 @@ on $X_i$ if and only if $S_i=1$.
 We first prove that if, 
 for some $i=1,2,\ldots,p$, the output variable $Y$ does depend only 
 on $X_i$, then $S_i=1$.
-Obvously, if the output variable $Y$ does depend only 
-on $X_i$, therefore we can write $Y=\modelg(X_i)$. 
-Therefore, $E(Y|X_i) = \modelg(X_i)$ which implies $V(Y)=V(E(Y|X_i))$.
-The definition of the first order sensitivity indices 
-\ref{eq-firstoindices} concludes the first part of the proof.
+Therefore $Y=\modelg(X_i)$, which implies $E(Y|X_i) = \modelg(X_i)$.
+Hence $V(Y)=V(E(Y|X_i))$. 
+The equation \ref{eq-firstoindices} then implies 
+that $S_i=1$, which concludes the first part of 
+the proof.
 
 Secondly, we prove that, if $S_i=1$, therefore $Y$ does depend only 
 on $X_i$. 
 By the definition of first order sensitivity indices \ref{eq-firstoindices}, 
 the equality $S_i=1$ implies 
-\begin{eqnarray}
-\label{eq-unitfosi1}
+\begin{eqnarray*}
 V(Y) =V(E(Y|X_i)).
-\end{eqnarray}
-Now the law of total variance \ref{prop-lawtotvar} implies
-\begin{eqnarray}
-\label{eq-unitfosi2}
-V(Y) = E(V(Y|X_i)) + V(E(Y|X_i)).
-\end{eqnarray}
-We plug the equation \ref{eq-unitfosi1} into \ref{eq-unitfosi2} and get
-\begin{eqnarray}
-\label{eq-unitfosi3}
+\end{eqnarray*}
+The equation \ref{eq-totalcondvar} implies:
+\begin{eqnarray*}
 E(V(Y|X_i)) = 0
-\end{eqnarray}
+\end{eqnarray*}
 By definition, we have $V(Y|X_i=x_i)\geq 0$. 
-Therefore, the equation \ref{eq-unitfosi3} implies 
-\begin{eqnarray}
-\label{eq-unitfosi4}
+Therefore, the previous equation implies 
+\begin{eqnarray*}
 V(Y|X_i=x_i) = 0.
-\end{eqnarray}
+\end{eqnarray*}
 The previous equation states that, once $X_i$ is given, the variance 
 of $Y$ is zero. 
 This implies that $Y$ depends only on $X_i$, which 
@@ -1160,7 +1166,7 @@ have
 \end{eqnarray*}
 where $\pdff_{X_1}$ is the probability distribution function of $X_1$ and 
 $\pdff_{X_2}$ is the probability distribution function of $X_2$.
-Then, we have 
+Therefore, 
 \begin{eqnarray*}
 E(Y) 
 &=& \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} x_1 x_2 \pdff_{X_1}(x_1) \pdff_{X_2}(x_2) dx_1 dx_2 \\
@@ -1201,11 +1207,9 @@ E(Y^2)
 \end{eqnarray*}
 Finally, we get 
 \begin{eqnarray*}
-V(Y) = (\sigma_1^2 + \mu_1^2) (\sigma_2^2 + \mu_2^2) - (\mu_1 \mu_2)^2.
-\end{eqnarray*}
-We can expand the previous equality and get
-\begin{eqnarray*}
-V(Y) = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2 + \mu_1^2 \mu_2^2 - (\mu_1 \mu_2)^2.
+V(Y) 
+&=& (\sigma_1^2 + \mu_1^2) (\sigma_2^2 + \mu_2^2) - (\mu_1 \mu_2)^2 \\
+&=& \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2 + \mu_1^2 \mu_2^2 - (\mu_1 \mu_2)^2.
 \end{eqnarray*}
 The last two terms of the previous equality can be simplified, 
 so that we finally get \ref{prop-productvar3}.
@@ -1214,14 +1218,7 @@ so that we finally get \ref{prop-productvar3}.
 \begin{proposition}
 (\emph{Sensitivity indices of the product of two independent variables})
 \label{prop-productsens}
-Consider the function 
-\begin{eqnarray}
-\label{eq-productsens1}
-Y = \modelg(\bX) = X_1 X_2,
-\end{eqnarray}
-where $X_1$ and $X_2$ are two independent random variables 
-with means $\mu_1$ and $\mu_2$ and variances $\sigma_1^2$ 
-and $\sigma_2^2$. 
+Consider the hypotheses of the proposition \ref{prop-productvar}.
 Therefore, the first order sensitivity indices are 
 \begin{eqnarray}
 \label{eq-productsens2}
@@ -1238,37 +1235,39 @@ S_2 = \frac{V(E(Y|X_2))}{V(Y)}.
 \end{eqnarray*}
 We have $E(Y|X_1) = E(X_2) X_1 = \mu_2 X_1$. Similarily, $E(Y|X_2) = \mu_1 X_2$. 
 Hence 
-\begin{eqnarray*}
-S_1 = \frac{V(\mu_2 X_1)}{V(Y)}, \qquad
-S_2 = \frac{V( X_2)}{V(Y)}.
-\end{eqnarray*}
-We get 
-\begin{eqnarray*}
-S_1 = \frac{\mu_2^2 V(X_1)}{V(Y)}, \qquad
-S_2 = \frac{\mu_1^2 V(X_2)}{V(Y)}, 
-\end{eqnarray*}
+$$
+S_1 = \frac{V(\mu_2 X_1)}{V(Y)} 
+= \frac{\mu_2^2 V(X_1)}{V(Y)},
+$$
+and 
+$$
+S_2 = \frac{V( X_2)}{V(Y)}
+= \frac{\mu_1^2 V(X_2)}{V(Y)}, 
+$$
 which directly leads to \ref{eq-productsens2} and concludes the proof.
 \end{proof}
 
-Since $\sigma_1^2 \sigma_2^2 \geq 0$, we have 
+Assume that $\sigma_1,\sigma_2>0$. 
+Therefore $\sigma_1^2 \sigma_2^2 > 0$, which implies 
 \begin{eqnarray*}
-\mu_2^2 \sigma_1^2 + \mu_1^2 \sigma_2^2 \leq V(Y) 
+\mu_2^2 \sigma_1^2 + \mu_1^2 \sigma_2^2 < V(Y) 
 = \sigma_1^2 \sigma_2^2 +\sigma_1^2 \mu_2^2 + \mu_1^2 \sigma_2^2.
 \end{eqnarray*}
 We divide the previous inequality by $V(Y)$, and 
 get 
 \begin{eqnarray*}
-\frac{\mu_2^2 \sigma_1^2}{V(Y)} + \frac{\mu_1^2 \sigma_2^2}{V(Y)} \leq 1.
+\frac{\mu_2^2 \sigma_1^2}{V(Y)} 
++ \frac{\mu_1^2 \sigma_2^2}{V(Y)} < 1.
 \end{eqnarray*}
 Therefore, the sum of the first order sensitivity indices satisfies the inequality 
 \begin{eqnarray*}
-S_1 + S_2 \leq 1.
+S_1 + S_2 < 1.
 \end{eqnarray*}
 
 Hence, in this example, one part of the variance $V(Y)$ cannot be explained 
 neither by $X_1$ alone, or by $X_2$ alone, because it is caused by the 
 interactions between $X_1$ and $X_2$.
-We define by $S_{1,2}$ the sensitivity index associated with the group of 
+We define by $S_{1,2}$ the sensitivity indice associated with the group of 
 variables $(X_1,X_2)$ as 
 \begin{eqnarray*}
 S_{1,2} = 1 - S_1 - S_2 = \frac{\sigma_1^2 \sigma_2^2}{V(Y)}.
