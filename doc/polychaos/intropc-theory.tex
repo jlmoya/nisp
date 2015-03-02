@@ -30,7 +30,8 @@ The half-open intervals $(-\infty,b)$ and $(a,+\infty)$ are also valid intervals
 (\emph{Weight function of $\RR$})
 \label{def-weight}
 Let $I$ be an interval in $\RR$. 
-A weight function $w$ is a nonnegative integrable function of $x\in I$. 
+A weight function $w$ is a nonnegative continuous integrable 
+function of $x\in I$. 
 \end{definition}
 
 \begin{example}
@@ -147,14 +148,18 @@ The functions $g$ and $h$ are orthogonal if
 
 \begin{definition}
 (\emph{Polynomials})
-\label{def-orthopolyl2w}
-The function $P_n$ is a polynomial if there is a sequence of 
-real numbers $\alpha_i\in\RR$, for $i=1,2,...,n$ such that :
-\begin{eqnarray}
-P_n(x) = \sum_{i=0}^n \alpha_i x^i,
-\end{eqnarray}
-where $x\in I$. 
-In this case, the degree of the polynomial is $n$.
+\label{def-polymonic}
+We denote by $\PP_n$ the set of real polynomials with 
+degree $n$, i.e. $p_n\in\PP_n$ if :
+$$
+p_n(x)=a_{n+1} x^n + a_n x^{n-1} + \ldots + a_1,
+$$
+for any $x\in I$, where $a_{n+1}$, $a_n$,..., $a_1$ are 
+real numbers. 
+In this case, the degree of the polynomial $p_n$ is $n$.
+
+If the leading term is $a_{n+1}=1$, then we say that the polynomial 
+$p_n$ is monic. 
 \end{definition}
 
 \begin{definition}
@@ -447,6 +452,10 @@ $\mathcal{E}(1)$ & $\RR^+$ & Laguerre & $\exp(-x)$ & $\exp(-x)$ & $1$ & $1$ \\
 \subsection{Quadrature and the Lagrange polynomial}
 \label{sec-lagrangepoly}
 
+In this section, we show that Lagrange interpolation 
+with $n+1$ nodes leads to quadrature rules of maximum degree 
+equal to $n$.
+
 Assume that we want to compute :
 \begin{eqnarray}
 \label{eq-quadinteg}
@@ -467,6 +476,9 @@ I_n(f)=\sum_{i=1}^{n+1} \alpha_i f(x_i),
 \end{eqnarray}
 to approximate $I(f)$.
 \end{definition}
+
+
+
 
 \begin{definition}
 (\emph{Lagrange interpolation polynomial})
@@ -541,17 +553,27 @@ where we have use the equation \ref{eq-degexactlagrange} in the
 next to last equality. 
 \end{proof}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Gaussian quadrature and orthogonal polynomials}
+\label{sec-quadorthopoly}
+
+In this section, we show that we can achieve a greater 
+degree of exactness by carefully choosing the nodes of the 
+quadrature. 
+This procedure leads to orthogonal polynomials and Gaussian 
+quadrature. 
+
 \begin{definition}
-(\emph{Nodal polynomial})
+(\emph{Node polynomial})
 \label{def-nodalpoly}
-The nodal polynomial is 
+The node polynomial is 
 \begin{eqnarray}
 \label{eq-nodalpoly}
 \omega_{n+1}(x) = \prod_{i=1}^{n+1} (x-x_i),
 \end{eqnarray}
 for any $x\in I$. 
 \end{definition}
-
 
 \begin{proposition}
 (\emph{Polynomial division})
@@ -567,7 +589,9 @@ a_{n+m} = q_nb_m + r_{m-1}.
 \end{eqnarray}
 \end{proposition}
 
-This proposition will not be proved here. 
+This proposition will not be proved here (see 
+\cite{artcomputerKnuthVol2}, section 4.6 "Polynomial 
+arithmetic" for more details on this topic). 
 
 The following proposition is due to Jacobi (1826).
 
@@ -588,7 +612,9 @@ $n+m$ is and only if
 \end{proposition}
 
 \begin{proof}
-We first prove that the conditions 1 and 2 imply that the quadrature 
+In the first part of this proof, let us assume that the 
+conditions 1 and 2 are satisfied. 
+We must prove that the quadrature 
 rule has degree of exactness equal to $n+m$. 
 Let $f\in\PP_{n+m}$. 
 We must prove that  
@@ -596,8 +622,111 @@ We must prove that
 \label{eq-maximalquad1}
 I(f)=I_n(f).
 \end{eqnarray}
-TODO : finish this.
+We can divide the polynomial $f$ by the polynomial $\omega_{n+1}$. 
+The proposition \ref{def-polydiv} implies that there 
+exists a quotient $q_{m-1}\in\PP_{m-1}$ and a remainder 
+$r_n\in\PP_n$ such that :
+\begin{eqnarray}
+\label{eq-maximalquad2}
+f=q_{m-1} \omega_{n+1} + r_n.
+\end{eqnarray}
+Since the quadrature rule is interpolatory, the quadrature 
+rule is exact for $r_n$, which is a degree $n$ polynomial. 
+Therefore, 
+\begin{eqnarray}
+\sum_{i=1}^{n+1} \alpha_i r_n(x_i)
+&=& \int_I r_n(x) w(x)dx \nonumber \\
+&=& \int_I f(x)w(x)dx - \int_I q_{m-1}(x) \omega_{n+1}(x)w(x) dx \nonumber \\
+&=&\int_I f(x)w(x)dx \nonumber \\
+&=& I(f), \label{eq-maximalquad3}
+\end{eqnarray}
+where the third equality is implied by the 
+equation \ref{eq-maximalquad2} and the fourth is from the equation 
+\ref{eq-maximalquad}.
+The equation \ref{eq-maximalquad2} implies 
+\begin{eqnarray*}
+\sum_{i=1}^{n+1} \alpha_i r_n(x_i)
+&=& \sum_{i=1}^{n+1} \alpha_i f(x_i) 
+- \sum_{i=1}^{n+1} \alpha_i q_{m-1}(x_i) \omega_{n+1}(x_i) \\
+&=& \sum_{i=1}^{n+1} \alpha_i f(x_i) \\
+&=& I_n(f),
+\end{eqnarray*}
+since $\omega_{n+1}(x_i)=0$ for $i=1,...,n+1$. 
+We combine the previous equation with the equation 
+\ref{eq-maximalquad3} and get the equation \ref{eq-maximalquad1}, 
+which concludes the first part of the proof. 
+
+In the second part of the proof, let us assume that the 
+quadrature rule has degree of exactness equal to $n+m$. 
+We must prove that the conditions 1 and 2 are satisfied. 
+By hypothesis, the quadrature rule is exact for the interpolating 
+Lagrange polynomial (which has degree $n$), 
+which implies that the condition 1 is satisfied. 
+By the same reasoning as in the first part, we have 
+\begin{eqnarray}
+\sum_{i=1}^{n+1} \alpha_i r_n(x_i)
+&=& I(f) - \int_I q_{m-1}(x) \omega_{n+1}(x) w(x) dx \nonumber \\
+&=& I_n(f). \label{eq-maximalquad4}
+\end{eqnarray}
+By hypothesis, the quadrature rule has degree of exactness equal 
+to $n+m$, which implies $I(f)=I_n(f)$. 
+We plug this equality into \ref{eq-maximalquad4}, which implies 
+that the condition 2 is satisfied, and concludes the proof.
 \end{proof}
+
+\begin{proposition}
+(\emph{Maximum degree of exactness})
+\label{def-maximaldeg}
+The maximum degree of exactness of the quadrature rule 
+\ref{eq-quadrule} is $2n+1$.
+\end{proposition}
+
+\begin{proof}
+We are going to prove that $m\leq n+1$, then the proposition \ref{def-maximalquad} 
+implies that the maximum degree of exactness is $n+m=n+n+1=2n+1$. 
+
+Let us prove this by contradiction : suppose that $m\geq n+2$. 
+Then the equality \ref{eq-maximalquad} is true for $m=n+2$, which 
+implies that the polynomial $\omega_{n+1}\in\PP_{m-1}$ satisfies 
+the equality :
+$$
+\int_I \omega_{n+1}^2(x)w(x)dx=0.
+$$
+Since the weight $w$ is by hypothesis continuous, nonnegative 
+and with a nonnegative integral, this implies that $\omega_{n+1}=0$, 
+which is impossible. 
+\end{proof}
+
+We have seen that the maximum possible value of $m$ is $n+1$. 
+Therefore, the equation \ref{eq-maximalquad} implies that the node 
+polynomial $\omega_{n+1}$ must satisfy the equation :
+\begin{eqnarray}
+\int_I \omega_{n+1}(x) p_n(x) w(x) dx = 0, \label{eq-nodepolycond}
+\end{eqnarray}
+for any $p_n\in\PP_n$. 
+In terms of scalar product, this writes :
+\begin{eqnarray}
+\lwdotprod{\omega_{n+1}}{p_n}=0, \label{eq-nodepolycond2}
+\end{eqnarray}
+for any $p_n\in\PP_n$. 
+This leads to the following proposition. 
+ 
+
+\begin{proposition}
+(\emph{Orthogonality of the node polynomial})
+\label{def-orthonode}
+The maximal quadrature rule is so that the monic node polynomial 
+is orthogonal to all polynomials of degree less or equal to $n$. 
+\end{proposition}
+
+\begin{definition}
+(\emph{Gaussian quadrature})
+\label{def-gaussquad}
+If the integration nodes $x_1$, ..., $x_{n+1}$ are the 
+roots of an orthogonal polynomial, 
+the quadrature rule \ref{eq-quadrule} is called a 
+Gaussian quadrature. 
+\end{definition}
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -1887,7 +2016,11 @@ for $x_1,x_2,...,x_p\in\RR$.
 
 \begin{example}
 (\emph{Multivariate Hermite-Legendre weight})
-Consider the weight for Hermite polynomials $w_1(x_1)=\exp(-x_1^2/2)$ for $x_1\in \RR$, 
+Consider the weight for Hermite polynomials 
+$$
+w_1(x_1)=\exp(-x_1^2/2)
+$$
+for $x_1\in \RR$, 
 and consider the weight for Legendre polynomials $w_2(x_2)=1$ for $x_2\in [-1,1]$. 
 Therefore, 
 \begin{eqnarray}
@@ -3008,6 +3141,10 @@ This table is similar to the table 22.12 in the chapter 22 of \cite{abramowitz+s
 But our table presents the coefficients for the probabilist's Hermite polynomials 
 $He_n$, while the table 22.12 presents the coefficients of the physicist's Hermite polynomials $H_n$. 
 
+More details on the link between quadrature rules, the 
+Lagrangian interpolating polynomial and orthogonal 
+polynomials can be found in \cite{Quarteroni2000}, in the 
+chapter 10 "Orthogonal polynomials in approximation theory".
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix 
