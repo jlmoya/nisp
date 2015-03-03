@@ -56,7 +56,7 @@ for the proof).
 \begin{center}
 \includegraphics[width=0.6\textwidth]{figures/gaussw.pdf}
 \end{center}
-\caption{The Gaussian weight function $f(x)=\exp(-x^2/2)$.}
+\caption{The Gaussian weight function $w(x)=\exp(-x^2/2)$.}
 \label{fig-gaussw}
 \end{figure}
 
@@ -80,15 +80,15 @@ Consider the Gaussian weight $w(x)=\exp(-x^2/2)$, for $x\in\RR$.
 Obviously, the function $g(x)=1$ is in $L^2_w(\RR)$. 
 
 Now consider the function
-\begin{eqnarray}
+\begin{eqnarray*}
 g(x)=x
-\end{eqnarray}
+\end{eqnarray*}
 for $x\in\RR$. 
 The proposition \ref{prop-wintineven} (see in appendix) 
 proves that
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_\RR x^2 \exp(-x^2/2) dx =\sqrt{2\pi}.
-\end{eqnarray}
+\end{eqnarray*}
 Therefore, $g\in L^2_w(\RR)$.
 \end{example}
 
@@ -115,21 +115,21 @@ implies that the $L^2_w(I)$ norm of $g$ can be expressed as an inner product:
 Consider the Gaussian weight $w(x)=\exp(-x^2/2)$, for $x\in\RR$. 
 Then consider the function $g(x)=1$ and $h(x)=x$.
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_\RR g(x) h(x) w(x) dx 
 &=& \int_\RR x \exp(-x^2/2) dx \\
-&=& \left(\int_{x\leq 0} x \exp(-x^2/2) dx + \int_{x\geq 0} x \exp(-x^2/2) dx\right).
-\end{eqnarray}
+&=& \int_{-\infty}^0 x \exp(-x^2/2) dx + \int_{0}^\infty x \exp(-x^2/2) dx.
+\end{eqnarray*}
 However,
-\begin{eqnarray}
-\int_{x\leq 0} x \exp(-x^2/2) dx = - \int_{x\geq 0} x \exp(-x^2/2) dx,
-\end{eqnarray}
-by symmetry.
+\begin{eqnarray*}
+\int_{-\infty}^0 x \exp(-x^2/2) dx = - \int_{0}^\infty x \exp(-x^2/2) dx,
+\end{eqnarray*}
+after the change of variable $y=-x$.
 Therefore,
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_\RR g(x) h(x) w(x) dx 
 &=& 0,
-\end{eqnarray}
+\end{eqnarray*}
 which implies $\lwdotprod{g}{h}=0$.
 \end{example}
 
@@ -141,9 +141,9 @@ The $L^2_w(I)$ space is a Hilbert space.
 Let $I$ be an interval of $\RR$. 
 Let $g$ and $h$ be two functions in $L^2_w(I)$. 
 The functions $g$ and $h$ are orthogonal if 
-\begin{eqnarray}
+\begin{eqnarray*}
 \lwdotprod{g}{h}=0.
-\end{eqnarray}
+\end{eqnarray*}
 \end{definition}
 
 \begin{definition}
@@ -166,9 +166,9 @@ $p_n$ is monic.
 (\emph{Orthogonal polynomials})
 The set of polynomials $\{P_n\}_{n\geq 0}$ are orthogonal polynomials if 
 $P_n$ is a polynomial of degree $n$ and:
-\begin{eqnarray}
+\begin{eqnarray*}
 \lwdotprod{P_i}{P_j}=0
-\end{eqnarray}
+\end{eqnarray*}
 for $i\neq j$.
 \end{definition}
 
@@ -201,12 +201,12 @@ Moreover, for $n\geq 1$, we have
 \begin{proof}
 The equation \ref{eq-integpoly} is the straightforward consequence of \ref{eq-integpoly0}. 
 Moreover, for any $n\geq 1$, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_I P_n(x) w(x) dx 
 &=& \int_I P_0(x) P_n(x) w(x) dx \\
 &=& \lwdotprod{P_0(x)}{P_n(x)} \\
 &=& 0,
-\end{eqnarray}
+\end{eqnarray*}
 by the orthogonality property.
 \end{proof}
 
@@ -255,10 +255,9 @@ for any $x\in I$, is a distribution function.
 \begin{proof}
 Indeed, its integral is equal to one:
 \begin{eqnarray}
-\label{eq-unifinteg}
 \int_I f(x) dx 
-&=& \frac{1}{\int_I w(x) dx} \int_I w(x) dx \\
-&=& 1,
+&=& \frac{1}{\int_I w(x) dx} \int_I w(x) dx \nonumber \\
+&=& 1, \label{eq-unifinteg}
 \end{eqnarray}
 which concludes the proof.
 \end{proof}
@@ -266,9 +265,9 @@ which concludes the proof.
 \begin{example}
 (\emph{Distribution function for Hermite polynomials})
 The distribution function for Hermite polynomials is
-\begin{eqnarray}
+\begin{eqnarray*}
 f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
-\end{eqnarray}
+\end{eqnarray*}
 for $x\in\RR$. 
 The function $f(x)$ is presented in the figure \ref{fig-gaussf}.
 \end{example}
@@ -301,20 +300,20 @@ E(P_n(X))&=& 0
 
 \begin{proof}
 By definition of the expectation, 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(P_0(X)) 
 &=& \int_I P_0(x) f(x) dx \\
 &=& \int_I f(x) dx \\
 &=&1,
-\end{eqnarray}
+\end{eqnarray*}
 by the equation \ref{eq-unifinteg}.
 Moreover, for any $n\geq 1$, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 E(P_n(X))
 &=& \int_I P_n(x) f(x) dx \\
 &=& \frac{1}{\int_I x(x) dx} \int_I P_n(x) w(x) dx \\
 &=& 0,
-\end{eqnarray}
+\end{eqnarray*}
 where the first equation derives from the equation \ref{eq-unifw}, 
 and the second equality is implied by \ref{eq-integpoly2}.
 \end{proof}
@@ -340,13 +339,13 @@ V(P_n(X))&=& \frac{\|P_n\|^2}{\int_I w(x) dx}.
 \begin{proof}
 The equation \ref{eq-varpoly1} is implied by the fact that $P_0$ is a constant. 
 Moreover, for $n\geq 1$, we have:
-\begin{eqnarray}
+\begin{eqnarray*}
 V(P_n(X))
 &=& E\left(\left(P_n(X)-E(P_n(X))\right)^2\right) \\
 &=& E\left(P_n(X)^2\right) \\
 &=& \int_I P_n(x)^2 f(x) dx \\
 &=& \frac{1}{\int_I w(x)dx} \int_I P_n(x)^2 w(x) dx,
-\end{eqnarray}
+\end{eqnarray*}
 where the first equality is implied by the equation \ref{eq-expecpoly2}. 
 \end{proof}
 
@@ -408,19 +407,19 @@ E(P_i(X)^2) = V(P_i(X)).
 
 \begin{proof}
 We have 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(P_i(X)P_j(X))
 &=& \int_I P_i(x) P_j(x) f(x) dx \\
 &=& \frac{1}{\int_I w(x)dx} \int_I P_i(x) P_j(x) w(x) dx \\
 &=& \frac{\lwdotprod{P_i}{P_j}}{\int_I w(x)dx}. 
-\end{eqnarray}
+\end{eqnarray*}
 If $i\neq j$, the orthogonality of the polynomials implies \ref{eq-exppipj1}. 
 If, on the other hand, we have $i=j$, then 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(P_i(X)^2) 
 &=& \frac{\lwdotprod{P_i}{P_i}}{\int_I w(x)dx} \\
 &=& \frac{\|P_i\|^2}{\int_I w(x)dx}. 
-\end{eqnarray}
+\end{eqnarray*}
 We then use the equation \ref{eq-varpoly2}, which leads to 
 the equation \ref{eq-exppipj2}.
 \end{proof}
@@ -711,7 +710,6 @@ In terms of scalar product, this writes :
 for any $p_n\in\PP_n$. 
 This leads to the following proposition. 
  
-
 \begin{proposition}
 (\emph{Orthogonality of the node polynomial})
 \label{def-orthonode}
@@ -723,10 +721,126 @@ is orthogonal to all polynomials of degree less or equal to $n$.
 (\emph{Gaussian quadrature})
 \label{def-gaussquad}
 If the integration nodes $x_1$, ..., $x_{n+1}$ are the 
-roots of an orthogonal polynomial, 
+roots of a node polynomial satisfying the equation \ref{eq-nodepolycond2}, 
 the quadrature rule \ref{eq-quadrule} is called a 
 Gaussian quadrature. 
 \end{definition}
+
+In the following, we denote by $\{\pi_k\}_{i=1,...,n}$ the 
+monic node polynomials associated with the equation~\ref{eq-nodepolycond2}.
+
+\begin{proposition}
+(\emph{Properties of node polynomials})
+\label{prop-propnodpoly}
+\begin{enumerate}
+\item The polynomials $\{\pi_k\}_{i=1,...,n}$ are orthogonals. 
+\item They are linearly independent. 
+\item The polynomials $\{\pi_k\}_{i=1,...,n}$ are a basis of $\PP_n$. 
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}
+\item Let us prove that the polynomials $\{\pi_k\}_{i=1,...,n}$ are orthogonals. 
+Consider two polynomials $\pi_i$ and $\pi_j$ satisfying the equation 
+\ref{eq-nodepolycond2}, with $i\neq j$. 
+Without loss of generality, we can assume that $i>j$ (otherwise, we 
+just have to switch $i$ and $j$). 
+Since $\pi_j$ has a degree lower than $\pi_i$, 
+the equation \ref{eq-nodepolycond2} implies :
+$$
+\lwdotprod{\pi_i}{\pi_j}=0,
+$$
+which concludes the proof. 
+
+\item The fact that the orthogonal polynomials $\{\pi_k\}_{i=1,...,n}$ 
+are linearly independent is a result of linear algebra. 
+Indeed, for any real numbers $\alpha_1$,..., $\alpha_n$, 
+assume that 
+$$
+\alpha_1 \pi_1 + ... + \alpha_n \pi_n = 0.
+$$
+For any $i=1,...,n$, the scalar product of the previous equation 
+with $\pi_i$ implies :
+$$
+\alpha_i (\pi_i,\pi_i)=0,
+$$
+since the other terms in the sum are zero, by orthogonality. 
+Suppose $(\pi_i,\pi_i)= 0$. This would contradict the hypothesis 
+that the weight $w$ is a continuous, nonnegative function. 
+This implies that, necessarily, $(\pi_i,\pi_i)> 0$. 
+We combine this inequality with the previous equality, 
+and get $\alpha_i=0$, which shows that the orthogonal 
+polynomials are linearily independent. 
+
+\item Linear algebra shows that the polynomials $\{\pi_k\}_{i=1,...,n}$ 
+are a basis of $\PP_n$. 
+Indeed, consider the following set of polynomials :
+$$
+1, \quad x, x^2, ..., x^n.
+$$
+The definition \ref{def-polymonic} shows that the previous polynomials 
+are a basis of $\PP_n$, since any degree $n$ polynomial is equal 
+to a linear combination of these $n$ polynomials. 
+Therefore, the dimension of the vector space $\PP_n$ is $n$. 
+However, the $n$ polynomials $\{\pi_k\}_{i=1,...,n}$ are linearly 
+independent, which implies that these are a basis of $\PP_n$, and 
+concludes the proof.
+\end{enumerate}
+\end{proof}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The three term recurrence}
+\label{sec-threetermrec}
+
+In this section, we show orthogonal polynomials satisfy a three 
+term recurrence. 
+
+
+\begin{proposition}
+(\emph{Three term recurrence of orthogonal polynomials})
+\label{prop-threeterm}
+Assume $\{\pi_k\}_{i=-1,0,1,...,n}$ is a family of monic orthogonal 
+polynomials, with 
+$$
+\pi_{-1}=0, \qquad \pi_0=1.
+$$
+Therefore, 
+\begin{eqnarray}
+\pi_{k+1}(x)=(x-\alpha_k)\pi_k(x) - \beta_k\pi_{k-1}(x),
+\label{eq-threeterm1}
+\end{eqnarray}
+for $k=0,1,...,n$ and any $x\in I$, where 
+\begin{eqnarray}
+\alpha_k = \frac{(x\pi_k,\pi_k)}{(\pi_k,\pi_k)}
+\label{eq-threeterm2}
+\end{eqnarray}
+for $k=0,1,...,n$ and 
+\begin{eqnarray}
+\beta_k = \frac{(\pi_k,\pi_k)}{(\pi_k,\pi_k)}
+\label{eq-threeterm3}
+\end{eqnarray}
+for $k=1,2,...,n$.
+\end{proposition}
+
+In the previous proposition, let us make clear that the 
+scalar product $(x\pi_k,\pi_k)$ in $\alpha_k$ implies the 
+polynomial $x\pi_k(x)$, for any $x\in I$.
+
+Notice that the proposition does not state the value of 
+$\beta_0$, which can be chosen freely. 
+Indeed, consider the equation \ref{eq-threeterm1} for $k=0$. 
+We have 
+\begin{eqnarray*}
+\pi_1(x)
+&=&(x-\alpha_0)\pi_0(x) - \beta_0\pi_{-1}(x) \\
+&=&(x-\alpha_0)\pi_0(x),
+\end{eqnarray*}
+since $\pi_{-1}=0$. 
+As in \cite{ANU:1770376}, we choose :
+$$
+\beta_0(x)=(\pi_0,\pi_0).
+$$
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -3121,11 +3235,6 @@ polynomials (for $X_1$) and the Legendre orthogonal polynomials
 TODO : X U(0,1) and G(X)=exp(X).
 \end{example}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{Transformations}
-
-TODO
 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -3145,6 +3254,9 @@ More details on the link between quadrature rules, the
 Lagrangian interpolating polynomial and orthogonal 
 polynomials can be found in \cite{Quarteroni2000}, in the 
 chapter 10 "Orthogonal polynomials in approximation theory".
+
+The three-term recurrence of orthogonal polynomials 
+is presented in \cite{Quarteroni2000}, and proved in \cite{ANU:1770376}.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix 
