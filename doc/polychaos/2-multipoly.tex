@@ -54,9 +54,9 @@ for $i=1,2,...,p$.
 Let $\balpha=(\alpha_1,\alpha_2,...,\alpha_p)$ be the associated vector. 
 Each particular configuration is so that the total number of balls is $d$, 
 i.e. we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \alpha_1+\alpha_2+...+\alpha_p = d.
-\end{eqnarray}
+\end{eqnarray*}
 
 \begin{example}
 (\emph{Case where $d=8$ and $p=6$})
@@ -110,9 +110,9 @@ the appropriate components.
 Consider, for example, $p=3$ and let $\bx\in\RR^3$ be a point in the three-dimensional 
 space. 
 The function
-\begin{eqnarray}
+\begin{eqnarray*}
 x_2 x_3^2
-\end{eqnarray}
+\end{eqnarray*}
 is the monomial associated to the vector $\balpha=(0,1,2)$, 
 which entries are the exponents of $\bx=(x_1,x_2,x_3)$.
 
@@ -146,9 +146,9 @@ for any $\bx\in\RR^p$.
 Let $M(\bx)$ be a monomial associated with the exponents 
 $\balpha$, for any $\bx\in\RR^p$. 
 The degree of $M$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 d=\alpha_1+\alpha_2+...+\alpha_p.
-\end{eqnarray}
+\end{eqnarray*}
 \end{definition}
 
 The degree $d$ of a multivariate monomial is also denoted by $|\balpha|$.
@@ -250,15 +250,15 @@ P(x_1,x_2,x_3) = 4 + 2 x_3 + 5 x_1^2 - 3 x_1 x_2 x_3
 \end{eqnarray}
 for any $\bx\in\RR^3$.
 The relevant multivariate monomials exponents $\balpha$ are:
-\begin{eqnarray}
+\begin{eqnarray*}
 (0,0,0),  \qquad (0,0,1), \\
 (1,0,0),  \qquad (1,1,1).
-\end{eqnarray}
+\end{eqnarray*}
 The only nonzero coefficients $\beta$ are:
-\begin{eqnarray}
+\begin{eqnarray*}
 \beta_{(0,0,0)} = 4, \qquad \beta_{(0,0,1)} = 2, \\
 \beta_{(1,0,0)} = 5,  \qquad \beta_{(1,1,1)} = -3.
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 \begin{proposition}
@@ -280,9 +280,9 @@ The only polynomial of degree $d=0$ is:
 P_0(\bx) = 1.
 \end{eqnarray}
 Hence, there are:
-\begin{eqnarray}
+\begin{eqnarray*}
 1=\choosefun{p}{0}
-\end{eqnarray}
+\end{eqnarray*}
 multivariate polynomials of degree $d=0$. 
 This proves that the equation \ref{eq-multipolymnb1} is true for $d=0$. 
 The polynomials of degree $d=1$ are:
@@ -292,21 +292,21 @@ P_i(\bx) = x_i,
 \end{eqnarray}
 for $i=1,2,...,p$. 
 Hence, there is a total of $1+p$ polynomials of degree $d=1$, which writes
-\begin{eqnarray}
+\begin{eqnarray*}
 1+p
 &=&\choosefun{p+1}{1}.
-\end{eqnarray}
+\end{eqnarray*}
 This proves that the equation \ref{eq-multipolymnb1} is true for $d=1$. 
 
 Now, assume that the equation \ref{eq-multipolymnb1} is true for $d$, 
 and let us prove that it is true for $d+1$.
 For a multivariate polynomial $P(\bx)$ of degree $d+1$, 
 the equation \ref{eq-multipoly} implies 
-\begin{eqnarray}
+\begin{eqnarray*}
 P(\bx) 
 &=& \sum_{|\balpha|\leq d+1} \beta_\balpha M_\balpha(\bx), \\
 &=& \sum_{|\balpha|\leq d} \beta_\balpha M_\balpha(\bx) + \sum_{|\balpha|=d+1} \beta_\balpha M_\balpha(\bx),
-\end{eqnarray}
+\end{eqnarray*}
 for any $\bx\in\RR^p$.
 Hence, the number of multivariate polynomials of degree $d+1$ is the 
 sum of the number of multivariate polynomials of degree $d$ 
@@ -494,14 +494,14 @@ so that we can define the orthogonality of multivariate functions.
 (\emph{Interval of $\RR^p$})
 \label{def-tensorinterval}
 An interval $I$ of $\RR^p$ is a subspace of $\RR^p$, such that $\bx\in I$ if
-\begin{eqnarray}
+\begin{eqnarray*}
 x_1 \in I_1, \quad x_2 \in I_2, ..., \quad x_p\in I_p,
-\end{eqnarray}
+\end{eqnarray*}
 where $I_1$, $I_2$,..., $I_p$ are intervals of $\RR$.
 We denote this tensor product by:
-\begin{eqnarray}
+\begin{eqnarray*}
 I=I_1 \otimes I_2 \otimes ...\otimes I_p.
-\end{eqnarray}
+\end{eqnarray*}
 \end{definition}
 
 Now that we have multivariate intervals, we can consider a multivariate weight 
@@ -524,19 +524,19 @@ Let $I_1,I_2,...,I_p$ be intervals of
 $R$. 
 Assume that $w_1,w_2,...,w_p$ are univariate weights on $I_1,I_2,...,I_p$. 
 Therefore, the tensor product function 
-\begin{eqnarray}
+\begin{eqnarray*}
 w(\bx)=w_1(x_1) w_2(x_2) ... w_p(x_p),
-\end{eqnarray}
+\end{eqnarray*}
 for any $\bx\in\RR$, is a weight function of $\bx\in I$. 
 \end{proposition}
 
 \begin{proof}
 Indeed, its integral is
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{I} w(\bx) d\bx 
 &=& \int_{I} w_1(x_1) w_2(x_2) ... w_p(x_p) dx_1 dx_2 ... dx_p \\
 &=& \left(\int_{I_1} w_1(x_1) dx_1\right) \left(\int_{I_2} w_2(x_2) dx_2\right) ... \left(\int_{I_p} w_p(x_p) dx_p\right).
-\end{eqnarray}
+\end{eqnarray*}
 However, all the individual integrals are finite, since each function $w_i$ is, by 
 hypothesis, a weight on $I_i$, for $i=1,2,...,p$. 
 Hence, the product is finite, so that the function $w$ is, indeed, a weight on $I$.
@@ -569,9 +569,9 @@ $$
 for $x_1\in \RR$, 
 and consider the weight for Legendre polynomials $w_2(x_2)=1$ for $x_2\in [-1,1]$. 
 Therefore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 w(\bx)=w_1(x_1) w_2(x_2)
-\end{eqnarray}
+\end{eqnarray*}
 for $\bx\in I$ is a weight on $I=\RR\otimes [-1,1]$.
 \end{example}
 
@@ -634,13 +634,13 @@ for $\bx\in I$ is a probability distribution function.
 \begin{proof}
 We must prove that the integral of $f$ is equal to one. 
 Indeed, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_I f(\bx) d\bx
 &=& \int_I f_1(x_1)f_2(x_2)...f_p(x_p) dx_1 dx_2 ... dx_p \\
 &=& \left(\int_{I_1} f_1(x_1)dx_1\right) \left(\int_{I_2} f_2(x_2)dx_2\right) ... 
     \left(\int_{I_p} f_p(x_p)dx_p\right) \\
 &=& 1,
-\end{eqnarray}
+\end{eqnarray*}
 where each integral is equal to one since, by hypothesis, $f_i$ is a probability 
 distribution function for $i=1,2,...,p$.
 \end{proof}
@@ -664,39 +664,43 @@ associated with the multivariate Gaussian weight $w(\bx)$.
 
 We can make the tensor product of some Hermite polynomials, which leads, 
 for example, to:
-\begin{eqnarray}
+\begin{eqnarray*}
 \Psi_1(x_1,x_2)&=&He_1(x_1) \\
 \Psi_2(x_1,x_2)&=&He_1(x_1) He_2(x_2),
-\end{eqnarray}
+\end{eqnarray*}
 associated with the multivariate Gaussian weight $w(\bx)$.
 These polynomials are of degree 2. 
 We may wonder if these two polynomials are orthogonal. 
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 &&\lwdotprod{\Psi_1}{\Psi_2} \\
 &&=\int_{\RR^2} \Psi_1(x_1,x_2) \Psi_2(x_1,x_2) w(x_1)w(x_2) dx_1 dx_2 \\
-&&=\int_{\RR^2} He_1(x_1)^2 He_2(x_2) w(x_1)w(x_2) dx_1 dx_2 \\
+&&=\int_{\RR^2} He_1(x_1)^2 He_2(x_2) w(x_1)w(x_2) dx_1 dx_2
+\end{eqnarray*}
+which implies 
+\begin{eqnarray}
+&&\lwdotprod{\Psi_1}{\Psi_2} \\
 &&=\left(\int_\RR He_1(x_1)^2 w(x_1) dx_1\right)\left( \int_\RR  He_2(x_2) w(x_2)dx_2 \right).
 \label{eq-tensorpoly1}
 \end{eqnarray}
 By the orthogonality of Hermite polynomials, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_\RR  He_2(x_2) w(x_2) dx_2
 &=&\int_\RR  He_0(x_2) He_2(x_2) w(x_2) dx_2\\
 &=&0.
-\end{eqnarray}
+\end{eqnarray*}
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \lwdotprod{\Psi_1}{\Psi_2} = 0,
-\end{eqnarray}
+\end{eqnarray*}
 which implies that $\Psi_1$ and $\Psi_2$ are orthogonal.
 However,
-\begin{eqnarray}
+\begin{eqnarray*}
 \|\Psi_1\|^2
 &=&\int_{\RR^2} He_1(x_1)^2 w(x_1) w(x_2) dx_1 dx_2 \\
 &=&\left(\int_\RR He_1(x_1)^2 w(x_1) dx_1\right)\left(\int_\RR w(x_2) dx_2 \right)\\
 &=&\sqrt{2\pi} \|He_1\|^2.
-\end{eqnarray}
+\end{eqnarray*}
 
 \begin{definition}
 (\emph{Tensor product of orthogonal polynomials})
@@ -770,22 +774,22 @@ are orthogonal.
 
 \begin{proof}
 We must prove that, for two different integers $k$ and $\ell$, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \lwdotprod{\Psi_k}{\Psi_{\ell}}=0.
-\end{eqnarray}
+\end{eqnarray*}
 By the definition of the inner product on $L^2_w(I)$, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \lwdotprod{\Psi_k}{\Psi_{\ell}}
 &=&\int_I \Psi_k(\bx) \Psi_{\ell}(\bx) w(\bx) d\bx
-\end{eqnarray}
+\end{eqnarray*}
 By assumption, the multivariate weight function $w$ on $I$ is the tensor product of 
 univariate weight functions $w_i$ on $I_i$. 
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \lwdotprod{\Psi_k}{\Psi_{\ell}}
 &=&\int_I \prod_{i=1}^p \phi_{\alpha_i^{(k)}}(x_i) \prod_{i=1}^p \phi_{\alpha_i^{(\ell)}}(x_i) \prod_{i=1}^p w_i(x_i) d\bx \\
 &=&\prod_{i=1}^p \int_{I_i} \phi_{\alpha_i^{(k)}}(x_i) \phi_{\alpha_i^{(\ell)}}(x_i) w_i(x_i) dx_i.
-\end{eqnarray}
+\end{eqnarray*}
 In other words, 
 \begin{eqnarray}
 \label{prop-multipolymorth2}
@@ -794,27 +798,26 @@ In other words,
 \end{eqnarray}
 However, the multi-indice ordering implies that, 
 if $k\neq \ell$, then there exists an integer $i\in\{1,2,...,p\}$, such that 
-\begin{eqnarray}
+\begin{eqnarray*}
 \alpha_i^{(k)} \neq \alpha_i^{(\ell)}.
-\end{eqnarray}
+\end{eqnarray*}
 By assumption, the $\phi_{\alpha_i^{(k)}}(x_i)$ polynomials are orthogonal. 
 This implies 
-\begin{eqnarray}
+\begin{eqnarray*}
 \lwdotprod{\phi_{\alpha_i^{(k)}}}{\phi_{\alpha_i^{(\ell)}}} = 0,
-\end{eqnarray}
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
 We can use the equation \ref{prop-multipolymorth2} to compute the 
 $L^2_w(I)$ norm of $\Psi_k$. 
 Indeed, 
-\begin{eqnarray}
-\label{prop-multipolymorth3}
+\begin{eqnarray*}
 \|\Psi_k\|^2
 &=& \lwdotprod{\Psi_k}{\Psi_k} \\
 &=& \prod_{i=1}^p \lwdotprod{\phi_{\alpha_i^{(k)}}}{\phi_{\alpha_i^{(k)}}} \\
 &=& \prod_{i=1}^p \|\phi_{\alpha_i^{(k)}}\|^2.
-\end{eqnarray}
+\end{eqnarray*}
 This proves the following proposition.
 
 \begin{proposition}
@@ -839,23 +842,23 @@ The figure \ref{fig-multiorthpoly3} indicates that
 \end{eqnarray}
 for $x_1,x_2\in\RR$.
 Hence, the equation \ref{eq-mulorthpolnorm1} implies:
-\begin{eqnarray}
+\begin{eqnarray*}
 \|\Psi_8\|^2=\|He_2\|^2\|He_1\|^2.
-\end{eqnarray}
+\end{eqnarray*}
 The norm of the univariate Hermite polynomial is given by the 
 equation \ref{eq-hermitepolyorth}. 
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \|\Psi_8\|^2
 &=&\sqrt{2\pi} \cdot 2! \cdot \sqrt{2\pi} \cdot 1!\\
 &=&4\pi.
-\end{eqnarray}
+\end{eqnarray*}
 For any $p\geq 1$, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 \|\Psi_k\|^2
 &=& \prod_{i=1}^p \sqrt{2\pi} \alpha_i^{(k)}! \\
 &=& (2\pi)^{2/p} \prod_{i=1}^p \alpha_i^{(k)}!.
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -891,30 +894,34 @@ for $k>1$.
 
 \begin{proof}
 Indeed, 
-\begin{eqnarray}
+\begin{eqnarray*}
 E(\Psi_1(\bX))
 &=&\int_I \Psi_1(\bx)f(\bx)d\bx \\
 &=&\int_I f(\bx)d\bx \\
 &=&1,
-\end{eqnarray}
+\end{eqnarray*}
 since $\Psi_1(\bx)=1$, for any $\bx\in I$.
 Moreover, for any $k>1$, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 E(\Psi_k(\bX))
 &=&\int_I \Psi_k(\bx)f(\bx)d\bx \\
 &=&\int_I \prod_{i=1}^p \phi_{\alpha_i^{(k)}} (x_i) \prod_{i=1}^p f_i(x_i)dx_1 dx_2 ... dx_p \\
 &=&\prod_{i=1}^p \int_{I_i} \phi_{\alpha_i^{(k)}} (x_i) f_i(x_i)dx_i \\
+\end{eqnarray*}
+which implies 
+\begin{eqnarray}
+E(\Psi_k(\bX))
 &=&\prod_{i=1}^p E\left(\phi_{\alpha_i^{(k)}} (x_i)\right).
 \label{def-expmop3}
 \end{eqnarray}
 However, the proposition \ref{prop-expecpoly} implies:
-\begin{eqnarray}
+\begin{eqnarray*}
 E\left(\phi_{\alpha_i^{(k)}}(\bX)\right)=1
-\end{eqnarray}
+\end{eqnarray*}
 if $\alpha_i^{(k)}=0$ and 
-\begin{eqnarray}
+\begin{eqnarray*}
 E\left(\phi_{\alpha_i^{(k)}}(\bX)\right)&=& 0
-\end{eqnarray}
+\end{eqnarray*}
 if $\alpha_i^{(k)}\geq 1$. 
 
 Since $k>1$, there is at least one integer $i\in\{1,2,...,p\}$ such that $\alpha_i^{(k)}\geq 1$. 
@@ -944,21 +951,21 @@ for $k>1$.
 \begin{proof}
 Obviously, the random variable $\Psi_1(\bX)=1$ has a zero variance. 
 Furthermore, for $k>1$, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 V(\Psi_k(\bX))
 &=&E\left(\left(\Psi_k(\bX)-E(\Psi_k(\bX))\right)^2\right) \\
 &=&E\left(\Psi_k(\bX)^2\right),
-\end{eqnarray}
+\end{eqnarray*}
 since $E(\Psi_k(\bX))=0$. 
 We then use the tensor product definition of both $\Psi_k$ and $f$, 
 and finally get to the equation \ref{def-varmop2}.
 \end{proof}
 
 For $k>1$, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 E\left(\phi_{\alpha_i^{(k)}}(X_i)^2\right) 
 &=& V\left(\phi_{\alpha_i^{(k)}}(X_i)\right) + E\left(\phi_{\alpha_i^{(k)}}(X_i)\right)^2.
-\end{eqnarray}
+\end{eqnarray*}
 Therefore, based on the propositions \ref{prop-expecpoly} and \ref{prop-varpoly}, we 
 can use the equation \ref{def-varmop2} to evaluate the variance of $\Psi_k$. 
 
@@ -977,41 +984,41 @@ if $k\neq \ell$.
 \begin{proof}
 Assume that $k>1$. 
 Therefore,
-\begin{eqnarray}
+\begin{eqnarray*}
 Cov(\Psi_1(\bX),\Psi_k(\bX))
 &=&E\left(\left(\Psi_1(\bX)-\mu_1\right)\left(\Psi_k(\bX)-\mu_k\right)\right),
-\end{eqnarray}
+\end{eqnarray*}
 where $\mu_1=E(\Psi_1(\bX))$ and $\mu_k=E(\Psi_k(\bX))$.
 However, we have $\Psi_1(\bX)=E(\Psi_1(\bX))=1$. 
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 Cov(\Psi_1(\bX),\Psi_k(\bX))
 &=&0.
-\end{eqnarray}
+\end{eqnarray*}
 
 The same is true if we consider
-\begin{eqnarray}
+\begin{eqnarray*}
 Cov(\Psi_k(\bX),\Psi_1(\bX))
 &=&Cov(\Psi_1(\bX),\Psi_k(\bX)) \\
 &=& 0,
-\end{eqnarray}
+\end{eqnarray*}
 by the symmetry property of the covariance.
 
 Assume now that $k$ and $\ell$ are two integers such that $k,\ell>1$. 
 We have,
-\begin{eqnarray}
+\begin{eqnarray*}
 Cov(\Psi_k(\bX),\Psi_\ell(\bX))
 &=&E\left(\left(\Psi_k(\bX)-\mu_k\right)\left(\Psi_\ell(\bX)-\mu_\ell\right)\right) \\
 &=&E\left(\Psi_k(\bX)\Psi_\ell(\bX)\right),
-\end{eqnarray}
+\end{eqnarray*}
 since, by the proposition \ref{def-expmop}, we have $\mu_k=\mu_\ell=0$.
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 Cov(\Psi_k(\bX),\Psi_\ell(\bX))
 &=&\int_I \Psi_k(\bx)\Psi_\ell(\bx) f(\bx) d\bx \\
 &=&\frac{1}{\int_I w(\bx)d\bx}\int_I \Psi_k(\bx)\Psi_\ell(\bx) w(\bx) d\bx \\
 &=&\frac{1}{\int_I w(\bx)d\bx} \lwdotprod{\Psi_k}{\Psi_{\ell}}
-\end{eqnarray}
+\end{eqnarray*}
 by the definition of the weight function $w$.
 By the proposition \ref{prop-multipolymorth}, the polynomials $\Psi_k$ 
 and $\Psi_\ell$ are orthogonal, which concludes the proof.

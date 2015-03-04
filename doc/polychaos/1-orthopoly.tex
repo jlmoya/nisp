@@ -38,6 +38,7 @@ function of $x\in I$.
 (\emph{Weight function for Hermite polynomials})
 The weight function for Hermite polynomials is
 \begin{eqnarray}
+\label{eq-Hermite-weight}
 w(x)=\exp\left(-\frac{x^2}{2}\right),
 \end{eqnarray}
 for $x\in\RR$. 
@@ -46,6 +47,7 @@ Clearly, this function is differentiable and nonnegative, since $\exp(-x^2)>0$, 
 any finite $x$.
 The integral 
 \begin{eqnarray}
+\label{eq-Hermite-integ}
 \int_\RR \exp(-x^2/2) dx =\sqrt{2 \pi}
 \end{eqnarray}
 is called the Gaussian integral (see the proposition \ref{prop-gaussinteg}
@@ -210,14 +212,16 @@ Moreover, for any $n\geq 1$, we have
 by the orthogonality property.
 \end{proof}
 
-The figure \ref{fig-hermitew} presents the function $He_n(x)w(w)$, for $n=0,1,...,5$, 
-where $w$ is the Gaussian weight $w(x)=\exp(-x^2/2)$.
+The figure \ref{fig-hermitew} presents the function $He_n(x)w(x)$, for $n=0,1,...,5$, 
+where $w$ is the Gaussian weight $w(x)=\exp(-x^2/2)$ 
+and $He_n$ is the Hermite polynomial of degree $n$ (which will be 
+defined precisely in the next section).
 The proposition \ref{prop-integpoly} states that the only $n$ for which the integral 
 is nonzero is $n=0$. 
-Indeed, for $n=2,4$, i.e. for $n$ even, we can see that the area of the segments above zero is equal to the 
-area of the segments below zero.
-This is more obvious for $n=1,3,5$, i.e. for $n$ oddd, 
-because the function $He_n(x)$ is antysymmetric, i.e. $He_n(-x)=-He_n(x)$.
+Indeed, for $n\geq 1$, we can see that the area above zero is 
+equal to the area below zero.
+This is more obvious for $n=1,3,5$, i.e. for $n$ odd, 
+because the function $He_n(x)$ is antisymmetric, i.e. $He_n(-x)=-He_n(x)$.
 
 \begin{figure}[htbp]
 \begin{center}
@@ -254,17 +258,18 @@ for any $x\in I$, is a distribution function.
 
 \begin{proof}
 Indeed, its integral is equal to one:
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_I f(x) dx 
-&=& \frac{1}{\int_I w(x) dx} \int_I w(x) dx \nonumber \\
-&=& 1, \label{eq-unifinteg}
-\end{eqnarray}
+&=& \frac{1}{\int_I w(x) dx} \int_I w(x) dx \\
+&=& 1, 
+\end{eqnarray*}
 which concludes the proof.
 \end{proof}
 
 \begin{example}
 (\emph{Distribution function for Hermite polynomials})
-The distribution function for Hermite polynomials is
+The equations \ref{eq-Hermite-weight} and \ref{eq-Hermite-integ} 
+imply that the distribution function for Hermite polynomials is
 \begin{eqnarray*}
 f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
 \end{eqnarray*}
@@ -289,12 +294,12 @@ function $f$, derived from the weight function $w$.
 We have 
 \begin{eqnarray}
 \label{eq-expecpoly1}
-E(P_0(X))=1
+E(P_0(X))=1.
 \end{eqnarray}
 Moreover, for $n\geq 1$, we have
 \begin{eqnarray}
 \label{eq-expecpoly2}
-E(P_n(X))&=& 0
+E(P_n(X))&=& 0.
 \end{eqnarray}
 \end{proposition}
 
@@ -306,12 +311,12 @@ E(P_0(X))
 &=& \int_I f(x) dx \\
 &=&1,
 \end{eqnarray*}
-by the equation \ref{eq-unifinteg}.
+since $f$ is a distribution function.
 Moreover, for any $n\geq 1$, we have
 \begin{eqnarray*}
 E(P_n(X))
 &=& \int_I P_n(x) f(x) dx \\
-&=& \frac{1}{\int_I x(x) dx} \int_I P_n(x) w(x) dx \\
+&=& \frac{1}{\int_I w(x) dx} \int_I P_n(x) w(x) dx \\
 &=& 0,
 \end{eqnarray*}
 where the first equation derives from the equation \ref{eq-unifw}, 
@@ -346,36 +351,36 @@ V(P_n(X))
 &=& \int_I P_n(x)^2 f(x) dx \\
 &=& \frac{1}{\int_I w(x)dx} \int_I P_n(x)^2 w(x) dx,
 \end{eqnarray*}
-where the first equality is implied by the equation \ref{eq-expecpoly2}. 
+where the second equality is implied by the equation \ref{eq-expecpoly2}. 
 \end{proof}
 
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=\textwidth]{figures/HermiteHisto}
-\end{center}
-\caption{
-Histogram of $N=10000$ outcomes of $He_n(X)$, 
-where $X$ is a standard normal random variable, 
-for $n=0,1,...,5$.
-}
-\label{fig-HermiteHisto}
-\end{figure}
+% \begin{figure}[htbp]
+% \begin{center}
+% \includegraphics[width=\textwidth]{figures/HermiteHisto}
+% \end{center}
+% \caption{
+% Histogram of $N=10000$ outcomes of $He_n(X)$, 
+% where $X$ is a standard normal random variable, 
+% for $n=0,1,...,5$.
+% }
+% \label{fig-HermiteHisto}
+% \end{figure}
 
 \begin{example}
 In order to experimentally check the propositions \ref{prop-expecpoly} 
 and \ref{prop-varpoly}, we consider Hermite polynomials. 
 We generate 10000 pseudo random outcomes of a standard normal variable $X$, 
 and compute $He_n(X)$. 
-The figure \ref{fig-HermiteHisto} presents the empirical histograms 
-of $He_n(X)$, for $n=0,1,...,5$.
-The histogram for $n=0$ is centered on $X=1$, since $He_0(x)=1$. 
-This confirms that $E(He_0(X))=1$ and $V(He_0(X))=0$. 
-The histograms for $n=1,3,5$ are symmetric, which is consistent with the 
-fact that $E(He_n(X))=0$, for $n\geq 1$. 
-The following Scilab session presents more detailed numerical results. 
-The first column prints $n$, the second column prints the empirical mean, 
+% The figure \ref{fig-HermiteHisto} presents the empirical histograms 
+% of $He_n(X)$, for $n=0,1,...,5$.
+% The histogram for $n=0$ is centered on $X=1$, since $He_0(x)=1$. 
+% This confirms that $E(He_0(X))=1$ and $V(He_0(X))=0$. 
+% The histograms for $n=1,3,5$ are symmetric, which is consistent with the 
+% fact that $E(He_n(X))=0$, for $n\geq 1$. 
+In the following Scilab session, the first column prints $n$, the 
+second column prints the empirical mean, 
 the third column prints the empirical variance and the last 
-column prints $n!$, which is the exact value of the variance.
+column prints $n!$, which is the exact variance.
 \lstset{language=scilabscript}
 \begin{lstlisting}
     n     mean(X)      variance(X)  n!
@@ -398,7 +403,8 @@ For two integers $i,j\geq 0$, we have
 \label{eq-exppipj1}
 E(P_i(X)P_j(X))=0
 \end{eqnarray}
-if $i\neq j$, and 
+if $i\neq j$. 
+Moreover, if $i\geq 1$, then  
 \begin{eqnarray}
 \label{eq-exppipj2}
 E(P_i(X)^2) = V(P_i(X)).
@@ -414,7 +420,7 @@ E(P_i(X)P_j(X))
 &=& \frac{\lwdotprod{P_i}{P_j}}{\int_I w(x)dx}. 
 \end{eqnarray*}
 If $i\neq j$, the orthogonality of the polynomials implies \ref{eq-exppipj1}. 
-If, on the other hand, we have $i=j$, then 
+If, on the other hand, we have $i=j\geq 1$, then 
 \begin{eqnarray*}
 E(P_i(X)^2) 
 &=& \frac{\lwdotprod{P_i}{P_i}}{\int_I w(x)dx} \\
@@ -441,7 +447,7 @@ $\mathcal{E}(1)$ & $\RR^+$ & Laguerre & $\exp(-x)$ & $\exp(-x)$ & $1$ & $1$ \\
 \hline
 \end{tabular}
 \end{center}
-\caption{Some of properties of orthogonal polynomials}
+\caption{Some properties of orthogonal polynomials.}
 \label{fig-overortho}
 \end{figure}
 
@@ -926,7 +932,7 @@ monic, as we are going to show in the next proposition.
 Assume $\{p_k\}_{i=-1,0,1,...,n}$ is a family of orthogonal 
 polynomials, with 
 $$
-p_{-1}=0, \qquad p_0=1.
+p_{-1}=0, \qquad p_0=\frac{1}{\gamma_0},
 $$
 Therefore, 
 \begin{eqnarray}
@@ -939,21 +945,23 @@ for $k=0,1,...,n$ and any $x\in I$, where
 \alpha_k = \frac{(x p_k,p_k)}{(p_k,p_k)}
 \label{eq-threetermgen2}
 \end{eqnarray}
-for $k=0,1,...,n$ and 
+for $k=0,1,...,n$, 
 \begin{eqnarray}
 \beta_k = \frac{\gamma_k^2(p_k,p_k)}{\gamma_{k-1}^2(p_{k-1},p_{k-1})}
 \label{eq-threetermgen3}
 \end{eqnarray}
-for $k=1,2,...,n$.
+for $k=1,2,...,n$ and $\gamma_k$ is a nonzero real number which 
+can be chosen arbitrarily. 
 \end{proposition}
 
 \begin{proof}
 Any polynomial $p_k$ is the product of a monic polynomial 
 $\pi_k$ with a nonzero real number. 
 Indeed, consider the polynomials 
-$$
+\begin{eqnarray}
 p_k = \frac{\pi_k}{\gamma_k},
-$$
+\label{eq-threetermgen4}
+\end{eqnarray}
 where $\pi_k$ is a monic orthogonal polynomial and $\gamma_k$ is a 
 nonzero real number. 
 We plug the equation $\pi_k=\gamma_k p_k$ into \ref{eq-threeterm1} and get :
@@ -989,7 +997,69 @@ the proposition \ref{prop-threeterm}.
 Notice that, as we normalize the polynomials, they are not monic 
 anymore. 
 
-TODO
+\begin{proposition}
+(\emph{Three term recurrence of orthonormal polynomials})
+\label{prop-threetermnorm}
+Assume $\{p_k\}_{i=-1,0,1,...,n}$ is a family of orthonormal 
+polynomials, with 
+$$
+p_{-1}=0, \qquad p_0=\frac{1}{\sqrt{\beta_0}},
+$$
+where $\beta_0$ is defined by the equation \ref{eq-defbeta0}.
+Therefore, 
+\begin{eqnarray}
+p_{k+1}(x)=\frac{x-\alpha_k}{\sqrt{\beta_{k+1}}}p_k(x) 
+- \frac{\sqrt{\beta_k}}{\sqrt{\beta_{k+1}}} p_{k-1}(x),
+\label{eq-threetermnorm1}
+\end{eqnarray}
+for $k=0,1,...,n$ and any $x\in I$, where 
+\begin{eqnarray}
+\alpha_k = (x p_k,p_k)
+\label{eq-threetermnorm2}
+\end{eqnarray}
+for $k=0,1,...,n$, 
+\begin{eqnarray}
+\beta_k = \frac{\gamma_k^2}{\gamma_{k-1}^2}
+\label{eq-threetermnorm3}
+\end{eqnarray}
+for $k=1,2,...,n$ and 
+\begin{eqnarray}
+\gamma_k = \|\pi_k\|=\sqrt{(\pi_k,\pi_k)}.
+\label{eq-threetermnorm4}
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+We use the proposition \ref{prop-threetermgen} with 
+$\gamma_k=\|pi_k\|$.
+The equation \ref{eq-threetermgen4} implies 
+$$
+\|p_k\| = \frac{\|\pi_k\|}{\|\pi_k\|} = 1,
+$$
+and 
+$$
+(p_k,p_k)=1. 
+$$
+We plug the previous equation into \ref{eq-threetermgen2} and 
+get \ref{eq-threetermnorm2}. 
+When we plug it into \ref{eq-threetermgen3}, we get 
+\ref{eq-threetermnorm3}. 
+
+Finally, the equation \ref{eq-threetermnorm3} implies :
+\begin{eqnarray}
+\frac{\gamma_k}{\gamma_{k+1}} = \frac{1}{\sqrt{\beta_{k+1}}}.
+\label{eq-threetermnorm5}
+\end{eqnarray}
+The previous equation implies 
+\begin{eqnarray*}
+\beta_k \frac{\gamma_{k-1}}{\gamma_{k+1}} 
+&=& \beta_k \frac{\gamma_{k-1}}{\gamma_k} \frac{\gamma_k}{\gamma_{k+1}} \\
+&=& \beta_k \frac{1}{\sqrt{\beta_k}} \frac{1}{\sqrt{\beta_{k+1}}} \\
+&=& \frac{\sqrt{\beta_k}}{\sqrt{\beta_{k+1}}}.
+\end{eqnarray*}
+We plug the previous equation and the equation \ref{eq-threetermnorm5} into 
+\ref{eq-threetermgen1}, which implies \ref{eq-threetermnorm1}.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1021,32 +1091,32 @@ Here, we consider the \emph{probabilist} polynomials $He_n$,
 as opposed to the \emph{physicist} polynomials $H_n$ \cite{HermiteWikipedia}.
 
 The first Hermite polynomials are
-\begin{eqnarray}
+\begin{eqnarray*}
 He_0(x)=1, \\
 He_1(x)=x
-\end{eqnarray}
+\end{eqnarray*}
 The remaining Hermite polynomials satisfy the recurrence:
-\begin{eqnarray}
+\begin{eqnarray*}
 He_{n+1}(x) = xHe_n(x) - nHe_{n-1}(x),
-\end{eqnarray}
+\end{eqnarray*}
 for $n=1,2,...$.
 
 \begin{example}
 (\emph{First Hermite polynomials})
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 He_2(x) 
 &=& xHe_1(x) - He_0(x) \\
 &=& x\cdot x - 1 \\
 &=& x^2 - 1.
-\end{eqnarray}
+\end{eqnarray*}
 Similarily, 
-\begin{eqnarray}
+\begin{eqnarray*}
 He_3(x) 
 &=& xHe_2(x) - 2 He_1(x) \\
 &=& x(x^2-1) - 2x \\
 &=& x^3 - 3x.
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 The first Hermite polynomials are presented in the figure \ref{fig-hermitepoly1-5}.
@@ -1185,60 +1255,60 @@ In this section, we present Legendre polynomials and their properties.
 
 Legendre polynomials are associated with the 
 unity weight
-\begin{eqnarray}
+\begin{eqnarray*}
 w(x)=1,
-\end{eqnarray}
+\end{eqnarray*}
 for $x\in[-1,1]$.
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{-1}^1 w(x) dx =2.
-\end{eqnarray}
+\end{eqnarray*}
 The associated probability distribution function is:
-\begin{eqnarray}
+\begin{eqnarray*}
 f(x)=\frac{1}{2},
-\end{eqnarray}
+\end{eqnarray*}
 for $x\in[-1,1]$.
 This corresponds to the uniform distribution in probability theory.
 
 The first Legendre polynomials are
-\begin{eqnarray}
+\begin{eqnarray*}
 P_0(x)=1, \\
 P_1(x)=x
-\end{eqnarray}
+\end{eqnarray*}
 The remaining Legendre polynomials satisfy the recurrence:
-\begin{eqnarray}
+\begin{eqnarray*}
 (n+1) P_{n+1}(x) = (2n+1) x P_n(x) - n P_{n-1}(x),
-\end{eqnarray}
+\end{eqnarray*}
 for $n=1,2,...$.
 
 \begin{example}
 (\emph{First Legendre polynomials})
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 2 P_2(x) 
 &=&3xP_1(x)-P_0(x)\\
 &=&3x^2-1,
-\end{eqnarray}
+\end{eqnarray*}
 which implies
-\begin{eqnarray}
+\begin{eqnarray*}
 P_2(x) 
 &=&\frac{1}{2}(3x^2-1).
-\end{eqnarray}
+\end{eqnarray*}
 Similarily, 
-\begin{eqnarray}
+\begin{eqnarray*}
 3 P_3(x) 
 &=& 5xP_2(x) -2P_1(x)\\
 &=& 5x\frac{1}{2}(3x^2-1) -2x\\
 &=& \frac{15}{2}x^3-\frac{5}{2}x - 2x \\
 &=& \frac{15}{2}x^3-\frac{9}{2}x \\
 &=& \frac{1}{2}(15x^3-9x).
-\end{eqnarray}
+\end{eqnarray*}
 Finally, we divide both sides of the equation by $3$ and 
 get
-\begin{eqnarray}
+\begin{eqnarray*}
 P_3(x) 
 &=& \frac{1}{2}(5x^3-3x).
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 The first Legendre polynomials are presented in the figure \ref{fig-legendrepoly1-5}.
@@ -1262,15 +1332,15 @@ $P_5(x)=\frac{1}{8}(63x^5-70x^3+15x)$\\
 
 The Legendre polynomials are orthogonal with respect to $w(x)=1$. 
 Moreover, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \|P_n\|^2
 &=& \frac{2}{2n+1}
-\end{eqnarray}
+\end{eqnarray*}
 Furthermore, 
-\begin{eqnarray}
+\begin{eqnarray*}
 V(P_n(X))
 &=& \frac{1}{2n+1},
-\end{eqnarray}
+\end{eqnarray*}
 for $n\geq 1$, where $X$ is a random variable uniform in the interval $[-1,1]$.
 
 The figure \ref{fig-Legendre03} plots the Legendre polynomials $P_n$, for $n=0,1,2,3$.
@@ -1317,9 +1387,9 @@ In this section, we present Laguerre polynomials and their properties.
 
 Laguerre polynomials are associated with the 
 weight
-\begin{eqnarray}
+\begin{eqnarray*}
 w(x)=\exp(-x),
-\end{eqnarray}
+\end{eqnarray*}
 for $x\geq 0$. 
 
 The figure \ref{fig-LaguerreW} plots the exponential weight function.
@@ -1333,25 +1403,25 @@ The figure \ref{fig-LaguerreW} plots the exponential weight function.
 \end{figure}
 
 We have:
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_0^{+\infty} w(x) dx =1.
-\end{eqnarray}
+\end{eqnarray*}
 Hence, the associated probability distribution function is:
-\begin{eqnarray}
+\begin{eqnarray*}
 f(x)=\exp(-x),
-\end{eqnarray}
+\end{eqnarray*}
 for $x\geq 0$. 
 This is the standard exponential distribution in probability theory.
 
 The first Laguerre polynomials are
-\begin{eqnarray}
+\begin{eqnarray*}
 L_0(x)=1, \\
 L_1(x)=-x+1
-\end{eqnarray}
+\end{eqnarray*}
 The remaining Laguerre polynomials satisfy the recurrence:
-\begin{eqnarray}
+\begin{eqnarray*}
 (n+1) L_{n+1}(x) = (2n+1-x) L_n(x) - n L_{n-1}(x),
-\end{eqnarray}
+\end{eqnarray*}
 for $n=1,2,...$.
 
 The first Laguerre polynomials are presented in the figure \ref{fig-laguerrepoly1-5}.
@@ -1376,36 +1446,36 @@ $L_5(x)=\frac{1}{5!}(-x^5+25x^4-200x^3+600x^2-600x+120)$\\
 \begin{example}
 (\emph{First Laguerre polynomials})
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 2 L_2(x) 
 &=&(3-x)L_1(x) - L_0(x) \\
 &=&(3-x)(1-x) - 1 \\
 &=&3-x-3x+x^2-1 \\
 &=&x^2-4x+2.
-\end{eqnarray}
+\end{eqnarray*}
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 L_2(x) 
 &=&\frac{1}{2}(x^2-4x+2).
-\end{eqnarray}
+\end{eqnarray*}
 Similarily, 
-\begin{eqnarray}
+\begin{eqnarray*}
 3 L_3(x) 
 &=&(5-x)L_2(x)-2L_1(x)\\
 &=&(5-x) \frac{1}{2}(x^2-4x+2) - 2(1-x).
-\end{eqnarray}
+\end{eqnarray*}
 Therefore,
-\begin{eqnarray}
+\begin{eqnarray*}
 6 L_3(x) 
 &=&(5-x) (x^2-4x+2) - 4(1-x) \\
 &=&5x^2-20x+10-x^3+4x^2-2x-4+4x\\
 &=&-x^3+9x^2-18x+6,
-\end{eqnarray}
+\end{eqnarray*}
 which implies
-\begin{eqnarray}
+\begin{eqnarray*}
 L_3(x) 
 &=&\frac{1}{6}(-x^3+9x^2-18x+6).
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 The figure \ref{fig-Laguerre03} plots the Laguerre polynomials $L_n$, for $n=0,1,2,3$.
@@ -1420,15 +1490,15 @@ The figure \ref{fig-Laguerre03} plots the Laguerre polynomials $L_n$, for $n=0,1
 
 The Laguerre polynomials are orthogonal with respect to $w(x)=\exp(-x)$. 
 Moreover, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \|L_n\|^2 
 &=& 1.
-\end{eqnarray}
+\end{eqnarray*}
 Furthermore,
-\begin{eqnarray}
+\begin{eqnarray*}
 V(L_n(X))
 &=& 1,
-\end{eqnarray}
+\end{eqnarray*}
 for $n\geq 1$, where $X$ is a standard exponential random variable.
 
 The following \scifun{LaguerrePoly} Scilab function creates the Laguerre polynomial 
@@ -1469,21 +1539,21 @@ are not presented in this document.
 
 Chebyshev polynomials are associated with the 
 weight
-\begin{eqnarray}
+\begin{eqnarray*}
 w(x)=\frac{1}{\sqrt{1-x^2}},
-\end{eqnarray}
+\end{eqnarray*}
 for $x\in[-1,1]$. 
 This weight does not correspond to a particular distribution in probability theory.
 
 The first Chebyshev polynomials are
-\begin{eqnarray}
+\begin{eqnarray*}
 T_0(x)=1, \\
 T_1(x)=x
-\end{eqnarray}
+\end{eqnarray*}
 The remaining Chebyshev polynomials satisfy the recurrence:
-\begin{eqnarray}
+\begin{eqnarray*}
 T_{n+1}(x) = 2x T_n(x) - T_{n-1}(x),
-\end{eqnarray}
+\end{eqnarray*}
 for $n=1,2,...$.
 
 The first Chebyshev polynomials are presented in the figure \ref{fig-Chebyshevpoly1-5}.
@@ -1508,19 +1578,19 @@ $T_5(x)=16x^5-20x^3+5x$\\
 \begin{example}
 (\emph{First Chebyshev polynomials})
 We have
-\begin{eqnarray}
+\begin{eqnarray*}
 T_2(x)
 &=&2xT_1(x)-T_0(x)\\
 &=&2x^2-1.
-\end{eqnarray}
+\end{eqnarray*}
 Similarily, 
-\begin{eqnarray}
+\begin{eqnarray*}
 T_3(x)
 &=&2xT_2(x)-T_1(x)\\
 &=&2x(2x^2-1)-x\\
 &=&4x^3-2x-x\\
 &=&4x^3-3x.
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 The figure \ref{fig-Chebyshev03} plots the Chebyshev polynomials $T_n$, for $n=0,1,2,3$.

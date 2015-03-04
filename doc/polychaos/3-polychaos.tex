@@ -151,18 +151,18 @@ number of terms, it is relatively easy to prove the previous proposition.
 
 \begin{proof}
 The expectation of $g(\bX)$ is
-\begin{eqnarray}
+\begin{eqnarray*}
 E(g(\bX))
 &=&E\left( \sum_{k=1}^{P_d^p} a_k \Psi_k(\bX) \right) \\
 &=&\sum_{k=1}^{P_d^p} E(a_k \Psi_k(\bX)) \\
 &=&\sum_{k=1}^{P_d^p} a_k E(\Psi_k(\bX)),
-\end{eqnarray}
+\end{eqnarray*}
 since the expectation of a sum is the sum of expectations. 
 Then, the equation \ref{eq-expvartrpc1} is a straightforward 
 consequence of the proposition \ref{def-expmop}. 
 
 The variance of $g(\bX)$ is
-\begin{eqnarray}
+\begin{eqnarray*}
 V(g(\bX))
 &=&V\left(\sum_{k=1}^{P_d^p} a_k \Psi_k(\bX) \right) \\
 &=&\sum_{k=1}^{P_d^p} V\left(a_k \Psi_k(\bX) \right) 
@@ -171,7 +171,7 @@ V(g(\bX))
 &=&\sum_{k=1}^{P_d^p} a_k^2 V\left(\Psi_k(\bX) \right) 
  + \sum_{\substack{k,\ell=1\\ k\neq \ell}}^{P_d^p}
     a_k a_\ell Cov(\Psi_k(\bX),\Psi_\ell(\bX)).
-\end{eqnarray}
+\end{eqnarray*}
 However, the proposition \ref{def-covarmop} states that the 
 covariances are zero. 
 Moreover, the variance of $\Psi_1$ is zero, since this is a constant. 
@@ -193,15 +193,15 @@ a_k=\frac{\lwdotprod{g}{\Psi_k}}{\|\Psi_k\|^2}.
 
 \begin{proof}
 Indeed, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \lwdotprod{g}{\Psi_k} 
 &=& \int_I g(\bx) \Psi_k(\bx) w(\bx)d\bx\\
 &=& \sum_{\ell=1}^{P_d^p} a_\ell \int_I \Psi_\ell(\bx) \Psi_k(\bx) w(\bx)d\bx\\
 &=& \sum_{\ell=1}^{P_d^p} a_\ell \lwdotprod{\Psi_\ell}{\Psi_k} \\
-&=& a_k \lwdotprod{\Psi_k}{\Psi_k} \label{eq-pcak2} \\
+&=& a_k \lwdotprod{\Psi_k}{\Psi_k} \\
 &=& a_k \|\Psi_k\|^2,
-\end{eqnarray}
-where the equation \ref{eq-pcak2} is implied by the 
+\end{eqnarray*}
+where we have used the 
 orthogonality of the functions $\{\Psi_k\}_{k\geq 1}$.
 \end{proof}
 
@@ -209,18 +209,18 @@ An immediate consequence of the equation \ref{prop-pcak} is
 that the decomposition \ref{eq-pcdecom3} is unique. 
 Indeed, assume that $a_k$ and $b_k$ are real numbers and 
 consider the decompositions  
-\begin{eqnarray}
+\begin{eqnarray*}
 g(\bX) \approx \sum_{k=1}^{P_d^p} a_k \Psi_k(\bX),
-\end{eqnarray}
+\end{eqnarray*}
 and
-\begin{eqnarray}
+\begin{eqnarray*}
 g(\bX) \approx \sum_{k=1}^{P_d^p} b_k \Psi_k(\bX).
-\end{eqnarray}
+\end{eqnarray*}
 The equation \ref{eq-pcak1} is satisfied both by the coefficients $a_k$ 
 and $b_k$, so that 
-\begin{eqnarray}
+\begin{eqnarray*}
 a_k=b_k.
-\end{eqnarray}
+\end{eqnarray*}
 
 The following decomposition shows how the coefficients 
 be be expressed in termes of expectations and variances. 
@@ -243,30 +243,30 @@ for $k>1$.
 
 \begin{proof}
 By definition of the expectation, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 E\left(g(\bX) \Psi_k(\bX)\right)
 &=& \int_I g(\bx) \Psi_k(\bx) f(\bx) d\bx \\
 &=& \frac{1}{\int_I w(\bx) d\bx} \int_I g(\bx) \Psi_k(\bx) w(\bx) d\bx \\
 &=& \frac{\lwdotprod{g}{\Psi_k}}{\int_I w(\bx) d\bx } \\
 &=& \frac{a_k\|\Psi_k\|^2}{\int_I w(\bx) d\bx },
-\end{eqnarray}
+\end{eqnarray*}
 where the last equation is implied by \ref{eq-pcak1}.
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 E\left(g(\bX) \Psi_k(\bX)\right)
 &=& \frac{a_k}{\int_I w(\bx) d\bx } \int_I \Psi_k(\bx)^2 w(\bx) d\bx \\
 &=& a_k \int_I \Psi_k(\bx)^2 f(\bx) d\bx \\
 &=& a_k E(\Psi_k(\bX)^2).
-\end{eqnarray}
+\end{eqnarray*}
 This implies:
-\begin{eqnarray}
+\begin{eqnarray*}
 a_k = \frac{E\left(g(\bX) \Psi_k(\bX)\right)}{E(\Psi_k(\bX)^2)}.
-\end{eqnarray}
+\end{eqnarray*}
 For $k=1$, we have $\Psi_1(\bX)=1$, so that the previous equation implies \ref{eq-pcakE1}. 
 For $k>1$, we have 
-\begin{eqnarray}
+\begin{eqnarray*}
 a_k = \frac{E\left(g(\bX) \Psi_k(\bX)\right)}{V(\Psi_k(\bX))+E(\Psi_k(\bX))^2}.
-\end{eqnarray}
+\end{eqnarray*}
 However, we know from proposition \ref{def-expmop} that, for $k>1$, 
 we have $E(\Psi_k(\bX))=0$, which concludes the proof.
 \end{proof}
@@ -289,49 +289,42 @@ g(X) \approx \sum_{k=1}^{P_d^1} a_k \Psi_k(X),
 where $\Psi_k$ are the univariate Hermite polynomials.
 The number of univariate polynomials is given by the proposition \ref{prop-multipolymnb}, 
 which states that, for $p=1$, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 P_d^1
 &=&\choosefun{1+d}{d} \\
 &=& \frac{(1+d)!}{d!1!} \\
 &=& 1+d.
-\label{eq-pcexamples2}
-\end{eqnarray}
+\end{eqnarray*}
 Moreover, the equation \ref{eq-multiorthpoly1} states that the functions $\Psi_k$ are 
 defined in terms of the Hermite polynomials as
-\begin{eqnarray}
+\begin{eqnarray*}
 \Psi_k(x) = He_{\alpha^{(k)}}(x),
-\label{eq-pcexamples3}
-\end{eqnarray}
+\end{eqnarray*}
 for any $x\in\RR$ and $k\geq 1$, where 
-\begin{eqnarray}
+\begin{eqnarray*}
 \alpha^{(k)} = k-1.
-\label{eq-pcexamples4}
-\end{eqnarray}
+\end{eqnarray*}
 This implies :
-\begin{eqnarray}
+\begin{eqnarray*}
 \Psi_k(x) = He_{k-1}(x),
-\label{eq-pcexamples5}
-\end{eqnarray}
+\end{eqnarray*}
 for any $x\in\RR$ and $k\geq 1$.
 The equation \ref{eq-pcexamples1} simplifies to:
-\begin{eqnarray}
+\begin{eqnarray*}
 g(X) \approx a_1 He_0(X) + a_2 He_1(X) + ... + a_{d+1} He_d(X),
-\label{eq-pcexamples6}
-\end{eqnarray}
+\end{eqnarray*}
 where $d\geq 1$ is an integer and $\{He_i\}_{i=0,1,...,d}$ are Hermite polynomials.
 
 The proposition \ref{prop-pcakE} states that the coefficients are 
-\begin{eqnarray}
-\label{eq-pcexamples7}
+\begin{eqnarray*}
 a_1=E(g(X))
-\end{eqnarray}
+\end{eqnarray*}
 and
-\begin{eqnarray}
+\begin{eqnarray*}
 a_k
 &=&\frac{E\left(g(X) He_{k-1}(X)\right)}{V(He_{k-1}(X))} \\
 &=&\frac{E\left(g(X) He_{k-1}(X)\right)}{(k-1)!}
-\label{eq-pcexamples8}
-\end{eqnarray}
+\end{eqnarray*}
 for $k>1$.
 In general, this requires to compute the integral
 \begin{eqnarray}
@@ -349,48 +342,45 @@ present the associated coefficients $a_i$, for $i=1,2,...,d+1$.
 \label{ex-pcexampleC1}
 (\emph{Constant})
 Assume that 
-\begin{eqnarray}
+\begin{eqnarray*}
 g(x) = c,
-\end{eqnarray}
+\end{eqnarray*}
 for some real constant $c$. 
 A possible exact decomposition is:
-\begin{eqnarray}
+\begin{eqnarray*}
 g(X) = c He_0(X).
-\label{eq-pcexampleC4}
-\end{eqnarray}
+\end{eqnarray*}
 Since the polynomial chaos decomposition is unique, this 
 is \emph{the} decomposition. 
 But it is interesting to see how the coefficients can be computed 
 in this particular case.
 We have 
-\begin{eqnarray}
-\label{ex-pcexampleC2}
+\begin{eqnarray*}
 a_1
 &=&E(c)\\
 &=&c.
-\end{eqnarray}
+\end{eqnarray*}
 Moreover, 
-\begin{eqnarray}
+\begin{eqnarray*}
 a_k
 &=&\frac{E\left(c He_{k-1}(X)\right)}{(k-1)!} \\
 &=&c \frac{E\left(He_{k-1}(X)\right)}{(k-1)!}
-\end{eqnarray}
+\end{eqnarray*}
 However, the proposition \ref{prop-expecpoly} 
 states that $E\left(He_{k-1}(X)\right)=0$ for $k>1$. 
 This implies
-\begin{eqnarray}
-\label{eq-pcexampleC3}
+\begin{eqnarray*}
 a_k=0
-\end{eqnarray}
+\end{eqnarray*}
 for $k>1$. 
 \end{example}
 
 \begin{example}
 (\emph{Standard normal random variable}) 
 Assume that 
-\begin{eqnarray}
+\begin{eqnarray*}
 g(x) = x,
-\end{eqnarray}
+\end{eqnarray*}
 for any $x\in\RR$. 
 The exact polynomial chaos decomposition is 
 \begin{eqnarray}
@@ -401,29 +391,29 @@ since $He_1(X)=X$.
 Again, it is interesting to see how the coefficients 
 can be computed in this particular case. 
 We have 
-\begin{eqnarray}
+\begin{eqnarray*}
 a_1 
 &=& E(X) \\
 &=&0,
-\end{eqnarray}
+\end{eqnarray*}
 since, by assumption, $X$ has a mean equal to zero. 
 Moreover, 
-\begin{eqnarray}
+\begin{eqnarray*}
 a_k 
 &=&\frac{E\left(X He_{k-1}(X)\right)}{(k-1)!} \\
 &=&\frac{E\left(He_1(X) He_{k-1}(X)\right)}{(k-1)!},
-\end{eqnarray}
+\end{eqnarray*}
 since the first Hermite polynomial is $He_1(x)=x$. 
 The equation \ref{eq-exppipj1} then implies $a_k=0$, 
 for $k>2$. 
 Moreover,
-\begin{eqnarray}
+\begin{eqnarray*}
 a_2
 &=&\frac{E\left(He_1(X)^2\right)}{V(He_1(X))} \\
 &=&\frac{V(He_1(X))}{0!} \\
 &=&\frac{0!}{1} \\
 &=&1,
-\end{eqnarray}
+\end{eqnarray*}
 where the previous equation comes from the equation \ref{eq-exppipj2}. 
 This immediately leads to the equation \ref{eq-examplepcdecompX}.
 \end{example}
@@ -431,23 +421,23 @@ This immediately leads to the equation \ref{eq-examplepcdecompX}.
 \begin{example}
 (\emph{The square function}) 
 Consider the function 
-\begin{eqnarray}
+\begin{eqnarray*}
 g(x) = x^2,
-\end{eqnarray}
+\end{eqnarray*}
 for any $x\in\RR$. 
 Consider the random variable $g(X)=X$, where 
 $X$ is a standard normal random variable. 
 From the table \ref{fig-hermitepoly1-5}, we see that
-\begin{eqnarray}
+\begin{eqnarray*}
 x^2
 &=&x^2-1+1 \\
 &=&He_2(x)+He_0(x).
-\end{eqnarray}
+\end{eqnarray*}
 Therefore, the exact polynomial chaos decomposition of 
 $g$ is 
-\begin{eqnarray}
+\begin{eqnarray*}
 g(x) = He_0(x)+He_2(x).
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 \begin{example}
@@ -455,14 +445,14 @@ g(x) = He_0(x)+He_2(x).
 We can compute the decomposition of $x^n$, where $n$ is a positive 
 integer. 
 For example, we have
-\begin{eqnarray}
+\begin{eqnarray*}
 x^5 = 15He_1(x)+10He_3(x)+He_5(x).
-\end{eqnarray}
+\end{eqnarray*}
 In the figure \ref{fig-xndecomp2}, we present the coefficients $a_k$ in the 
 decomposition:
-\begin{eqnarray}
+\begin{eqnarray*}
 x^n = \sum_{k\geq 0} a_k He_k(x).
-\end{eqnarray}
+\end{eqnarray*}
 \end{example}
 
 \begin{figure}
@@ -536,14 +526,14 @@ into Hermite polynomials.
 These numerical experiments are consistent with the following 
 exact integrals, computed from Wolfram Alpha \cite{WWWWolframAlpha}.
 
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{-\infty}^\infty \cos(x) He_n(x) w(x) dx 
 &=&
 \left\{
 \begin{array}{l}
 \end{array}
 \right.
-\end{eqnarray}
+\end{eqnarray*}
 
 \end{example}
 

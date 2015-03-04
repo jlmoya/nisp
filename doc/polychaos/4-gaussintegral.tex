@@ -23,33 +23,33 @@
 
 \begin{proof}
 We have,
-\begin{eqnarray}
+\begin{eqnarray*}
 \left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right)^2
 &=&\left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right) \left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right) \\
 &=&\left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right) \left( \int_{-\infty}^{+\infty} \exp(-y^2) dy \right) \\
 &=&\int_{-\infty}^{+\infty} \int_{-\infty}^{+\infty} \exp\left(-x^2-y^2\right) dxdy.
-\end{eqnarray}
+\end{eqnarray*}
 Let us consider the polar change of variable:
-\begin{eqnarray}
+\begin{eqnarray*}
 x&=&r\cos(\theta),\\
 y&=&r\sin(\theta)
-\end{eqnarray}
+\end{eqnarray*}
 where $r\in\RR$ and $\theta\in[0,2\pi]$.
 Its Jacobian is $J(r,\theta)=r$ (see, e.g. \cite{DAVIS84a}). 
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right)^2
 &=&\int_0^{+\infty} \int_{0}^{2\pi} \exp\left(-r^2\right) r drd\theta \\
 &=&2\pi \int_0^{+\infty} r \exp\left(-r^2\right) dr.
-\end{eqnarray}
+\end{eqnarray*}
 Consider the change of variable $s=-r^2$. 
 We have $ds=2r dr$, which implies 
-\begin{eqnarray}
+\begin{eqnarray*}
 \left( \int_{-\infty}^{+\infty} \exp(-x^2) dx \right)^2
 &=&\pi \int_{-\infty}^0 \exp\left(-s\right) ds \\
 &=&\pi (\exp(0)-0) \\
 &=&\pi.
-\end{eqnarray}
+\end{eqnarray*}
 Hence, 
 \begin{eqnarray}
 \label{eq-gaussinteg1}
@@ -57,9 +57,9 @@ Hence,
 \end{eqnarray}
 Now consider the change of variable $y=\sqrt{2} x$. 
 We have $dx=dy/\sqrt{2}$, which implies
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_\RR \exp(-x^2) dx = \frac{1}{\sqrt{2}} \int_\RR \exp(-y^2/2) dy.
-\end{eqnarray}
+\end{eqnarray*}
 We plug the equation \ref{eq-gaussinteg1} into the previous equality 
 and get \ref{eq-gaussinteg0}.
 \end{proof}
@@ -86,18 +86,17 @@ $(-x)^n=-x^n$ for any $x\in\RR$.
 On the other hand, the function $\exp(-x^2/2)$ is symmetric, since 
 $\exp(-(-x)^2/2)=\exp(-x^2/2)$. 
 We consider the change of variable $y=-x$ and get:
-\begin{eqnarray}
+\begin{eqnarray*}
 \int_{-\infty}^0 x^n \exp(-x^2/2) dx 
 = \int_{0}^{+\infty} (-y)^n \exp(-(-y)^2/2) dy \\
 = - \int_{0}^{+\infty} y^n \exp(-y^2/2) dy.
-\end{eqnarray}
+\end{eqnarray*}
 This implies
-\begin{eqnarray}
-\label{eq-wintx2}
+\begin{eqnarray*}
 \int_{-\infty}^{+\infty} x^n \exp(-x^2/2) dx 
 &=& \int_{-\infty}^0 x^n \exp(-x^2/2) dx +\int_0^{+\infty} x^n \exp(-x^2/2) dx  \\
 &=& 0.
-\end{eqnarray}
+\end{eqnarray*}
 and concludes the proof.
 \end{proof}
 
@@ -123,25 +122,25 @@ We are going to prove the equality
 I_{n+2} = (n+1) I_n.
 \end{eqnarray}
 Integrating by part, we get
-\begin{eqnarray}
+\begin{eqnarray*}
 I_n&=& \left[\frac{x^{n+1}}{n+1} \exp(-x^2/2)\right]_{-\infty}^{+\infty} 
     + \int_{-\infty}^{+\infty} \frac{x^{n+1}}{n+1} x \exp(-x^2/2) dx.
-\end{eqnarray}
+\end{eqnarray*}
 On the other hand, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \lim_{x\rightarrow +\infty} x^n \exp(-x^2/2) = 0,
-\end{eqnarray}
+\end{eqnarray*}
 for any integer $n$.
 Hence, 
-\begin{eqnarray}
+\begin{eqnarray*}
 \left[\frac{x^{n+1}}{n+1} \exp(-x^2/2)\right]_{-\infty}^{+\infty} = 0.
-\end{eqnarray}
+\end{eqnarray*}
 This implies
-\begin{eqnarray}
+\begin{eqnarray*}
 I_n 
 &=& \int_{-\infty}^{+\infty} \frac{x^{n+2}}{n+1} \exp(-x^2/2) dx \\
 &=& \frac{1}{n+1} I_{n+2}.
-\end{eqnarray}
+\end{eqnarray*}
 Moreover, we from from proposition \ref{prop-gaussinteg} that 
 $I_0=\sqrt{2\pi}$, which concludes the proof.
 \end{proof}
