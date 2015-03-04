@@ -1,0 +1,1730 @@
+% Copyright (C) 2013 - 2015 - Michael Baudin
+%
+% This file must be used under the terms of the 
+% Creative Commons Attribution-ShareAlike 3.0 Unported License :
+% http://creativecommons.org/licenses/by-sa/3.0/
+
+
+\section{Orthogonal polynomials}
+
+In this section, we define the orthogonal polynomials which are 
+used in the context of polynomial chaos decomposition. 
+We first present the weight function which defines the orthogonality of 
+the square integrable functions. 
+Then we present the Hermite, Legendre, Laguerre and Chebyshev orthogonal 
+polynomials.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Definitions and examples}
+
+We will denote by $I$ an interval in $\RR$. 
+The interval $[a,b]$ is the set of real numbers such that $x\geq a$ and 
+$x\leq b$, for two real numbers $a$ and $b$. 
+The open interval $(-\infty,+\infty)$ is also considered as an interval, 
+although its boundaries are infinite. 
+The half-open intervals $(-\infty,b)$ and $(a,+\infty)$ are also valid intervals.
+
+\index{Weight function}
+\begin{definition}
+(\emph{Weight function of $\RR$})
+\label{def-weight}
+Let $I$ be an interval in $\RR$. 
+A weight function $w$ is a nonnegative continuous integrable 
+function of $x\in I$. 
+\end{definition}
+
+\begin{example}
+(\emph{Weight function for Hermite polynomials})
+The weight function for Hermite polynomials is
+\begin{eqnarray}
+w(x)=\exp\left(-\frac{x^2}{2}\right),
+\end{eqnarray}
+for $x\in\RR$. 
+This function is presented in the figure \ref{fig-gaussw}.
+Clearly, this function is differentiable and nonnegative, since $\exp(-x^2)>0$, for 
+any finite $x$.
+The integral 
+\begin{eqnarray}
+\int_\RR \exp(-x^2/2) dx =\sqrt{2 \pi}
+\end{eqnarray}
+is called the Gaussian integral (see the proposition \ref{prop-gaussinteg}
+for the proof).
+\end{example}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/gaussw.pdf}
+\end{center}
+\caption{The Gaussian weight function $w(x)=\exp(-x^2/2)$.}
+\label{fig-gaussw}
+\end{figure}
+
+\begin{definition}
+(\emph{Weighted $L^2$ space in $\RR$})
+\label{def-weightedl2}
+Let $I$ be an interval in $\RR$ and let $L^2_w(I)$ be the set of 
+functions $g$ which are square integrable with respect to the weight 
+function $w$, i.e. such that the integral 
+\begin{eqnarray}
+\label{eq-weightedl2}
+\|g\|^2 = \int_I g(x)^2 w(x) dx
+\end{eqnarray}
+is finite. 
+In this case, the norm of $g$ is $\|g\|$.
+\end{definition}
+
+\begin{example}
+(\emph{Functions in $L^2_w(\RR)$})
+Consider the Gaussian weight $w(x)=\exp(-x^2/2)$, for $x\in\RR$. 
+Obviously, the function $g(x)=1$ is in $L^2_w(\RR)$. 
+
+Now consider the function
+\begin{eqnarray*}
+g(x)=x
+\end{eqnarray*}
+for $x\in\RR$. 
+The proposition \ref{prop-wintineven} (see in appendix) 
+proves that
+\begin{eqnarray*}
+\int_\RR x^2 \exp(-x^2/2) dx =\sqrt{2\pi}.
+\end{eqnarray*}
+Therefore, $g\in L^2_w(\RR)$.
+\end{example}
+
+\begin{definition}
+(\emph{Inner product in $L^2_w(I)$ space})
+\label{def-scalprodl2w}
+For any $g,h\in L^2_w(I)$, the inner product of $g$ and $h$ is
+\begin{eqnarray}
+\label{eq-scalprodl2w}
+\lwdotprod{g}{h}=\int_I g(x) h(x) w(x) dx.
+\end{eqnarray}
+\end{definition}
+
+Assume that $g\in L^2_w(I)$.
+We can combine the equations \ref{eq-weightedl2} and \ref{eq-scalprodl2w}, which 
+implies that the $L^2_w(I)$ norm of $g$ can be expressed as an inner product:
+\begin{eqnarray}
+\label{eq-scalprodl2w2}
+\|g\|^2 = \lwdotprod{g}{g}.
+\end{eqnarray}
+
+\begin{example}
+(\emph{Inner product in $L^2_w(\RR)$})
+Consider the Gaussian weight $w(x)=\exp(-x^2/2)$, for $x\in\RR$. 
+Then consider the function $g(x)=1$ and $h(x)=x$.
+We have
+\begin{eqnarray*}
+\int_\RR g(x) h(x) w(x) dx 
+&=& \int_\RR x \exp(-x^2/2) dx \\
+&=& \int_{-\infty}^0 x \exp(-x^2/2) dx + \int_{0}^\infty x \exp(-x^2/2) dx.
+\end{eqnarray*}
+However,
+\begin{eqnarray*}
+\int_{-\infty}^0 x \exp(-x^2/2) dx = - \int_{0}^\infty x \exp(-x^2/2) dx,
+\end{eqnarray*}
+after the change of variable $y=-x$.
+Therefore,
+\begin{eqnarray*}
+\int_\RR g(x) h(x) w(x) dx 
+&=& 0,
+\end{eqnarray*}
+which implies $\lwdotprod{g}{h}=0$.
+\end{example}
+
+The $L^2_w(I)$ space is a Hilbert space.
+
+\begin{definition}
+(\emph{Orthogonality in $L^2_w(I)$ space})
+\label{def-orthogonalityl2w}
+Let $I$ be an interval of $\RR$. 
+Let $g$ and $h$ be two functions in $L^2_w(I)$. 
+The functions $g$ and $h$ are orthogonal if 
+\begin{eqnarray*}
+\lwdotprod{g}{h}=0.
+\end{eqnarray*}
+\end{definition}
+
+\begin{definition}
+(\emph{Polynomials})
+\label{def-polymonic}
+We denote by $\PP_n$ the set of real polynomials with 
+degree $n$, i.e. $p_n\in\PP_n$ if :
+$$
+p_n(x)=a_{n+1} x^n + a_n x^{n-1} + \ldots + a_1,
+$$
+for any $x\in I$, where $a_{n+1}$, $a_n$,..., $a_1$ are 
+real numbers. 
+In this case, the degree of the polynomial $p_n$ is $n$.
+
+If the leading term is $a_{n+1}=1$, then we say that the polynomial 
+$p_n$ is monic. 
+\end{definition}
+
+\begin{definition}
+(\emph{Orthogonal polynomials})
+The set of polynomials $\{P_n\}_{n\geq 0}$ are orthogonal polynomials if 
+$P_n$ is a polynomial of degree $n$ and:
+\begin{eqnarray*}
+\lwdotprod{P_i}{P_j}=0
+\end{eqnarray*}
+for $i\neq j$.
+\end{definition}
+
+We assume that, for all orthogonal polynomials, the degree zero polynomial $P_0$ is 
+equal to one:
+\begin{eqnarray}
+\label{eq-integpoly0}
+P_0(x) = 1,
+\end{eqnarray}
+for any $x\in I$. 
+
+\begin{proposition}
+(\emph{Integral of orthogonal polynomials})
+\label{prop-integpoly}
+Let $\{P_n\}_{n\geq 0}$ be orthogonal polynomials. 
+We have 
+\begin{eqnarray}
+\label{eq-integpoly}
+\int_I P_0(x) w(x) dx 
+&=& \int_I w(x) dx 
+\end{eqnarray}
+Moreover, for $n\geq 1$, we have
+\begin{eqnarray}
+\label{eq-integpoly2}
+\int_I P_n(x) w(x) dx 
+&=& 0
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+The equation \ref{eq-integpoly} is the straightforward consequence of \ref{eq-integpoly0}. 
+Moreover, for any $n\geq 1$, we have
+\begin{eqnarray*}
+\int_I P_n(x) w(x) dx 
+&=& \int_I P_0(x) P_n(x) w(x) dx \\
+&=& \lwdotprod{P_0(x)}{P_n(x)} \\
+&=& 0,
+\end{eqnarray*}
+by the orthogonality property.
+\end{proof}
+
+The figure \ref{fig-hermitew} presents the function $He_n(x)w(w)$, for $n=0,1,...,5$, 
+where $w$ is the Gaussian weight $w(x)=\exp(-x^2/2)$.
+The proposition \ref{prop-integpoly} states that the only $n$ for which the integral 
+is nonzero is $n=0$. 
+Indeed, for $n=2,4$, i.e. for $n$ even, we can see that the area of the segments above zero is equal to the 
+area of the segments below zero.
+This is more obvious for $n=1,3,5$, i.e. for $n$ oddd, 
+because the function $He_n(x)$ is antysymmetric, i.e. $He_n(-x)=-He_n(x)$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/HermiteW05}
+\end{center}
+\caption{
+The function $He_n(x)w(x)$, for $n=0,1,...,5$, 
+and the Gaussian weight $w(x)=\exp(-x^2/2)$.
+}
+\label{fig-hermitew}
+\end{figure}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Orthogonal polynomials for probabilities}
+\label{sec-probaorth}
+
+In this section, we present the properties of $P_n(X)$, 
+when $X$ is a random variable associated with the orthogonal polynomials 
+$\{P_n\}_{n\geq 0}$.
+
+\index{Distribution function}
+\begin{proposition}
+(\emph{Distribution from a weight})
+\label{def-distrw}
+Let $I$ be an interval in $\RR$ and let $w$ be a weight function on $I$. 
+The function:
+\begin{eqnarray}
+\label{eq-unifw}
+f(x) = \frac{w(x)}{\int_I w(x) dx},
+\end{eqnarray}
+for any $x\in I$, is a distribution function.
+\end{proposition}
+
+\begin{proof}
+Indeed, its integral is equal to one:
+\begin{eqnarray}
+\int_I f(x) dx 
+&=& \frac{1}{\int_I w(x) dx} \int_I w(x) dx \nonumber \\
+&=& 1, \label{eq-unifinteg}
+\end{eqnarray}
+which concludes the proof.
+\end{proof}
+
+\begin{example}
+(\emph{Distribution function for Hermite polynomials})
+The distribution function for Hermite polynomials is
+\begin{eqnarray*}
+f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
+\end{eqnarray*}
+for $x\in\RR$. 
+The function $f(x)$ is presented in the figure \ref{fig-gaussf}.
+\end{example}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/gausspdf.pdf}
+\end{center}
+\caption{The Gaussian distribution function $f(x)=\frac{1}{\sqrt{2\pi}} \exp(-x^2/2)$.}
+\label{fig-gaussf}
+\end{figure}
+
+\begin{proposition}
+(\emph{Expectation of orthogonal polynomials})
+\label{prop-expecpoly}
+Let $\{P_n\}_{n\geq 0}$ be orthogonal polynomials. 
+Assume that $X$ is a random variable associated with the probability distribution 
+function $f$, derived from the weight function $w$. 
+We have 
+\begin{eqnarray}
+\label{eq-expecpoly1}
+E(P_0(X))=1
+\end{eqnarray}
+Moreover, for $n\geq 1$, we have
+\begin{eqnarray}
+\label{eq-expecpoly2}
+E(P_n(X))&=& 0
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+By definition of the expectation, 
+\begin{eqnarray*}
+E(P_0(X)) 
+&=& \int_I P_0(x) f(x) dx \\
+&=& \int_I f(x) dx \\
+&=&1,
+\end{eqnarray*}
+by the equation \ref{eq-unifinteg}.
+Moreover, for any $n\geq 1$, we have
+\begin{eqnarray*}
+E(P_n(X))
+&=& \int_I P_n(x) f(x) dx \\
+&=& \frac{1}{\int_I x(x) dx} \int_I P_n(x) w(x) dx \\
+&=& 0,
+\end{eqnarray*}
+where the first equation derives from the equation \ref{eq-unifw}, 
+and the second equality is implied by \ref{eq-integpoly2}.
+\end{proof}
+
+\begin{proposition}
+(\emph{Variance of orthogonal polynomials})
+\label{prop-varpoly}
+Let $\{P_n\}_{n\geq 0}$ be orthogonal polynomials. 
+Assume that $x$ is a random variable associated with the probability distribution 
+function $f$, derived from the weight function $w$. 
+We have 
+\begin{eqnarray}
+\label{eq-varpoly1}
+V(P_0(X))=0.
+\end{eqnarray}
+Moreover, for $n\geq 1$, we have
+\begin{eqnarray}
+\label{eq-varpoly2}
+V(P_n(X))&=& \frac{\|P_n\|^2}{\int_I w(x) dx}.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+The equation \ref{eq-varpoly1} is implied by the fact that $P_0$ is a constant. 
+Moreover, for $n\geq 1$, we have:
+\begin{eqnarray*}
+V(P_n(X))
+&=& E\left(\left(P_n(X)-E(P_n(X))\right)^2\right) \\
+&=& E\left(P_n(X)^2\right) \\
+&=& \int_I P_n(x)^2 f(x) dx \\
+&=& \frac{1}{\int_I w(x)dx} \int_I P_n(x)^2 w(x) dx,
+\end{eqnarray*}
+where the first equality is implied by the equation \ref{eq-expecpoly2}. 
+\end{proof}
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=\textwidth]{figures/HermiteHisto}
+\end{center}
+\caption{
+Histogram of $N=10000$ outcomes of $He_n(X)$, 
+where $X$ is a standard normal random variable, 
+for $n=0,1,...,5$.
+}
+\label{fig-HermiteHisto}
+\end{figure}
+
+\begin{example}
+In order to experimentally check the propositions \ref{prop-expecpoly} 
+and \ref{prop-varpoly}, we consider Hermite polynomials. 
+We generate 10000 pseudo random outcomes of a standard normal variable $X$, 
+and compute $He_n(X)$. 
+The figure \ref{fig-HermiteHisto} presents the empirical histograms 
+of $He_n(X)$, for $n=0,1,...,5$.
+The histogram for $n=0$ is centered on $X=1$, since $He_0(x)=1$. 
+This confirms that $E(He_0(X))=1$ and $V(He_0(X))=0$. 
+The histograms for $n=1,3,5$ are symmetric, which is consistent with the 
+fact that $E(He_n(X))=0$, for $n\geq 1$. 
+The following Scilab session presents more detailed numerical results. 
+The first column prints $n$, the second column prints the empirical mean, 
+the third column prints the empirical variance and the last 
+column prints $n!$, which is the exact value of the variance.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+    n     mean(X)      variance(X)  n!
+    0.    1.           0.           1.  
+    1.    0.0041817    0.9978115    1.  
+    2.  - 0.0021810    2.0144023    2.  
+    3.    0.0179225    6.1480027    6.  
+    4.    0.0231110    24.483042    24.  
+    5.  - 0.0114358    112.13277    120.  
+\end{lstlisting}
+\end{example}
+
+\begin{proposition}
+\label{prop-exppipj}
+Let $\{P_n\}_{n\geq 0}$ be orthogonal polynomials. 
+Assume that $x$ is a random variable associated with the probability distribution 
+function $f$, derived from the weight function $w$. 
+For two integers $i,j\geq 0$, we have 
+\begin{eqnarray}
+\label{eq-exppipj1}
+E(P_i(X)P_j(X))=0
+\end{eqnarray}
+if $i\neq j$, and 
+\begin{eqnarray}
+\label{eq-exppipj2}
+E(P_i(X)^2) = V(P_i(X)).
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+We have 
+\begin{eqnarray*}
+E(P_i(X)P_j(X))
+&=& \int_I P_i(x) P_j(x) f(x) dx \\
+&=& \frac{1}{\int_I w(x)dx} \int_I P_i(x) P_j(x) w(x) dx \\
+&=& \frac{\lwdotprod{P_i}{P_j}}{\int_I w(x)dx}. 
+\end{eqnarray*}
+If $i\neq j$, the orthogonality of the polynomials implies \ref{eq-exppipj1}. 
+If, on the other hand, we have $i=j$, then 
+\begin{eqnarray*}
+E(P_i(X)^2) 
+&=& \frac{\lwdotprod{P_i}{P_i}}{\int_I w(x)dx} \\
+&=& \frac{\|P_i\|^2}{\int_I w(x)dx}. 
+\end{eqnarray*}
+We then use the equation \ref{eq-varpoly2}, which leads to 
+the equation \ref{eq-exppipj2}.
+\end{proof}
+
+
+In the next sections, we review a few orthogonal polynomials 
+which are important in the context of polynomial chaos.
+The table \ref{fig-overortho} summarizes the results.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{lllllll}
+\hline
+Distrib. & Support & Poly. & $w(x)$ & $f(x)$ & $\|P_n\|^2$ & $V(P_n)$\\
+\hline
+$\mathcal{N}(0,1)$ & $\RR$ & Hermite & $\exp\left(-\frac{x^2}{2}\right)$ & $\frac{1}{\sqrt{2\pi}}\exp\left(-\frac{x^2}{2}\right)$ & $\sqrt{2\pi} n!$ & $n!$\\
+$\mathcal{U}(-1,1)$ & $[-1,1]$ & Legendre & $1$ & $\frac{1}{2}$ & $\frac{2}{2n+1}$ & $\frac{1}{2n+1}$ \\
+$\mathcal{E}(1)$ & $\RR^+$ & Laguerre & $\exp(-x)$ & $\exp(-x)$ & $1$ & $1$ \\
+\hline
+\end{tabular}
+\end{center}
+\caption{Some of properties of orthogonal polynomials}
+\label{fig-overortho}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Quadrature and the Lagrange polynomial}
+\label{sec-lagrangepoly}
+
+In this section, we show that Lagrange interpolation 
+with $n+1$ nodes leads to quadrature rules of maximum degree 
+equal to $n$.
+
+Assume that we want to compute :
+\begin{eqnarray}
+\label{eq-quadinteg}
+I(f)=\int_I f(x)w(x)dx.
+\end{eqnarray}
+
+\begin{definition}
+(\emph{Quadrature rule})
+\label{def-quadrule}
+Let $x_1,x_2,...,x_{n+1}$ be $n+1$ real numbers in the interval 
+$I$ called the \emph{quadrature nodes}. 
+Let $\alpha_1,\alpha_2,...,\alpha_{n+1}$ be $n+1$ nonnegative 
+real numbers called the \emph{weights}. 
+A quadrature rule is a formula :
+\begin{eqnarray}
+\label{eq-quadrule}
+I_n(f)=\sum_{i=1}^{n+1} \alpha_i f(x_i),
+\end{eqnarray}
+to approximate $I(f)$.
+\end{definition}
+
+
+
+
+\begin{definition}
+(\emph{Lagrange interpolation polynomial})
+\label{def-lagrangepoly}
+Let $l_i$ be the polynomial :
+\begin{eqnarray}
+\label{eq-lagli}
+l_i(x) = \prod_{\substack{j=1\\j\neq i}}^{n+1} \frac{x-x_j}{x_i-x_j},
+\end{eqnarray}
+for any $x\in I$.
+The Lagrange interpolating polynomial is 
+\begin{eqnarray}
+\label{eq-lagpoly}
+\pi_n(x) = \sum_{i=1}^{n+1} f(x_i) l_i(x),
+\end{eqnarray}
+for any $x\in I$.
+\end{definition}
+
+\begin{definition}
+(\emph{Degree of exactness})
+\label{def-degexact}
+The degree of exactness of a quadrature rule is $d$ if 
+$d$ is the largest degree for which, for any polynomial 
+$p_d\in\PP_d$, we have 
+\begin{eqnarray}
+\label{eq-degexact}
+I(p_d)=I_n(p_d).
+\end{eqnarray}
+\end{definition}
+
+In other words, the degree of exactness of a quadrature rule 
+is the degree of the polynomial of largest degree that the 
+rule integrates exactly. 
+
+\begin{proposition}
+(\emph{Degree of exactness of Lagrange interpolation})
+\label{def-degexactlagrange}
+If 
+\begin{eqnarray}
+\label{eq-degexactlagrange}
+\alpha_i = \int_I l_i(x)w(x) dx
+\end{eqnarray}
+for $i=1,2,...,n+1$, therefore the degree of exactness of the 
+associated quadrature rule is at least $n$. 
+
+In this case, we say that the quadrature rule is interpolatory. 
+\end{proposition}
+
+The previous proposition implies that the weights of Lagrange 
+integration must be chosen according to the equation 
+\ref{eq-degexactlagrange}, but this does not impose any 
+condition on the nodes. 
+
+\begin{proof}
+Let $p_n\in\PP_n$ be a degree $n$ polynomial. 
+Let $\pi_n$ be the Lagrange interpolating polynomial for 
+$p_n$. 
+Since these are two degree $n$ polynomials 
+equal at $n+1$ points, the polynomial $\pi_n$ is equal to $p_n$, 
+i.e. $p_n(x) = \pi_n(x)$, for any $x\in I$. 
+Therefore, the equation \ref{eq-lagpoly} implies :
+\begin{eqnarray*}
+I(p_n)
+&=& \int_I p_n(x) w(x) dx \\
+&=& \int_I \pi_n(x) w(x) dx \\
+&=& \int_I \left( \sum_{i=1}^{n+1} p_n(x_i) l_i(x) \right) w(x) dx \\
+&=& \sum_{i=1}^{n+1} p_n(x_i)  \int_I l_i(x)  w(x) dx \\
+&=& \sum_{i=1}^{n+1} p_n(x_i)  \alpha_i \\
+&=& I_n(p_n)
+\end{eqnarray*}
+where we have use the equation \ref{eq-degexactlagrange} in the 
+next to last equality. 
+\end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Gaussian quadrature and orthogonal polynomials}
+\label{sec-quadorthopoly}
+
+In this section, we show that we can achieve a greater 
+degree of exactness by carefully choosing the nodes of the 
+quadrature. 
+This procedure leads to orthogonal polynomials and Gaussian 
+quadrature. 
+
+\begin{definition}
+(\emph{Node polynomial})
+\label{def-nodalpoly}
+The node polynomial is 
+\begin{eqnarray}
+\label{eq-nodalpoly}
+\omega_{n+1}(x) = \prod_{i=1}^{n+1} (x-x_i),
+\end{eqnarray}
+for any $x\in I$. 
+\end{definition}
+
+\begin{proposition}
+(\emph{Polynomial division})
+\label{def-polydiv}
+Let $n$ and $m$ be two integers. 
+Let $a_{n+m} \in\PP_{n+m}$ and $b_m\in\PP_m$. 
+There exists a quotient $q_n\in\PP_n$ and a remainder $r_{m-1}\in\PP_{m-1}$ 
+such that the division of the polynomial $a_{n+m}$ by the 
+polynomial $b_m$ is 
+\begin{eqnarray}
+\label{eq-polydiv}
+a_{n+m} = q_nb_m + r_{m-1}.
+\end{eqnarray}
+\end{proposition}
+
+This proposition will not be proved here (see 
+\cite{artcomputerKnuthVol2}, section 4.6 "Polynomial 
+arithmetic" for more details on this topic). 
+
+The following proposition is due to Jacobi (1826).
+
+\begin{proposition}
+(\emph{Conditions for maximum degree of exactness})
+\label{def-maximalquad}
+Let $m>0$ be and integer. 
+The quadrature rule \ref{eq-quadrule} has degree of exactness 
+$n+m$ is and only if 
+\begin{enumerate}
+\item the formula \ref{eq-quadrule} is interpolatory, 
+\item for any $p_{m-1} \in \PP_{m-1}$, we have 
+\begin{eqnarray}
+\label{eq-maximalquad}
+\int_I \omega_{n+1}(x) p_{m-1}(x) w(x) dx = 0.
+\end{eqnarray}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In the first part of this proof, let us assume that the 
+conditions 1 and 2 are satisfied. 
+We must prove that the quadrature 
+rule has degree of exactness equal to $n+m$. 
+Let $f\in\PP_{n+m}$. 
+We must prove that  
+\begin{eqnarray}
+\label{eq-maximalquad1}
+I(f)=I_n(f).
+\end{eqnarray}
+We can divide the polynomial $f$ by the polynomial $\omega_{n+1}$. 
+The proposition \ref{def-polydiv} implies that there 
+exists a quotient $q_{m-1}\in\PP_{m-1}$ and a remainder 
+$r_n\in\PP_n$ such that :
+\begin{eqnarray}
+\label{eq-maximalquad2}
+f=q_{m-1} \omega_{n+1} + r_n.
+\end{eqnarray}
+Since the quadrature rule is interpolatory, the quadrature 
+rule is exact for $r_n$, which is a degree $n$ polynomial. 
+Therefore, 
+\begin{eqnarray}
+\sum_{i=1}^{n+1} \alpha_i r_n(x_i)
+&=& \int_I r_n(x) w(x)dx \nonumber \\
+&=& \int_I f(x)w(x)dx - \int_I q_{m-1}(x) \omega_{n+1}(x)w(x) dx \nonumber \\
+&=&\int_I f(x)w(x)dx \nonumber \\
+&=& I(f), \label{eq-maximalquad3}
+\end{eqnarray}
+where the third equality is implied by the 
+equation \ref{eq-maximalquad2} and the fourth is from the equation 
+\ref{eq-maximalquad}.
+The equation \ref{eq-maximalquad2} implies 
+\begin{eqnarray*}
+\sum_{i=1}^{n+1} \alpha_i r_n(x_i)
+&=& \sum_{i=1}^{n+1} \alpha_i f(x_i) 
+- \sum_{i=1}^{n+1} \alpha_i q_{m-1}(x_i) \omega_{n+1}(x_i) \\
+&=& \sum_{i=1}^{n+1} \alpha_i f(x_i) \\
+&=& I_n(f),
+\end{eqnarray*}
+since $\omega_{n+1}(x_i)=0$ for $i=1,...,n+1$. 
+We combine the previous equation with the equation 
+\ref{eq-maximalquad3} and get the equation \ref{eq-maximalquad1}, 
+which concludes the first part of the proof. 
+
+In the second part of the proof, let us assume that the 
+quadrature rule has degree of exactness equal to $n+m$. 
+We must prove that the conditions 1 and 2 are satisfied. 
+By hypothesis, the quadrature rule is exact for the interpolating 
+Lagrange polynomial (which has degree $n$), 
+which implies that the condition 1 is satisfied. 
+By the same reasoning as in the first part, we have 
+\begin{eqnarray}
+\sum_{i=1}^{n+1} \alpha_i r_n(x_i)
+&=& I(f) - \int_I q_{m-1}(x) \omega_{n+1}(x) w(x) dx \nonumber \\
+&=& I_n(f). \label{eq-maximalquad4}
+\end{eqnarray}
+By hypothesis, the quadrature rule has degree of exactness equal 
+to $n+m$, which implies $I(f)=I_n(f)$. 
+We plug this equality into \ref{eq-maximalquad4}, which implies 
+that the condition 2 is satisfied, and concludes the proof.
+\end{proof}
+
+\begin{proposition}
+(\emph{Maximum degree of exactness})
+\label{def-maximaldeg}
+The maximum degree of exactness of the quadrature rule 
+\ref{eq-quadrule} is $2n+1$.
+\end{proposition}
+
+\begin{proof}
+We are going to prove that $m\leq n+1$, then the proposition \ref{def-maximalquad} 
+implies that the maximum degree of exactness is $n+m=n+n+1=2n+1$. 
+
+Let us prove this by contradiction : suppose that $m\geq n+2$. 
+Then the equality \ref{eq-maximalquad} is true for $m=n+2$, which 
+implies that the polynomial $\omega_{n+1}\in\PP_{m-1}$ satisfies 
+the equality :
+$$
+\int_I \omega_{n+1}^2(x)w(x)dx=0.
+$$
+Since the weight $w$ is by hypothesis continuous, nonnegative 
+and with a nonnegative integral, this implies that $\omega_{n+1}=0$, 
+which is impossible. 
+\end{proof}
+
+We have seen that the maximum possible value of $m$ is $n+1$. 
+Therefore, the equation \ref{eq-maximalquad} implies that the node 
+polynomial $\omega_{n+1}$ must satisfy the equation :
+\begin{eqnarray}
+\int_I \omega_{n+1}(x) p_n(x) w(x) dx = 0, \label{eq-nodepolycond}
+\end{eqnarray}
+for any $p_n\in\PP_n$. 
+In terms of scalar product, this writes :
+\begin{eqnarray}
+\lwdotprod{\omega_{n+1}}{p_n}=0, \label{eq-nodepolycond2}
+\end{eqnarray}
+for any $p_n\in\PP_n$. 
+This leads to the following proposition. 
+ 
+\begin{proposition}
+(\emph{Orthogonality of the node polynomial})
+\label{def-orthonode}
+The maximal quadrature rule is so that the monic node polynomial 
+is orthogonal to all polynomials of degree less or equal to $n$. 
+\end{proposition}
+
+\begin{definition}
+(\emph{Gaussian quadrature})
+\label{def-gaussquad}
+If the integration nodes $x_1$, ..., $x_{n+1}$ are the 
+roots of a node polynomial satisfying the equation \ref{eq-nodepolycond2}, 
+the quadrature rule \ref{eq-quadrule} is called a 
+Gaussian quadrature. 
+\end{definition}
+
+In the following, we denote by $\{\pi_k\}_{i=1,...,n}$ the 
+monic node polynomials associated with the equation~\ref{eq-nodepolycond2}.
+
+\begin{proposition}
+(\emph{Properties of node polynomials})
+\label{prop-propnodpoly}
+\begin{enumerate}
+\item The polynomials $\{\pi_k\}_{i=1,...,n}$ are orthogonals. 
+\item They are linearly independent. 
+\item The polynomials $\{\pi_k\}_{i=1,...,n}$ are a basis of $\PP_n$. 
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\begin{enumerate}
+\item Let us prove that the polynomials $\{\pi_k\}_{i=1,...,n}$ are orthogonals. 
+Consider two polynomials $\pi_i$ and $\pi_j$ satisfying the equation 
+\ref{eq-nodepolycond2}, with $i\neq j$. 
+Without loss of generality, we can assume that $i>j$ (otherwise, we 
+just have to switch $i$ and $j$). 
+Since $\pi_j$ has a degree lower than $\pi_i$, 
+the equation \ref{eq-nodepolycond2} implies :
+$$
+\lwdotprod{\pi_i}{\pi_j}=0,
+$$
+which concludes the proof. 
+
+\item The fact that the orthogonal polynomials $\{\pi_k\}_{i=1,...,n}$ 
+are linearly independent is a result of linear algebra. 
+Indeed, for any real numbers $\alpha_1$,..., $\alpha_n$, 
+assume that 
+$$
+\alpha_1 \pi_1 + ... + \alpha_n \pi_n = 0.
+$$
+For any $i=1,...,n$, the scalar product of the previous equation 
+with $\pi_i$ implies :
+$$
+\alpha_i (\pi_i,\pi_i)=0,
+$$
+since the other terms in the sum are zero, by orthogonality. 
+Suppose $(\pi_i,\pi_i)= 0$. This would contradict the hypothesis 
+that the weight $w$ is a continuous, nonnegative function. 
+This implies that, necessarily, $(\pi_i,\pi_i)> 0$. 
+We combine this inequality with the previous equality, 
+and get $\alpha_i=0$, which shows that the orthogonal 
+polynomials are linearily independent. 
+
+\item Linear algebra shows that the polynomials $\{\pi_k\}_{i=1,...,n}$ 
+are a basis of $\PP_n$. 
+Indeed, consider the following set of polynomials :
+$$
+1, \quad x, x^2, ..., x^n.
+$$
+The definition \ref{def-polymonic} shows that the previous polynomials 
+are a basis of $\PP_n$, since any degree $n$ polynomial is equal 
+to a linear combination of these $n$ polynomials. 
+Therefore, the dimension of the vector space $\PP_n$ is $n$. 
+However, the $n$ polynomials $\{\pi_k\}_{i=1,...,n}$ are linearly 
+independent, which implies that these are a basis of $\PP_n$, and 
+concludes the proof.
+\end{enumerate}
+\end{proof}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{The three term recurrence}
+\label{sec-threetermrec}
+
+In this section, we show that orthogonal polynomials satisfy a three 
+term recurrence. 
+
+\begin{proposition}
+(\emph{Three term recurrence of monic orthogonal polynomials})
+\label{prop-threeterm}
+Assume $\{\pi_k\}_{i=-1,0,1,...,n}$ is a family of monic orthogonal 
+polynomials, with 
+$$
+\pi_{-1}=0, \qquad \pi_0=1.
+$$
+Therefore, 
+\begin{eqnarray}
+\pi_{k+1}(x)=(x-\alpha_k)\pi_k(x) - \beta_k\pi_{k-1}(x),
+\label{eq-threeterm1}
+\end{eqnarray}
+for $k=0,1,...,n$ and any $x\in I$, where 
+\begin{eqnarray}
+\alpha_k = \frac{(x\pi_k,\pi_k)}{(\pi_k,\pi_k)}
+\label{eq-threeterm2}
+\end{eqnarray}
+for $k=0,1,...,n$ and 
+\begin{eqnarray}
+\beta_k = \frac{(\pi_k,\pi_k)}{(\pi_{k-1},\pi_{k-1})}
+\label{eq-threeterm3}
+\end{eqnarray}
+for $k=1,2,...,n$.
+\end{proposition}
+
+In the previous proposition, let us make clear that the 
+scalar product $(x\pi_k,\pi_k)$ in $\alpha_k$ implies the 
+polynomial $x\pi_k(x)$, for any $x\in I$.
+
+Notice that the proposition does not state the value of 
+$\beta_0$, which can be chosen freely. 
+Indeed, consider the equation \ref{eq-threeterm1} for $k=0$. 
+We have 
+\begin{eqnarray*}
+\pi_1(x)
+&=&(x-\alpha_0)\pi_0(x) - \beta_0\pi_{-1}(x) \\
+&=&(x-\alpha_0)\pi_0(x),
+\end{eqnarray*}
+since $\pi_{-1}=0$. 
+As in \cite{ANU:1770376}, we choose :
+\begin{eqnarray}
+\label{eq-defbeta0}
+\beta_0=(\pi_0,\pi_0) = \int_I w(x)dx.
+\end{eqnarray}
+
+\begin{proof}
+For any integer $k=1,...,n$, the polynomial $\pi_{k+1}-x\pi_k$ has degree 
+lower or equal to $k$. 
+Indeed, both $\pi_{k+1}$ and $\pi_k$ are monic, so that the leading term $x^{k+1}$ 
+cancels. 
+Since the orthogonal polynomials are a basis of $\PP_k$, we have 
+\begin{eqnarray}
+\label{eq-threeterm4}
+\pi_{k+1}-x\pi_k = -\alpha_k \pi_k - \beta_k \pi_{k-1} 
+-\sum_{j=0}^{k-2}\gamma_{kj}\pi_j,
+\end{eqnarray}
+for $k=0,1,...,n$, where $\alpha_k$, $\beta_k$ and $\gamma_{kj}$, 
+for $j=0,...,k-2$, are real numbers. 
+
+First, the scalar product of the equation \ref{eq-threeterm4} with $\pi_k$ 
+is :
+$$
+-(x\pi_k,\pi_k)=-\alpha_k(\pi_k,\pi_k),
+$$
+since the orthogonality of the polynomials implies that the other terms in the sum 
+are zero. 
+The previous equation immediately leads to the equation \ref{eq-threeterm2}.
+
+Second, the scalar product of the equation \ref{eq-threeterm4} with $\pi_{k-1}$ 
+is :
+\begin{eqnarray}
+\label{eq-threeterm5}
+-(x\pi_k,\pi_{k-1})=-\beta(\pi_{k-1},\pi_{k-1}),
+\end{eqnarray}
+by the same orthogonality principle. 
+However, the left hand side of the previous equation can be simplified, 
+because :
+\begin{eqnarray}
+(x\pi_k,\pi_{k-1})
+&=& \int_I x\pi_k(x) \pi_{k-1}(x) w(x)dx \nonumber \\
+&=& (\pi_k,x\pi_{k-1}). \label{eq-threeterm6}
+\end{eqnarray}
+Moreover, the polynomial $x\pi_{k-1}$ is a monic degree $k$ polynomial. 
+Hence, it can be decomposed as :
+$$
+x\pi_{k-1} = \pi_k + c_k\pi_{k-1} + ... + c_1\pi_0,
+$$
+where $c_k$,...,$c_1$ are real numbers. 
+By orthogonality, the scalar product of the previous equation with $\pi_k$ is :
+$$
+(\pi_k,x\pi_{k-1}) = (\pi_k,\pi_k).
+$$
+We plug the previous equation into \ref{eq-threeterm6}, which implies :
+$$
+(x\pi_k,\pi_{k-1}) = (\pi_k,\pi_k).
+$$
+We previous equation can be combined with \ref{eq-threeterm5}, which leads 
+to \ref{eq-threeterm3}.
+
+Thirdly, in order to prove the equation \ref{eq-threeterm1}, we are going 
+to use the equation \ref{eq-threeterm4} and prove that, for any $j=0,1,...,k-2$, 
+we have $\gamma_{kj}=0$.
+Using orthogonality, the scalar product of the equation \ref{eq-threeterm4} with $\pi_j$ is :
+$$
+-(x\pi_k,\pi_j)=-\gamma_{kj}(\pi_j,\pi_j).
+$$
+Moreover, we have 
+$$
+(x\pi_k,\pi_j)=0
+$$
+since $x\pi_k$ is a degree $k+1$ polynomial and $j=0,1,...,k-2$. 
+This leads to 
+$$
+\gamma_{kj}(\pi_j,\pi_j)=0.
+$$
+However, we know that $(\pi_j,\pi_j)>0$, which concludes the proof. 
+\end{proof}
+
+The three-term recurrence \ref{eq-threeterm1} is for monic orthogonal 
+polynomials. 
+However, a set of polynomials can be orthogonal without being 
+monic, as we are going to show in the next proposition. 
+
+\begin{proposition}
+(\emph{Three term recurrence of orthogonal polynomials})
+\label{prop-threetermgen}
+Assume $\{p_k\}_{i=-1,0,1,...,n}$ is a family of orthogonal 
+polynomials, with 
+$$
+p_{-1}=0, \qquad p_0=1.
+$$
+Therefore, 
+\begin{eqnarray}
+p_{k+1}(x)=\frac{\gamma_k}{\gamma_{k+1}} (x-\alpha_k)p_k(x) 
+- \frac{\gamma_{k-1}}{\gamma_{k+1}} \beta_k p_{k-1}(x),
+\label{eq-threetermgen1}
+\end{eqnarray}
+for $k=0,1,...,n$ and any $x\in I$, where 
+\begin{eqnarray}
+\alpha_k = \frac{(x p_k,p_k)}{(p_k,p_k)}
+\label{eq-threetermgen2}
+\end{eqnarray}
+for $k=0,1,...,n$ and 
+\begin{eqnarray}
+\beta_k = \frac{\gamma_k^2(p_k,p_k)}{\gamma_{k-1}^2(p_{k-1},p_{k-1})}
+\label{eq-threetermgen3}
+\end{eqnarray}
+for $k=1,2,...,n$.
+\end{proposition}
+
+\begin{proof}
+Any polynomial $p_k$ is the product of a monic polynomial 
+$\pi_k$ with a nonzero real number. 
+Indeed, consider the polynomials 
+$$
+p_k = \frac{\pi_k}{\gamma_k},
+$$
+where $\pi_k$ is a monic orthogonal polynomial and $\gamma_k$ is a 
+nonzero real number. 
+We plug the equation $\pi_k=\gamma_k p_k$ into \ref{eq-threeterm1} and get :
+\begin{eqnarray*}
+\gamma_{k+1} p_{k+1}(x)
+=(x-\alpha_k)\gamma_k p_k(x) - \beta_k\gamma_{k-1}p_{k-1}(x),
+\end{eqnarray*}
+for any $x\in I$. 
+We divide the previous equation by $\gamma_{k+1}$, which leads 
+to \ref{eq-threetermgen1}. 
+We obtain the equations \ref{eq-threetermgen2} and \ref{eq-threetermgen3} 
+using the same equation. 
+\end{proof}
+
+Finally, we can normalize the polynomials and get orthonormal 
+polynomials.
+
+\begin{definition}
+(\emph{Orthonormal polynomials})
+The set of polynomials $\{P_n\}_{n\geq 0}$ are orthonormal polynomials if 
+$P_n$ is a polynomial of degree $n$ and:
+\begin{eqnarray*}
+\lwdotprod{P_i}{P_j}=0
+\end{eqnarray*}
+for $i\neq j$ and 
+\begin{eqnarray*}
+\lwdotprod{P_i}{P_i}=1.
+\end{eqnarray*}
+\end{definition}
+
+The following proposition is a straightforward consequence of 
+the proposition \ref{prop-threeterm}. 
+Notice that, as we normalize the polynomials, they are not monic 
+anymore. 
+
+TODO
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Hermite polynomials}
+\label{sec-hermitepoly}
+
+\index{Hermite}
+In this section, we present Hermite polynomials and their properties. 
+
+Hermite polynomials are associated with the Gaussian weight:
+\begin{eqnarray}
+\label{eq-weighthermite}
+w(x)=\exp(-x^2/2),
+\end{eqnarray}
+for $x\in\RR$.
+The integral of this weight is:
+\begin{eqnarray}
+\int_\RR w(x) dx =\sqrt{2\pi}.
+\end{eqnarray}
+The distribution function for Hermite polynomials is the standard 
+Normal distribution:
+\begin{eqnarray}
+\label{eq-pdfhermite}
+f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
+\end{eqnarray}
+for $x\in\RR$. 
+
+Here, we consider the \emph{probabilist} polynomials $He_n$, 
+as opposed to the \emph{physicist} polynomials $H_n$ \cite{HermiteWikipedia}.
+
+The first Hermite polynomials are
+\begin{eqnarray}
+He_0(x)=1, \\
+He_1(x)=x
+\end{eqnarray}
+The remaining Hermite polynomials satisfy the recurrence:
+\begin{eqnarray}
+He_{n+1}(x) = xHe_n(x) - nHe_{n-1}(x),
+\end{eqnarray}
+for $n=1,2,...$.
+
+\begin{example}
+(\emph{First Hermite polynomials})
+We have
+\begin{eqnarray}
+He_2(x) 
+&=& xHe_1(x) - He_0(x) \\
+&=& x\cdot x - 1 \\
+&=& x^2 - 1.
+\end{eqnarray}
+Similarily, 
+\begin{eqnarray}
+He_3(x) 
+&=& xHe_2(x) - 2 He_1(x) \\
+&=& x(x^2-1) - 2x \\
+&=& x^3 - 3x.
+\end{eqnarray}
+\end{example}
+
+The first Hermite polynomials are presented in the figure \ref{fig-hermitepoly1-5}.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l}
+\hline
+$He_0(x)=1$\\
+$He_1(x)=x$\\
+$He_2(x)=x^2-1$\\
+$He_3(x)=x^3-3x$\\
+$He_4(x)=x^4-6x^2+3$\\
+$He_5(x)=x^5-10x^3+15x$\\
+\hline
+\end{tabular}
+\end{center}
+\caption{Hermite polynomials}
+\label{fig-hermitepoly1-5}
+\end{figure}
+
+The figure \ref{fig-Hermite03} plots the Hermite polynomials $He_n$, for $n=0,1,2,3$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/hermite0-3.pdf}
+\end{center}
+\caption{The Hermite polynomials $He_n$, for $n=0,1,2,3$.}
+\label{fig-Hermite03}
+\end{figure}
+
+The figure \ref{fig-hermitepoly0-9} presents the coefficients $c_k$, for $k\geq 0$ of the 
+Hermite polynomials, so that  
+\begin{eqnarray}
+He_n(x) = \sum_{k=0}^n c_k x^k.
+\end{eqnarray}
+
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l|llllllllll}
+\hline
+$n$ &$c_0$&$c_1$&$c_2$&$c_3$&$c_4$&$c_5$&$c_6$&$c_7$&$c_8$&$c_9$\\
+\hline
+0&1&&&&&&&&&\\
+1&&1&&&&&&&&\\
+2&-1&&1&&&&&&&\\
+3&&-3&&1&&&&&&\\
+4&3&&-6&&1&&&&&\\
+5&&15&&-10&&1&&&&\\
+6&-15&&45&&-15&&1&&&\\
+7&&-105&&105&&-21&&1&&\\
+8&105&&-420&&210&&-28&&1&\\
+9&&945&&-1260&&378&&-36&&1\\
+\hline
+\end{tabular}
+\end{center}
+\caption{Coefficients of Hermite polynomials $He_n$, for $n=0,1,2,...,9$}
+\label{fig-hermitepoly0-9}
+\end{figure}
+
+The Hermite polynomials are orthogonal with respect to the weight $w(x)$. 
+Moreover, 
+\begin{eqnarray}
+\|He_n\|^2
+&=& \sqrt{2\pi} n!.
+\label{eq-hermitepolyorth}
+\end{eqnarray}
+Hence, 
+\begin{eqnarray}
+\label{eq-hermitepolyorth3}
+V(He_n(X))
+&=& n!,
+\end{eqnarray}
+for $n\geq 1$, where $X$ is a standard normal random variable. 
+
+The following \scifun{HermitePoly} Scilab function creates the Hermite polynomial 
+of order \scivar{n}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=HermitePoly(n)
+    if (n==0) then
+        y=poly(1,"x","coeff")
+    elseif (n==1) then
+        y=poly([0 1],"x","coeff")
+    else
+        polyx=poly([0 1],"x","coeff")
+        // y(n-2)
+        yn2=poly(1,"x","coeff")
+        // y(n-1)
+        yn1=polyx
+        for k=2:n
+            y=polyx*yn1-(k-1)*yn2
+            yn2=yn1
+            yn1=y
+        end
+    end
+endfunction
+\end{lstlisting}
+
+The script:
+\lstset{language=scilabscript}
+\begin{lstlisting}
+for n=0:10
+    y=HermitePoly(x,n);
+    disp(y)
+end
+\end{lstlisting}
+produces the following output:
+\lstset{language=scilabscript}
+\begin{lstlisting}
+    1   
+ 
+    x   
+ 
+         2  
+  - 1 + x   
+ 
+          3  
+  - 3x + x   
+ 
+          2   4  
+    3 - 6x + x   
+ 
+             3   5  
+    15x - 10x + x   
+\end{lstlisting}
+7
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Legendre polynomials}
+
+\index{Legendre}
+In this section, we present Legendre polynomials and their properties. 
+
+Legendre polynomials are associated with the 
+unity weight
+\begin{eqnarray}
+w(x)=1,
+\end{eqnarray}
+for $x\in[-1,1]$.
+We have
+\begin{eqnarray}
+\int_{-1}^1 w(x) dx =2.
+\end{eqnarray}
+The associated probability distribution function is:
+\begin{eqnarray}
+f(x)=\frac{1}{2},
+\end{eqnarray}
+for $x\in[-1,1]$.
+This corresponds to the uniform distribution in probability theory.
+
+The first Legendre polynomials are
+\begin{eqnarray}
+P_0(x)=1, \\
+P_1(x)=x
+\end{eqnarray}
+The remaining Legendre polynomials satisfy the recurrence:
+\begin{eqnarray}
+(n+1) P_{n+1}(x) = (2n+1) x P_n(x) - n P_{n-1}(x),
+\end{eqnarray}
+for $n=1,2,...$.
+
+\begin{example}
+(\emph{First Legendre polynomials})
+We have
+\begin{eqnarray}
+2 P_2(x) 
+&=&3xP_1(x)-P_0(x)\\
+&=&3x^2-1,
+\end{eqnarray}
+which implies
+\begin{eqnarray}
+P_2(x) 
+&=&\frac{1}{2}(3x^2-1).
+\end{eqnarray}
+Similarily, 
+\begin{eqnarray}
+3 P_3(x) 
+&=& 5xP_2(x) -2P_1(x)\\
+&=& 5x\frac{1}{2}(3x^2-1) -2x\\
+&=& \frac{15}{2}x^3-\frac{5}{2}x - 2x \\
+&=& \frac{15}{2}x^3-\frac{9}{2}x \\
+&=& \frac{1}{2}(15x^3-9x).
+\end{eqnarray}
+Finally, we divide both sides of the equation by $3$ and 
+get
+\begin{eqnarray}
+P_3(x) 
+&=& \frac{1}{2}(5x^3-3x).
+\end{eqnarray}
+\end{example}
+
+The first Legendre polynomials are presented in the figure \ref{fig-legendrepoly1-5}.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l}
+\hline
+$P_0(x)=1$\\
+$P_1(x)=x$\\
+$P_2(x)=\frac{1}{2}(3x^2-1)$\\
+$P_3(x)=\frac{1}{2}(5x^3-3x)$\\
+$P_4(x)=\frac{1}{8}(35x^4-30x^2+3)$\\
+$P_5(x)=\frac{1}{8}(63x^5-70x^3+15x)$\\
+\hline
+\end{tabular}
+\end{center}
+\caption{Legendre polynomials}
+\label{fig-legendrepoly1-5}
+\end{figure}
+
+The Legendre polynomials are orthogonal with respect to $w(x)=1$. 
+Moreover, 
+\begin{eqnarray}
+\|P_n\|^2
+&=& \frac{2}{2n+1}
+\end{eqnarray}
+Furthermore, 
+\begin{eqnarray}
+V(P_n(X))
+&=& \frac{1}{2n+1},
+\end{eqnarray}
+for $n\geq 1$, where $X$ is a random variable uniform in the interval $[-1,1]$.
+
+The figure \ref{fig-Legendre03} plots the Legendre polynomials $P_n$, for $n=0,1,2,3$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/legendre0-3.pdf}
+\end{center}
+\caption{The Legendre polynomials $P_n$, for $n=0,1,2,3$.}
+\label{fig-Legendre03}
+\end{figure}
+
+The following \scifun{LegendrePoly} Scilab function creates the Legendre polynomial 
+of order \scivar{n}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=LegendrePoly(n)
+    if (n==0) then
+        y=poly(1,"x","coeff")
+    elseif (n==1) then
+        y=poly([0 1],"x","coeff")
+    else
+        polyx=poly([0 1],"x","coeff")
+        // y(n-2)
+        yn2=poly(1,"x","coeff")
+        // y(n-1)
+        yn1=polyx
+        for k=2:n
+            y=((2*k-1)*polyx*yn1-(k-1)*yn2)/k
+            yn2=yn1
+            yn1=y
+        end
+    end
+endfunction
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Laguerre polynomials}
+
+\index{Laguerre}
+In this section, we present Laguerre polynomials and their properties. 
+
+Laguerre polynomials are associated with the 
+weight
+\begin{eqnarray}
+w(x)=\exp(-x),
+\end{eqnarray}
+for $x\geq 0$. 
+
+The figure \ref{fig-LaguerreW} plots the exponential weight function.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/ExpW.pdf}
+\end{center}
+\caption{The Exponential weight.}
+\label{fig-LaguerreW}
+\end{figure}
+
+We have:
+\begin{eqnarray}
+\int_0^{+\infty} w(x) dx =1.
+\end{eqnarray}
+Hence, the associated probability distribution function is:
+\begin{eqnarray}
+f(x)=\exp(-x),
+\end{eqnarray}
+for $x\geq 0$. 
+This is the standard exponential distribution in probability theory.
+
+The first Laguerre polynomials are
+\begin{eqnarray}
+L_0(x)=1, \\
+L_1(x)=-x+1
+\end{eqnarray}
+The remaining Laguerre polynomials satisfy the recurrence:
+\begin{eqnarray}
+(n+1) L_{n+1}(x) = (2n+1-x) L_n(x) - n L_{n-1}(x),
+\end{eqnarray}
+for $n=1,2,...$.
+
+The first Laguerre polynomials are presented in the figure \ref{fig-laguerrepoly1-5}.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l}
+\hline
+$L_0(x)=1$\\
+$L_1(x)=-x+1$\\
+$L_2(x)=\frac{1}{2!}(x^2-4x+2)$\\
+$L_3(x)=\frac{1}{3!}(-x^3+9x^2-18x+6)$\\
+$L_4(x)=\frac{1}{4!}(x^4-16x^3+72x^2-96x+24)$\\
+$L_5(x)=\frac{1}{5!}(-x^5+25x^4-200x^3+600x^2-600x+120)$\\
+\hline
+\end{tabular}
+\end{center}
+\caption{Laguerre polynomials}
+\label{fig-laguerrepoly1-5}
+\end{figure}
+
+\begin{example}
+(\emph{First Laguerre polynomials})
+We have
+\begin{eqnarray}
+2 L_2(x) 
+&=&(3-x)L_1(x) - L_0(x) \\
+&=&(3-x)(1-x) - 1 \\
+&=&3-x-3x+x^2-1 \\
+&=&x^2-4x+2.
+\end{eqnarray}
+Hence, 
+\begin{eqnarray}
+L_2(x) 
+&=&\frac{1}{2}(x^2-4x+2).
+\end{eqnarray}
+Similarily, 
+\begin{eqnarray}
+3 L_3(x) 
+&=&(5-x)L_2(x)-2L_1(x)\\
+&=&(5-x) \frac{1}{2}(x^2-4x+2) - 2(1-x).
+\end{eqnarray}
+Therefore,
+\begin{eqnarray}
+6 L_3(x) 
+&=&(5-x) (x^2-4x+2) - 4(1-x) \\
+&=&5x^2-20x+10-x^3+4x^2-2x-4+4x\\
+&=&-x^3+9x^2-18x+6,
+\end{eqnarray}
+which implies
+\begin{eqnarray}
+L_3(x) 
+&=&\frac{1}{6}(-x^3+9x^2-18x+6).
+\end{eqnarray}
+\end{example}
+
+The figure \ref{fig-Laguerre03} plots the Laguerre polynomials $L_n$, for $n=0,1,2,3$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/laguerre0-3.pdf}
+\end{center}
+\caption{The Laguerre polynomials $L_n$, for $n=0,1,2,3$.}
+\label{fig-Laguerre03}
+\end{figure}
+
+The Laguerre polynomials are orthogonal with respect to $w(x)=\exp(-x)$. 
+Moreover, 
+\begin{eqnarray}
+\|L_n\|^2 
+&=& 1.
+\end{eqnarray}
+Furthermore,
+\begin{eqnarray}
+V(L_n(X))
+&=& 1,
+\end{eqnarray}
+for $n\geq 1$, where $X$ is a standard exponential random variable.
+
+The following \scifun{LaguerrePoly} Scilab function creates the Laguerre polynomial 
+of order \scivar{n}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=LaguerrePoly(n)
+    if (n==0) then
+        y=poly(1,"x","coeff")
+    elseif (n==1) then
+        y=poly([1 -1],"x","coeff")
+    else
+        polyx=poly([0 1],"x","coeff")
+        // y(n-2)
+        yn2=poly(1,"x","coeff")
+        // y(n-1)
+        yn1=1-polyx
+        for k=2:n
+            y=((2*k-1-polyx)*yn1-(k-1)*yn2)/k
+            yn2=yn1
+            yn1=y
+        end
+    end
+endfunction
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Chebyshev polynomials of the first kind}
+
+\index{Chebyshev}
+In this section, we present Chebyshev polynomials of the first kind 
+and their properties. 
+
+It is important to mention that Chebyshev polynomials of the second kind 
+are not presented in this document.
+
+Chebyshev polynomials are associated with the 
+weight
+\begin{eqnarray}
+w(x)=\frac{1}{\sqrt{1-x^2}},
+\end{eqnarray}
+for $x\in[-1,1]$. 
+This weight does not correspond to a particular distribution in probability theory.
+
+The first Chebyshev polynomials are
+\begin{eqnarray}
+T_0(x)=1, \\
+T_1(x)=x
+\end{eqnarray}
+The remaining Chebyshev polynomials satisfy the recurrence:
+\begin{eqnarray}
+T_{n+1}(x) = 2x T_n(x) - T_{n-1}(x),
+\end{eqnarray}
+for $n=1,2,...$.
+
+The first Chebyshev polynomials are presented in the figure \ref{fig-Chebyshevpoly1-5}.
+
+\begin{figure}
+\begin{center}
+\begin{tabular}{l}
+\hline
+$T_0(x)=1$\\
+$T_1(x)=x$\\
+$T_2(x)=2x^2-1$\\
+$T_3(x)=4x^3-3x$\\
+$T_4(x)=8x^4-8x^2+1$\\
+$T_5(x)=16x^5-20x^3+5x$\\
+\hline
+\end{tabular}
+\end{center}
+\caption{Chebyshev polynomials of the first kind}
+\label{fig-Chebyshevpoly1-5}
+\end{figure}
+
+\begin{example}
+(\emph{First Chebyshev polynomials})
+We have
+\begin{eqnarray}
+T_2(x)
+&=&2xT_1(x)-T_0(x)\\
+&=&2x^2-1.
+\end{eqnarray}
+Similarily, 
+\begin{eqnarray}
+T_3(x)
+&=&2xT_2(x)-T_1(x)\\
+&=&2x(2x^2-1)-x\\
+&=&4x^3-2x-x\\
+&=&4x^3-3x.
+\end{eqnarray}
+\end{example}
+
+The figure \ref{fig-Chebyshev03} plots the Chebyshev polynomials $T_n$, for $n=0,1,2,3$.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.6\textwidth]{figures/chebyshev0-3.pdf}
+\end{center}
+\caption{The Chebyshev polynomials $T_n$, for $n=0,1,2,3$.}
+\label{fig-Chebyshev03}
+\end{figure}
+
+The following \scifun{ChebyshevPoly} Scilab function creates the Chebyshev polynomial 
+of order \scivar{n}.
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=ChebyshevPoly(n)
+    if (n==0) then
+        y=poly(1,"x","coeff")
+    elseif (n==1) then
+        y=poly([0 1],"x","coeff")
+    else
+        polyx=poly([0 1],"x","coeff")
+        // y(n-2)
+        yn2=poly(1,"x","coeff")
+        // y(n-1)
+        yn1=polyx
+        for k=2:n
+            y=2*polyx*yn1-yn2
+            yn2=yn1
+            yn1=y
+        end
+    end
+endfunction
+\end{lstlisting}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Accuracy of evaluation}
+
+In this section, we present the accuracy issues which 
+appear when we evaluate the orthogonal polynomials with 
+large values of the polynomial degree $n$.
+More precisely, we present a fundamental limitation in the 
+accuracy that can be achieved by the polynomial representation 
+of the orthogonal polynomials, while a sufficient accuracy can 
+be achieved with a different evaluation algorithm. 
+
+The following \scifun{LaguerreEval} function evaluates the 
+Laguerre polynomial of degree \scivar{n} at point \scivar{x}. 
+One one hand, the \scifun{LaguerrePoly} function creates a polynomial 
+which can be evaluated with the \scifun{horner} function, while, on 
+the other hand, the function \scifun{LaguerreEval} directly evaluates 
+the polynomial. 
+As we are going to see soon, although the recurrence is the same, 
+the numerical performances of these two functions is rather different. 
+
+\lstset{language=scilabscript}
+\begin{lstlisting}
+function y=LaguerreEval(x,n)
+    if (n==0) then
+        nrows=size(x,"r")
+        y=ones(nrows,1)
+    elseif (n==1) then
+        y=1-x
+    else
+        // y(n-2)
+        yn2=1
+        // y(n-1)
+        yn1=1-x
+        for k=2:n
+            y=((2*k-1-x).*yn1-(k-1)*yn2)/k
+            yn2=yn1
+            yn1=y
+        end
+    end
+endfunction
+\end{lstlisting}
+
+Consider the value of the polynomial $L_{100}$ at the point $x=10$. 
+From Wolfram Alpha, which uses an arbitrary precision computer system, 
+the exact value of $L_{100}(10)$ is
+$$
+13.277662844303454137789892644070318985922997400185621...
+$$
+In the following session, we compare the accuracies of \scifun{LaguerrePoly} 
+and \scifun{LaguerreEval}. 
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->n=100;
+-->x=10;
+-->L=LaguerrePoly(n);
+-->y1=horner(L,x)
+ y1  =
+    3.695D+08  
+-->y2=LaguerreEval(x,n)
+ y2  =
+    13.277663  
+\end{lstlisting}
+We see that the polynomial created by \scifun{LaguerrePoly} 
+does not produce a sufficient accuracy, while \scifun{LaguerreEval} 
+seems to be accurate. 
+In fact, the value produced by \scifun{LaguerreEval} has more than 15 
+correct decimal digits.
+
+In order to see the trend when $x$ and $n$ increases, we compute the 
+number of common digits, in base 2, in the evaluation of $L_n(x)$, 
+computed from \scifun{LaguerrePoly} and \scifun{LaguerreEval}. 
+Since Scilab uses double precision floating point numbers with 64 
+bits and 53 bits of precision, this number varies from 53 (when 
+the two functions return exactly the same value) 
+to 0 (when the two functions return two value which have no 
+digit in common).
+The figure \ref{fig-LaguerreD} plots the number of common digits, 
+when $n$ ranges from 1 to 100 and $x$ ranges from 1 to 21.
+
+\begin{figure}[htbp]
+\begin{center}
+\includegraphics[width=0.5\textwidth]{figures/laguerredigits.pdf}
+\end{center}
+\caption{
+The number of common digits in the evaluation of Laguerre polynomials, 
+for increasing $n$ and $x$.
+}
+\label{fig-LaguerreD}
+\end{figure}
+
+We see that the number of correct digits produced by \scifun{LaguerrePoly} 
+decreases when $x$ and $n$ increase. 
+
+The explanation for this fact is that the polynomial representation of 
+the Laguerre polynomial forces to use $n=100$ additions 
+of positive and negative powers of $x$. 
+This computation is ill-conditionned, because it involves large numbers 
+with different signs.
+
+For example, the following session presents some of the coefficients 
+of $L_{100}$.
+\lstset{language=scilabscript}
+\begin{lstlisting}
+-->L
+ L  =
+                    2        3            4         5            6       
+    1 - 100x + 2475x - 26950x + 163384.37x - 627396x + 1655628.3x        
+                        7            8             9           10        
+            - 3176103.3x + 4615275.2x - 5242040.9x + 4770257.2x          
+[...]
+                        95           96           97           98        
+            - 7.28D-141x + 3.95D-144x - 1.68D-147x + 5.25D-151x          
+                         99          100                                 
+            - 1.07D-154x + 1.07D-158x                                    
+\end{lstlisting}
+We see that the coefficients signs alternate. 
+
+Consider $n$ real numbers $y_i$, for $i=1,2,...,n$, representing the 
+monomial values which appear in the polynomial representation. 
+We are interested in the sum 
+$$
+S=y_1+y_2+...+y_n.
+$$
+We know from numerical analysis \cite{Higham:2002:ASN} that the 
+condition number of a sum is
+$$
+\frac{|y_1|+|y_2|+...|y_n|}{|y_1+y_2+...y_n|}.
+$$
+Hence, when the sum $S$ is small in magnitude, but involves 
+large terms $y_i$, the condition number is large. 
+In other words, small relative errors in $y_i$ are converted into 
+large relative errors in $S$, and this is what happens for polynomials. 
+
+Hence, the polynomial representation should be avoided in practice to 
+evaluate the orthogonal polynomial, although they are a convenient 
+way of using them in Scilab. 
+On the other hand, a straightforward evaluation of the polynomial 
+value based on the recurrence formula can produce a good accuracy.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Notes and references}
+
+The classic \cite{abramowitz+stegun} gives a brief overview of the 
+main results on orthogonal polynomials in the chapter 22 "Orthogonal polynomials". 
+More details on orthogonal polynomials are presented 
+in \cite{Arfken2005}, especially the chapter 12 "Legendre functions" and 
+chapter 13 "More special functions". 
+
+The book \cite{AnAsRo99} has three chapters on orthogonal polynomials, 
+including quadrature, and other advanced topics.
+
+One of the references on the topic is \cite{Szego1975}, which covers the 
+topic in depth.
+
+In the appendices of \cite{LeMaitreKnio2010}, we can find a 
+presentation of the most common orthogonal polynomials 
+used in uncertainty analysis.
+
+
+More details on the link between quadrature rules, the 
+Lagrangian interpolating polynomial and orthogonal 
+polynomials can be found in \cite{Quarteroni2000}, in the 
+chapter 10 "Orthogonal polynomials in approximation theory".
+
+The three-term recurrence of orthogonal polynomials 
+is presented in \cite{Quarteroni2000}, and proved in \cite{ANU:1770376}.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
