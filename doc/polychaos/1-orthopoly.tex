@@ -1175,19 +1175,17 @@ Although our method based on the \scifun{roots} function
 does not perform well in this case, this does not imply that 
 the algorithm computing the roots is, by itself, the cause 
 of the accuracy issue. 
-It is also possible that the recurrence we use to compute the 
-coefficients of the Chebyshev polynomial does not provide the 
-accuracy we need. 
-Notice, for example, that the nonzero coefficients of the Chebyshev 
+Notice that the nonzero coefficients of the Chebyshev 
 polynomial of degree 50 have a magnitude which range 
-from 1 up to approximately $10^{18}$. 
+from 1 up to approximately $10^{18}$, with coefficients 
+which alternate in sign. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Computing the nodes and weights}
 \label{sec-computenodes}
 
-In this section, we analyze a concrete method 
+In this section, we analyze a method 
 to accurately compute the nodes and weights of the quadrature 
 rule. 
 
@@ -1216,11 +1214,11 @@ The eigenvalues of the Jacobi matrix are the nodes of the quadrature
 rule, i.e. if $x$ is a node of the quadrature rule, therefore
 \begin{eqnarray}
 \label{eq-eigenjacobi1}
-J_np(x) = xp(x),
+J_n \bp(x) = x\bp(x),
 \end{eqnarray}
 where 
 \begin{eqnarray}
-p = 
+\bp = 
 \begin{pmatrix}
 p_0 \\
 p_1\\
@@ -1248,10 +1246,10 @@ x p_k(x)
 &=& \sqrt{\beta_k} p_{k-1}(x) +\alpha_k p_k(x)  
 + \sqrt{\beta_{k+1}} p_{k+1}(x).
 \end{eqnarray}
-The definition of the Jacobi matrix and 
+In matrix terms, the definition of the Jacobi matrix and 
 the equation \ref{eq-eigenjacobi2} implies :
 \begin{eqnarray*}
-J_n p 
+J_n \bp 
 &=& 
 \begin{pmatrix}
 \alpha_0 p_0 + \sqrt{\beta_1} p_1 \\
@@ -1283,7 +1281,6 @@ the last equality.
 If $x$ is a root of $p_{n+1}$, then $p_{n+1}(x)=0$, 
 and the previous equation implies the equation \ref{eq-eigenjacobi1}.
 \end{proof}
-
 
 \begin{proposition}
 (\emph{Weights from the design matrix})
@@ -1322,7 +1319,6 @@ for $i,j=1,2,...,n+1$ where $p_0,...,p_n$ are orthonormal
 polynomials.
 \end{proposition}
 
-
 \begin{proof}
 For $i=0,...,n$, the quadrature rule \ref{eq-quadrule} integrates 
 $p_i$ exactly, since $p_i$ is a polynomial of degree lower than 
@@ -1349,31 +1345,133 @@ if $i=0$ and is equal to zero otherwise, which concludes the
 proof. 
 \end{proof}
 
-TODO : insert the proposition for which the following is the 
-proof...
+\begin{proposition}
+(\emph{Weights from Jacobi's matrix})
+\label{prop-weightsjacobi}
+For any $i=1,...,n+1$, suppose that $x_i$ is a node 
+of the quadrature rule. 
+Assume that $\bu_i$ is the normalized eigenvector associated 
+with the eigenvalue $x_i$ of $J_n$, i.e. assume that 
+\begin{eqnarray}
+\label{eq-weightsjacobi1}
+J_n \bu_i = x_i\bu_i,
+\end{eqnarray}
+where 
+\begin{eqnarray}
+\label{eq-weightsjacobi2}
+\|\bu_i\|_2 = 1.
+\end{eqnarray}
+Therefore, the weights of the quadrature rule satisfy the 
+equation 
+\begin{eqnarray}
+\label{eq-weightsjacobi3}
+\alpha_i = \beta_0 u_{1i}.
+\end{eqnarray}
+\end{proposition}
 
 \begin{proof}
-We consider the equation \ref{eq-eigenjacobi1}, where $p(x)$ 
-is an eigenvector of $J_n$. 
-Let $\bu\in\RR^{n+1}$ be a normalized eigenvector of the Jacobi 
+Consider the matrix $P$ defined by the equation \ref{eq-weightsdesign2}. 
+Its columns are 
+$$
+P=(\bp(x_1),...,\bp_(x_{n+1})),
+$$
+where the column vector $\bp(x_i)$ is defined by the equation 
+\ref{eq-eigenjacobi2}. 
+The matrix $J_n$ is symmetric and linear algebra theory 
+implies that its eigenvectors are orthogonal. 
+Therefore, the proposition \ref{prop-eigenjacobi}, which 
+states that the columns of $P$ are the eigenvectors 
+of $J_n$, implies that the columns of $P$ are orthogonal. 
+
+Therefore, the matrix $P^TP$ is diagonal :
+\begin{eqnarray}
+\label{eq-weightsjacobi4}
+P^TP = diag(d_1,...,d_{n+1}),
+\end{eqnarray}
+where 
+\begin{eqnarray*}
+d_i
+&=&\sum_{j=1}^{n+1} p_{ji}^T p_{ij} \\ 
+&=&\sum_{j=1}^{n+1} p_{ij} p_{ij} \\ 
+&=&\sum_{j=1}^{n+1} p_{j-1}^2(x_i),
+\end{eqnarray*}
+which implies :
+\begin{eqnarray}
+\label{eq-weightsjacobi6}
+d_i =\sum_{j=0}^{n} p_{j}^2(x_i).
+\end{eqnarray}
+
+We left multiply the equation \ref{eq-weightsdesign1} by $P^T$, 
+which implies 
+$$
+P^T P \alpha = P^T \bv.
+$$
+We insert the equation \ref{eq-weightsjacobi4} into the previous 
+equality, and get :
+\begin{eqnarray}
+\label{eq-weightsjacobi5}
+D \alpha = P^T \bv.
+\end{eqnarray}
+However, the equation \ref{eq-threetermnorm0} implies that 
+the first row of $P$ is :
+$$
+(p_0(x_1),...,p_0(x_{n+1}))
+=\left(\frac{1}{\sqrt{\beta_0}},...,\frac{1}{\sqrt{\beta_0}}\right),
+$$
+which is also the first column of $P^T$. 
+The equation \ref{eq-weightsdesign3} then leads to :
+$$
+P^T \bv
+= 
+\begin{pmatrix}
+\frac{\sqrt{\beta_0}}{\sqrt{\beta_0}}\\
+\vdots \\
+\frac{\sqrt{\beta_0}}{\sqrt{\beta_0}}
+\end{pmatrix}
+= 
+\begin{pmatrix}
+1\\
+\vdots \\
+1
+\end{pmatrix}.
+$$
+Therefore, the equation \ref{eq-weightsjacobi5} implies :
+$$
+d_i \alpha_i = 1,
+$$
+for $i=1,...,n+1$. 
+We substitute $d_i$ from the equation \ref{eq-weightsjacobi6} into 
+the previous equation and get :
+\begin{eqnarray}
+\label{eq-weightsjacobi7}
+\alpha_i = \frac{1}{\sum_{j=0}^{n} p_{j}^2(x_i)},
+\end{eqnarray}
+for $i=1,...,n+1$. 
+
+Consider the equation \ref{eq-eigenjacobi1}, where $\bp(x_i)$ 
+is an eigenvector of $J_n$ and $x_i$ is a node of the quadrature 
+rule. 
+Let $\bu_i\in\RR^{n+1}$ be a normalized eigenvector of the Jacobi 
 matrix :
 \begin{eqnarray*}
-\bu
-&=&\frac{p(x)}{\|p(x)\|} \\
-&=& \frac{p(x)}{\sqrt{\sum_{i=0}^n p_i(x)^2}}.
+\bu_i
+&=&\frac{\bp(x_i)}{\|\bp(x_i)\|_2} \\
+&=& \frac{\bp(x_i)}{\sqrt{\sum_{j=0}^n p_j^2(x_i)}}.
 \end{eqnarray*}
 The first component of the previous vector is 
 \begin{eqnarray*}
-u_1
-&=& \frac{p_0(x)}{\sqrt{\sum_{i=0}^n p_i(x)^2}} \\
-&=& \frac{1}{\sqrt{\sum_{i=0}^n p_i(x)^2}} \frac{1}{\sqrt{\beta_0}}, 
+u_{1i}
+&=& \frac{p_0(x)}{\sqrt{\sum_{j=0}^n p_j^2(x_i)}} \\
+&=& \frac{1}{\sqrt{\sum_{j=0}^n p_j^2(x_i)}} \frac{1}{\sqrt{\beta_0}}, 
 \end{eqnarray*}
 after the equation \ref{eq-threetermnorm0}. 
 We square the previous equation and get :
 \begin{eqnarray*}
-\beta_0 u_1^2
-&=& \frac{1}{\sum_{i=0}^n p_i(x)^2}.
+\beta_0 u_{1i}^2
+&=& \frac{1}{\sum_{j=0}^n p_j^2(x_i)}.
 \end{eqnarray*}
+We combine the previous equation and \ref{eq-weightsjacobi7}, 
+which leads to \ref{eq-weightsjacobi3}.
 \end{proof}
 
 
