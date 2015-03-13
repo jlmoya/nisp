@@ -11,8 +11,8 @@ In this section, we define the orthogonal polynomials which are
 used in the context of polynomial chaos decomposition. 
 We first present the weight function which defines the orthogonality of 
 the square integrable functions. 
-Then we present the Hermite, Legendre, Laguerre and Chebyshev orthogonal 
-polynomials.
+Then we analyze the link between orthogonal polynomials 
+and quadrature. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -54,7 +54,7 @@ is called the Gaussian integral (see the proposition \ref{prop-gaussinteg}
 for the proof).
 \end{example}
 
-\begin{figure}[htbp]
+\begin{figure}
 \begin{center}
 \includegraphics[width=0.6\textwidth]{figures/gaussw.pdf}
 \end{center}
@@ -223,7 +223,7 @@ equal to the area below zero.
 This is more obvious for $n=1,3,5$, i.e. for $n$ odd, 
 because the function $He_n(x)$ is antisymmetric, i.e. $He_n(-x)=-He_n(x)$.
 
-\begin{figure}[htbp]
+\begin{figure}
 \begin{center}
 \includegraphics[width=\textwidth]{figures/HermiteW05}
 \end{center}
@@ -277,7 +277,7 @@ for $x\in\RR$.
 The function $f(x)$ is presented in the figure \ref{fig-gaussf}.
 \end{example}
 
-\begin{figure}[htbp]
+\begin{figure}
 \begin{center}
 \includegraphics[width=0.6\textwidth]{figures/gausspdf.pdf}
 \end{center}
@@ -354,7 +354,7 @@ V(P_n(X))
 where the second equality is implied by the equation \ref{eq-expecpoly2}. 
 \end{proof}
 
-% \begin{figure}[htbp]
+% \begin{figure}
 % \begin{center}
 % \includegraphics[width=\textwidth]{figures/HermiteHisto}
 % \end{center}
@@ -981,15 +981,16 @@ polynomials.
 
 \begin{definition}
 (\emph{Orthonormal polynomials})
-The set of polynomials $\{P_n\}_{n\geq 0}$ are orthonormal polynomials if 
-$P_n$ is a polynomial of degree $n$ and:
+The set of polynomials $\{p_k\}_{k\geq 0}$ are orthonormal polynomials if 
+$p_k$ is a polynomial of degree $k$ and:
 \begin{eqnarray*}
-\lwdotprod{P_i}{P_j}=0
+\lwdotprod{p_i}{p_j}=0
 \end{eqnarray*}
 for $i\neq j$ and 
 \begin{eqnarray*}
-\lwdotprod{P_i}{P_i}=1.
+\lwdotprod{p_i}{p_i}=1,
 \end{eqnarray*}
+for any integer $i$. 
 \end{definition}
 
 The following proposition is a straightforward consequence of 
@@ -1002,9 +1003,10 @@ anymore.
 \label{prop-threetermnorm}
 Assume $\{p_k\}_{i=-1,0,1,...,n}$ is a family of orthonormal 
 polynomials, with 
-$$
+\begin{eqnarray}
 p_{-1}=0, \qquad p_0=\frac{1}{\sqrt{\beta_0}},
-$$
+\label{eq-threetermnorm0}
+\end{eqnarray}
 where $\beta_0$ is defined by the equation \ref{eq-defbeta0}.
 Therefore, 
 \begin{eqnarray}
@@ -1063,731 +1065,321 @@ We plug the previous equation and the equation \ref{eq-threetermnorm5} into
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Hermite polynomials}
-\label{sec-hermitepoly}
+\subsection{Accuracy of roots of polynomials}
+\label{sec-accuracyroots}
 
-\index{Hermite}
-In this section, we present Hermite polynomials and their properties. 
+We could compute the nodes by searching for the 
+roots of the orthogonal polynomials. 
+As we are going to see, this method is very sensitive to small 
+errors in the coefficients of the polynomial. 
+Hence, if $n$ is sufficiently large, computing the roots 
+of the polynomials fails to produce accurate nodes. 
 
-Hermite polynomials are associated with the Gaussian weight:
-\begin{eqnarray}
-\label{eq-weighthermite}
-w(x)=\exp(-x^2/2),
-\end{eqnarray}
-for $x\in\RR$.
-The integral of this weight is:
-\begin{eqnarray}
-\int_\RR w(x) dx =\sqrt{2\pi}.
-\end{eqnarray}
-The distribution function for Hermite polynomials is the standard 
-Normal distribution:
-\begin{eqnarray}
-\label{eq-pdfhermite}
-f(x)=\frac{1}{\sqrt{2 \pi}} \exp\left(-\frac{x^2}{2}\right),
-\end{eqnarray}
-for $x\in\RR$. 
+Consider the Chebyshev polynomial of degree $n$. 
+Its roots are given by the equation \ref{eq-chebynodes}, 
+page \pageref{eq-chebynodes}. 
+This is the equation used by the \scifun{chebyshev\_quadrature} 
+function. 
 
-Here, we consider the \emph{probabilist} polynomials $He_n$, 
-as opposed to the \emph{physicist} polynomials $H_n$ \cite{HermiteWikipedia}.
+The other method to compute uses the \scifun{chebyshev\_poly}, 
+presented in the section \ref{sec-chebyshev}, which 
+computes the Chebyshev polynomial. 
+More precisely, Scilab uses a data structure based on its 
+coefficients. 
+It is then straightforward to use the \scifun{roots} function, 
+which returns the roots of the polynomial, based on the 
+eigenvalues of the companion matrix \cite{Edelman1994}. 
 
-The first Hermite polynomials are
-\begin{eqnarray*}
-He_0(x)=1, \\
-He_1(x)=x
-\end{eqnarray*}
-The remaining Hermite polynomials satisfy the recurrence:
-\begin{eqnarray*}
-He_{n+1}(x) = xHe_n(x) - nHe_{n-1}(x),
-\end{eqnarray*}
-for $n=1,2,...$.
-
-\begin{example}
-(\emph{First Hermite polynomials})
-We have
-\begin{eqnarray*}
-He_2(x) 
-&=& xHe_1(x) - He_0(x) \\
-&=& x\cdot x - 1 \\
-&=& x^2 - 1.
-\end{eqnarray*}
-Similarily, 
-\begin{eqnarray*}
-He_3(x) 
-&=& xHe_2(x) - 2 He_1(x) \\
-&=& x(x^2-1) - 2x \\
-&=& x^3 - 3x.
-\end{eqnarray*}
-\end{example}
-
-The first Hermite polynomials are presented in the figure \ref{fig-hermitepoly1-5}.
-
-\begin{figure}
-\begin{center}
-\begin{tabular}{l}
-\hline
-$He_0(x)=1$\\
-$He_1(x)=x$\\
-$He_2(x)=x^2-1$\\
-$He_3(x)=x^3-3x$\\
-$He_4(x)=x^4-6x^2+3$\\
-$He_5(x)=x^5-10x^3+15x$\\
-\hline
-\end{tabular}
-\end{center}
-\caption{Hermite polynomials}
-\label{fig-hermitepoly1-5}
-\end{figure}
-
-The figure \ref{fig-Hermite03} plots the Hermite polynomials $He_n$, for $n=0,1,2,3$.
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.6\textwidth]{figures/hermite0-3.pdf}
-\end{center}
-\caption{The Hermite polynomials $He_n$, for $n=0,1,2,3$.}
-\label{fig-Hermite03}
-\end{figure}
-
-The figure \ref{fig-hermitepoly0-9} presents the coefficients $c_k$, for $k\geq 0$ of the 
-Hermite polynomials, so that  
-\begin{eqnarray}
-He_n(x) = \sum_{k=0}^n c_k x^k.
-\end{eqnarray}
-
-
-\begin{figure}
-\begin{center}
-\begin{tabular}{l|llllllllll}
-\hline
-$n$ &$c_0$&$c_1$&$c_2$&$c_3$&$c_4$&$c_5$&$c_6$&$c_7$&$c_8$&$c_9$\\
-\hline
-0&1&&&&&&&&&\\
-1&&1&&&&&&&&\\
-2&-1&&1&&&&&&&\\
-3&&-3&&1&&&&&&\\
-4&3&&-6&&1&&&&&\\
-5&&15&&-10&&1&&&&\\
-6&-15&&45&&-15&&1&&&\\
-7&&-105&&105&&-21&&1&&\\
-8&105&&-420&&210&&-28&&1&\\
-9&&945&&-1260&&378&&-36&&1\\
-\hline
-\end{tabular}
-\end{center}
-\caption{Coefficients of Hermite polynomials $He_n$, for $n=0,1,2,...,9$}
-\label{fig-hermitepoly0-9}
-\end{figure}
-
-The Hermite polynomials are orthogonal with respect to the weight $w(x)$. 
-Moreover, 
-\begin{eqnarray}
-\|He_n\|^2
-&=& \sqrt{2\pi} n!.
-\label{eq-hermitepolyorth}
-\end{eqnarray}
-Hence, 
-\begin{eqnarray}
-\label{eq-hermitepolyorth3}
-V(He_n(X))
-&=& n!,
-\end{eqnarray}
-for $n\geq 1$, where $X$ is a standard normal random variable. 
-
-The following \scifun{HermitePoly} Scilab function creates the Hermite polynomial 
-of order \scivar{n}.
+In the following script, we compute the roots of the 
+Chebyshev polynomials from degree 2 to 50 by the 
+two previous methods. 
+Then we compute the number of common digits, using the 
+\scifun{assert\_computedigits} function. 
 
 \lstset{language=scilabscript}
 \begin{lstlisting}
-function y=HermitePoly(n)
-    if (n==0) then
-        y=poly(1,"x","coeff")
-    elseif (n==1) then
-        y=poly([0 1],"x","coeff")
-    else
-        polyx=poly([0 1],"x","coeff")
-        // y(n-2)
-        yn2=poly(1,"x","coeff")
-        // y(n-1)
-        yn1=polyx
-        for k=2:n
-            y=polyx*yn1-(k-1)*yn2
-            yn2=yn1
-            yn1=y
-        end
+scf();
+for n=2:50
+    [x,w]=chebyshev_quadrature(n);
+    p=chebyshev_poly(n);
+    xp=real(roots(p));
+    xp=gsort(xp,"g","i");
+    if (modulo(n,2)==1) then
+        x(abs(x)<1.e-7)=[];
+        xp(abs(xp)<1.e-7)=[];
     end
-endfunction
-\end{lstlisting}
-
-The script:
-\lstset{language=scilabscript}
-\begin{lstlisting}
-for n=0:10
-    y=HermitePoly(x,n);
-    disp(y)
+    d=assert_computedigits(xp,x);
+    dmin=min(d);
+    mprintf("n=%d, dmin=%.1f\n",n,dmin)
+    if (modulo(n,2)==0) then
+        plot(n*ones(n,1),d,"bo")
+    else
+        plot((n-1)*ones(d),d,"bo")
+    end
 end
+xtitle("Accuracy of Chebyshev roots");
+xlabel("n");
+ylabel("Number of accurate digits");
 \end{lstlisting}
-produces the following output:
-\lstset{language=scilabscript}
-\begin{lstlisting}
-    1   
- 
-    x   
- 
-         2  
-  - 1 + x   
- 
-          3  
-  - 3x + x   
- 
-          2   4  
-    3 - 6x + x   
- 
-             3   5  
-    15x - 10x + x   
-\end{lstlisting}
-7
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Legendre polynomials}
+If $n$ is odd, then zero is an exact root. 
+But in this case, the equation \ref{eq-chebynodes} produces 
+a node which is close to $10^{-16}$, whereas the 
+\scifun{roots} function produces a corresponding node 
+which is exactly equal to zero. 
+Since there is no common digit between these two 
+nodes, and since both of them are sufficiently accurate 
+with respect to the absolute accuracy that we can expect, 
+we remove these nodes in the comparison. 
 
-\index{Legendre}
-In this section, we present Legendre polynomials and their properties. 
+The previous script produces the figure \ref{fig-acccheby}. 
+The figure shows that, when $n$ increases from 1 to 50, 
+the accuracy of the roots computed with the \scifun{roots} 
+function can decrease from 15 (the maximum) down to 1 digits 
+(the minimum). 
 
-Legendre polynomials are associated with the 
-unity weight
-\begin{eqnarray*}
-w(x)=1,
-\end{eqnarray*}
-for $x\in[-1,1]$.
-We have
-\begin{eqnarray*}
-\int_{-1}^1 w(x) dx =2.
-\end{eqnarray*}
-The associated probability distribution function is:
-\begin{eqnarray*}
-f(x)=\frac{1}{2},
-\end{eqnarray*}
-for $x\in[-1,1]$.
-This corresponds to the uniform distribution in probability theory.
-
-The first Legendre polynomials are
-\begin{eqnarray*}
-P_0(x)=1, \\
-P_1(x)=x
-\end{eqnarray*}
-The remaining Legendre polynomials satisfy the recurrence:
-\begin{eqnarray*}
-(n+1) P_{n+1}(x) = (2n+1) x P_n(x) - n P_{n-1}(x),
-\end{eqnarray*}
-for $n=1,2,...$.
-
-\begin{example}
-(\emph{First Legendre polynomials})
-We have
-\begin{eqnarray*}
-2 P_2(x) 
-&=&3xP_1(x)-P_0(x)\\
-&=&3x^2-1,
-\end{eqnarray*}
-which implies
-\begin{eqnarray*}
-P_2(x) 
-&=&\frac{1}{2}(3x^2-1).
-\end{eqnarray*}
-Similarily, 
-\begin{eqnarray*}
-3 P_3(x) 
-&=& 5xP_2(x) -2P_1(x)\\
-&=& 5x\frac{1}{2}(3x^2-1) -2x\\
-&=& \frac{15}{2}x^3-\frac{5}{2}x - 2x \\
-&=& \frac{15}{2}x^3-\frac{9}{2}x \\
-&=& \frac{1}{2}(15x^3-9x).
-\end{eqnarray*}
-Finally, we divide both sides of the equation by $3$ and 
-get
-\begin{eqnarray*}
-P_3(x) 
-&=& \frac{1}{2}(5x^3-3x).
-\end{eqnarray*}
-\end{example}
-
-The first Legendre polynomials are presented in the figure \ref{fig-legendrepoly1-5}.
 
 \begin{figure}
 \begin{center}
-\begin{tabular}{l}
-\hline
-$P_0(x)=1$\\
-$P_1(x)=x$\\
-$P_2(x)=\frac{1}{2}(3x^2-1)$\\
-$P_3(x)=\frac{1}{2}(5x^3-3x)$\\
-$P_4(x)=\frac{1}{8}(35x^4-30x^2+3)$\\
-$P_5(x)=\frac{1}{8}(63x^5-70x^3+15x)$\\
-\hline
-\end{tabular}
+\includegraphics[width=0.6\textwidth]{figures/accuracy_chebyshev.pdf}
 \end{center}
-\caption{Legendre polynomials}
-\label{fig-legendrepoly1-5}
+\caption{The accuracy of Chebyshev nodes.}
+\label{fig-acccheby}
 \end{figure}
 
-The Legendre polynomials are orthogonal with respect to $w(x)=1$. 
-Moreover, 
-\begin{eqnarray*}
-\|P_n\|^2
-&=& \frac{2}{2n+1}
-\end{eqnarray*}
-Furthermore, 
-\begin{eqnarray*}
-V(P_n(X))
-&=& \frac{1}{2n+1},
-\end{eqnarray*}
-for $n\geq 1$, where $X$ is a random variable uniform in the interval $[-1,1]$.
-
-The figure \ref{fig-Legendre03} plots the Legendre polynomials $P_n$, for $n=0,1,2,3$.
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.6\textwidth]{figures/legendre0-3.pdf}
-\end{center}
-\caption{The Legendre polynomials $P_n$, for $n=0,1,2,3$.}
-\label{fig-Legendre03}
-\end{figure}
-
-The following \scifun{LegendrePoly} Scilab function creates the Legendre polynomial 
-of order \scivar{n}.
-
-\lstset{language=scilabscript}
-\begin{lstlisting}
-function y=LegendrePoly(n)
-    if (n==0) then
-        y=poly(1,"x","coeff")
-    elseif (n==1) then
-        y=poly([0 1],"x","coeff")
-    else
-        polyx=poly([0 1],"x","coeff")
-        // y(n-2)
-        yn2=poly(1,"x","coeff")
-        // y(n-1)
-        yn1=polyx
-        for k=2:n
-            y=((2*k-1)*polyx*yn1-(k-1)*yn2)/k
-            yn2=yn1
-            yn1=y
-        end
-    end
-endfunction
-\end{lstlisting}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{Laguerre polynomials}
-
-\index{Laguerre}
-In this section, we present Laguerre polynomials and their properties. 
-
-Laguerre polynomials are associated with the 
-weight
-\begin{eqnarray*}
-w(x)=\exp(-x),
-\end{eqnarray*}
-for $x\geq 0$. 
-
-The figure \ref{fig-LaguerreW} plots the exponential weight function.
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.5\textwidth]{figures/ExpW.pdf}
-\end{center}
-\caption{The Exponential weight.}
-\label{fig-LaguerreW}
-\end{figure}
-
-We have:
-\begin{eqnarray*}
-\int_0^{+\infty} w(x) dx =1.
-\end{eqnarray*}
-Hence, the associated probability distribution function is:
-\begin{eqnarray*}
-f(x)=\exp(-x),
-\end{eqnarray*}
-for $x\geq 0$. 
-This is the standard exponential distribution in probability theory.
-
-The first Laguerre polynomials are
-\begin{eqnarray*}
-L_0(x)=1, \\
-L_1(x)=-x+1
-\end{eqnarray*}
-The remaining Laguerre polynomials satisfy the recurrence:
-\begin{eqnarray*}
-(n+1) L_{n+1}(x) = (2n+1-x) L_n(x) - n L_{n-1}(x),
-\end{eqnarray*}
-for $n=1,2,...$.
-
-The first Laguerre polynomials are presented in the figure \ref{fig-laguerrepoly1-5}.
+For a given $n$, the accuracy generally decreases when the 
+node is close to 1, as shown in the figure \ref{fig-acccheby2} 
+for $n=50$ and $n=100$.
 
 \begin{figure}
 \begin{center}
-\begin{tabular}{l}
-\hline
-$L_0(x)=1$\\
-$L_1(x)=-x+1$\\
-$L_2(x)=\frac{1}{2!}(x^2-4x+2)$\\
-$L_3(x)=\frac{1}{3!}(-x^3+9x^2-18x+6)$\\
-$L_4(x)=\frac{1}{4!}(x^4-16x^3+72x^2-96x+24)$\\
-$L_5(x)=\frac{1}{5!}(-x^5+25x^4-200x^3+600x^2-600x+120)$\\
-\hline
-\end{tabular}
+\includegraphics[width=0.45\textwidth]{figures/accuracy_chebyshev-n50.pdf}
+\includegraphics[width=0.45\textwidth]{figures/accuracy_chebyshev-n100.pdf}
 \end{center}
-\caption{Laguerre polynomials}
-\label{fig-laguerrepoly1-5}
+\caption{The accuracy of Chebyshev nodes when $n=50$ and $n=100$.}
+\label{fig-acccheby2}
 \end{figure}
 
-\begin{example}
-(\emph{First Laguerre polynomials})
-We have
-\begin{eqnarray*}
-2 L_2(x) 
-&=&(3-x)L_1(x) - L_0(x) \\
-&=&(3-x)(1-x) - 1 \\
-&=&3-x-3x+x^2-1 \\
-&=&x^2-4x+2.
-\end{eqnarray*}
-Hence, 
-\begin{eqnarray*}
-L_2(x) 
-&=&\frac{1}{2}(x^2-4x+2).
-\end{eqnarray*}
-Similarily, 
-\begin{eqnarray*}
-3 L_3(x) 
-&=&(5-x)L_2(x)-2L_1(x)\\
-&=&(5-x) \frac{1}{2}(x^2-4x+2) - 2(1-x).
-\end{eqnarray*}
-Therefore,
-\begin{eqnarray*}
-6 L_3(x) 
-&=&(5-x) (x^2-4x+2) - 4(1-x) \\
-&=&5x^2-20x+10-x^3+4x^2-2x-4+4x\\
-&=&-x^3+9x^2-18x+6,
-\end{eqnarray*}
-which implies
-\begin{eqnarray*}
-L_3(x) 
-&=&\frac{1}{6}(-x^3+9x^2-18x+6).
-\end{eqnarray*}
-\end{example}
-
-The figure \ref{fig-Laguerre03} plots the Laguerre polynomials $L_n$, for $n=0,1,2,3$.
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.6\textwidth]{figures/laguerre0-3.pdf}
-\end{center}
-\caption{The Laguerre polynomials $L_n$, for $n=0,1,2,3$.}
-\label{fig-Laguerre03}
-\end{figure}
-
-The Laguerre polynomials are orthogonal with respect to $w(x)=\exp(-x)$. 
-Moreover, 
-\begin{eqnarray*}
-\|L_n\|^2 
-&=& 1.
-\end{eqnarray*}
-Furthermore,
-\begin{eqnarray*}
-V(L_n(X))
-&=& 1,
-\end{eqnarray*}
-for $n\geq 1$, where $X$ is a standard exponential random variable.
-
-The following \scifun{LaguerrePoly} Scilab function creates the Laguerre polynomial 
-of order \scivar{n}.
-
+The case where $n=50$ is difficult to manage for the 
+\scifun{roots} function. 
+For example, the last two roots of the Chebyshev polynomial 
+of degree 50 are :
 \lstset{language=scilabscript}
 \begin{lstlisting}
-function y=LaguerrePoly(n)
-    if (n==0) then
-        y=poly(1,"x","coeff")
-    elseif (n==1) then
-        y=poly([1 -1],"x","coeff")
-    else
-        polyx=poly([0 1],"x","coeff")
-        // y(n-2)
-        yn2=poly(1,"x","coeff")
-        // y(n-1)
-        yn1=1-polyx
-        for k=2:n
-            y=((2*k-1-polyx)*yn1-(k-1)*yn2)/k
-            yn2=yn1
-            yn1=y
-        end
-    end
-endfunction
+    1.00039787307992989  
+    1.01163758359688472  
 \end{lstlisting}
+which are not even in the $[-1,1]$ interval. 
+
+Although our method based on the \scifun{roots} function 
+does not perform well in this case, this does not imply that 
+the algorithm computing the roots is, by itself, the cause 
+of the accuracy issue. 
+It is also possible that the recurrence we use to compute the 
+coefficients of the Chebyshev polynomial does not provide the 
+accuracy we need. 
+Notice, for example, that the nonzero coefficients of the Chebyshev 
+polynomial of degree 50 have a magnitude which range 
+from 1 up to approximately $10^{18}$. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\subsection{Chebyshev polynomials of the first kind}
+\subsection{Computing the nodes and weights}
+\label{sec-computenodes}
 
-\index{Chebyshev}
-In this section, we present Chebyshev polynomials of the first kind 
-and their properties. 
+In this section, we analyze a concrete method 
+to accurately compute the nodes and weights of the quadrature 
+rule. 
 
-It is important to mention that Chebyshev polynomials of the second kind 
-are not presented in this document.
+\begin{definition}
+(\emph{Jacobi matrix})
+\label{def-Jacobi}
+The Jacobi matrix of order $n$ is 
+$$
+J_n=
+\begin{pmatrix}
+\alpha_0 & \sqrt{\beta_1} & & & 0 \\
+\sqrt{\beta_1} & \alpha_1 & \sqrt{\beta_2} & & \\
+ & \ddots & \ddots & \ddots & \\
+ &  &  \sqrt{\beta_{n-1}} &  \alpha_{n-1} & \sqrt{\beta_{n}}\\
+0 &  &  &  \sqrt{\beta_{n}} & \alpha_n
+\end{pmatrix}
+$$
+\end{definition}
 
-Chebyshev polynomials are associated with the 
-weight
+Notice that the previous matrix is symmetric. 
+
+\begin{proposition}
+(\emph{Eigenvalues of the Jacobi matrix})
+\label{prop-eigenjacobi}
+The eigenvalues of the Jacobi matrix are the nodes of the quadrature 
+rule, i.e. if $x$ is a node of the quadrature rule, therefore
+\begin{eqnarray}
+\label{eq-eigenjacobi1}
+J_np(x) = xp(x),
+\end{eqnarray}
+where 
+\begin{eqnarray}
+p = 
+\begin{pmatrix}
+p_0 \\
+p_1\\
+\vdots \\
+p_n,
+\end{pmatrix}
+\label{eq-eigenjacobi2}
+\end{eqnarray}
+where $p_i$ is the orthonormal polynomial of degree $i$, 
+for $i=0,...,n$. 
+\end{proposition}
+
+\begin{proof}
+For $k=0,1,...,n$ and for any $x\in I$, the 
+equation \ref{eq-threetermnorm1} implies :
 \begin{eqnarray*}
-w(x)=\frac{1}{\sqrt{1-x^2}},
+\sqrt{\beta_{k+1}} p_{k+1}(x)
+&=&(x-\alpha_k) p_k(x) - \sqrt{\beta_k} p_{k-1}(x) \\
+&=&x p_k(x) -\alpha_k p_k(x)  - \sqrt{\beta_k} p_{k-1}(x).
 \end{eqnarray*}
-for $x\in[-1,1]$. 
-This weight does not correspond to a particular distribution in probability theory.
-
-The first Chebyshev polynomials are
+Therefore, 
+\begin{eqnarray}
+\label{eq-eigenjacobi3}
+x p_k(x)
+&=& \sqrt{\beta_k} p_{k-1}(x) +\alpha_k p_k(x)  
++ \sqrt{\beta_{k+1}} p_{k+1}(x).
+\end{eqnarray}
+The definition of the Jacobi matrix and 
+the equation \ref{eq-eigenjacobi2} implies :
 \begin{eqnarray*}
-T_0(x)=1, \\
-T_1(x)=x
+J_n p 
+&=& 
+\begin{pmatrix}
+\alpha_0 p_0 + \sqrt{\beta_1} p_1 \\
+\sqrt{\beta_1} p_0 + \alpha_1 p_1 + \sqrt{\beta_2} p_2 \\
+\vdots \\
+\sqrt{\beta_{n-1}} p_{n-2} + \alpha_{n-1} p_{n-1} + \sqrt{\beta_n} p_n \\
+\sqrt{\beta_{n}} p_{n-1} + \alpha_{n} p_{n}
+\end{pmatrix} \\
+&=& 
+\begin{pmatrix}
+x p_0 \\
+x p_1 \\
+\vdots \\
+x p_{n-1} \\
+x p_{n}
+\end{pmatrix}
+-
+\begin{pmatrix}
+0 \\
+0 \\
+\vdots \\
+0 \\
+\sqrt{\beta_{n+1}} p_{n+1}
+\end{pmatrix}
+,
 \end{eqnarray*}
-The remaining Chebyshev polynomials satisfy the recurrence:
+where we have used the equation \ref{eq-eigenjacobi3} in 
+the last equality. 
+If $x$ is a root of $p_{n+1}$, then $p_{n+1}(x)=0$, 
+and the previous equation implies the equation \ref{eq-eigenjacobi1}.
+\end{proof}
+
+
+\begin{proposition}
+(\emph{Weights from the design matrix})
+\label{prop-weightsdesign}
+Consider the vectors $\alpha,\bv\in RR^{n+1}$, 
+defined by :
+\begin{eqnarray}
+\alpha = 
+\begin{pmatrix}
+\alpha_1 \\
+\vdots \\
+\alpha_{n+1}
+\end{pmatrix}
+,\qquad 
+\bv = 
+\begin{pmatrix}
+\sqrt{\beta_0} \\
+0 \\
+\vdots \\
+0
+\end{pmatrix}
+.
+\label{eq-weightsdesign3}
+\end{eqnarray}
+The weights of the quadrature rule satisfy the equality 
+\begin{eqnarray}
+P\alpha = \bv,
+\label{eq-weightsdesign1}
+\end{eqnarray}
+where $P$ is a $n+1$ by $n+1$ design matrix which entries are :
+\begin{eqnarray}
+p_{ij} = p_{i-1}(x_j),
+\label{eq-weightsdesign2}
+\end{eqnarray}
+for $i,j=1,2,...,n+1$ where $p_0,...,p_n$ are orthonormal 
+polynomials.
+\end{proposition}
+
+
+\begin{proof}
+For $i=0,...,n$, the quadrature rule \ref{eq-quadrule} integrates 
+$p_i$ exactly, since $p_i$ is a polynomial of degree lower than 
+$2n+1$. 
+Therefore, 
+$$
+\int_I p_i(x)w(x) dx = \sum_{j=1}^{n+1}\alpha_j p_i(x_j),
+$$
+for $i=0,...,n$. 
+However, the equation \ref{eq-threetermnorm0} implies :
 \begin{eqnarray*}
-T_{n+1}(x) = 2x T_n(x) - T_{n-1}(x),
+\int_I p_i(x)w(x) dx
+&=& \sqrt{\beta_0} \int_i p_i(x) p_0(x)w(x)dx \\
+&=& \sqrt{\beta_0} (p_i,p_0).
 \end{eqnarray*}
-for $n=1,2,...$.
+Therefore, 
+$$
+\sum_{j=1}^{n+1}\alpha_j p_i(x_j)
+=\sqrt{\beta_0} (p_i,p_0)
+$$
+for $i=0,...,n$.
+The previous expression is equal to $\sqrt{\beta_0}$ 
+if $i=0$ and is equal to zero otherwise, which concludes the 
+proof. 
+\end{proof}
 
-The first Chebyshev polynomials are presented in the figure \ref{fig-Chebyshevpoly1-5}.
+TODO : insert the proposition for which the following is the 
+proof...
 
-\begin{figure}
-\begin{center}
-\begin{tabular}{l}
-\hline
-$T_0(x)=1$\\
-$T_1(x)=x$\\
-$T_2(x)=2x^2-1$\\
-$T_3(x)=4x^3-3x$\\
-$T_4(x)=8x^4-8x^2+1$\\
-$T_5(x)=16x^5-20x^3+5x$\\
-\hline
-\end{tabular}
-\end{center}
-\caption{Chebyshev polynomials of the first kind}
-\label{fig-Chebyshevpoly1-5}
-\end{figure}
-
-\begin{example}
-(\emph{First Chebyshev polynomials})
-We have
+\begin{proof}
+We consider the equation \ref{eq-eigenjacobi1}, where $p(x)$ 
+is an eigenvector of $J_n$. 
+Let $\bu\in\RR^{n+1}$ be a normalized eigenvector of the Jacobi 
+matrix :
 \begin{eqnarray*}
-T_2(x)
-&=&2xT_1(x)-T_0(x)\\
-&=&2x^2-1.
+\bu
+&=&\frac{p(x)}{\|p(x)\|} \\
+&=& \frac{p(x)}{\sqrt{\sum_{i=0}^n p_i(x)^2}}.
 \end{eqnarray*}
-Similarily, 
+The first component of the previous vector is 
 \begin{eqnarray*}
-T_3(x)
-&=&2xT_2(x)-T_1(x)\\
-&=&2x(2x^2-1)-x\\
-&=&4x^3-2x-x\\
-&=&4x^3-3x.
+u_1
+&=& \frac{p_0(x)}{\sqrt{\sum_{i=0}^n p_i(x)^2}} \\
+&=& \frac{1}{\sqrt{\sum_{i=0}^n p_i(x)^2}} \frac{1}{\sqrt{\beta_0}}, 
 \end{eqnarray*}
-\end{example}
+after the equation \ref{eq-threetermnorm0}. 
+We square the previous equation and get :
+\begin{eqnarray*}
+\beta_0 u_1^2
+&=& \frac{1}{\sum_{i=0}^n p_i(x)^2}.
+\end{eqnarray*}
+\end{proof}
 
-The figure \ref{fig-Chebyshev03} plots the Chebyshev polynomials $T_n$, for $n=0,1,2,3$.
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.6\textwidth]{figures/chebyshev0-3.pdf}
-\end{center}
-\caption{The Chebyshev polynomials $T_n$, for $n=0,1,2,3$.}
-\label{fig-Chebyshev03}
-\end{figure}
-
-The following \scifun{ChebyshevPoly} Scilab function creates the Chebyshev polynomial 
-of order \scivar{n}.
-
-\lstset{language=scilabscript}
-\begin{lstlisting}
-function y=ChebyshevPoly(n)
-    if (n==0) then
-        y=poly(1,"x","coeff")
-    elseif (n==1) then
-        y=poly([0 1],"x","coeff")
-    else
-        polyx=poly([0 1],"x","coeff")
-        // y(n-2)
-        yn2=poly(1,"x","coeff")
-        // y(n-1)
-        yn1=polyx
-        for k=2:n
-            y=2*polyx*yn1-yn2
-            yn2=yn1
-            yn1=y
-        end
-    end
-endfunction
-\end{lstlisting}
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-\subsection{Accuracy of evaluation}
-
-In this section, we present the accuracy issues which 
-appear when we evaluate the orthogonal polynomials with 
-large values of the polynomial degree $n$.
-More precisely, we present a fundamental limitation in the 
-accuracy that can be achieved by the polynomial representation 
-of the orthogonal polynomials, while a sufficient accuracy can 
-be achieved with a different evaluation algorithm. 
-
-The following \scifun{LaguerreEval} function evaluates the 
-Laguerre polynomial of degree \scivar{n} at point \scivar{x}. 
-One one hand, the \scifun{LaguerrePoly} function creates a polynomial 
-which can be evaluated with the \scifun{horner} function, while, on 
-the other hand, the function \scifun{LaguerreEval} directly evaluates 
-the polynomial. 
-As we are going to see soon, although the recurrence is the same, 
-the numerical performances of these two functions is rather different. 
-
-\lstset{language=scilabscript}
-\begin{lstlisting}
-function y=LaguerreEval(x,n)
-    if (n==0) then
-        nrows=size(x,"r")
-        y=ones(nrows,1)
-    elseif (n==1) then
-        y=1-x
-    else
-        // y(n-2)
-        yn2=1
-        // y(n-1)
-        yn1=1-x
-        for k=2:n
-            y=((2*k-1-x).*yn1-(k-1)*yn2)/k
-            yn2=yn1
-            yn1=y
-        end
-    end
-endfunction
-\end{lstlisting}
-
-Consider the value of the polynomial $L_{100}$ at the point $x=10$. 
-From Wolfram Alpha, which uses an arbitrary precision computer system, 
-the exact value of $L_{100}(10)$ is
-$$
-13.277662844303454137789892644070318985922997400185621...
-$$
-In the following session, we compare the accuracies of \scifun{LaguerrePoly} 
-and \scifun{LaguerreEval}. 
-\lstset{language=scilabscript}
-\begin{lstlisting}
--->n=100;
--->x=10;
--->L=LaguerrePoly(n);
--->y1=horner(L,x)
- y1  =
-    3.695D+08  
--->y2=LaguerreEval(x,n)
- y2  =
-    13.277663  
-\end{lstlisting}
-We see that the polynomial created by \scifun{LaguerrePoly} 
-does not produce a sufficient accuracy, while \scifun{LaguerreEval} 
-seems to be accurate. 
-In fact, the value produced by \scifun{LaguerreEval} has more than 15 
-correct decimal digits.
-
-In order to see the trend when $x$ and $n$ increases, we compute the 
-number of common digits, in base 2, in the evaluation of $L_n(x)$, 
-computed from \scifun{LaguerrePoly} and \scifun{LaguerreEval}. 
-Since Scilab uses double precision floating point numbers with 64 
-bits and 53 bits of precision, this number varies from 53 (when 
-the two functions return exactly the same value) 
-to 0 (when the two functions return two value which have no 
-digit in common).
-The figure \ref{fig-LaguerreD} plots the number of common digits, 
-when $n$ ranges from 1 to 100 and $x$ ranges from 1 to 21.
-
-\begin{figure}[htbp]
-\begin{center}
-\includegraphics[width=0.5\textwidth]{figures/laguerredigits.pdf}
-\end{center}
-\caption{
-The number of common digits in the evaluation of Laguerre polynomials, 
-for increasing $n$ and $x$.
-}
-\label{fig-LaguerreD}
-\end{figure}
-
-We see that the number of correct digits produced by \scifun{LaguerrePoly} 
-decreases when $x$ and $n$ increase. 
-
-The explanation for this fact is that the polynomial representation of 
-the Laguerre polynomial forces to use $n=100$ additions 
-of positive and negative powers of $x$. 
-This computation is ill-conditionned, because it involves large numbers 
-with different signs.
-
-For example, the following session presents some of the coefficients 
-of $L_{100}$.
-\lstset{language=scilabscript}
-\begin{lstlisting}
--->L
- L  =
-                    2        3            4         5            6       
-    1 - 100x + 2475x - 26950x + 163384.37x - 627396x + 1655628.3x        
-                        7            8             9           10        
-            - 3176103.3x + 4615275.2x - 5242040.9x + 4770257.2x          
-[...]
-                        95           96           97           98        
-            - 7.28D-141x + 3.95D-144x - 1.68D-147x + 5.25D-151x          
-                         99          100                                 
-            - 1.07D-154x + 1.07D-158x                                    
-\end{lstlisting}
-We see that the coefficients signs alternate. 
-
-Consider $n$ real numbers $y_i$, for $i=1,2,...,n$, representing the 
-monomial values which appear in the polynomial representation. 
-We are interested in the sum 
-$$
-S=y_1+y_2+...+y_n.
-$$
-We know from numerical analysis \cite{Higham:2002:ASN} that the 
-condition number of a sum is
-$$
-\frac{|y_1|+|y_2|+...|y_n|}{|y_1+y_2+...y_n|}.
-$$
-Hence, when the sum $S$ is small in magnitude, but involves 
-large terms $y_i$, the condition number is large. 
-In other words, small relative errors in $y_i$ are converted into 
-large relative errors in $S$, and this is what happens for polynomials. 
-
-Hence, the polynomial representation should be avoided in practice to 
-evaluate the orthogonal polynomial, although they are a convenient 
-way of using them in Scilab. 
-On the other hand, a straightforward evaluation of the polynomial 
-value based on the recurrence formula can produce a good accuracy.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Notes and references}
-
-The classic \cite{abramowitz+stegun} gives a brief overview of the 
-main results on orthogonal polynomials in the chapter 22 "Orthogonal polynomials". 
-More details on orthogonal polynomials are presented 
-in \cite{Arfken2005}, especially the chapter 12 "Legendre functions" and 
-chapter 13 "More special functions". 
-
-The book \cite{AnAsRo99} has three chapters on orthogonal polynomials, 
-including quadrature, and other advanced topics.
-
-One of the references on the topic is \cite{Szego1975}, which covers the 
-topic in depth.
-
-In the appendices of \cite{LeMaitreKnio2010}, we can find a 
-presentation of the most common orthogonal polynomials 
-used in uncertainty analysis.
-
 
 More details on the link between quadrature rules, the 
 Lagrangian interpolating polynomial and orthogonal 
@@ -1796,5 +1388,3 @@ chapter 10 "Orthogonal polynomials in approximation theory".
 
 The three-term recurrence of orthogonal polynomials 
 is presented in \cite{Quarteroni2000}, and proved in \cite{ANU:1770376}.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
