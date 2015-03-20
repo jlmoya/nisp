@@ -326,6 +326,133 @@ function y=LegendrePoly(n)
 endfunction
 \end{lstlisting}
 
+\begin{proposition}
+(\emph{Rodrigues formula for Legendre polynomials})
+Legendre polynomials are so that :
+\begin{eqnarray}
+\label{eqn-rodrileg}
+P_n(x)=\frac{1}{2^n n!} \frac{d^n}{dx^n} ((x^2-1)^n),
+\end{eqnarray}
+for $x\in[-1,1]$.
+\end{proposition}
+
+The previous proposition will not be proven here.
+
+\begin{definition}
+(\emph{Kronecker symbol})
+For any integers $i$ and $j$, the Kronecker symbol is 
+\begin{eqnarray}
+\label{eqn-defkron}
+\delta_{ij} = \left\{
+\begin{array}{ll}
+1 & \textrm{ if } i=j, \\
+0 & \textrm{ otherwise.}
+\end{array}
+\right.
+\end{eqnarray}
+\end{definition}
+
+\begin{proposition}
+\label{prop-ortholeg}
+(\emph{Orthogonality of Legendre polynomials})
+Legendre polynomials are orthogonal, and 
+\begin{eqnarray}
+\label{eqn-ortholeg}
+\int_{-1}^1 P_n(x) P_m(x) dx = \frac{2}{2n+1} \delta_{nm},
+\end{eqnarray}
+for $n,m\geq 0$.
+\end{proposition}
+
+\begin{proof}
+We first prove the equation \ref{eqn-ortholeg} when $m\neq n$. 
+
+Rodrigues' formula \ref{eqn-rodrileg} implies :
+\begin{eqnarray*}
+\int_{-1}^1 P_n(x) P_m(x) dx 
+&=& \frac{1}{2^{n+m} n! m!} \int_{-1}^1 \frac{d^n}{dx^n} ((x^2-1)^n) \frac{d^m}{dx^m} ((x^2-1)^m) dx.
+\end{eqnarray*}
+Integration by part implies :
+\begin{eqnarray}
+&&\int_{-1}^1 \frac{d^n}{dx^n} ((x^2-1)^n) \frac{d^m}{dx^m} ((x^2-1)^m) dx \nonumber \\
+&&= 
+\left[ \frac{d^{n-1}}{dx^{n-1}} ((x^2-1)^n) \frac{d^m}{dx^m} ((x^2-1)^m) dx \right]_{-1}^1 \nonumber \\
+&& - \int_{-1}^1 \frac{d^{n-1}}{dx^{n-1}} ((x^2-1)^n) \frac{d^{m+1}}{dx^{m+1}} ((x^2-1)^m) dx.
+\label{eqn-ortholeg1}
+\end{eqnarray}
+
+Differentiating the polynomial $(x^2-1)^n$ one times implies :
+\begin{eqnarray*}
+\frac{d}{dx} ((x^2-1)^n) = 2nx(x^2-1)^{n-1}.
+\end{eqnarray*}
+This shows that the first derivative of $(x^2-1)^n$ has $(x^2-1)^{n-1}$ as 
+a factor. 
+This is true up to the $(n-1)$-th derivative of $(x^2-1)^n$. 
+Hence, the $(n-1)$-th derivative 
+\begin{eqnarray*}
+\frac{d^{n-1}}{dx^{n-1}} ((x^2-1)^n) 
+\end{eqnarray*}
+has $x^2-1$ as a factor. 
+Therefore the $(n-1)$-th derivative of $(x^2-1)^n$ is equal to zero for $x=-1$ and $x=1$. 
+Hence, the first expression in the equation \ref{eqn-ortholeg1} is zero, 
+which implies :
+\begin{eqnarray*}
+&&\int_{-1}^1 \frac{d^n}{dx^n} ((x^2-1)^n) \frac{d^m}{dx^m} ((x^2-1)^m) dx \\
+&&=- \int_{-1}^1 \frac{d^{n-1}}{dx^{n-1}} ((x^2-1)^n) \frac{d^{m+1}}{dx^{m+1}} ((x^2-1)^m) dx.
+\end{eqnarray*}
+We continue to integrate by part $n-1$ more times, and get :
+\begin{eqnarray}
+\int_{-1}^1 P_n(x)P_m(x) 
+=\frac{(-1)^n}{2^{n+m} n! m!} \int_{-1}^1 (x^2-1)^n \frac{d^{m+n}}{dx^{m+n}} ((x^2-1)^m) dx,
+\label{eqn-ortholeg2}
+\end{eqnarray}
+where the expression $(-1)^n$ comes from multiplying the minus sign 
+in front of the integral $n$ times.
+
+Now, suppose that $m<n$ (in the case where $m>n$, then we just switch $m$ and 
+$n$). 
+This implies $2m<m+n$. 
+But the leading monomial of $(x^2-1)^m$ is $x^{2m}$, which shows that 
+the derivative in the right hand side of the previous integral is zero,  
+and concludes the first part of the proof.
+
+We now prove the equation \ref{eqn-ortholeg} when $m= n$. 
+The equation \ref{eqn-ortholeg2} implies :
+\begin{eqnarray}
+\int_{-1}^1 P_n(x)^2 dx 
+=\frac{(-1)^n}{2^{2n} (n!)^2} \int_{-1}^1 (x^2-1)^n \frac{d^{2n}}{dx^{2n}} ((x^2-1)^n) dx,
+\label{eqn-ortholeg3}
+\end{eqnarray}
+
+The polynomial $(x^2-1)^n$ has leading monomial $x^{2n}$. 
+Differentiating this polynomial $2n$ times cancels all terms, 
+except for the leading term $x^{2n}$. 
+This implies :
+\begin{eqnarray*}
+\frac{d^{2n}}{dx^{2n}} ((x^2-1)^n) dx
+&=& \frac{d^{2n}}{dx^{2n}} x^{2n} dx \\
+&=& (2n)!.
+\end{eqnarray*}
+
+We plug the previous equation into \ref{eqn-ortholeg3}, which implies 
+\begin{eqnarray}
+\int_{-1}^1 P_n(x)^2 dx 
+=(-1)^n  \frac{(2n)!}{2^{2n} (n!)^2} \int_{-1}^1 (x^2-1)^n dx.
+\label{eqn-ortholeg4}
+\end{eqnarray}
+
+It can be proved (see section \ref{sec-legcos}) that 
+\begin{eqnarray*}
+\int_{-1}^1 (x^2-1)^n dx = (-1)^n \frac{(n!)^2 2^{2n+1}}{(2n+1)!}.
+\end{eqnarray*}
+We plug the previous equation into \ref{eqn-ortholeg4} and get :
+\begin{eqnarray*}
+\int_{-1}^1 P_n(x)^2 dx 
+&=&(-1)^n  \frac{(2n)!}{2^{2n} (n!)^2} (-1)^n \frac{(n!)^2 2^{2n+1}}{(2n+1)!} \\
+&=&\frac{2}{2n+1},
+\end{eqnarray*}
+and concludes the proof.
+\end{proof}
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Laguerre polynomials}
@@ -749,6 +876,8 @@ topic in depth.
 In the appendices of \cite{LeMaitreKnio2010}, we can find a 
 presentation of the most common orthogonal polynomials 
 used in uncertainty analysis.
+
+The proposition \ref{prop-ortholeg} is given in \cite{Griffiths2005}, chapter 6.
 
 
 

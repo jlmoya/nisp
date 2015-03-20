@@ -6,7 +6,7 @@
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \appendix 
-\section{Gaussian integrals}
+\section{Integrals}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \subsection{Gaussian integral}
@@ -68,7 +68,7 @@ The previous proof does not take into account the improper integrals
 which appear during the computation. 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\subsection{Weighted integral of powers of x}
+\subsection{Weighted Gaussian integral of powers of x}
 \label{sec-wintx2}
 
 \begin{proposition}
@@ -148,3 +148,105 @@ $I_0=\sqrt{2\pi}$, which concludes the proof.
 Consider the Gaussian weight function $w(x)=\exp(-x^2/2)$. 
 The consequence of the propositions \ref{prop-wintinodd} and \ref{prop-wintineven} 
 is that a monomial $x^n$ is in $L_w^2(\RR)$, for any integer $n$. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{A Legendre integral}
+\label{sec-legcos}
+
+The goal of this section is to prove the following proposition. 
+
+
+\begin{proposition}
+\label{prop-legcos1}
+For any integer $n$, 
+\begin{eqnarray}
+\label{eq-legcos1}
+\int_{-1}^1 (x^2-1)^n dx = (-1)^n \frac{(n!)^2 2^{2n+1}}{(2n+1)!}.
+\end{eqnarray}
+\end{proposition}
+
+\begin{proof}
+Consider the change of variable $x=\sin(\theta)$ for $\theta\in[-\pi/2,\pi/2]$. 
+Therefore $dx =\cos(\theta)d\theta$. 
+Moreover, 
+\begin{eqnarray*}
+x^2-1 
+&=& \sin(\theta)^2 - 1 \\
+&=& - \cos(\theta)^2.
+\end{eqnarray*}
+Hence, 
+\begin{eqnarray*}
+\int_{-1}^1 (x^2-1)^n dx = 
+(-1)^n \int_{-\pi/2}^{\pi/2} \cos(\theta)^{2n+1} d\theta.
+\end{eqnarray*}
+
+Let $I_n$ denote the integral :
+\begin{eqnarray*}
+I_n = \int_{-\pi/2}^{\pi/2} \cos(\theta)^{2n+1} d\theta.
+\end{eqnarray*}
+
+We are going to prove that 
+\begin{eqnarray}
+\label{eq-legcos3}
+I_n =\frac{(n!)^2 2^{2n+1}}{(2n+1)!},
+\end{eqnarray}
+which will immediately lead to the equation \ref{eq-legcos1}.
+
+In order to do this, we are going to derive a recurrence formula for 
+$I_n$. 
+Integrating by part, we get :
+\begin{eqnarray*}
+I_n
+&=& \int_{-\pi/2}^{\pi/2} \cos(\theta)^{2n}  \cos(\theta) d\theta \\
+&=& 
+\left[ \cos(\theta)^{2n}  \sin(\theta) \right]_{-\pi/2}^{\pi/2}
++ \int_{-\pi/2}^{\pi/2} 2n  \cos(\theta)^{2n-1}  \sin(\theta) \sin(\theta) d\theta\\
+&=& 2n  \int_{-\pi/2}^{\pi/2} \cos(\theta)^{2n-1}  \sin(\theta)^2 d\theta,
+\end{eqnarray*}
+since the $\sin$ function is zero at $\theta=-\pi/2$ and $\theta=\pi/2$.
+This implies :
+\begin{eqnarray*}
+I_n
+&=& 2n  \int_{-\pi/2}^{\pi/2} \cos(\theta)^{2n-1}  (1-\cos(\theta)^2) d\theta \\
+&=& 2n  \int_{-\pi/2}^{\pi/2} \cos(\theta)^{2n-1}  d\theta 
+- 2n  \int_{-\pi/2}^{\pi/2} \cos(\theta)^{2n+1}  d\theta \\
+&=& 2n  I_{n-1}   - 2n  I_n.
+\end{eqnarray*}
+We move $I_n$ from the right to the left hand side and get :
+\begin{eqnarray*}
+(2n+1) I_n = 2n  I_{n-1}.
+\end{eqnarray*}
+Therefore, 
+\begin{eqnarray}
+\label{eq-legcos4}
+I_n = \frac{2n}{2n+1}  I_{n-1},
+\end{eqnarray}
+for $n\geq 0$.
+
+The first term in the recurrence is 
+\begin{eqnarray*}
+I_0 
+&=& \int_{-\pi/2}^{\pi/2} \cos(\theta) d\theta \\
+&=& \left[\sin(\theta) \right]_{-\pi/2}^{\pi/2} \\
+&=& 2.
+\end{eqnarray*}
+
+We can now prove that the equation \ref{eq-legcos3} is true, by 
+recurrence on $n$. 
+Assuming that $0!=1$, the previous equation shows that the 
+equation \ref{eq-legcos3} is true for $n=0$. 
+
+Assume that the recurrence is correct for $n-1$. 
+This implies :
+\begin{eqnarray*}
+I_{n-1} =\frac{((n-1)!)^2 2^{2n-1}}{(2n-1)!}.
+\end{eqnarray*}
+The equation \ref{eq-legcos4} then implies :
+\begin{eqnarray*}
+I_n 
+&=& \frac{2n}{2n+1}  \frac{((n-1)!)^2 2^{2n-1}}{(2n-1)!} \\
+&=& \frac{n^2}{n(2n+1)}  \frac{((n-1)!)^2 2^{2n}}{(2n-1)!} \\
+&=& \frac{(n!)^2 2^{2n}}{(2n+1)!},
+\end{eqnarray*}
+which shows that the recurrence is true for $n$ and concludes the proof.
+\end{proof}
