@@ -44,9 +44,10 @@ He_0(x)=1, \\
 He_1(x)=x
 \end{eqnarray*}
 The remaining Hermite polynomials satisfy the recurrence:
-\begin{eqnarray*}
+\begin{eqnarray}
+\label{eqn-hermiterec}
 He_{n+1}(x) = xHe_n(x) - nHe_{n-1}(x),
-\end{eqnarray*}
+\end{eqnarray}
 for $n=1,2,...$.
 
 \begin{example}
@@ -193,7 +194,104 @@ produces the following output:
              3   5  
     15x - 10x + x   
 \end{lstlisting}
-7
+
+\begin{proposition}
+(\emph{Rodrigues formula for Hermite polynomials})
+Hermite polynomials are so that :
+\begin{eqnarray}
+\label{eqn-rodriher}
+He_n(x)=(-1)^n e^{\frac{x^2}{2}} \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}} \right),
+\end{eqnarray}
+for $x\in \RR$.
+\end{proposition}
+
+The previous proposition will not be proved here.
+
+\begin{proposition}
+\label{prop-orthoher}
+(\emph{Orthogonality of Hermite polynomials})
+Hermite polynomials are orthogonal, and 
+\begin{eqnarray}
+\label{eqn-orthoherm}
+\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx = \sqrt{2\pi} n! \delta_{nm},
+\end{eqnarray}
+for $n,m\geq 0$.
+\end{proposition}
+
+\begin{proof}
+Rodrigues' formula for Hermite polynomials imply :
+\begin{eqnarray}
+\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx 
+&=& (-1)^{n} 
+\int_{-\infty}^\infty e^{\frac{x^2}{2}} \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x) e^{-\frac{x^2}{2}}  dx \nonumber \\
+&=& (-1)^{n} 
+\int_{-\infty}^\infty \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x)  dx
+\label{eqn-orthoherm1}
+\end{eqnarray}
+
+Integrating by part, we get :
+\begin{eqnarray*}
+\int_{-\infty}^\infty \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x)  dx 
+&=&\left[ \frac{d^{n-1}}{dx^{n-1}} \left(e^{-\frac{x^2}{2}}\right) He_m(x) \right]_{-\infty}^\infty  
+- \int_{-\infty}^\infty \frac{d^{n-1}}{dx^{n-1}} \left(e^{-\frac{x^2}{2}}\right) \frac{d}{dx} He_m(x) dx
+\end{eqnarray*}
+
+However, 
+\begin{eqnarray*}
+\frac{d}{dx} \left(e^{-\frac{x^2}{2}}\right)
+= -2x e^{-\frac{x^2}{2}}.
+\end{eqnarray*}
+This shows that $e^{-\frac{x^2}{2}}$ is a factor of the first derivative of $e^{-\frac{x^2}{2}}$. 
+By recurrence, using the derivative of a product, this is also true for any derivative of $e^{-\frac{x^2}{2}}$. 
+This implies :
+\begin{eqnarray*}
+\left[ \frac{d^{n-1}}{dx^{n-1}} \left(e^{-\frac{x^2}{2}}\right) He_m(x) \right]_{-\infty}^\infty = 0,
+\end{eqnarray*}
+for any integer $n$, since the limit of $e^{-\frac{x^2}{2}}$ at infinity is zero. 
+
+Therefore, 
+\begin{eqnarray*}
+\int_{-\infty}^\infty \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x)  dx 
+&=&- \int_{-\infty}^\infty \frac{d^{n-1}}{dx^{n-1}} \left(e^{-\frac{x^2}{2}}\right) \frac{d}{dx} He_m(x) dx
+\end{eqnarray*}
+Integrating $n-1$ more times by part, we get :
+\begin{eqnarray*}
+\int_{-\infty}^\infty \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x)  dx 
+&=&(-1)^n \int_{-\infty}^\infty e^{-\frac{x^2}{2}} \frac{d^n}{dx^n} He_m(x) dx
+\end{eqnarray*}
+We plug the previous equation into \ref{eqn-orthoherm1} and get :
+\begin{eqnarray}
+\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx 
+&=& (-1)^{n}  (-1)^n \int_{-\infty}^\infty e^{-\frac{x^2}{2}} \frac{d^n}{dx^n} He_m(x) dx \nonumber \\
+&=& \int_{-\infty}^\infty e^{-\frac{x^2}{2}} \frac{d^n}{dx^n} He_m(x) dx
+\label{eqn-orthoherm2}
+\end{eqnarray}
+
+We first assume that $n\neq m$ and prove that the integral is zero.
+
+Assume that $n> m$ (otherwise, we just switch $n$ and $m$). 
+Since $He_m$ is a degree $m$ polynomial, its $n$-th derivative is zero. 
+This implies that the previous integral is zero, which proves that the equation \ref{eqn-orthoherm} 
+is true when $n\neq m$. 
+
+Secondly, assume that $n=m$. 
+The equation \ref{eqn-orthoherm2} implies :
+\begin{eqnarray*}
+\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx 
+&=& \int_{-\infty}^\infty e^{-\frac{x^2}{2}} \frac{d^n}{dx^n} He_n(x) dx.
+\end{eqnarray*}
+The equation \ref{eqn-hermiterec} makes clear that $He_n$ is a monic degree $n$ polynomial. 
+In other words, its leading term is $x^n$. 
+The $n$-th derivative of this monomial is $n!$ and the $n$-th derivative of lower degree 
+monomials is zero. 
+Hence, 
+\begin{eqnarray*}
+\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx 
+&=& n! \int_{-\infty}^\infty e^{-\frac{x^2}{2}} dx \\
+&=& n! \sqrt{2\pi},
+\end{eqnarray*}
+where we have used the Gaussian integral proved in the section \ref{sec-gaussinteg}.
+\end{proof}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Legendre polynomials}
@@ -336,21 +434,8 @@ P_n(x)=\frac{1}{2^n n!} \frac{d^n}{dx^n} ((x^2-1)^n),
 for $x\in[-1,1]$.
 \end{proposition}
 
-The previous proposition will not be proven here.
+The previous proposition will not be proved here.
 
-\begin{definition}
-(\emph{Kronecker symbol})
-For any integers $i$ and $j$, the Kronecker symbol is 
-\begin{eqnarray}
-\label{eqn-defkron}
-\delta_{ij} = \left\{
-\begin{array}{ll}
-1 & \textrm{ if } i=j, \\
-0 & \textrm{ otherwise.}
-\end{array}
-\right.
-\end{eqnarray}
-\end{definition}
 
 \begin{proposition}
 \label{prop-ortholeg}
