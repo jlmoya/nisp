@@ -205,6 +205,7 @@ He_n(x)=(-1)^n e^{\frac{x^2}{2}} \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}} \righ
 for $x\in \RR$.
 \end{proposition}
 
+
 The previous proposition will not be proved here.
 
 \begin{proposition}
@@ -213,10 +214,16 @@ The previous proposition will not be proved here.
 Hermite polynomials are orthogonal, and 
 \begin{eqnarray}
 \label{eqn-orthoherm}
-\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx = \sqrt{2\pi} n! \delta_{nm},
+(He_n,He_m) = \sqrt{2\pi} n! \delta_{nm},
 \end{eqnarray}
 for $n,m\geq 0$.
 \end{proposition}
+
+In terms of integrals, the previous equation is :
+$$
+\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx = \sqrt{2\pi} n! \delta_{nm},
+$$
+where $w$ is the weight of Hermite polynomials. 
 
 \begin{proof}
 Rodrigues' formula for Hermite polynomials imply :
@@ -443,10 +450,16 @@ The previous proposition will not be proved here.
 Legendre polynomials are orthogonal, and 
 \begin{eqnarray}
 \label{eqn-ortholeg}
-\int_{-1}^1 P_n(x) P_m(x) dx = \frac{2}{2n+1} \delta_{nm},
+(P_n,P_m) = \frac{2}{2n+1} \delta_{nm},
 \end{eqnarray}
 for $n,m\geq 0$.
 \end{proposition}
+
+In terms of integrals, the previous equation is :
+$$
+\int_{-1}^1 P_n(x) P_m(x) w(x) dx = \frac{2}{2n+1} \delta_{nm},
+$$
+where $w$ is the weight of Legendre polynomials. 
 
 \begin{proof}
 We first prove the equation \ref{eqn-ortholeg} when $m\neq n$. 
@@ -579,9 +592,10 @@ L_0(x)=1, \\
 L_1(x)=-x+1
 \end{eqnarray*}
 The remaining Laguerre polynomials satisfy the recurrence:
-\begin{eqnarray*}
+\begin{eqnarray}
+\label{fig-threeterm1lagu}
 (n+1) L_{n+1}(x) = (2n+1-x) L_n(x) - n L_{n-1}(x),
-\end{eqnarray*}
+\end{eqnarray}
 for $n=1,2,...$.
 
 The first Laguerre polynomials are presented in the figure \ref{fig-laguerrepoly1-5}.
@@ -685,6 +699,140 @@ function y=LaguerrePoly(n)
     end
 endfunction
 \end{lstlisting}
+
+\begin{proposition}
+(\emph{Rodrigues formula for Laguerre polynomials})
+Laguerre polynomials are so that :
+\begin{eqnarray}
+\label{eqn-rodrilagu}
+L_n(x)=\frac{e^x}{n!} \frac{d^n}{dx^n} \left(x^ne^{-x} \right),
+\end{eqnarray}
+for $x\geq 0$.
+\end{proposition}
+
+The previous proposition will not be proved here.
+
+\begin{proposition}
+\label{prop-ortholagu}
+(\emph{Orthogonality of Laguerre polynomials})
+Laguerre polynomials are orthogonal, and 
+\begin{eqnarray}
+\label{eqn-ortholagu}
+(L_n,L_m) = \delta_{nm},
+\end{eqnarray}
+for $n,m\geq 0$.
+\end{proposition}
+
+In terms of integrals, the previous equation is :
+$$
+\int_{0}^\infty L_n(x) L_m(x) w(x) dx = \delta_{nm},
+$$
+where $w$ is the weight of Laguerre polynomials. 
+
+\begin{proof}
+We first prove that :
+\begin{eqnarray}
+\label{eqn-ortholagu1}
+(L_n, L_m ) =
+\frac{(-1)^n}{n!} \int_{0}^\infty x^n e^{-x} \frac{d^n}{dx^n} L_m(x) dx.
+\end{eqnarray}
+Indeed, we can use the Rodrigues formula \ref{eqn-rodrilagu} then integrate by part. 
+This leads to :
+\begin{eqnarray}
+(L_n(x), L_m(x) ) 
+&=& \int_{0}^\infty \frac{e^x}{n!} \frac{d^n}{dx^n} \left(x^ne^{-x} \right) L_m(x) e^{-x} dx \nonumber \\
+&=& \frac{1}{n!} \int_{0}^\infty \frac{d^n}{dx^n} \left(x^ne^{-x} \right) L_m(x) dx \nonumber \\
+&=& \frac{1}{n!} \left[ \frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right) L_m(x) \right]_{0}^\infty \\
+&&- \frac{1}{n!} \int_{0}^\infty \frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right) \frac{d}{dx} L_m(x) dx. \label{eqn-ortholagu2}
+\end{eqnarray}
+However, 
+\begin{eqnarray*}
+\frac{d}{dx} \left(x^n e^{-x} \right)
+&=&nx^{n-1} e^{-x} - x^ne^{-x} \\
+&=&(n-x) x^{n-1} e^{-x}.
+\end{eqnarray*}
+The previous equation implies that the first derivative of 
+$x^n e^{-x}$ has $x^{n-1} e^{-x}$ as factor. 
+Using this recursively, we find that 
+$$
+\frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right)
+$$
+must have $x e^{-x}$ as factor. 
+Hence the first expression in the equation \ref{eqn-ortholagu2} is zero. 
+This implies :
+\begin{eqnarray*}
+(L_n(x), L_m(x) ) 
+&=& - \frac{1}{n!} \int_{0}^\infty \frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right) \frac{d}{dx} L_m(x) dx.
+\end{eqnarray*}
+Using the same method $n-1$ more times leads to the equation \ref{eqn-ortholagu1}. 
+
+Assume first that $n\neq m$. 
+Therefore, we can assume that $n>m$ (otherwise, we can just switch $n$ and $m$).
+In this case, we must have 
+$$
+\frac{d^n}{dx^n} L_m(x) = 0,
+$$
+since $L_m$ is a $m$-th degree polynomial. 
+The equation \ref{eqn-ortholagu1} then implies :
+\begin{eqnarray*}
+(L_n, L_m ) = 0,
+\end{eqnarray*}
+and concludes the first part of the proof. 
+
+Secondly, assume that $n=m$. 
+The equation \ref{eqn-ortholagu1} combined with Rodrigues formula implies :
+\begin{eqnarray}
+(L_n, L_n ) 
+&=& \frac{(-1)^n}{n!} \int_{0}^\infty x^n e^{-x} \frac{d^n}{dx^n} L_n(x) dx.
+\label{eqn-ortholagu3}
+\end{eqnarray}
+The equation \ref{fig-threeterm1lagu} implies :
+$$
+L_{n+1}(x) = -\frac{x}{n+1} L_n(x) + \frac{2n+1}{n+1}L_n(x) - \frac{n}{n+1} L_{n-1}(x),
+$$
+for $n=1,2,...$. 
+Since $L_1(x)=1$, this implies that the leading term of $L_n(x)$ is 
+$$
+(-1)^n \frac{x^n}{n!}. 
+$$
+Therefore, 
+$$
+\frac{d^n}{dx^n} L_n(x) = (-1)^n \frac{n!}{n!} = (-1)^n.
+$$
+We plug the previous equation into \ref{eqn-ortholagu3} and get :
+\begin{eqnarray}
+(L_n, L_n ) 
+&=& \frac{(-1)^{2n}}{n!} \int_{0}^\infty x^n e^{-x} dx \nonumber \\
+&=& \frac{1}{n!} \int_{0}^\infty x^n e^{-x} dx. \label{eqn-ortholagu4}
+\end{eqnarray}
+Let 
+$$
+I_n = \int_{0}^\infty x^n e^{-x} dx,
+$$
+for $n=0,1,...$.
+Obviously, 
+$$
+I_0= \int_{0}^\infty e^{-x} dx = 1.
+$$
+Integrating by part, we get :
+\begin{eqnarray*}
+I_{n+1}
+&=& \int_{0}^\infty x^{n+1} e^{-x} dx \\
+&=& - \left[x^{n+1} e^{-x} \right] + (n+1) \int_{0}^\infty x^n e^{-x} dx \\
+&=& (n+1)I_n.
+\end{eqnarray*}
+By induction on $n$, we get : 
+$$
+I_n = \int_{0}^\infty x^n e^{-x} dx = n!.
+$$
+We plug the previous equation into \ref{eqn-ortholagu4} and get :
+\begin{eqnarray*}
+(L_n, L_n ) 
+&=& \frac{n!}{n!} \\
+&=&1,
+\end{eqnarray*}
+which concludes the second part of the proof.
+\end{proof}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
