@@ -6,15 +6,6 @@
 // Reference
 // http://en.wikipedia.org/wiki/Legendre_polynomials
 
-// legendre_norm : Compute Legendre L2 norm
-// legendre_weight : Legendre weight function
-// legendre_pdf : Legendre PDF
-// legendre_eval : Evaluate Legendre polynomial
-// legendre_poly : Create Legendre polynomial
-// legendre_variance : Variance of Legendre polynomials
-
-
-///////////////////////////////////
 //
 // Evaluate Legendre Polynomials
 //

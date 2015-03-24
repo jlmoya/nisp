@@ -9,7 +9,7 @@
 //
 // Y=g(X) 
 //
-// where X is a random variable into:
+// where X is a univariate random variable into:
 // Y=a0*P0(x)+a1*P1(x)+...+ad*Pd(x)
 //
 // where Pi are orthogonal polynomials.
@@ -71,6 +71,7 @@ function [M,V]=unipc_stat(a,pctype)
 endfunction
 
 function a=unipc_decompose(myg,d,xmin,xmax,pctype,atol)
+    // Computes the coefficients a in the OP decomposition
     for i=1:d+1
         numerator=intg(xmin,xmax,..
         list(unipc_integralNumerator,myg,i-1,pctype),atol);
@@ -109,7 +110,22 @@ function y=unipc_variance(i,pctype)
 endfunction
 
 function unipc_orthocheck(xmin,xmax,imax,pctype,atol)
-
+    // Checks orthogonality of orthogonal polynomials.
+    //
+    // Description
+    // Considers O.P. of type pctype and checks the 
+    // actual orthogonality of polynomials. 
+    //
+    // Computes the inner product :
+    //
+    // (Pi,Pj)=int_I Pi(x)Pj(x) w(x) dx
+    //
+    // for i,j=0,1,...,imax. 
+    //
+    // To do so, uses a numerical method to approximate the 
+    // integral, and considers the interval [xmin,xmax] 
+    // with the absolute tolerance atol.
+    // 
     function y=unipc_orthocheck_f(x,i,j,pctype)
         if (pctype=="hermite") then
             Pix = hermite_eval(x,i)
@@ -134,11 +150,30 @@ function unipc_orthocheck(xmin,xmax,imax,pctype,atol)
         for j=0:imax
             if (j>=i) then
                 v=intg(xmin,xmax,list(unipc_orthocheck_f,i,j,pctype),atol);
-                mprintf("I(%d,%d)=%f\n",i,j,v);
+                mprintf("(P_%d,P_%d)=%f",i,j,v);
+                if (j>i)
+                    mprintf("\n")                
+                end
                 if (i==j) then
                     pinorm=unipc_norm(i,pctype);
-                    mprintf("    |P%d|\^2=%f\n",i,pinorm);
+                    mprintf("    Predicted |P%d|\^2=%f\n",i,pinorm);
                 end
+            end
+        end
+    end
+endfunction
+
+function unipc_decompositionprint(a)
+    // Print the decomposition from the coefficients a
+    mprintf("G(x)=\n")
+    d=size(a,"*")
+    for i=1:d
+        if (i>1) then
+            if (a(i)>0) then
+                mprintf("+")
+            end
+            if (abs(a(i))>0) then
+                mprintf("%f * P_%d \n",a(i),i-1)
             end
         end
     end
@@ -154,9 +189,9 @@ if (%f) then
         //y=exp(x)
         //y=3
         //y=x
-        y=x.^4
+        //y=x.^4
         //y=x^xpower
-        //y=sin(x)
+        y=sin(x)
         //y=exp(-x.^2)
         //y=abs(x)
         //y=x^2*abs(sin(x))
@@ -171,21 +206,12 @@ if (%f) then
     a=unipc_decompose(myg,d,xmin,xmax,pctype,atol)
     //
     // Print the decomposition
-    mprintf("G(x)=")
-    for i=1:d
-        if (i>1) then
-            if (a(i)>0) then
-                mprintf("+")
-            end
-            if (abs(a(i))>0) then
-                mprintf("%f * He_%d \n",a(i),i-1)
-            end
-        end
-    end
+    unipc_decompositionprint(a)
+
     //
     // Plot the coefficients
     scf();
-    plot(1:d+1,a,"bo")
+    plot((1:d+1)',a,"bo")
     plot(1:d+1,zeros(1,d+1),"r-")
     xtitle(pctype+", d="+string(d),"i","a(i)")
 
@@ -488,7 +514,7 @@ if (%f) then
         end
         y=(ypc-yg).^2.*w
     endfunction
-    
+
     l2werr=zeros(1,dmax);
     for d=1:dmax
         mprintf("Degree %d\n",d)
