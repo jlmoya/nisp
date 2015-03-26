@@ -742,7 +742,7 @@ This leads to :
 (L_n(x), L_m(x) ) 
 &=& \int_{0}^\infty \frac{e^x}{n!} \frac{d^n}{dx^n} \left(x^ne^{-x} \right) L_m(x) e^{-x} dx \nonumber \\
 &=& \frac{1}{n!} \int_{0}^\infty \frac{d^n}{dx^n} \left(x^ne^{-x} \right) L_m(x) dx \nonumber \\
-&=& \frac{1}{n!} \left[ \frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right) L_m(x) \right]_{0}^\infty \\
+&=& \frac{1}{n!} \left[ \frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right) L_m(x) \right]_{0}^\infty \nonumber \\
 &&- \frac{1}{n!} \int_{0}^\infty \frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right) \frac{d}{dx} L_m(x) dx. \label{eqn-ortholagu2}
 \end{eqnarray}
 However, 
@@ -846,24 +846,139 @@ and their properties.
 It is important to mention that Chebyshev polynomials of the second kind 
 are not presented in this document.
 
-Chebyshev polynomials are associated with the 
-weight
-\begin{eqnarray*}
-w(x)=\frac{1}{\sqrt{1-x^2}},
-\end{eqnarray*}
-for $x\in[-1,1]$. 
-This weight does not correspond to a particular distribution in probability theory.
+\begin{proposition}
+\label{prop-trigo}
+(\emph{A trigonometry property})
+For any integers $n$ and $m$, we have 
+\begin{eqnarray}
+\label{eqn-trigocheby}
+\cos(n\theta)\cos(m\theta) 
+= \frac{1}{2} \cos((n+m)\theta) + \frac{1}{2} \cos((n-m)\theta),
+\end{eqnarray}
+for any $\theta\in\RR$.
+\end{proposition}
 
-The first Chebyshev polynomials are
+We will not prove the previous proposition in this document.
+
+\begin{definition}
+(\emph{Chebyshev polynomials})
+\label{def-chebypoly}
+For any $x\in[-1,1]$, the Chebyshev polynomial is 
+\begin{eqnarray}
+\label{eqn-defcheby}
+T_n(x)=\cos(n\arccos(x)),
+\end{eqnarray}
+for $n=0,1,...$.
+\end{definition}
+
+It is not obvious that $T_n$ is a polynomial : this will be 
+proved later in this document. 
+However, we can see that this is true for $n=0$ and 
+$n=1$, since 
 \begin{eqnarray*}
 T_0(x)=1, \\
-T_1(x)=x
+T_1(x)=x,
 \end{eqnarray*}
-The remaining Chebyshev polynomials satisfy the recurrence:
-\begin{eqnarray*}
+for any $x\in[-1,1]$. 
+
+\begin{proposition}
+(\emph{Three term recurrence for Chebyshev polynomials})
+Chebyshev polynomials are so that :
+\begin{eqnarray}
+\label{eqn-chebyrecurr}
 T_{n+1}(x) = 2x T_n(x) - T_{n-1}(x),
+\end{eqnarray}
+for any $x\in[-1,1]$. 
+\end{proposition}
+
+The previous proposition implies that Chebyshev functions are, 
+indeed, polynomials since $T_0$ and $T_1$ are polynomials. 
+
+\begin{proof}
+Let 
+$$
+\theta=\arccos(x),
+$$
+for any $x\in[-1,1]$. 
+This implies 
+$$
+T_n(x)=\cos(n\theta),
+$$
+for any $n=0,1,...$. 
+The equation \ref{eqn-trigocheby} with $m=1$ implies :
+\begin{eqnarray}
+\cos(n\theta)\cos(\theta) 
+&=& \frac{1}{2} \cos((n+1)\theta) + \frac{1}{2} \cos((n-1)\theta) \nonumber \\
+&=& \frac{1}{2} T_{n+1}(x) + \frac{1}{2} T_{n-1}(x).
+\label{eqn-chebyrecurr0}
+\end{eqnarray}
+Moreover, 
+\begin{eqnarray*}
+\cos(n\theta)\cos(\theta) 
+&=& T_n(x) x,
 \end{eqnarray*}
-for $n=1,2,...$.
+which, combined with the equation \ref{eqn-chebyrecurr0}, leads 
+to \ref{eqn-chebyrecurr}.
+\end{proof}
+
+\begin{proposition}
+(\emph{Orthogonality of Chebyshev polynomials})
+The Chebyshev polynomials are orthogonal with 
+respect to the weight 
+\begin{eqnarray}
+\label{eqn-chebyweight}
+w(x)=\frac{1}{\sqrt{1-x^2}},
+\end{eqnarray}
+for $x\in[-1,1]$. 
+Moreover, 
+\begin{eqnarray}
+\label{eqn-chebyprod}
+(T_n,T_m)
+&=& \int_{-1}^1 T_n(x) T_m(x) w(x) dx = \frac{\pi}{2} \delta_{nm},
+\end{eqnarray}
+for any integers $n$ and $m$. 
+\end{proposition}
+
+The weight defined by the equation \ref{eqn-chebyweight} does 
+not correspond to a particular distribution in 
+probability theory.
+
+\begin{proof}
+First, notice that 
+$$
+\arccos'(x)=\frac{1}{\sqrt{1-x^2}},
+$$
+for $x\in[-1,1]$. 
+Using the change of variable $\theta=\arccos(x)$ 
+and the equation \ref{eqn-trigocheby}, we get :
+\begin{eqnarray*}
+(T_n,T_m)
+&=& \int_{-1}^1 T_n(x) T_m(x) \frac{1}{\sqrt{1-x^2}} dx \\
+&=& - \int_\pi^0 \cos(n\theta) \cos(m\theta) d\theta \\
+&=& \int_0^\pi \cos(n\theta) \cos(m\theta) d\theta \\
+&=& \frac{1}{2} \int_0^\pi \left( \cos((n+m)\theta) + \cos((n-m)\theta) \right) d\theta.
+\end{eqnarray*}
+
+If $n\neq m$, then 
+\begin{eqnarray*}
+(T_n,T_m)
+&=& \frac{1}{2} \left[ \frac{\sin((n+m)\theta)}{n+m} + \frac{\sin((n-m)\theta)}{n-m} \right]_0^\pi \\
+&=& 0,
+\end{eqnarray*}
+since $\sin(j\theta)=0$ for $\theta=0$ or $\theta=\pi$, 
+for any integer $j$. 
+This shows that the equation \ref{eqn-chebyprod} is true 
+for $n\neq m$. 
+
+If, on the other hand, we have $n=m$, then 
+\begin{eqnarray*}
+(T_n,T_m)
+&=& \frac{1}{2} \int_0^\pi \left( \cos((n+m)\theta) + 1 \right) d\theta \\
+&=& \frac{1}{2} \left[ \frac{\cos((n+m)\theta)}{n+m} + \theta \right]_0^\pi \\
+&=& \frac{1}{2},
+\end{eqnarray*}
+which concludes the proof.
+\end{proof}
 
 The first Chebyshev polynomials are presented in the figure \ref{fig-Chebyshevpoly1-5}.
 
@@ -949,6 +1064,9 @@ The corresponding weights in the quadrature rule are
 \alpha_i = \frac{1}{n}\pi,
 \end{eqnarray}
 for $i=1,...,n$. 
+
+
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
