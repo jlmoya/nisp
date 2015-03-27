@@ -1501,6 +1501,61 @@ We combine the previous equation and \ref{eq-weightsjacobi7},
 which leads to \ref{eq-weightsjacobi3}.
 \end{proof}
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\subsection{Sturm-Liouville equations}
+\label{sec-Sturm}
+
+\begin{definition}
+(\emph{Sturm-Liouville equation})
+\label{def-Sturm}
+Let $p$, $q$, and $w$ be functions on $\RR$, with $w(x)>0$, for 
+any $x\in \RR$. 
+The differential equation 
+\begin{eqnarray*}
+\frac{d}{dx} \left( p(x)\frac{dy}{dx}\right) + q(x)y = -\lambda w(x) y,
+\end{eqnarray*}
+where $y$ is a function of $x$ is called a Sturm-Liouville 
+equation. 
+\end{definition}
+
+Let $L$ be the differential operator defined by :
+\begin{eqnarray*}
+L = \frac{1}{w(x)} \left(- \frac{d}{dx} \left( p(x)\frac{d}{dx}\right) + q(x)\right).
+\end{eqnarray*}
+The operator $L$ is called Sturm-Liouville operator. 
+The S-L differential equation is the eigenvalue equation~:
+\begin{eqnarray*}
+Ly = \lambda y.
+\end{eqnarray*}
+
+Provided suitable boundary conditions are chosen, the 
+S-L operator $L$ is symmetric (or self-adjoint or Hermitian, 
+if complex functions are allowed), i.e. :
+\begin{eqnarray*}
+(Lf,g)=(f,Lg),
+\end{eqnarray*}
+for any functions $f$ and $g$ in the weighted Hilbert space. 
+
+In practice, we must prescribe some appropriate boundary conditions to the 
+Sturm-Liouville (S-L) equation. 
+If a value $\lambda$ exists, then it is an eigenvalue of the 
+S-L equation. 
+Under some hypotheses, the eigenvalues $\lambda_1,\lambda_2,...$ of the 
+S-L problem are real. 
+For each eigenvalue $\lambda_n$, the solution $y_n(x)$ is the 
+corresponding eigenvector function. 
+The normalized eigenfunctions form an orthonormal basis in the 
+weighted Hilbert space associated with the scalar product :
+\begin{eqnarray*}
+\int_\RR y_n(x) y_m(x) w(x) dx = \delta_{nm},
+\end{eqnarray*}
+for $n,m\geq 1$.
+
+As we are going to see, all orthogonal polynomials are associated 
+with a S-L equation. 
+
+% http://www.iitg.ernet.in/physics/fac/charu/courses/ph402/SturmLiouville.pdf
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 

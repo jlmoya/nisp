@@ -299,6 +299,17 @@ Hence,
 \end{eqnarray*}
 where we have used the Gaussian integral proved in the section \ref{sec-gaussinteg}.
 \end{proof}
+
+Hermite polynomials are solutions of the following differential equation :
+\begin{eqnarray*}
+y'' - xy' = -n y.
+\end{eqnarray*}
+This leads to the following S-L equation :
+\begin{eqnarray*}
+\left(e^{-\frac{x^2}{2}}y'\right)' =- n e^{-\frac{x^2}{2}} y.
+\end{eqnarray*}
+The eigenvalue is $\lambda=n$, for $n=0,1,...$.
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \subsection{Legendre polynomials}
@@ -550,6 +561,15 @@ We plug the previous equation into \ref{eqn-ortholeg4} and get :
 \end{eqnarray*}
 and concludes the proof.
 \end{proof}
+
+Legendre polynomials are solutions of the following differential equation :
+\begin{eqnarray*}
+(1-x^2) y'' -2xy' = - n(n+1) y.
+\end{eqnarray*}
+The associated S-L equation is :
+\begin{eqnarray*}
+\left((1-x^2) y'\right)' = -n(n+1) y.
+\end{eqnarray*}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -833,6 +853,15 @@ We plug the previous equation into \ref{eqn-ortholagu4} and get :
 \end{eqnarray*}
 which concludes the second part of the proof.
 \end{proof}
+
+Laguerre polynomials are solutions of the following differential equation :
+\begin{eqnarray*}
+x y'' + (1-x)y' = - n y .
+\end{eqnarray*}
+The associated S-L equation is :
+\begin{eqnarray*}
+\left(xe^{-x} y'\right)' = -ne^{-x} y.
+\end{eqnarray*}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1170,6 +1199,16 @@ T_n(x_k)
 \end{eqnarray*}
 for $k=1,...,n$, which concludes the proof.
 \end{proof}
+
+Chebyshev polynomials are solutions of the following differential equation :
+\begin{eqnarray*}
+(1-x^2) y'' -xy' = - n^2 y,
+\end{eqnarray*}
+for $x\in[-1,1]$.
+The associated S-L equation is :
+\begin{eqnarray*}
+\left(\frac{1}{\sqrt{1-x^2}} y'\right)' = -\frac{n^2}{\sqrt{1-x^2}}y.
+\end{eqnarray*}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
