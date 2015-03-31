@@ -206,7 +206,7 @@ for $x\in \RR$.
 \end{proposition}
 
 
-The previous proposition will not be proved here.
+The previous proposition will not be proved in this document.
 
 \begin{proposition}
 \label{prop-orthoher}
@@ -228,11 +228,12 @@ where $w$ is the weight of Hermite polynomials.
 \begin{proof}
 Rodrigues' formula for Hermite polynomials imply :
 \begin{eqnarray}
-\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx 
+(He_n,He_m) 
+&=& \int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx \nonumber \\
 &=& (-1)^{n} 
 \int_{-\infty}^\infty e^{\frac{x^2}{2}} \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x) e^{-\frac{x^2}{2}}  dx \nonumber \\
 &=& (-1)^{n} 
-\int_{-\infty}^\infty \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x)  dx
+\int_{-\infty}^\infty \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x)  dx.
 \label{eqn-orthoherm1}
 \end{eqnarray}
 
@@ -261,14 +262,14 @@ Therefore,
 \int_{-\infty}^\infty \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x)  dx 
 &=&- \int_{-\infty}^\infty \frac{d^{n-1}}{dx^{n-1}} \left(e^{-\frac{x^2}{2}}\right) \frac{d}{dx} He_m(x) dx
 \end{eqnarray*}
-Integrating $n-1$ more times by part, we get :
+Integrating by part $n-1$ more times, we get :
 \begin{eqnarray*}
 \int_{-\infty}^\infty \frac{d^n}{dx^n} \left(e^{-\frac{x^2}{2}}\right) He_m(x)  dx 
 &=&(-1)^n \int_{-\infty}^\infty e^{-\frac{x^2}{2}} \frac{d^n}{dx^n} He_m(x) dx
 \end{eqnarray*}
 We plug the previous equation into \ref{eqn-orthoherm1} and get :
 \begin{eqnarray}
-\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx 
+(He_n,He_m) 
 &=& (-1)^{n}  (-1)^n \int_{-\infty}^\infty e^{-\frac{x^2}{2}} \frac{d^n}{dx^n} He_m(x) dx \nonumber \\
 &=& \int_{-\infty}^\infty e^{-\frac{x^2}{2}} \frac{d^n}{dx^n} He_m(x) dx
 \label{eqn-orthoherm2}
@@ -284,16 +285,18 @@ is true when $n\neq m$.
 Secondly, assume that $n=m$. 
 The equation \ref{eqn-orthoherm2} implies :
 \begin{eqnarray*}
-\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx 
+(He_n,He_n) 
 &=& \int_{-\infty}^\infty e^{-\frac{x^2}{2}} \frac{d^n}{dx^n} He_n(x) dx.
 \end{eqnarray*}
-The equation \ref{eqn-hermiterec} makes clear that $He_n$ is a monic degree $n$ polynomial. 
-In other words, its leading term is $x^n$. 
+The equation \ref{eqn-hermiterec} implies that $He_n$ is a monic degree 
+$n$ polynomial since the monomial with highest exponent 
+is $xHe_n(x)$. 
+In other words, the leading term of $He_n$ is $x^n$. 
 The $n$-th derivative of this monomial is $n!$ and the $n$-th derivative of lower degree 
 monomials is zero. 
 Hence, 
 \begin{eqnarray*}
-\int_{-\infty}^\infty He_n(x) He_m(x) w(x) dx 
+(He_n,He_n) 
 &=& n! \int_{-\infty}^\infty e^{-\frac{x^2}{2}} dx \\
 &=& n! \sqrt{2\pi},
 \end{eqnarray*}
@@ -452,7 +455,7 @@ P_n(x)=\frac{1}{2^n n!} \frac{d^n}{dx^n} ((x^2-1)^n),
 for $x\in[-1,1]$.
 \end{proposition}
 
-The previous proposition will not be proved here.
+The previous proposition will not be proved in this document.
 
 
 \begin{proposition}
@@ -477,7 +480,8 @@ We first prove the equation \ref{eqn-ortholeg} when $m\neq n$.
 
 Rodrigues' formula \ref{eqn-rodrileg} implies :
 \begin{eqnarray*}
-\int_{-1}^1 P_n(x) P_m(x) dx 
+(P_n,P_m)
+&=&\int_{-1}^1 P_n(x) P_m(x) w(x) dx  \\
 &=& \frac{1}{2^{n+m} n! m!} \int_{-1}^1 \frac{d^n}{dx^n} ((x^2-1)^n) \frac{d^m}{dx^m} ((x^2-1)^m) dx.
 \end{eqnarray*}
 Integration by part implies :
@@ -510,7 +514,7 @@ which implies :
 \end{eqnarray*}
 We continue to integrate by part $n-1$ more times, and get :
 \begin{eqnarray}
-\int_{-1}^1 P_n(x)P_m(x) 
+(P_n,P_m)
 =\frac{(-1)^n}{2^{n+m} n! m!} \int_{-1}^1 (x^2-1)^n \frac{d^{m+n}}{dx^{m+n}} ((x^2-1)^m) dx,
 \label{eqn-ortholeg2}
 \end{eqnarray}
@@ -520,15 +524,17 @@ in front of the integral $n$ times.
 Now, suppose that $m<n$ (in the case where $m>n$, then we just switch $m$ and 
 $n$). 
 This implies $2m<m+n$. 
-But the leading monomial of $(x^2-1)^m$ is $x^{2m}$, which shows that 
-the derivative in the right hand side of the previous integral is zero,  
-and concludes the first part of the proof.
+But the leading monomial of $(x^2-1)^m$ is $x^{2m}$, which 
+implies that the derivative in the right hand side of the 
+previous integral is zero, and concludes the first part of the 
+proof.
 
 We now prove the equation \ref{eqn-ortholeg} when $m= n$. 
 The equation \ref{eqn-ortholeg2} implies :
 \begin{eqnarray}
-\int_{-1}^1 P_n(x)^2 dx 
-=\frac{(-1)^n}{2^{2n} (n!)^2} \int_{-1}^1 (x^2-1)^n \frac{d^{2n}}{dx^{2n}} ((x^2-1)^n) dx,
+(P_n,P_n)
+&=&\int_{-1}^1 P_n(x)^2 w(x) dx  \nonumber \\
+&=&\frac{(-1)^n}{2^{2n} (n!)^2} \int_{-1}^1 (x^2-1)^n \frac{d^{2n}}{dx^{2n}} ((x^2-1)^n) dx,
 \label{eqn-ortholeg3}
 \end{eqnarray}
 
@@ -537,14 +543,14 @@ Differentiating this polynomial $2n$ times cancels all terms,
 except for the leading term $x^{2n}$. 
 This implies :
 \begin{eqnarray*}
-\frac{d^{2n}}{dx^{2n}} ((x^2-1)^n) dx
-&=& \frac{d^{2n}}{dx^{2n}} x^{2n} dx \\
+\frac{d^{2n}}{dx^{2n}} ((x^2-1)^n) 
+&=& \frac{d^{2n}}{dx^{2n}} x^{2n} \\
 &=& (2n)!.
 \end{eqnarray*}
 
 We plug the previous equation into \ref{eqn-ortholeg3}, which implies 
 \begin{eqnarray}
-\int_{-1}^1 P_n(x)^2 dx 
+(P_n,P_n)
 =(-1)^n  \frac{(2n)!}{2^{2n} (n!)^2} \int_{-1}^1 (x^2-1)^n dx.
 \label{eqn-ortholeg4}
 \end{eqnarray}
@@ -555,7 +561,7 @@ It can be proved (see section \ref{sec-legcos}) that
 \end{eqnarray*}
 We plug the previous equation into \ref{eqn-ortholeg4} and get :
 \begin{eqnarray*}
-\int_{-1}^1 P_n(x)^2 dx 
+(P_n,P_n)
 &=&(-1)^n  \frac{(2n)!}{2^{2n} (n!)^2} (-1)^n \frac{(n!)^2 2^{2n+1}}{(2n+1)!} \\
 &=&\frac{2}{2n+1},
 \end{eqnarray*}
@@ -730,7 +736,7 @@ L_n(x)=\frac{e^x}{n!} \frac{d^n}{dx^n} \left(x^ne^{-x} \right),
 for $x\geq 0$.
 \end{proposition}
 
-The previous proposition will not be proved here.
+The previous proposition will not be proved in this document.
 
 \begin{proposition}
 \label{prop-ortholagu}
@@ -759,7 +765,7 @@ We first prove that :
 Indeed, we can use the Rodrigues formula \ref{eqn-rodrilagu} then integrate by part. 
 This leads to :
 \begin{eqnarray}
-(L_n(x), L_m(x) ) 
+(L_n, L_m ) 
 &=& \int_{0}^\infty \frac{e^x}{n!} \frac{d^n}{dx^n} \left(x^ne^{-x} \right) L_m(x) e^{-x} dx \nonumber \\
 &=& \frac{1}{n!} \int_{0}^\infty \frac{d^n}{dx^n} \left(x^ne^{-x} \right) L_m(x) dx \nonumber \\
 &=& \frac{1}{n!} \left[ \frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right) L_m(x) \right]_{0}^\infty \nonumber \\
@@ -773,7 +779,7 @@ However,
 \end{eqnarray*}
 The previous equation implies that the first derivative of 
 $x^n e^{-x}$ has $x^{n-1} e^{-x}$ as factor. 
-Using this recursively, we find that 
+By induction on $n$, this implies that 
 $$
 \frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right)
 $$
@@ -781,7 +787,7 @@ must have $x e^{-x}$ as factor.
 Hence the first expression in the equation \ref{eqn-ortholagu2} is zero. 
 This implies :
 \begin{eqnarray*}
-(L_n(x), L_m(x) ) 
+(L_n, L_m ) 
 &=& - \frac{1}{n!} \int_{0}^\infty \frac{d^{n-1}}{dx^{n-1}} \left(x^ne^{-x} \right) \frac{d}{dx} L_m(x) dx.
 \end{eqnarray*}
 Using the same method $n-1$ more times leads to the equation \ref{eqn-ortholagu1}. 
@@ -820,38 +826,19 @@ $$
 \frac{d^n}{dx^n} L_n(x) = (-1)^n \frac{n!}{n!} = (-1)^n.
 $$
 We plug the previous equation into \ref{eqn-ortholagu3} and get :
-\begin{eqnarray}
+\begin{eqnarray*}
 (L_n, L_n ) 
 &=& \frac{(-1)^{2n}}{n!} \int_{0}^\infty x^n e^{-x} dx \nonumber \\
-&=& \frac{1}{n!} \int_{0}^\infty x^n e^{-x} dx. \label{eqn-ortholagu4}
-\end{eqnarray}
-Let 
-$$
-I_n = \int_{0}^\infty x^n e^{-x} dx,
-$$
-for $n=0,1,...$.
-Obviously, 
-$$
-I_0= \int_{0}^\infty e^{-x} dx = 1.
-$$
-Integrating by part, we get :
-\begin{eqnarray*}
-I_{n+1}
-&=& \int_{0}^\infty x^{n+1} e^{-x} dx \\
-&=& - \left[x^{n+1} e^{-x} \right] + (n+1) \int_{0}^\infty x^n e^{-x} dx \\
-&=& (n+1)I_n.
-\end{eqnarray*}
-By induction on $n$, we get : 
-$$
-I_n = \int_{0}^\infty x^n e^{-x} dx = n!.
-$$
-We plug the previous equation into \ref{eqn-ortholagu4} and get :
-\begin{eqnarray*}
-(L_n, L_n ) 
+&=& \frac{1}{n!} \int_{0}^\infty x^n e^{-x} dx. \\
 &=& \frac{n!}{n!} \\
-&=&1,
+&=& 1,
 \end{eqnarray*}
-which concludes the second part of the proof.
+where we have used the proposition \ref{prop-laguint}, page \pageref{prop-laguint}, 
+which proves that 
+$$
+\int_{0}^\infty x^n e^{-x} dx = n!,
+$$
+for $n\geq 0$.
 \end{proof}
 
 Laguerre polynomials are solutions of the following differential equation :
@@ -1076,13 +1063,12 @@ If, on the other hand, we have $n=m$, then
 \begin{eqnarray*}
 (T_n,T_m)
 &=& \frac{1}{2} \int_0^\pi \left( \cos((n+m)\theta) + 1 \right) d\theta \\
-&=& \frac{1}{2} \left[ \frac{\cos((n+m)\theta)}{n+m} + \theta \right]_0^\pi \\
+&=& \frac{1}{2} \int_0^\pi \left( \cos(2n\theta) + 1 \right) d\theta \\
+&=& \frac{1}{2} \left[ \frac{\sin(2n\theta)}{2n} + \theta \right]_0^\pi \\
 &=& \frac{1}{2},
 \end{eqnarray*}
 which concludes the proof.
 \end{proof}
-
-
 
 \begin{proposition}
 (\emph{Roots of Chebyshev polynomials})
@@ -1114,19 +1100,25 @@ which concludes the proof.
 There is one small issue with the equation \ref{eqn-chebyroot}. 
 When $k=1,...,n$, the roots $x_1,...,x_n$ are from the end of the 
 interval $[-1,1]$ to the beginning. 
-This might be surprising for users, which may expect that the 
-roots are in increasing order. 
-It can be proved that the roots of the Chebyshev polynomial 
-of degree $n$ are :
+This might be surprising, because we may expect that the 
+roots are in increasing order.  
+This issue is solved by the following proposition.
+
+\begin{proposition}
+The roots of the Chebyshev polynomial of degree $n$ are :
 \begin{eqnarray}
 \label{eq-chebynodes}
 x_k = -\cos\left(\frac{2k-1}{2n}\pi\right),
 \end{eqnarray}
 for $k=1,...,n$. 
+\end{proposition}
+
 The roots defined by the equation \ref{eq-chebynodes} 
 are computed in increasing order when $k=1,...,n$ and are 
 the same as the roots defined by the equation \ref{eqn-chebyroot}. 
-Indeed, notice that :
+
+\begin{proof}
+Notice that :
 $$
 \cos(\theta)=-\cos(\pi-\theta),
 $$
@@ -1140,6 +1132,7 @@ Hence,
 &=& \cos\left(\frac{2j-1}{2n}\pi\right),
 \end{eqnarray*}
 with $j=n-i+1$. 
+\end{proof}
 
 The corresponding weights in the quadrature rule are 
 \begin{eqnarray}
@@ -1147,7 +1140,6 @@ The corresponding weights in the quadrature rule are
 \alpha_k = \frac{\pi}{n},
 \end{eqnarray}
 for $k=1,...,n$. 
-
 
 \begin{proposition}
 (\emph{Extrema of Chebyshev polynomials})
@@ -1209,6 +1201,42 @@ The associated S-L equation is :
 \begin{eqnarray*}
 \left(\frac{1}{\sqrt{1-x^2}} y'\right)' = -\frac{n^2}{\sqrt{1-x^2}}y.
 \end{eqnarray*}
+
+The figure \ref{fig-cheby11} presents the polynomial $T_{11}$. 
+It is produced by the following script, which uses the 
+\scifun{cheby\-shev\_eval} function in order to evaluate $T_{11}$ 
+on the interval $[-1,1]$. 
+Then we use the \scifun{cheby\-shev\_quadrature} function in order 
+to computes the roots \scifun{r} and the weights \scifun{w} of the 
+Gauss-Chebyshev quadrature. 
+\lstset{language=scilabscript}
+\begin{lstlisting}
+n=11;
+x=linspace(-1,1,100);
+y=chebyshev_eval(x,n);
+plot(x,y)
+[r,w]=chebyshev_quadrature(n);
+plot(r,zeros(r),"rx")
+xlabel("x")
+ylabel("P(x)")
+title(msprintf("Chebyshev polynomial - Degree %d",n))
+\end{lstlisting}
+We can see that the roots of the Chebyshev polynomial have 
+a higher density at the ends of the interval $[-1,1]$. 
+Moreover, we check that the polynomial $T_{11}$ oscillates, 
+although its absolute value is always lower than 1, 
+as predicted by the equation \ref{eqn-chebyext2}.
+
+\begin{figure}
+\begin{center}
+\includegraphics[width=0.7\textwidth]{figures/cheby11.pdf}
+\end{center}
+\caption{
+Degree 11 Chebyshev polynomial.
+}
+\label{fig-cheby11}
+\end{figure}
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -1290,7 +1318,7 @@ digit in common).
 The figure \ref{fig-LaguerreD} plots the number of common digits, 
 when $n$ ranges from 1 to 100 and $x$ ranges from 1 to 21.
 
-\begin{figure}[htbp]
+\begin{figure}
 \begin{center}
 \includegraphics[width=0.5\textwidth]{figures/laguerredigits.pdf}
 \end{center}

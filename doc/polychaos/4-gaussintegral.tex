@@ -250,3 +250,41 @@ I_n
 \end{eqnarray*}
 which shows that the recurrence is true for $n$ and concludes the proof.
 \end{proof}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\subsection{A Laguerre integral}
+\label{sec-laguint}
+
+The goal of this section is to prove the following proposition. 
+
+\begin{proposition}
+\label{prop-laguint}
+We have 
+$$
+\int_{0}^\infty x^n e^{-x} dx = n!,
+$$
+for $n\geq 0$.
+\end{proposition}
+
+\begin{proof}
+Let 
+$$
+I_n = \int_{0}^\infty x^n e^{-x} dx,
+$$
+for $n=0,1,...$.
+Obviously, 
+$$
+I_0= \int_{0}^\infty e^{-x} dx = 1.
+$$
+Integrating by part, we get :
+\begin{eqnarray*}
+I_{n+1}
+&=& \int_{0}^\infty x^{n+1} e^{-x} dx \\
+&=& - \left[x^{n+1} e^{-x} \right] + (n+1) \int_{0}^\infty x^n e^{-x} dx \\
+&=& (n+1)I_n.
+\end{eqnarray*}
+By induction on $n$, we get : 
+$$
+I_n = n!.
+$$
+\end{proof}

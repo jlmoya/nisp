@@ -965,9 +965,10 @@ monic, as we are going to show in the next proposition.
 \label{prop-threetermgen}
 Assume $\{p_k\}_{k=-1,0,1,...,n}$ is a family of orthogonal 
 polynomials, with 
-$$
+\begin{eqnarray}
+\label{eq-threetermgen0}
 p_{-1}=0, \qquad p_0=\frac{1}{\gamma_0},
-$$
+\end{eqnarray}
 Therefore, 
 \begin{eqnarray}
 p_{k+1}(x)=\frac{\gamma_k}{\gamma_{k+1}} (x-\alpha_k)p_k(x) 
@@ -1232,8 +1233,9 @@ J_n=
  & \ddots & \ddots & \ddots & \\
  &  &  \sqrt{\beta_{n-1}} &  \alpha_{n-1} & \sqrt{\beta_{n}}\\
 0 &  &  &  \sqrt{\beta_{n}} & \alpha_n
-\end{pmatrix}
+\end{pmatrix},
 $$
+for $n\geq 0$.
 \end{definition}
 
 Notice that the previous matrix is symmetric. 
@@ -1291,26 +1293,22 @@ J_n \bp
 \end{pmatrix} \\
 &=& 
 \begin{pmatrix}
-x p_0 \\
+x p_0 - \sqrt{\beta_{0}} p_{-1} \\
 x p_1 \\
 \vdots \\
 x p_{n-1} \\
-x p_{n}
-\end{pmatrix}
--
-\begin{pmatrix}
-0 \\
-0 \\
-\vdots \\
-0 \\
-\sqrt{\beta_{n+1}} p_{n+1}
+x p_{n} - \sqrt{\beta_{n+1}} p_{n+1}
 \end{pmatrix}
 ,
 \end{eqnarray*}
 where we have used the equation \ref{eq-eigenjacobi3} in 
 the last equality. 
-If $x$ is a root of $p_{n+1}$, then $p_{n+1}(x)=0$, 
-and the previous equation implies the equation \ref{eq-eigenjacobi1}.
+First, the equation \ref{eq-threetermgen0} implies that 
+the first row is equal to $x p_0$. 
+Second, if $x$ is a root of $p_{n+1}$, then $p_{n+1}(x)=0$ 
+which implies that the last row is equal to $x p_{n}$. 
+This is why the previous equation implies the equation \ref{eq-eigenjacobi1}, 
+which concludes the proof.
 \end{proof}
 
 \begin{proposition}
