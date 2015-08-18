@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -25,7 +25,7 @@ extern "C" {
 //   computes the output y with size 1-by-ny, depending on the input, with size 1-by-nx.
 //   
 //
-int sci_polychaos_compute (char *fname)
+int sci_polychaos_compute (char *fname,void* pvApiCtx)
 {
 	int nRows, nCols;
 	int token;
@@ -41,14 +41,17 @@ int sci_polychaos_compute (char *fname)
 	CheckLhs(0,1) ;
 	//
 	// Get the token
-	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token,pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	nx = pc-> GetDimensionInput();
 	ny = pc-> GetDimensionOutput();
 	//
 	// Get and check the input
-	nispgw_AssertVarType(fname , 2 , sci_matrix );
-	GetRhsVarMatrixDouble ( 2, &nRows, &nCols, &inputvector);
+	nispgw_AssertVarType(fname , 2 , sci_matrix, pvApiCtx);
+	int*piAddr;	
+	getVarAddressFromPosition(pvApiCtx,2,&piAddr);
+	//GetRhsVarMatrixDouble ( 2, &nRows, &nCols, &inputvector);
+	getMatrixOfDouble(pvApiCtx,piAddr,&nRows,&nCols,&inputvector);	
 	nispgw_AssertNRows ( fname , 2 , nRows , 1 );
 	nispgw_AssertNColumns ( fname , 2 , nCols , nx );
 	//
@@ -65,7 +68,7 @@ int sci_polychaos_compute (char *fname)
 	// Put the result into the output argument
 	nRows = 1;
 	nCols = ny;
-	iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx,Rhs+1, nRows, nCols, &pdblFinalVar);
 	for(int j = 1; j <= ny; j++) {
 		*(pdblFinalVar + (j-1)) = output[j];
 	}

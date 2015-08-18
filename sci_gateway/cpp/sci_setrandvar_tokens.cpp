@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "stdlib.h"
@@ -24,7 +24,7 @@ extern "C" {
 // tokens = setrandvar_tokens () 
 //   returns the list of objects currently in use
 //
-int sci_setrandvar_tokens (char *fname)
+int sci_setrandvar_tokens (char *fname,void* pvApiCtx)
 {
 	int nRows, nCols;
 	int size;
@@ -45,7 +45,8 @@ int sci_setrandvar_tokens (char *fname)
 	// Returns the matrix of tokens as the result
 	nRows=1;
 	nCols=size;
-	CreateVarFromPtr(Rhs + 1, MATRIX_OF_DOUBLE_DATATYPE, &nRows, &nCols, &doubletokens);
+	//CreateVarFromPtr(Rhs + 1, MATRIX_OF_DOUBLE_DATATYPE, &nRows, &nCols, &doubletokens);
+	createMatrixOfDouble(pvApiCtx,Rhs +1, nRows, nCols, doubletokens);	
 	if (size > 0) {
 		free(tokens);
 		tokens = NULL;

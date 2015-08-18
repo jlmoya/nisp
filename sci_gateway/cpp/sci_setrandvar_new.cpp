@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -27,24 +27,28 @@ extern "C" {
 // token = setrandvar_new ( file ) 
 //   creates a new set of random variables from a file
 //
-int sci_setrandvar_new (char *fname)
+int sci_setrandvar_new (char *fname,void* pvApiCtx)
 {
 	int token;
 	int nbvars;
 	char * file = NULL;
+	int* piAddr;
+	int piType;
 	SetRandomVariable * srv = NULL;
 
 	CheckRhs(0,1) ;
 	CheckLhs(1,1) ;
 	if ( Rhs == 1 ) 
 	{
-		if ( GetType(1) == sci_matrix )		
+		getVarAddressFromPosition(pvApiCtx,1,&piAddr);
+		getVarType(pvApiCtx,piAddr,&piType);
+		if ( piType == sci_matrix )		
 		{
-			nispgw_GetOneInteger ( fname , 1 , &nbvars );
+			nispgw_GetOneInteger ( fname , 1 , &nbvars, pvApiCtx);
 		} 
-		else if ( GetType(1) == sci_strings )		
+		else if ( piType == sci_strings )		
 		{
-			nispgw_GetOneChar ( fname , 1 , &file );
+			nispgw_GetOneChar ( fname , 1 , &file, pvApiCtx);
 		} 
 		else 
 		{
@@ -59,16 +63,18 @@ int sci_setrandvar_new (char *fname)
 	} 
 	else if ( Rhs == 1 ) 
 	{
-		if ( GetType(1) == sci_matrix ) 
+		getVarAddressFromPosition(pvApiCtx,1,&piAddr);
+		getVarType(pvApiCtx,piAddr,&piType);
+		if ( piType == sci_matrix ) 
 		{
 			srv = new SetRandomVariable ( nbvars );
-		} else if ( GetType(1) == sci_strings ) 
+		} else if ( piType == sci_strings ) 
 		{
 			srv = new SetRandomVariable ( file );
 		}
 	}
 	token = nisp_SetRandomVariable_map_add ( srv );
-	nispgw_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token,pvApiCtx );
 	return 0;
 }
 /* ==================================================================== */

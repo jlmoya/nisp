@@ -28,6 +28,6 @@ function path = nisp_getpath (  )
     apifun_checklhs ( "nisp_getpath" , lhs , 1 )
     
     path = get_function_path("nisp_getpath")
-    path = fullpath(fullfile(fileparts(path),".."))
+    path = fullpath(fullfile(fileparts(path)))
 endfunction
 

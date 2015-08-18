@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -18,7 +18,7 @@ extern "C" {
 #include "nisp_conf.h"
 
 // level = nisp_verboselevelget ( ) : returns the current verbose level
-int sci_nisp_verboselevelget (char *fname) {
+int sci_nisp_verboselevelget (char *fname,void* pvApiCtx) {
 	int m, n;
 	int level;
 	double * mydata = NULL;
@@ -32,7 +32,7 @@ int sci_nisp_verboselevelget (char *fname) {
 	// Returns the token as the result
 	m=1;
 	n=1;
-	iAllocMatrixOfDouble(Rhs+1, m, n, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx,Rhs+1, m, n, &pdblFinalVar);
 	pdblFinalVar[0] = level;
 	LhsVar(1) = Rhs+1;
 	return 0;

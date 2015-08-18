@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -26,7 +26,7 @@ extern "C" {
 //   generates the source code to compute the polynomial chaos into the file filename.
 //   The generated function name is funname.
 //
-int sci_polychaos_generatecode (char *fname)
+int sci_polychaos_generatecode (char *fname, void* pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
@@ -35,12 +35,12 @@ int sci_polychaos_generatecode (char *fname)
 
 	CheckRhs(3,3) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
-	nispgw_GetOneChar ( fname , 2 , &filename );
-	nispgw_GetOneChar ( fname , 3 , &funname );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
+	nispgw_GetOneChar ( fname , 2 , &filename, pvApiCtx);
+	nispgw_GetOneChar ( fname , 3 , &funname, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc-> GenerateCode ( filename , funname );
-	nispgw_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token, pvApiCtx);
 	return 0;
 }
 /* ==================================================================== */

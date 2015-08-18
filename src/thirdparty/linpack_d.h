@@ -82,7 +82,6 @@ THIRDPARTY_IMPORTEXPORT int dsvdc ( double a[], int lda, int m, int n, double s[
 THIRDPARTY_IMPORTEXPORT double dtrco ( double t[], int ldt, int n, double z[], int job );
 THIRDPARTY_IMPORTEXPORT int dtrdi ( double t[], int ldt, int n, double det[], int job );
 THIRDPARTY_IMPORTEXPORT int dtrsl ( double t[], int ldt, int n, double b[], int job );
-
 __END_DECLS
 
 #endif /* _NISP_LINPACK_D_H_ */

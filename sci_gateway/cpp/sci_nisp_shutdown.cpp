@@ -5,7 +5,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "sciprint.h"
@@ -18,7 +18,7 @@ extern "C" {
 
 // nisp_shutdown ( )
 //   shutdown the NISP library
-int sci_nisp_shutdown (char *fname) {
+int sci_nisp_shutdown (char *fname,void* pvApiCtx) {
 
 	CheckRhs(0,0) ;
 	CheckLhs(0,1) ;

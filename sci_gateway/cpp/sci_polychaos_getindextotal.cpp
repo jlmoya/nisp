@@ -6,10 +6,12 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
+extern int C2F(dcopy) (int *_iSize, double *_pdblSrc, int *_piIncSrc, double *_pdblDest, int *_piDest);
+
 }
 
 
@@ -18,7 +20,6 @@ extern "C" {
 #include "nisp_gwsupport.hxx" 
 #include "nisp_PolynomialChaos_map.hxx" 
 #include "nisp_SetRandomVariable_map.hxx" 
-
 
 /* ==================================================================== */
 // 
@@ -31,7 +32,7 @@ extern "C" {
 // polychaos_getindextotal ( token )
 //   returns all total indices, as a (nx) x (ny) matrix
 //
-int sci_polychaos_getindextotal (char *fname)
+int sci_polychaos_getindextotal (char *fname, void* pvApiCtx)
 {
 	int nRows, nCols;
 	int token;
@@ -45,15 +46,15 @@ int sci_polychaos_getindextotal (char *fname)
 
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if ( ( Rhs == 2 ) | ( Rhs == 3 ) ) {
 		// polychaos_getindextotal ( token , ivar )
 		// polychaos_getindextotal ( token , ivar , ovar )
-		nispgw_GetOneInteger ( fname , 2 , &ivar );
+		nispgw_GetOneInteger ( fname , 2 , &ivar, pvApiCtx);
 	}
 	if ( Rhs == 3 ) {
 		// polychaos_getindextotal ( token , ivar , ovar )
-		nispgw_GetOneInteger ( fname , 3 , &ovar );
+		nispgw_GetOneInteger ( fname , 3 , &ovar, pvApiCtx);
 	}
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if ( Rhs == 1 ) {
@@ -69,7 +70,7 @@ int sci_polychaos_getindextotal (char *fname)
 		}
 		pc -> GetIndiceTotalOrder ( indMatrix );
 		// Copy the double ** into the double *
-		iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+		allocMatrixOfDouble(pvApiCtx,Rhs+1, nRows, nCols, &pdblFinalVar);
 		// The main loop is based on a line by line browsing of the output matrix,
 		// which is stored in Fortran order, i.e. column by column.
 		// For each line #k, the routine dcopy 
@@ -90,11 +91,11 @@ int sci_polychaos_getindextotal (char *fname)
 	} else if ( Rhs == 2 ) {
 		// polychaos_getvariance ( token , ivar )
 		index = pc -> GetIndiceTotalOrder ( ivar );
-		nispgw_CreateLhsDouble ( 1 , index );
+		nispgw_CreateLhsDouble ( 1 , index, pvApiCtx);
 	} else if ( Rhs == 3 ) {
 		// polychaos_getvariance ( token , ivar , ovar )
 		index = pc -> GetIndiceTotalOrder ( ivar , ovar );
-		nispgw_CreateLhsDouble ( 1 , index );
+		nispgw_CreateLhsDouble ( 1 , index, pvApiCtx);
 	}
 	return 0;
 }

@@ -7,7 +7,7 @@
 
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -72,9 +72,13 @@ int nispgw_AssertNumberOfColumns ( char * fname , int ivar , int expected_ncols 
 //   ivar : the index of the input variable
 //   expected_type : the expected number of columns
 //
-int nispgw_AssertVariableType ( char * fname , int ivar , int expected_type )
+int nispgw_AssertVariableType ( char * fname , int ivar , int expected_type,void* pvApiCtx )
 {
-	if ( GetType(ivar) != expected_type )
+	int piType;
+	int *piAddr;
+	getVarAddressFromPosition(pvApiCtx,ivar,&piAddr);
+	getVarType(pvApiCtx,piAddr,&piType);
+	if ( piType != expected_type )
 	{
 		if ( expected_type == sci_strings ) {
 			Scierror(204,_("%s: Wrong type for input argument #%d: String expected.\n"),fname,ivar);
@@ -128,15 +132,18 @@ int nispgw_AssertVariableType ( char * fname , int ivar , int expected_type )
 //   ivar : the index of the input variable
 //   value : the value to get
 //
-int nispgw_GetOneDoubleArgument ( char * fname , int ivar , double * value )
+int nispgw_GetOneDoubleArgument ( char * fname , int ivar , double * value, void* pvApiCtx )
 {
 	int nRows, nCols;
 	double * mydata = NULL;
-	if ( nispgw_AssertVariableType(fname , ivar , sci_matrix) == 0 )
+	if ( nispgw_AssertVariableType(fname , ivar , sci_matrix,pvApiCtx) == 0 )
 	{
 		return 0;
 	}
-	GetRhsVarMatrixDouble(ivar, &nRows, &nCols, &mydata);
+	int* piAddr;
+	//GetRhsVarMatrixDouble(ivar, &nRows, &nCols, &mydata);
+	getVarAddressFromPosition(pvApiCtx, ivar,&piAddr);
+	getMatrixOfDouble(pvApiCtx,piAddr, &nRows, &nCols, &mydata);
 	if ( nispgw_AssertNumberOfRows(fname , ivar , 1 , nRows) == 0 )
 	{ 
 		return 0;
@@ -158,15 +165,18 @@ int nispgw_GetOneDoubleArgument ( char * fname , int ivar , double * value )
 //   ivar : the index of the input variable
 //   value : the value to get
 //
-int nispgw_GetOneIntegerArgument ( char * fname , int ivar , int * value )
+int nispgw_GetOneIntegerArgument ( char * fname , int ivar , int * value,void* pvApiCtx)
 {
 	int nRows, nCols;
 	double * mydata = NULL;
-	if ( nispgw_AssertVariableType(fname , ivar , sci_matrix) == 0 )
+	if ( nispgw_AssertVariableType(fname , ivar , sci_matrix, pvApiCtx) == 0 )
 	{
 		return 0;
 	}
-	GetRhsVarMatrixDouble(ivar, &nRows, &nCols, &mydata);
+	int* piAddr;
+	getVarAddressFromPosition(pvApiCtx, ivar, &piAddr);
+	getMatrixOfDouble(pvApiCtx,piAddr,&nRows,&nCols,&mydata);
+	//GetRhsVarMatrixDouble(ivar, &nRows, &nCols, &mydata);
 	if ( nispgw_AssertNumberOfRows(fname , ivar , 1 , nRows) == 0 )
 	{ 
 		return 0;
@@ -190,15 +200,18 @@ int nispgw_GetOneIntegerArgument ( char * fname , int ivar , int * value )
 //   ivar : the index of the input variable
 //   value : the value to get
 //
-int nispgw_GetOneCharArgument ( char * fname , int ivar , char ** value )
+int nispgw_GetOneCharArgument ( char * fname , int ivar , char ** value, void* pvApiCtx)
 {
 	int nRows, nCols;
 	char ** mydata = NULL;
-	if ( nispgw_AssertVariableType(fname , ivar , sci_strings) == 0 )
+	if ( nispgw_AssertVariableType(fname , ivar , sci_strings,pvApiCtx) == 0 )
 	{
 		return 0;
 	}
-	GetRhsVar( ivar, MATRIX_OF_STRING_DATATYPE, &nRows,   &nCols,   &mydata);
+	//GetRhsVar( ivar, MATRIX_OF_STRING_DATATYPE, &nRows,   &nCols,   &mydata);
+	int* piAddr;
+	getVarAddressFromPosition(pvApiCtx,ivar,&piAddr);
+	getAllocatedMatrixOfString(pvApiCtx,piAddr,&nRows,&nCols,&mydata);
 	if ( nispgw_AssertNumberOfRows(fname , ivar , 1 , nRows) == 0 )
 	{ 
 		return 0;
@@ -249,13 +262,13 @@ int nispgw_Double2IntegerArgument ( char * fname , int ivar , double dvalue , in
 //   ivar : the index of the input variable
 //   value : the value to create
 //
-void nispgw_CreateLhsInteger ( int ivar , int value )
+void nispgw_CreateLhsInteger ( int ivar , int value , void * pvApiCtx )
 {
 	int nRows, nCols;
 	double *pdblFinalVar = NULL;
 	nRows=1;
 	nCols=1;
-	iAllocMatrixOfDouble(Rhs+ivar, nRows, nCols, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx, Rhs+ivar, nRows, nCols, &pdblFinalVar);
 	pdblFinalVar[0] = value;
 	LhsVar(ivar) = Rhs+ivar;
 }
@@ -268,13 +281,13 @@ void nispgw_CreateLhsInteger ( int ivar , int value )
 //   ivar : the index of the input variable
 //   value : the value to create
 //
-void nispgw_CreateLhsDouble ( int ivar , double value )
+void nispgw_CreateLhsDouble ( int ivar , double value , void * pvApiCtx )
 {
 	int nRows, nCols;
 	double *pdblFinalVar = NULL;
 	nRows=1;
 	nCols=1;
-	iAllocMatrixOfDouble(Rhs+ivar, nRows, nCols, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx, Rhs+ivar, nRows, nCols, &pdblFinalVar);
 	pdblFinalVar[0] = value;
 	LhsVar(ivar) = Rhs+ivar;
 }

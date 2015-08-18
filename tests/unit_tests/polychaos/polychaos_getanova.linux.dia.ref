@@ -39,8 +39,8 @@ Nisp(PolynomialChaos::GetAnovaOrdererCoefficients)
 1 0  : 0.765625 : cumul = 0.765625
 0 1  : 0.1875 : cumul = 0.953125
 1 1  : 0.046875 : cumul = 1
-2 0  : 2.77334e-32 : cumul = 1
-0 2  : 7.70372e-34 : cumul = 1
+0 2  : 1.73334e-31 : cumul = 1
+2 0  : 4.93038e-32 : cumul = 1
 polychaos_getanovaordco ( pc , 0.1 );
 Nisp(PolynomialChaos::GetAnovaOrdererCoefficients)
 1 0  : 0.765625 : cumul = 0.765625

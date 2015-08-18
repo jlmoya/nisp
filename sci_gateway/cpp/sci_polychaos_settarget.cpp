@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h" 
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -29,7 +29,7 @@ extern "C" {
 // polychaos_settarget ( token , output ) 
 //   set the output matrix where output is a matrix with size (np) x (ny)
 //
-int sci_polychaos_settarget (char *fname)
+int sci_polychaos_settarget (char *fname,void* pvApiCtx)
 {
 	int m, n;
 	int token;
@@ -40,43 +40,51 @@ int sci_polychaos_settarget (char *fname)
 	double output;
 	int ny;
 	int np;
-
+	int *piAddr;
+	int piType;
 	CheckRhs(2,4) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	if ( (Rhs == 2) ) {
 		// polychaos_settarget ( token , output ) 
 		//
 		// Get output
 		//
-		if ( GetType(2) != sci_matrix )
+		getVarAddressFromPosition(pvApiCtx,2,&piAddr);
+		getVarType(pvApiCtx,piAddr,&piType);	
+		if ( piType!= sci_matrix )
 		{
 			Scierror(204,_("%s: Wrong type for input argument #%d: Double expected.\n"),fname,2);
 			return 0;
 		}
-		GetRhsVarMatrixDouble(2, &m, &n, &outputVector);
+		getVarAddressFromPosition(pvApiCtx,2,&piAddr);
+		getMatrixOfDouble(pvApiCtx, piAddr, &m, &n, &outputVector);
 	}
 	if ( (Rhs == 3) | (Rhs == 4) ) {
 		// polychaos_settarget ( token , k , output ) 
 		// polychaos_settarget ( token , k , j , output )
-		nispgw_GetOneInteger ( fname , 2 , &k );
+		nispgw_GetOneInteger ( fname , 2 , &k, pvApiCtx);
 	}
 	if ( (Rhs == 3) ) {
 		// polychaos_settarget ( token , k , output ) 
 		//
 		// Get output
 		//
-		if ( GetType(3) != sci_matrix )
+		
+		getVarAddressFromPosition(pvApiCtx,3,&piAddr);
+		getVarType(pvApiCtx,piAddr,&piType);
+		if ( piType != sci_matrix )
 		{
 			Scierror(204,_("%s: Wrong type for input argument #%d: Double expected.\n"),fname,3);
 			return 0;
 		}
-		GetRhsVarMatrixDouble(3, &m, &n, &outputVector);
+		getVarAddressFromPosition(pvApiCtx,3,&piAddr);
+		getMatrixOfDouble(pvApiCtx,piAddr,&m, &n, &outputVector);
 	}
 	else if ( (Rhs == 4) ) {
 		// polychaos_settarget ( token , k , j , output )
-		nispgw_GetOneInteger ( fname , 3 , &j );
-		nispgw_GetOneDouble ( fname , 4 , &output );
+		nispgw_GetOneInteger ( fname , 3 , &j, pvApiCtx);
+		nispgw_GetOneDouble ( fname , 4 , &output, pvApiCtx);
 	}
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if ( (Rhs == 2) ) {
@@ -123,7 +131,7 @@ int sci_polychaos_settarget (char *fname)
 		pc -> SetTarget ( k, j, output );
 	}
 	// Returns the token as the result
-	nispgw_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token,pvApiCtx);
 	return 0;
 }
 /* ==================================================================== */

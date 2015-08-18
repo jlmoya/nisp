@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -21,12 +21,12 @@ extern "C" {
 
 // nisp_initseed ( seed )
 //  sets the seed for the uniform random number generator
-int sci_nisp_initseed (char *fname) {
+int sci_nisp_initseed (char *fname, void* pvApiCtx) {
 	int seedint;
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nispgw_GetOneIntegerArgument ( fname , 1 , &seedint );
+	nispgw_GetOneIntegerArgument ( fname , 1 , &seedint, pvApiCtx );
 	nisp_initseed ( seedint );
 	return 0;
 }

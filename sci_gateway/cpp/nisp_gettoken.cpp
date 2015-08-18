@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -29,9 +29,9 @@ extern "C" {
 //   Checks that the rhs variable #ivar is a matrix of double with 1 row and 1 column.
 //   Returns 0 in case of error, returns 1 in case of regular run.
 //
-int nispgw_GetTokenIndex ( char * fname , int ivar , int * token )
+int nispgw_GetTokenIndex ( char * fname , int ivar , int * token,void* pvApiCtx )
 {
-	if (nispgw_GetOneIntegerArgument ( fname , ivar , token ) == 0 ) {
+	if (nispgw_GetOneIntegerArgument ( fname , ivar , token, pvApiCtx ) == 0 ) {
 		return 0;
 	}
 	return 1;

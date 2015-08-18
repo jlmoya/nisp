@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -23,7 +23,7 @@ extern "C" {
 // nb = polychaos_size () 
 //   returns the number of objects currently in use
 //
-int sci_polychaos_size (char *fname)
+int sci_polychaos_size (char *fname,void* pvApiCtx)
 {
 	int m, n;
 	double * mydata = NULL;
@@ -36,7 +36,7 @@ int sci_polychaos_size (char *fname)
 	// Returns the size as the result
 	m=1;
 	n=1;
-	iAllocMatrixOfDouble(Rhs+1, m, n, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx,Rhs+1, m, n, &pdblFinalVar);
 	pdblFinalVar[0] = size;
 	LhsVar(1) = Rhs+1;
 	return 0;

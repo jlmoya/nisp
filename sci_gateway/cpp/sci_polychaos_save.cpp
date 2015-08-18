@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_save ( token , file )
 //   Saves the polynomial chaos in file
 //
-int sci_polychaos_save (char *fname)
+int sci_polychaos_save (char *fname, void* pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
@@ -32,11 +32,11 @@ int sci_polychaos_save (char *fname)
 
 	CheckRhs(2,2) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
-	nispgw_GetOneChar ( fname , 2 , &file );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
+	nispgw_GetOneChar ( fname , 2 , &file, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc -> Save ( file );
-	nispgw_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token, pvApiCtx);
 	return 0;
 }
 /* ==================================================================== */

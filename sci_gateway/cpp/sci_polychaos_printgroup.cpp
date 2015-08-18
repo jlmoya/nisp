@@ -6,10 +6,11 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
+#include <stdio.h>
 }
 
 /* ==================================================================== */
@@ -22,18 +23,23 @@ extern "C" {
 // sci_polychaos_printgroup ( token )
 //   Print the current group of variables
 //
-int sci_polychaos_printgroup (char *fname)
+int sci_polychaos_printgroup (char *fname,void* pvApiCtx)
 {
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 	PolynomialChaos * pc = NULL;
-
+	printf("flag1\n");
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
+	printf("flag2\n");
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
+	printf("flag3");
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
-	pc-> PrintGroup();
-	LhsVar(1) = Rhs+1;
+	printf("flag4\n");
+	pc->PrintGroup();
+	printf("flag5\n");
+	//LhsVar(1) = Rhs+1;
+	printf("flag6\n");
 	return 0;
 }
 /* ==================================================================== */

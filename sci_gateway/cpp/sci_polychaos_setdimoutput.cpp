@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_setdimoutput ( token , ny )
 //   set the dimension of output variables to ny
 //
-int sci_polychaos_setdimoutput (char *fname)
+int sci_polychaos_setdimoutput (char *fname, void* pvApiCtx)
 {
 	int m, n;
 	int token;
@@ -35,15 +35,15 @@ int sci_polychaos_setdimoutput (char *fname)
 
 	CheckRhs(2,2) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , & token );
-	nispgw_GetOneInteger ( fname , 2 , &ny );
+	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
+	nispgw_GetOneInteger ( fname , 2 , &ny, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	// Set dimension output
 	pc -> SetDimensionOutput ( ny );
 	// Returns the token as the result
 	m=1;
 	n=1;
-	iAllocMatrixOfDouble(Rhs+1, m, n, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx,Rhs+1, m, n, &pdblFinalVar);
 	pdblFinalVar[0] = token;
 	LhsVar(1) = Rhs+1;
 	return 0;

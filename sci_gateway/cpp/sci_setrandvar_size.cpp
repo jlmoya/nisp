@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -23,14 +23,14 @@ extern "C" {
 // nb = setrandvar_size () 
 //   returns the number of objects currently in use
 //
-int sci_setrandvar_size (char *fname)
+int sci_setrandvar_size (char *fname, void * pvApiCtx)
 {
 	int size;
 
 	CheckRhs(0,0) ;
 	CheckLhs(0,1) ;
 	size = nisp_SetRandomVariable_map_size ();
-	nispgw_CreateLhsInteger ( 1 , size );
+	nispgw_CreateLhsInteger ( 1 , size, pvApiCtx);
 	return 0;
 }
 /* ==================================================================== */

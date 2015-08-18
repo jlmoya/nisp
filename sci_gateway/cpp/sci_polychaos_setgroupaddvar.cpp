@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -25,7 +25,7 @@ extern "C" {
 // polychaos_setgroupaddvar ( token , ivar )
 //   adds an input variable ivar to the group, with 1<= ivar<= nx
 //
-int sci_polychaos_setgroupaddvar (char *fname)
+int sci_polychaos_setgroupaddvar (char *fname,void* pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
@@ -33,11 +33,11 @@ int sci_polychaos_setgroupaddvar (char *fname)
 
 	CheckRhs(2,2) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
-	nispgw_GetOneInteger ( fname , 2 , &ivar );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
+	nispgw_GetOneInteger ( fname , 2 , &ivar, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc-> SetGroupAddVar ( ivar );
-	nispgw_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token, pvApiCtx);
 	return 0;
 }
 /* ==================================================================== */

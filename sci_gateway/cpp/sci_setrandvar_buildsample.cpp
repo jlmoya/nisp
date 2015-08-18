@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h" 
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -38,7 +38,7 @@ extern "C" {
 //   name = "SmolyakClenshawCurtis"
 
 //
-int sci_setrandvar_buildsample (char *fname)
+int sci_setrandvar_buildsample (char *fname, void* pvApiCtx)
 {
 	int token;
 	double * mydata = NULL;
@@ -55,14 +55,14 @@ int sci_setrandvar_buildsample (char *fname)
 
 	CheckRhs(2,4) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	if ( (Rhs == 2) ) {
-		nispgw_GetOneInteger ( fname , 2 , &token2 );
+		nispgw_GetOneInteger ( fname , 2 , &token2, pvApiCtx);
 	} else {
-		nispgw_GetOneChar ( fname , 2 , &name );
-		nispgw_GetOneInteger ( fname , 3 , &np );
+		nispgw_GetOneChar ( fname , 2 , &name, pvApiCtx);
+		nispgw_GetOneInteger ( fname , 3 , &np, pvApiCtx);
 		if ( (Rhs == 4) ) {
-			nispgw_GetOneInteger ( fname , 4 , &ne );
+			nispgw_GetOneInteger ( fname , 4 , &ne, pvApiCtx);
 		}
 	}
 	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
@@ -84,7 +84,7 @@ int sci_setrandvar_buildsample (char *fname)
 	np = srv->GetSize();
 	m=np;
 	n=nx;
-	iAllocMatrixOfDouble(Rhs+1, m, n, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx,Rhs+1, m, n, &pdblFinalVar);
 	for(int i=1;i<=nx;i++) {
 		for(int k = 1; k <= np; k++) {
 			*(pdblFinalVar + (i-1) * np + (k-1)) = srv->GetSample(k, i);

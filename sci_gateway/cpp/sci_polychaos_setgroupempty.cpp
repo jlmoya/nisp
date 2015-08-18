@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -18,14 +18,14 @@ extern "C" {
 #include "nisp_gwsupport.hxx" 
 #include "nisp_PolynomialChaos_map.hxx" 
 
-extern int C2F(dcopy)();
+//extern int C2F(dcopy) (int *_iSize, double *_pdblSrc, int *_piIncSrc, double *_pdblDest, int *_piDest);
 
 
 /* ==================================================================== */
 // 
 // polychaos_setgroupempty ( token )
 //   setup an empty group
-int sci_polychaos_setgroupempty (char *fname)
+int sci_polychaos_setgroupempty (char *fname,void* pvApiCtx)
 {
 	int nRows, nCols;
 	int token;
@@ -34,13 +34,13 @@ int sci_polychaos_setgroupempty (char *fname)
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc->SetGroupEmpty ( );
 	// Returns the token as result
 	nRows=1;
 	nCols=1;
-	iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx, Rhs+1, nRows, nCols, &pdblFinalVar);
 	pdblFinalVar[0] = token;
 	LhsVar(1) = Rhs+1;
 	return 0;

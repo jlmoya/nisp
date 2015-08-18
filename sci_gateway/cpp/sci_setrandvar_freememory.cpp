@@ -6,10 +6,10 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
+#include "api_scilab.h"
 }
 
 
@@ -24,17 +24,17 @@ extern "C" {
 // setrandvar_freememory (token)
 //   free the memory of the object associated with token
 //
-int sci_setrandvar_freememory (char *fname)
+int sci_setrandvar_freememory (char *fname,void* pvApiCtx)
 {
 	int token;
 	SetRandomVariable * srv = NULL;
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	srv->FreeMemory();
-	nispgw_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token, pvApiCtx);
 	return 0;
 }
 /* ==================================================================== */

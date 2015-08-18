@@ -5,7 +5,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "sciprint.h"
@@ -36,7 +36,7 @@ void sci_nisp_messagefunction ( char * message ) {
 
 // nisp_startup ( )
 //   startup the NISP library
-int sci_nisp_startup (char *fname) {
+int sci_nisp_startup (char *fname,void *pvApiCtx) {
 
 	CheckRhs(0,0) ;
 	CheckLhs(0,1) ;

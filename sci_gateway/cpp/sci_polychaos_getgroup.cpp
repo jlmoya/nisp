@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -25,7 +25,7 @@ extern "C" {
 // g = polychaos_getgroup ( token )
 //   returns the indices of the variables in the current group.
 //
-int sci_polychaos_getgroup (char *fname)
+int sci_polychaos_getgroup (char *fname,void* pvApiCtx)
 {
 	int nRows, nCols;
 	int token;
@@ -37,12 +37,12 @@ int sci_polychaos_getgroup (char *fname)
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	groupsize = pc-> GetGroupSize();
 	nRows=groupsize;
 	nCols=1;
-	iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx, Rhs+1, nRows, nCols, &pdblFinalVar);
 	igroup = (int *) malloc (groupsize * sizeof (int));
 	pc -> GetGroup ( igroup );
 	for(int i = 0; i < groupsize; i++) {

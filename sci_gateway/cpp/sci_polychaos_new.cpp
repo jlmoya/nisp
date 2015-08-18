@@ -5,7 +5,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -26,7 +26,7 @@ extern "C" {
 // token = polychaos_new ( pc , nopt , varopt )
 //   Create a new polychaos from another polychaos and an array of integers varopt with size nopt
 //
-int sci_polychaos_new (char *fname)
+int sci_polychaos_new (char *fname,void* pvApiCtx)
 {
 	int nRows, nCols;
 	char ** stringdata = NULL;
@@ -43,28 +43,30 @@ int sci_polychaos_new (char *fname)
 	PolynomialChaos * pc = NULL;
 	PolynomialChaos * pc2 = NULL;
 	int * intvaropt = NULL;
-
+	int *piAddr;
 	CheckRhs(1,3) ;
 	CheckLhs(1,1) ;
 	if ( (Rhs == 1) ) 
 	{
 		// token = polychaos_new ( file )
-		nispgw_GetOneChar ( fname , 1 , &charfile );
+		nispgw_GetOneChar ( fname , 1 , &charfile, pvApiCtx);
 	} 
 	else if ( (Rhs == 2) )
 	{
 		// token = polychaos_new ( srv , ny )
-		nispgw_gettoken ( fname , 1 , & srvtoken );
-		nispgw_GetOneInteger ( fname , 2 , &ny );
+		nispgw_gettoken ( fname , 1 , & srvtoken, pvApiCtx);
+		nispgw_GetOneInteger ( fname , 2 , &ny, pvApiCtx);
 	} 
 	else if ( (Rhs == 3) )
 	{
 		// token = polychaos_new ( pc , nopt , varopt )
-		nispgw_gettoken ( fname , 1 , & pctoken );
-		nispgw_GetOneInteger ( fname , 2 , &nopt );
+		nispgw_gettoken ( fname , 1 , & pctoken, pvApiCtx);
+		nispgw_GetOneInteger ( fname , 2 , &nopt, pvApiCtx);
 		// Get varopt into doublevaropt
-		nispgw_AssertVarType(fname , 3 , sci_matrix );
-		GetRhsVarMatrixDouble(3, &nRows, &nCols, &doublevaropt);
+		nispgw_AssertVarType(fname , 3 , sci_matrix, pvApiCtx);
+		getVarAddressFromPosition(pvApiCtx,3,&piAddr);
+		getMatrixOfDouble(pvApiCtx, piAddr, &nRows, &nCols, &doublevaropt);		
+		//GetRhsVarMatrixDouble(3, &nRows, &nCols, &doublevaropt);
 		nispgw_AssertNRows ( fname , 3 , nRows , 1 );
 		nispgw_AssertNColumns ( fname , 3 , nCols , nopt );
 	}
@@ -100,7 +102,7 @@ int sci_polychaos_new (char *fname)
 	// Returns the token as the result
 	nRows=1;
 	nCols=1;
-	iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx,Rhs+1, nRows, nCols, &pdblFinalVar);
 	pdblFinalVar[0] = token;
 	LhsVar(1) = Rhs+1;
 	return 0;

@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -25,7 +25,7 @@ extern "C" {
 // value = randvar_getvalue ( token , token2 , invalue ) 
 //   returns one value sampled from the current random variable and the random variable token2 with given value.
 //
-int sci_randvar_getvalue (char *fname)
+int sci_randvar_getvalue (char *fname, void* pvApiCtx)
 {
 	int nRows, nCols;
 	int token;
@@ -36,14 +36,15 @@ int sci_randvar_getvalue (char *fname)
 	RandomVariable * rv = NULL;
 	RandomVariable * rv2 = NULL;
 	double * mydata = NULL;
+	int* piAddr;
 
 	/* check that we have from 1 to 3 parameter input */
 	/* check that we have from 0 to 1 parameters output */
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
-	nispgw_AssertVarType(fname , 1 , sci_matrix );
+	nispgw_AssertVarType(fname , 1 , sci_matrix, pvApiCtx);
 	// Get token
-	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	if ( (Rhs == 1) ) 
 	{
 		// Perform the sampling
@@ -52,13 +53,18 @@ int sci_randvar_getvalue (char *fname)
 	} 
 	else if ( (Rhs == 3) ) 
 	{
-		nispgw_AssertVarType(fname , 2 , sci_matrix );
+		nispgw_AssertVarType(fname , 2 , sci_matrix, pvApiCtx);
 		// Get random variable #2
-		GetRhsVarMatrixDouble(2, &nRows, &nCols, &mydata);
+		getVarAddressFromPosition(pvApiCtx,2,&piAddr);	
+		getMatrixOfDouble(pvApiCtx,piAddr,&nRows,&nCols,&mydata);	
+		//GetRhsVarMatrixDouble(2, &nRows, &nCols, &mydata);
 		token2 = (int)mydata[0];
-		nispgw_AssertVarType(fname , 3 , sci_matrix );
+		nispgw_AssertVarType(fname , 3 , sci_matrix,pvApiCtx);
 		// Get input value
-		GetRhsVarMatrixDouble(3, &nRows, &nCols, &invalue);
+		//GetRhsVarMatrixDouble(3, &nRows, &nCols, &invalue);
+		getVarAddressFromPosition(pvApiCtx,3,&piAddr);	
+		getMatrixOfDouble(pvApiCtx,piAddr,&nRows,&nCols,&invalue);
+		
 		nispgw_AssertNColumns ( fname , 3 , nCols , 1 );
 		nispgw_AssertNRows ( fname , 3 , nRows , 1 );
 		// Perform the sampling
@@ -66,7 +72,7 @@ int sci_randvar_getvalue (char *fname)
 		nispgw_token2RandomVariable ( fname , 2 , token2 , &rv2 );
 		value = rv->GetValue( rv2 , invalue[0] );
 	}
-	nispgw_CreateLhsDouble ( 1 , value );
+	nispgw_CreateLhsDouble ( 1 ,value, pvApiCtx);
 	return 0;
 }
 /* ==================================================================== */

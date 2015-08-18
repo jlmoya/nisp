@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -28,7 +28,7 @@ extern "C" {
 //   returns the probability of having an output variable 
 //     over a given threshold, as a 1 x (ny) matrix
 //
-int sci_polychaos_getinvquantile (char *fname)
+int sci_polychaos_getinvquantile (char *fname, void* pvApiCtx)
 {
 	int nRows, nCols;
 	int token;
@@ -41,25 +41,25 @@ int sci_polychaos_getinvquantile (char *fname)
 
 	CheckRhs(2,3) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if ( Rhs == 2 ) {
 		// polychaos_getinvquantile ( token , threshold )
-		nispgw_GetOneDouble ( fname , 2 , &threshold );
+		nispgw_GetOneDouble ( fname , 2 , &threshold, pvApiCtx);
 	}
 	else if ( Rhs == 3 ) 
 	{
 		// polychaos_getinvquantile ( token , threshold , ovar )
-		nispgw_GetOneDouble ( fname , 2 , &threshold );
-		nispgw_GetOneInteger ( fname , 3 , &ovar );
+		nispgw_GetOneDouble ( fname , 2 , &threshold, pvApiCtx);
+		nispgw_GetOneInteger ( fname , 3 , &ovar, pvApiCtx);
 	}
 	// Get object
-	nispgw_token2Polychaos ( fname , 1 , token , &pc );
+	nispgw_token2Polychaos ( fname , 1 , token , &pc);
 	if ( Rhs == 2 ) {
 		// polychaos_getinvquantile ( token , threshold )
 		ny = pc-> GetDimensionOutput();
 		nRows=1;
 		nCols=ny;
-		iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+		allocMatrixOfDouble(pvApiCtx, Rhs+1, nRows, nCols, &pdblFinalVar);
 		pc-> GetInvQuantile ( threshold , pdblFinalVar );
 	} else if ( Rhs == 3 ) {
 		// polychaos_getinvquantile ( token , threshold , ovar )
@@ -67,7 +67,7 @@ int sci_polychaos_getinvquantile (char *fname)
 		// Returns the result
 		nRows=1;
 		nCols=1;
-		iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+		allocMatrixOfDouble(pvApiCtx, Rhs+1, nRows, nCols, &pdblFinalVar);
 		pdblFinalVar[0] = quantile;
 	}
 	LhsVar(1) = Rhs+1;

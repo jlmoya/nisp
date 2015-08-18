@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -29,7 +29,7 @@ extern "C" {
 // polychaos_computeexp ( token , pc2 , invalue , varopt )
 //   compute the coefficient based on another polynomial chaos and a reduced set of variables
 //
-int sci_polychaos_computeexp (char *fname)
+int sci_polychaos_computeexp (char *fname,void* pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
@@ -46,24 +46,30 @@ int sci_polychaos_computeexp (char *fname)
 	int * intvaropt = NULL;
 	PolynomialChaos * pc2 = NULL;
 	double * inputvectorNX = NULL;
+	int* piAddr;
 
 	CheckRhs(3,4) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if (Rhs==3) {
 		// polychaos_computeexp ( token , srv , method )
-		nispgw_gettoken ( fname , 2 , &srvtoken);
-		nispgw_GetOneChar ( fname , 3 , &method );
+		nispgw_gettoken ( fname , 2 , &srvtoken, pvApiCtx);
+		nispgw_GetOneChar ( fname , 3 , &method, pvApiCtx);
 	} 
 	else if (Rhs==4) 
 	{
 		// polychaos_computeexp ( token , pc2 , invalue , varopt )
 		// How to make the difference between this calling sequence and the previous one?
-		nispgw_gettoken ( fname , 2 , &pctoken2);
-		nispgw_AssertVarType(fname , 3 , sci_matrix );
-		GetRhsVarMatrixDouble ( 3, &nRowsInvalue, &nColsInvalue, &inputvector);
-		nispgw_AssertVarType(fname , 4 , sci_matrix );
-		GetRhsVarMatrixDouble ( 4, &nopt, &nColsVaropt, &doublevaropt);
+		nispgw_gettoken ( fname , 2 , &pctoken2, pvApiCtx);
+		nispgw_AssertVarType(fname , 3 , sci_matrix, pvApiCtx );
+		getVarAddressFromPosition(pvApiCtx,3,&piAddr);
+		getMatrixOfDouble(pvApiCtx , piAddr, &nRowsInvalue, &nColsInvalue, &inputvector);
+		//GetRhsVarMatrixDouble ( 3, &nRowsInvalue, &nColsInvalue, &inputvector);
+		nispgw_AssertVarType(fname , 4 , sci_matrix, pvApiCtx);
+		//GetRhsVarMatrixDouble ( 4, &nopt, &nColsVaropt, &doublevaropt);
+		getVarAddressFromPosition(pvApiCtx,4,&piAddr);
+		getMatrixOfDouble(pvApiCtx , piAddr, &nopt, &nColsVaropt, &doublevaropt);
+
 	}
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if (Rhs==3) {
@@ -85,7 +91,7 @@ int sci_polychaos_computeexp (char *fname)
 		{
 			intvaropt = (int *) malloc (nopt * sizeof (int));
 			for(int i=0;i<nopt;i++) {
-				nispgw_Double2Integer(fname,4,doublevaropt[i],&(intvaropt[i]))
+				nispgw_Double2Integer(fname, 4, doublevaropt[i],&(intvaropt[i]))
 			}
 			inputvectorNX = (double *) malloc ((nx+1) * sizeof (double));
 			for(int i=1;i<nx;i++) {
@@ -96,7 +102,7 @@ int sci_polychaos_computeexp (char *fname)
 			free(inputvectorNX);
 		} 
 	}
-	nispgw_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token, pvApiCtx );
 	return 0;
 }
 /* ==================================================================== */

@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -24,20 +24,20 @@ extern "C" {
 // setrandvar_destroy (token) 
 //   destroys the object associated with token
 //
-int sci_setrandvar_destroy (char *fname)
+int sci_setrandvar_destroy (char *fname, void* pvApiCtx)
 {
 	int token;
 	SetRandomVariable * srv = NULL;
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	// Let the memory free.
 	srv->FreeMemory();
 	delete srv;
 	nisp_SetRandomVariable_map_remove ( token );
-	nispgw_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token, pvApiCtx);
 	return 0;
 }
 /* ==================================================================== */

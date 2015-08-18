@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -27,7 +27,7 @@ extern "C" {
 //   returns the Wilksquantiles of order alpha for all output variables, 
 //     as a (1) x ny matrix
 //
-int sci_polychaos_getquantwilks (char *fname)
+int sci_polychaos_getquantwilks (char *fname, void* pvApiCtx)
 {
 	int nRows, nCols;
 	int token;
@@ -40,11 +40,11 @@ int sci_polychaos_getquantwilks (char *fname)
 
 	CheckRhs(3,4) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
-	nispgw_GetOneDouble ( fname , 2 , &alpha );
-	nispgw_GetOneDouble ( fname , 3 , &beta );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
+	nispgw_GetOneDouble ( fname , 2 , &alpha, pvApiCtx);
+	nispgw_GetOneDouble ( fname , 3 , &beta, pvApiCtx);
 	if (Rhs==4) {
-		nispgw_GetOneInteger ( fname , 4 , &ovar );
+		nispgw_GetOneInteger ( fname , 4 , &ovar, pvApiCtx);
 	}
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if (Rhs==3) {
@@ -53,14 +53,14 @@ int sci_polychaos_getquantwilks (char *fname)
 		// Returns the output as result
 		nRows=1;
 		nCols=ny;
-		iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+		allocMatrixOfDouble(pvApiCtx, Rhs+1, nRows, nCols, &pdblFinalVar);
 		pc-> GetQuantileWilks ( alpha , beta , pdblFinalVar );
 	} else if (Rhs==4) {
 		// polychaos_getquantwilks ( token , walpha , wbeta , ovar )
 		// Returns the output as result
 		nRows=1;
 		nCols=1;
-		iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+		allocMatrixOfDouble(pvApiCtx,Rhs+1, nRows, nCols, &pdblFinalVar);
 		pdblFinalVar[0] = pc-> GetQuantileWilks ( alpha , beta , ovar );
 	}
 	LhsVar(1) = Rhs+1;

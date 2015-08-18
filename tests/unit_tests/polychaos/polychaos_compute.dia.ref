@@ -5,6 +5,8 @@
 // http://www.gnu.org/copyleft/lesser.html
 // Load several functions require for the test.
 path = nisp_getpath();
+disp(path)
+ /home/abdoulaye/project_src/src/nisp
 testpath = fullfile(path,"tests","unit_tests","polychaos");
 exec(fullfile(testpath,"createMyPolychaos.sci"));
 exec(fullfile(testpath,"cleanupMyPolychaos.sci"));

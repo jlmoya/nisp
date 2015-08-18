@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -28,7 +28,7 @@ extern "C" {
 // polychaos_getanovaord ( token )
 //   prints out the anovaco ordered coefficients
 //
-int sci_polychaos_getanovaordco (char *fname)
+int sci_polychaos_getanovaordco (char *fname,void* pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
@@ -37,12 +37,12 @@ int sci_polychaos_getanovaordco (char *fname)
 
 	CheckRhs(1,3) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , &token );
+	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if ( (Rhs==2) | (Rhs==3) ) {
-		nispgw_GetOneDouble ( fname , 2 , &threshold );
+		nispgw_GetOneDouble ( fname , 2 , &threshold, pvApiCtx);
 	}
 	if ( Rhs==3 ) {
-		nispgw_GetOneInteger ( fname , 3 , &r );
+		nispgw_GetOneInteger ( fname , 3 , &r, pvApiCtx);
 	}
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	if (Rhs==1) {
@@ -52,7 +52,7 @@ int sci_polychaos_getanovaordco (char *fname)
 	} else if (Rhs==3) {
 		pc -> GetAnovaOrderedCoefficients ( threshold , r );
 	}
-	nispgw_CreateLhsInteger ( 1 , token );
+	nispgw_CreateLhsInteger ( 1 , token, pvApiCtx);
 	return 0;
 }
 /* ==================================================================== */

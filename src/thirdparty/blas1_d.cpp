@@ -211,6 +211,7 @@ void daxpy ( int n, double da, double dx[], int incx, double dy[], int incy )
 //****************************************************************************80
 
 void dcopy ( int n, double dx[], int incx, double dy[], int incy )
+//extern int C2F(dcopy) (int *_iSize, double *_pdblSrc, int *_piIncSrc, double *_pdblDest, int *_piDest);
 
 //****************************************************************************80
 //

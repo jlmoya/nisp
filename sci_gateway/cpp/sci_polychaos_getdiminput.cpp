@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -24,7 +24,7 @@ extern "C" {
 // nx = polychaos_getdiminput ( token )
 //   returns the dimension of the input (nx)
 //
-int sci_polychaos_getdiminput (char *fname)
+int sci_polychaos_getdiminput (char *fname, void* pvApiCtx)
 {
 	int m, n;
 	int token;
@@ -34,13 +34,13 @@ int sci_polychaos_getdiminput (char *fname)
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , & token );
+	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	nx = pc -> GetDimensionInput ( );
 	// Returns the degree as the result
 	m=1;
 	n=1;
-	iAllocMatrixOfDouble(Rhs+1, m, n, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx, Rhs+1, m, n, &pdblFinalVar);
 	pdblFinalVar[0] = nx;
 	LhsVar(1) = Rhs+1;
 	return 0;

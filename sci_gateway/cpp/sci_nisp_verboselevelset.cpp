@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -20,12 +20,12 @@ extern "C" {
 
 // nisp_verboselevelset ( level )
 //   set the verbose level to "level"
-int sci_nisp_verboselevelset (char *fname) {
+int sci_nisp_verboselevelset (char *fname,void* pvApiCtx) {
 	int level;
 
 	CheckRhs(1,1) ;
 	CheckLhs(0,1) ;
-	nispgw_GetOneIntegerArgument ( fname , 1 , &level );
+	nispgw_GetOneIntegerArgument ( fname , 1 , &level, pvApiCtx);
 	nisp_verboselevelset ( level);
 	return 0;
 }

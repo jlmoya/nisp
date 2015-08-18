@@ -6,7 +6,7 @@
 // http://www.gnu.org/copyleft/lesser.html
 
 extern "C" {
-#include "stack-c.h" 
+#include "api_scilab.h"
 #include "Scierror.h"
 #include "localization.h"
 #include "gw_nisp.h"
@@ -24,7 +24,7 @@ extern "C" {
 // setrandvar_addrandvar ( token , rv )
 //   add the random variable to the set
 //
-int sci_setrandvar_addrandvar (char *fname)
+int sci_setrandvar_addrandvar (char *fname,void* pvApiCtx)
 {
 	int nRows, nCols;
 	int token;
@@ -36,8 +36,8 @@ int sci_setrandvar_addrandvar (char *fname)
 
 	CheckRhs(2,2) ;
 	CheckLhs(0,1) ;
-	nispgw_gettoken ( fname , 1 , & token );
-	nispgw_gettoken ( fname , 2 , & rvtoken );
+	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
+	nispgw_gettoken ( fname , 2 , & rvtoken, pvApiCtx);
 	// Get the set random variable and the random variable
 	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	nispgw_token2Randvar ( fname , 2 , rvtoken , &rv );
@@ -45,7 +45,7 @@ int sci_setrandvar_addrandvar (char *fname)
 	// Returns the token as the result
 	nRows=1;
 	nCols=1;
-	iAllocMatrixOfDouble(Rhs+1, nRows, nCols, &pdblFinalVar);
+	allocMatrixOfDouble(pvApiCtx,Rhs+1, nRows, nCols, &pdblFinalVar);
 	pdblFinalVar[0] = token;
 	LhsVar(1) = Rhs+1;
 	return 0;

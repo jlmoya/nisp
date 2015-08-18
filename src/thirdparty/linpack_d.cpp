@@ -17,16 +17,19 @@
 #include <cmath>
 #include <ctime>
 
-using namespace std;
 
+extern "C"
+{
 #include "utils.h"
 #include "blas1_d.h"
 #include "linpack_d.h"
+}
 
+using namespace std;
+//
 //****************************************************************************80
 
 int dchdc ( double a[], int lda, int p, double work[], int ipvt[], int job )
-
 //****************************************************************************80
 //
 //  Purpose:
@@ -5426,6 +5429,7 @@ void dsidi ( double a[], int lda, int n, int kpvt[], double det[2],
   int kstep;
   double t;
   double temp;
+
 
   doinv = ( job %   10 )       != 0;
   dodet = ( job %  100 ) /  10 != 0;
