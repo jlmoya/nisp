@@ -61,8 +61,7 @@ setrandvar_addrandvar ( srvu , vu2 );
 // Using Monte-Carlo simulations
 //
 NbSim = 100000;
-setrandvar_buildsample ( srvu , "MonteCarlo" , NbSim );
-sampling = setrandvar_getsample ( srvu );
+sampling = setrandvar_buildsample ( srvu , "MonteCarlo" , NbSim );
 // Perform the analysis:
 G = LimitState ( sampling );
 failed = find(G<0);
@@ -87,14 +86,13 @@ setrandvar_addrandvar ( srvx,vx2);
 // 5. Create the Design Of Experiments
 degre = 2;
 setrandvar_buildsample(srvx,"Quadrature",degre);
-setrandvar_buildsample( srvu , srvx );
+inputdata = setrandvar_buildsample( srvu , srvx );
 // 6. Create the polynomial
 ny = 1;
 pc = polychaos_new ( srvx , ny );
 np = setrandvar_getsize(srvx);
 polychaos_setsizetarget(pc,np);
 // 7. Perform the DOE
-inputdata = setrandvar_getsample(srvu);
 outputdata = LimitState(inputdata);
 polychaos_settarget(pc,outputdata);
 // 8. Compute the coefficients of the polynomial expansion

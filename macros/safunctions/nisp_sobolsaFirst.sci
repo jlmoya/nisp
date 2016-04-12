@@ -26,7 +26,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //   n : a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index
     //   inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
     //   c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval. Must be in the range [0,0.5].
-    // method : a string, the method (default="Martinez"). The available methods are "Martinez" and "Sobol". If the "Sobol" method is used, the confidence interval is empty.
+    // method : a string, the method (default="Martinez"). The available methods are "Martinez" and "Saltelli". If the "Saltelli" method is used, the confidence interval is empty.
     //   s : a nx-by-ny matrix of doubles, the first order sensitivity indices, where nx is the number of input variables and ny is the number of output variables.
     //   nbevalf : a 1-by-1 matrix of doubles, the actual number of function evaluations.
     //   smin : a nx-by-ny matrix of doubles, the lower bound of the confidence interval.
@@ -61,11 +61,19 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // This is done by the Fisher transformation of the correlation 
     // coefficient, as published by Martinez, 2005 (see below).
     //
-    // Any optional input argument equal to the empty matrix will be set to its
-    // default value.
+    // Any optional input argument equal to the empty matrix will 
+    // be set to its default value.
     //
     // See "Specifications of func" for the specifications 
     // of the "func" and "randgen" arguments.
+    //
+    // The Saltelli estimator can be sensitive to the order of 
+    // magnitude of the output Y of the computer code. 
+    // More precisely, the exact sensitivity of f(x) and f(x)+c 
+    // are the same. 
+    // However, Saltelli's estimator can be completely wrong 
+    // if c is large. 
+    // Martinez's estimator is not sensitive to the constant c.
     //
     // Examples
     // // Compute the first order sensitivity indices of the ishigami function.
@@ -172,6 +180,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     // Bibliography
     // GdR Ondes & Mascot Num, "Analyse de sensibilite globale par decomposition de la variance", jean-marc.martinez@cea.fr, 13 janvier 2011, Institut Henri Poincare
     // "Contribution à l'analyse de sensibilité et à l'analyse discriminante généralisée", 2005, Julien Jacques, Thèse
+    // "Making best use of model evaluations to compute sensitivity indices", Saltelli, 2002
 
     // Load Internals lib
     path = nisp_getpath (  )
@@ -212,7 +221,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     apifun_checkgreq ( "nisp_sobolsaFirst" , nx ,  "nx" ,  2 , 1 )
     apifun_checkgreq ( "nisp_sobolsaFirst" , n ,   "n" ,   4 , 1 )
     apifun_checkrange ( "nisp_sobolsaFirst", c ,  "c" ,  6, 0., 0.5 )
-    apifun_checkoption ( "nisp_sobolsaFirst", method ,  "method" ,  7, ["Martinez","Sobol"] )
+    apifun_checkoption ( "nisp_sobolsaFirst", method ,  "method" ,  7, ["Martinez","Saltelli"] )
     //
     // Proceed...
     // Create a sample A
@@ -232,6 +241,8 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
         for j=1:ny
             if (method=="Martinez") then
                 s(i,j) = corrcoef ( ya(:,j) , yc(:,j) );
+            elseif (method=="Saltelli")
+                s(i,j) = saltelli_estimator ( ya(:,j) , yc(:,j) );
             end
         end
     end
@@ -249,3 +260,12 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     nbevalf = n + nx * n
 endfunction
 
+function s = saltelli_estimator ( ya, yc )
+    n=size(ya,"r")
+    ey=mean(ya) // estimate of E(Y)
+    vy=sum((ya-ey).^2)/(n-1)
+    // This is equation (10), p.282 in Saltelli (2002)
+    uj=sum(ya.*yc)/(n-1)
+    s=(uj-ey^2)/vy
+endfunction
+    

@@ -59,7 +59,7 @@ setrandvar_addrandvar ( srvu,vu2);
 // 5. Create the Design Of Experiments
 degre = 2;
 setrandvar_buildsample(srvx,"Quadrature",degre);
-setrandvar_buildsample( srvu , srvx );
+inputdata = setrandvar_buildsample( srvu , srvx );
 // 6. Create the polynomial
 ny = 1;
 pc = polychaos_new ( srvx , ny );
@@ -67,7 +67,6 @@ np = setrandvar_getsize(srvx);
 mprintf("Number of experiments : %d\n",np);
 polychaos_setsizetarget(pc,np);
 // 7. Perform the DOE
-inputdata = setrandvar_getsample(srvu);
 outputdata = Exemple(inputdata);
 polychaos_settarget(pc,outputdata);
 // 8. Compute the coefficients of the polynomial expansion

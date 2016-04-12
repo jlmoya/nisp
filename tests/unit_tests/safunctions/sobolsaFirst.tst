@@ -1,4 +1,4 @@
-// Copyright (C) 2011-2014 - Michael Baudin
+// Copyright (C) 2011-2016 - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
 // http://www.gnu.org/copyleft/lesser.html
@@ -28,10 +28,17 @@ SE(1) = exact.S1;
 SE(2) = exact.S2;
 SE(3) = exact.S3;
 //
-//
+// Martinez's estimator
 n = 100000;
 nx = 3;
 [ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n );
+assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
+assert_checkequal ( nbevalf , 400000 );
+//
+// Saltelli's estimator
+n = 100000;
+nx = 3;
+[ s , nbevalf ] = nisp_sobolsaFirst ( ishigami , nx , myrandgen , n, [], [], "Saltelli" );
 assert_checkalmostequal ( s, SE , 1.e-1 , 1.e-2 );
 assert_checkequal ( nbevalf , 400000 );
 //

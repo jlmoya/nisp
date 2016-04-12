@@ -42,7 +42,7 @@ setrandvar_addrandvar ( srvu, rvu3);
 // 3. Create a Petras sampling
 degre = 9;
 setrandvar_buildsample(srvx,"Petras",degre);
-setrandvar_buildsample( srvu , srvx );
+inputdata = setrandvar_buildsample( srvu , srvx );
 
 // 4. Create the chaos polynomial
 pc = polychaos_new ( srvx , 1 );
@@ -51,7 +51,6 @@ polychaos_setdegree(pc,degre);
 // 5. Perform the experiments
 np = setrandvar_getsize(srvu);
 polychaos_setsizetarget(pc,np);
-inputdata = setrandvar_getsample(srvu);
 outputdata = nisp_ishigami(inputdata,a,b);
 polychaos_settarget(pc,outputdata);
 

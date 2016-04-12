@@ -1,6 +1,10 @@
 changelog of the NISP Scilab Toolbox
 
 NISP (not released yet)
+ * Updated nisp_sobolsaFirst
+Now provides two estimators for the first order indice :
+Martinez method (2011) or Saltelli method (2002).
+
  * Updated setrandvar_buildsample. 
 The new calling sequence is :
 

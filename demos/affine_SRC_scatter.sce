@@ -34,8 +34,7 @@ setrandvar_addrandvar ( srvu, rvu3);
 setrandvar_addrandvar ( srvu, rvu4);
 // Create a sampling by a Latin Hypercube Sampling with size 5000.
 nbshots = 5000;
-setrandvar_buildsample(srvu, "Lhs",nbshots);
-sampling = setrandvar_getsample(srvu);
+sampling = setrandvar_buildsample(srvu, "Lhs",nbshots);
 // Perform the experiments.
 y=nisp_sum(sampling,a);
 // Scatter plots : y depending on X_i
