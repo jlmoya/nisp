@@ -32,7 +32,7 @@ extern int C2F(dcopy) (int *_iSize, double *_pdblSrc, int *_piIncSrc, double *_p
 // polychaos_getindextotal ( token )
 //   returns all total indices, as a (nx) x (ny) matrix
 //
-int sci_polychaos_getindextotal (char *fname, void* pvApiCtx)
+int sci_polychaos_getindextotal (char *fname, unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
@@ -44,8 +44,8 @@ int sci_polychaos_getindextotal (char *fname, void* pvApiCtx)
 	double * mydata = NULL;
 	double ** indMatrix;
 
-	CheckRhs(1,3) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,3) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if ( ( Rhs == 2 ) | ( Rhs == 3 ) ) {
 		// polychaos_getindextotal ( token , ivar )

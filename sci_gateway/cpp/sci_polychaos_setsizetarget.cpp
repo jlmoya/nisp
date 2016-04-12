@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_setsizetarget ( token , np )
 //   set the size of the target (i.e. the number of simulations) to np
 //
-int sci_polychaos_setsizetarget (char *fname, void* pvApiCtx)
+int sci_polychaos_setsizetarget (char *fname, unsigned long fname_len)
 {
 	int m, n;
 	int token;
@@ -33,8 +33,8 @@ int sci_polychaos_setsizetarget (char *fname, void* pvApiCtx)
 	double * mydata = NULL;
 	int np;
 
-	CheckRhs(2,2) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,2) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_GetOneInteger ( fname , 2 , &np, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );

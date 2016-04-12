@@ -30,7 +30,7 @@ extern "C" {
 //   creates a new random variable with law Exponentielle 
 //     and default parameter.
 //
-int sci_randvar_new (char *fname, void* pvApiCtx)
+int sci_randvar_new (char *fname, unsigned long fname_len)
 {
 	int nRows, nCols;
 	char ** stringdata = NULL;
@@ -44,8 +44,8 @@ int sci_randvar_new (char *fname, void* pvApiCtx)
 	double a , b;
 	int* piAddr;	
 
-	CheckRhs(1,3) ;
-	CheckLhs(1,1) ;
+	CheckInputArgument(pvApiCtx,1,3) ;
+	CheckOutputArgument(pvApiCtx,1,1) ;
 	nispgw_AssertVarType(fname , 1 , sci_strings,pvApiCtx);
 	// Get name of law
 	//GetRhsVar( 1, MATRIX_OF_STRING_DATATYPE, &nRows,   &nCols,   &stringdata);

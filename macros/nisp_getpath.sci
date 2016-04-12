@@ -1,3 +1,4 @@
+// Copyright (C) 2016 - Michael Baudin
 // Copyright (C) 2011 - INRIA - Michael Baudin
 //
 // This file must be used under the terms of the CeCILL.
@@ -21,13 +22,14 @@ function path = nisp_getpath (  )
     //   ls(fullfile(path,"doc"))
     //
     // Authors
-    //   Copyright (C) 2011 - INRIA - Michael Baudin
+    // Copyright (C) 2016 - Michael Baudin
+    // Copyright (C) 2011 - INRIA - Michael Baudin
 
     [lhs, rhs] = argn()
     apifun_checkrhs ( "nisp_getpath" , rhs , 0 )
     apifun_checklhs ( "nisp_getpath" , lhs , 1 )
     
     path = get_function_path("nisp_getpath")
-    path = fullpath(fullfile(fileparts(path)))
+    path = fullpath(fullfile(fileparts(path),".."))
 endfunction
 

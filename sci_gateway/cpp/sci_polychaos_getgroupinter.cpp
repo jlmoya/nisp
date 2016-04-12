@@ -27,7 +27,7 @@ extern "C" {
 // polychaos_getgroupinter ( token )
 //   returns all interaction indices, as a 1 x (ny) matrix
 //
-int sci_polychaos_getgroupinter (char *fname,void * pvApiCtx)
+int sci_polychaos_getgroupinter (char *fname,unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
@@ -38,8 +38,8 @@ int sci_polychaos_getgroupinter (char *fname,void * pvApiCtx)
 	int ny;
 	double * mydata = NULL;
 
-	CheckRhs(1,2) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,2) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if ( Rhs == 2 ) {
 		// polychaos_getgroupinter ( token , ovar )

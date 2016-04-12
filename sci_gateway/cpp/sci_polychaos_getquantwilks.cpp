@@ -27,7 +27,7 @@ extern "C" {
 //   returns the Wilksquantiles of order alpha for all output variables, 
 //     as a (1) x ny matrix
 //
-int sci_polychaos_getquantwilks (char *fname, void* pvApiCtx)
+int sci_polychaos_getquantwilks (char *fname, unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
@@ -38,8 +38,8 @@ int sci_polychaos_getquantwilks (char *fname, void* pvApiCtx)
 	int ny;
 	double beta;
 
-	CheckRhs(3,4) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,3,4) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_GetOneDouble ( fname , 2 , &alpha, pvApiCtx);
 	nispgw_GetOneDouble ( fname , 3 , &beta, pvApiCtx);

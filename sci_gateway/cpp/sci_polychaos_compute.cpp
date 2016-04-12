@@ -25,7 +25,7 @@ extern "C" {
 //   computes the output y with size 1-by-ny, depending on the input, with size 1-by-nx.
 //   
 //
-int sci_polychaos_compute (char *fname,void* pvApiCtx)
+int sci_polychaos_compute (char *fname,unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
@@ -37,8 +37,8 @@ int sci_polychaos_compute (char *fname,void* pvApiCtx)
 	double *input= NULL;
 	double *output= NULL;
 
-	CheckRhs(2,2) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,2) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	//
 	// Get the token
 	nispgw_gettoken ( fname , 1 , &token,pvApiCtx);

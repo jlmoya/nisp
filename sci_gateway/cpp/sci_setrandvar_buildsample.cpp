@@ -38,7 +38,7 @@ extern "C" {
 //   name = "SmolyakClenshawCurtis"
 
 //
-int sci_setrandvar_buildsample (char *fname, void* pvApiCtx)
+int sci_setrandvar_buildsample (char *fname, unsigned long fname_len)
 {
 	int token;
 	double * mydata = NULL;
@@ -53,8 +53,8 @@ int sci_setrandvar_buildsample (char *fname, void* pvApiCtx)
 	int n;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 
-	CheckRhs(2,4) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,4) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	if ( (Rhs == 2) ) {
 		nispgw_GetOneInteger ( fname , 2 , &token2, pvApiCtx);

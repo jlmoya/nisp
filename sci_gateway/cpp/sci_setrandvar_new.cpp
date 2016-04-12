@@ -27,7 +27,7 @@ extern "C" {
 // token = setrandvar_new ( file ) 
 //   creates a new set of random variables from a file
 //
-int sci_setrandvar_new (char *fname,void* pvApiCtx)
+int sci_setrandvar_new (char *fname,unsigned long fname_len)
 {
 	int token;
 	int nbvars;
@@ -36,8 +36,8 @@ int sci_setrandvar_new (char *fname,void* pvApiCtx)
 	int piType;
 	SetRandomVariable * srv = NULL;
 
-	CheckRhs(0,1) ;
-	CheckLhs(1,1) ;
+	CheckInputArgument(pvApiCtx,0,1) ;
+	CheckOutputArgument(pvApiCtx,1,1) ;
 	if ( Rhs == 1 ) 
 	{
 		getVarAddressFromPosition(pvApiCtx,1,&piAddr);

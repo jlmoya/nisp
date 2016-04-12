@@ -24,13 +24,13 @@ extern "C" {
 // setrandvar_freememory (token)
 //   free the memory of the object associated with token
 //
-int sci_setrandvar_freememory (char *fname,void* pvApiCtx)
+int sci_setrandvar_freememory (char *fname,unsigned long fname_len)
 {
 	int token;
 	SetRandomVariable * srv = NULL;
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	srv->FreeMemory();

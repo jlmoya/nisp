@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_setdegree ( token , no )
 //   set the degree of the polynomial
 //
-int sci_polychaos_setdegree (char *fname, void* pvApiCtx)
+int sci_polychaos_setdegree (char *fname, unsigned long fname_len)
 {
 	int m, n;
 	int token;
@@ -33,8 +33,8 @@ int sci_polychaos_setdegree (char *fname, void* pvApiCtx)
 	double * mydata = NULL;
 	int no;
 
-	CheckRhs(2,2) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,2) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_GetOneInteger ( fname , 2 , &no, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );

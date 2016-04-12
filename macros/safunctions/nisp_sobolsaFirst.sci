@@ -1,4 +1,4 @@
-// Copyright (C) 2014 - Michael Baudin
+// Copyright (C) 2014 - 2016 - Michael Baudin
 // Copyright (C) 2011 - DIGITEO - Michael Baudin
 //
 // This file must be used under the terms of the GNU Lesser General Public License license :
@@ -14,6 +14,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //   s = nisp_sobolsaFirst( func, nx, randgen, n)
     //   s = nisp_sobolsaFirst( func, nx, randgen, n, inrange)
     //   s = nisp_sobolsaFirst( func, nx, randgen, n, inrange, c)
+    //   s = nisp_sobolsaFirst( func, nx, randgen, n, inrange, c, method)
     //   [s, nbevalf ] = nisp_sobolsaFirst( ... )
     //   [s, nbevalf, smin] = nisp_sobolsaFirst( ... )
     //   [s, nbevalf, smin, smax] = nisp_sobolsaFirst( ... )
@@ -25,6 +26,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     //   n : a 1-by-1 matrix of floating point integers (default n=10000), the number of Monte-Carlo experiments, for each sensitivity index
     //   inrange : a 1-by-1 matrix of booleans (default inrange = %t), set to true to restrict the sensitivity indices into [0,1].
     //   c : a 1-by-1 matrix of doubles (default c = 1-0.95), the level for the confidence interval. Must be in the range [0,0.5].
+    // method : a string, the method (default="Martinez"). The available methods are "Martinez" and "Sobol". If the "Sobol" method is used, the confidence interval is empty.
     //   s : a nx-by-ny matrix of doubles, the first order sensitivity indices, where nx is the number of input variables and ny is the number of output variables.
     //   nbevalf : a 1-by-1 matrix of doubles, the actual number of function evaluations.
     //   smin : a nx-by-ny matrix of doubles, the lower bound of the confidence interval.
@@ -176,7 +178,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     nispinternallib  = lib(fullfile(path,"macros","internals"))
 
     [lhs, rhs] = argn();
-    apifun_checkrhs ( "nisp_sobolsaFirst" , rhs , 2:6 )
+    apifun_checkrhs ( "nisp_sobolsaFirst" , rhs , 2:7 )
     apifun_checklhs ( "nisp_sobolsaFirst" , lhs , 1:4 )
     //
     //
@@ -186,6 +188,7 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     n = apifun_argindefault ( varargin , 4 , 10000 )
     inrange = apifun_argindefault ( varargin , 5 , %t )
     c = apifun_argindefault ( varargin , 6 , 1-0.95 )
+    method = apifun_argindefault ( varargin , 7 , "Martinez" )
     //
     // Check input arguments
     //
@@ -196,17 +199,20 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
     apifun_checktype ( "nisp_sobolsaFirst" , n ,  "n" , 4 , "constant" )
     apifun_checktype ( "nisp_sobolsaFirst" , inrange ,  "inrange" , 5 , "boolean" )
     apifun_checktype ( "nisp_sobolsaFirst", c ,   "c" ,  6 , "constant" )
+    apifun_checktype ( "nisp_sobolsaFirst", method ,   "method" ,  7 , "string" )
     //
     // Check size
     apifun_checkscalar ( "nisp_sobolsaFirst", nx, "nx", 2 )
     apifun_checkscalar ( "nisp_sobolsaFirst", n, "n", 4 )
     apifun_checkscalar ( "nisp_sobolsaFirst", inrange, "inrange", 5 )
     apifun_checkscalar ( "nisp_sobolsaFirst", c, "c", 6 )
+    apifun_checkscalar ( "nisp_sobolsaFirst", method, "method", 7 )
     //
     // Check content
     apifun_checkgreq ( "nisp_sobolsaFirst" , nx ,  "nx" ,  2 , 1 )
     apifun_checkgreq ( "nisp_sobolsaFirst" , n ,   "n" ,   4 , 1 )
     apifun_checkrange ( "nisp_sobolsaFirst", c ,  "c" ,  6, 0., 0.5 )
+    apifun_checkoption ( "nisp_sobolsaFirst", method ,  "method" ,  7, ["Martinez","Sobol"] )
     //
     // Proceed...
     // Create a sample A
@@ -224,13 +230,20 @@ function [ s, nbevalf, smin, smax ] = nisp_sobolsaFirst ( varargin )
         C(:,i+1:nx) = B(:,i+1:nx);
         yc = nisp_evalfunc ( C , __sobolfo_func__ )
         for j=1:ny
-            s(i,j) = corrcoef ( ya(:,j) , yc(:,j) );
+            if (method=="Martinez") then
+                s(i,j) = corrcoef ( ya(:,j) , yc(:,j) );
+            end
         end
     end
     //
     // Compute the confidence interval
     s = nisp_sensitivityTorange(s,inrange)
-    [ smin , smax ] = nisp_sobolsaInterval ( s, n, inrange, c )
+    if (method=="Martinez") then
+        [ smin , smax ] = nisp_sobolsaInterval ( s, n, inrange, c )
+    else
+        smin=[]
+        smax=[]
+    end
     //
     // Compute function evaluations
     nbevalf = n + nx * n

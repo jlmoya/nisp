@@ -23,15 +23,15 @@ extern "C" {
 // randvar_getlog (token) 
 //   prints the object associated with token
 //
-int sci_randvar_getlog (char *fname, void* pvApiCtx)
+int sci_randvar_getlog (char *fname, unsigned long fname_len)
 {
 	int token;
 	double * mydata = NULL;
 	RandomVariable * rv = NULL;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_token2Randvar ( fname , 1 , token , &rv );
 	rv->GetLog();

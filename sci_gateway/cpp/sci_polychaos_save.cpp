@@ -24,14 +24,14 @@ extern "C" {
 // polychaos_save ( token , file )
 //   Saves the polynomial chaos in file
 //
-int sci_polychaos_save (char *fname, void* pvApiCtx)
+int sci_polychaos_save (char *fname, unsigned long fname_len)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
 	char * file = NULL;
 
-	CheckRhs(2,2) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,2) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_GetOneChar ( fname , 2 , &file, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );

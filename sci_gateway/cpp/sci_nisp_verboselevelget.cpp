@@ -18,7 +18,7 @@ extern "C" {
 #include "nisp_conf.h"
 
 // level = nisp_verboselevelget ( ) : returns the current verbose level
-int sci_nisp_verboselevelget (char *fname,void* pvApiCtx) {
+int sci_nisp_verboselevelget (char *fname,unsigned long fname_len) {
 	int m, n;
 	int level;
 	double * mydata = NULL;
@@ -26,8 +26,8 @@ int sci_nisp_verboselevelget (char *fname,void* pvApiCtx) {
 
 	/* check that we have 0 parameters input */
 	/* check that we have 0,1 parameters output */
-	CheckRhs(0,0) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,0,0) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	level = nisp_verboselevelget ();
 	// Returns the token as the result
 	m=1;

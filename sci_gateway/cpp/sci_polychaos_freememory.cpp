@@ -24,15 +24,15 @@ extern "C" {
 // polychaos_freememory ( token )
 //   free the memory of the polynomial
 //
-int sci_polychaos_freememory (char *fname, void* pvApiCtx)
+int sci_polychaos_freememory (char *fname, unsigned long fname_len)
 {
 	int m, n;
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 	PolynomialChaos * pc = NULL;
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc -> FreeMemory ( );

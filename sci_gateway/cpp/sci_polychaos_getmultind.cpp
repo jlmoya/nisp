@@ -24,15 +24,15 @@ extern "C" {
 // polychaos_getmultind ( token )
 //   prints the multiple indices
 //
-int sci_polychaos_getmultind (char *fname, void* pvApiCtx)
+int sci_polychaos_getmultind (char *fname, unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 	PolynomialChaos * pc = NULL;
 
-	CheckRhs(1,3) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,3) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc -> GetMultipleIndices ( );

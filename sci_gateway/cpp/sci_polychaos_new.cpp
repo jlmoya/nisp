@@ -26,7 +26,7 @@ extern "C" {
 // token = polychaos_new ( pc , nopt , varopt )
 //   Create a new polychaos from another polychaos and an array of integers varopt with size nopt
 //
-int sci_polychaos_new (char *fname,void* pvApiCtx)
+int sci_polychaos_new (char *fname,unsigned long fname_len)
 {
 	int nRows, nCols;
 	char ** stringdata = NULL;
@@ -44,8 +44,8 @@ int sci_polychaos_new (char *fname,void* pvApiCtx)
 	PolynomialChaos * pc2 = NULL;
 	int * intvaropt = NULL;
 	int *piAddr;
-	CheckRhs(1,3) ;
-	CheckLhs(1,1) ;
+	CheckInputArgument(pvApiCtx,1,3) ;
+	CheckOutputArgument(pvApiCtx,1,1) ;
 	if ( (Rhs == 1) ) 
 	{
 		// token = polychaos_new ( file )

@@ -23,15 +23,15 @@ extern "C" {
 // nb = polychaos_size () 
 //   returns the number of objects currently in use
 //
-int sci_polychaos_size (char *fname,void* pvApiCtx)
+int sci_polychaos_size (char *fname,unsigned long fname_len)
 {
 	int m, n;
 	double * mydata = NULL;
 	int size;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 
-	CheckRhs(0,0) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,0,0) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	size = nisp_PolynomialChaos_map_size ();
 	// Returns the size as the result
 	m=1;

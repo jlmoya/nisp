@@ -28,15 +28,15 @@ extern "C" {
 // polychaos_getanovaord ( token )
 //   prints out the anova
 //
-int sci_polychaos_getanovaord (char *fname,void*  pvApiCtx)
+int sci_polychaos_getanovaord (char *fname, unsigned long fname_len)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
 	int r;
 	double threshold;
 
-	CheckRhs(1,3) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,3) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token,  pvApiCtx);
 	if ( (Rhs==2) | (Rhs==3) ) {
 		nispgw_GetOneDouble ( fname , 2 , &threshold, pvApiCtx);

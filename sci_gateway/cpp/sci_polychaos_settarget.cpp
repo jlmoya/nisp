@@ -29,7 +29,7 @@ extern "C" {
 // polychaos_settarget ( token , output ) 
 //   set the output matrix where output is a matrix with size (np) x (ny)
 //
-int sci_polychaos_settarget (char *fname,void* pvApiCtx)
+int sci_polychaos_settarget (char *fname,unsigned long fname_len)
 {
 	int m, n;
 	int token;
@@ -42,8 +42,8 @@ int sci_polychaos_settarget (char *fname,void* pvApiCtx)
 	int np;
 	int *piAddr;
 	int piType;
-	CheckRhs(2,4) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,4) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	if ( (Rhs == 2) ) {
 		// polychaos_settarget ( token , output ) 

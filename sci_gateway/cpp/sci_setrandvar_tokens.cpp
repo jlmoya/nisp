@@ -24,15 +24,15 @@ extern "C" {
 // tokens = setrandvar_tokens () 
 //   returns the list of objects currently in use
 //
-int sci_setrandvar_tokens (char *fname,void* pvApiCtx)
+int sci_setrandvar_tokens (char *fname,unsigned long fname_len)
 {
 	int nRows, nCols;
 	int size;
 	int * tokens = NULL;
 	double * doubletokens = NULL;
 
-	CheckRhs(0,0) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,0,0) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	size = nisp_SetRandomVariable_map_size ();
 	if (size > 0) {
 		tokens = (int *) malloc (size * sizeof (int));

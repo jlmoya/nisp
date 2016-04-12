@@ -28,7 +28,7 @@ extern "C" {
 // polychaos_getcorrelation ( token )
 //   returns the correlation of the all output variables, as a (ny) x (ny) matrix
 //
-int sci_polychaos_getcorrelation (char *fname, void* pvApiCtx)
+int sci_polychaos_getcorrelation (char *fname, unsigned long fname_len)
 {
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var
@@ -36,8 +36,8 @@ int sci_polychaos_getcorrelation (char *fname, void* pvApiCtx)
 	int ovar1 , ovar2;
 	int ny;
 
-	CheckRhs(1,3) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,3) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	// Get token
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if ( Rhs == 2 ) {

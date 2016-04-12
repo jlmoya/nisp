@@ -21,11 +21,11 @@ extern "C" {
 
 // nisp_initseed ( seed )
 //  sets the seed for the uniform random number generator
-int sci_nisp_initseed (char *fname, void* pvApiCtx) {
+int sci_nisp_initseed (char *fname, unsigned long fname_len) {
 	int seedint;
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_GetOneIntegerArgument ( fname , 1 , &seedint, pvApiCtx );
 	nisp_initseed ( seedint );
 	return 0;

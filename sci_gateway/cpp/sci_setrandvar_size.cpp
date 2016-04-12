@@ -23,12 +23,12 @@ extern "C" {
 // nb = setrandvar_size () 
 //   returns the number of objects currently in use
 //
-int sci_setrandvar_size (char *fname, void * pvApiCtx)
+int sci_setrandvar_size (char *fname, unsigned long fname_len)
 {
 	int size;
 
-	CheckRhs(0,0) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,0,0) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	size = nisp_SetRandomVariable_map_size ();
 	nispgw_CreateLhsInteger ( 1 , size, pvApiCtx);
 	return 0;

@@ -23,14 +23,14 @@ extern "C" {
 // nb = randvar_size () 
 //   returns the number of objects currently in use
 //
-int sci_randvar_size (char *fname,void* pvApiCtx)
+int sci_randvar_size (char *fname,unsigned long fname_len)
 {
 	int size;
 	double * mydata = NULL;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 
-	CheckRhs(0,0) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,0,0) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	size = nisp_RandomVariable_map_size ();
 	nispgw_CreateLhsInteger ( 1 , size, pvApiCtx);
 	return 0;

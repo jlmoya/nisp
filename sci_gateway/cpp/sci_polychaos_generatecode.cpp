@@ -26,15 +26,15 @@ extern "C" {
 //   generates the source code to compute the polynomial chaos into the file filename.
 //   The generated function name is funname.
 //
-int sci_polychaos_generatecode (char *fname, void* pvApiCtx)
+int sci_polychaos_generatecode (char *fname, unsigned long fname_len)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
 	char * filename = NULL;
 	char * funname = NULL;
 
-	CheckRhs(3,3) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,3,3) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_GetOneChar ( fname , 2 , &filename, pvApiCtx);
 	nispgw_GetOneChar ( fname , 3 , &funname, pvApiCtx);

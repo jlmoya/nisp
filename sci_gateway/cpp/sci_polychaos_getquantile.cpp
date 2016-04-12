@@ -27,7 +27,7 @@ extern "C" {
 //   returns the quantiles of order alpha for all output variables, 
 //     as a (1) x ny matrix
 //
-int sci_polychaos_getquantile (char *fname, void* pvApiCtx)
+int sci_polychaos_getquantile (char *fname, unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
@@ -37,8 +37,8 @@ int sci_polychaos_getquantile (char *fname, void* pvApiCtx)
 	double alpha;
 	int ny;
 
-	CheckRhs(2,3) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,3) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_GetOneDouble ( fname , 2 , &alpha, pvApiCtx);
 	if (Rhs==3) {

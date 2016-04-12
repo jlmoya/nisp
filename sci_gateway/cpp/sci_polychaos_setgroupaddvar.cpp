@@ -25,14 +25,14 @@ extern "C" {
 // polychaos_setgroupaddvar ( token , ivar )
 //   adds an input variable ivar to the group, with 1<= ivar<= nx
 //
-int sci_polychaos_setgroupaddvar (char *fname,void* pvApiCtx)
+int sci_polychaos_setgroupaddvar (char *fname,unsigned long fname_len)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
 	int ivar;
 
-	CheckRhs(2,2) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,2) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_GetOneInteger ( fname , 2 , &ivar, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );

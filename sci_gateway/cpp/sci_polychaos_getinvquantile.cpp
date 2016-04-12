@@ -28,7 +28,7 @@ extern "C" {
 //   returns the probability of having an output variable 
 //     over a given threshold, as a 1 x (ny) matrix
 //
-int sci_polychaos_getinvquantile (char *fname, void* pvApiCtx)
+int sci_polychaos_getinvquantile (char *fname, unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
@@ -39,8 +39,8 @@ int sci_polychaos_getinvquantile (char *fname, void* pvApiCtx)
 	int ny;
 	double threshold;
 
-	CheckRhs(2,3) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,3) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if ( Rhs == 2 ) {
 		// polychaos_getinvquantile ( token , threshold )

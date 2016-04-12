@@ -29,7 +29,7 @@ extern "C" {
 // polychaos_computeexp ( token , pc2 , invalue , varopt )
 //   compute the coefficient based on another polynomial chaos and a reduced set of variables
 //
-int sci_polychaos_computeexp (char *fname,void* pvApiCtx)
+int sci_polychaos_computeexp (char *fname,unsigned long fname_len)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
@@ -48,8 +48,8 @@ int sci_polychaos_computeexp (char *fname,void* pvApiCtx)
 	double * inputvectorNX = NULL;
 	int* piAddr;
 
-	CheckRhs(3,4) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,3,4) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if (Rhs==3) {
 		// polychaos_computeexp ( token , srv , method )

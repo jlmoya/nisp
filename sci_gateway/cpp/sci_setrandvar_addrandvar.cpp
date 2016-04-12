@@ -24,7 +24,7 @@ extern "C" {
 // setrandvar_addrandvar ( token , rv )
 //   add the random variable to the set
 //
-int sci_setrandvar_addrandvar (char *fname,void* pvApiCtx)
+int sci_setrandvar_addrandvar (char *fname,unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
@@ -34,8 +34,8 @@ int sci_setrandvar_addrandvar (char *fname,void* pvApiCtx)
 	double * mydata = NULL;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 
-	CheckRhs(2,2) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,2,2) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_gettoken ( fname , 2 , & rvtoken, pvApiCtx);
 	// Get the set random variable and the random variable

@@ -18,10 +18,10 @@ extern "C" {
 
 // nisp_shutdown ( )
 //   shutdown the NISP library
-int sci_nisp_shutdown (char *fname,void* pvApiCtx) {
+int sci_nisp_shutdown (char *fname,unsigned long fname_len) {
 
-	CheckRhs(0,0) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,0,0) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	if (sci_nisp_startup_flag==1) {
 		// Nothing to do for now
 		sci_nisp_startup_flag = 0;

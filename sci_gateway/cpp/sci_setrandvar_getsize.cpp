@@ -23,14 +23,14 @@ extern "C" {
 // np = setrandvar_getsize ( token )
 //   returns the number of experiments of the set random variable
 //
-int sci_setrandvar_getsize (char *fname, void* pvApiCtx)
+int sci_setrandvar_getsize (char *fname, unsigned long fname_len)
 {
 	int token;
 	SetRandomVariable * srv = NULL;
 	int size;
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	size = srv->GetSize ( );

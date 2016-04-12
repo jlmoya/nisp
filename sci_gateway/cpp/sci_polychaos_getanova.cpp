@@ -26,14 +26,14 @@ extern "C" {
 // polychaos_getanova ( token , r )
 //   prints out the anova corresponding to r (TODO:  what is r ?)
 //
-int sci_polychaos_getanova (char *fname, void* pvApiCtx)
+int sci_polychaos_getanova (char *fname, unsigned long fname_len)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
 	int r;
 
-	CheckRhs(1,2) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,2) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	if (Rhs==2) {
 		nispgw_GetOneInteger ( fname , 2 , &r, pvApiCtx);

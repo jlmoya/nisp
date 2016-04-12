@@ -36,10 +36,11 @@ void sci_nisp_messagefunction ( char * message ) {
 
 // nisp_startup ( )
 //   startup the NISP library
-int sci_nisp_startup (char *fname,void *pvApiCtx) {
+int sci_nisp_startup (char *fname,unsigned long fname_len) {
 
-	CheckRhs(0,0) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx, 0,0) ;
+	CheckOutputArgument(pvApiCtx, 0,1) ;
+
 	// Connect the Nisp message function to Scilab's print
 	if (sci_nisp_startup_flag==0) {
 		nisp_msgsetfunction ( sci_nisp_messagefunction );

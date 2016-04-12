@@ -25,7 +25,7 @@ extern "C" {
 // g = polychaos_getgroup ( token )
 //   returns the indices of the variables in the current group.
 //
-int sci_polychaos_getgroup (char *fname,void* pvApiCtx)
+int sci_polychaos_getgroup (char *fname,unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
@@ -35,8 +35,8 @@ int sci_polychaos_getgroup (char *fname,void* pvApiCtx)
 	double * mydata = NULL;
 	int * igroup = NULL;
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	groupsize = pc-> GetGroupSize();

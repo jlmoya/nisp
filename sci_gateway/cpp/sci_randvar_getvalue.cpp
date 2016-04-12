@@ -25,7 +25,7 @@ extern "C" {
 // value = randvar_getvalue ( token , token2 , invalue ) 
 //   returns one value sampled from the current random variable and the random variable token2 with given value.
 //
-int sci_randvar_getvalue (char *fname, void* pvApiCtx)
+int sci_randvar_getvalue (char *fname, unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
@@ -40,8 +40,8 @@ int sci_randvar_getvalue (char *fname, void* pvApiCtx)
 
 	/* check that we have from 1 to 3 parameter input */
 	/* check that we have from 0 to 1 parameters output */
-	CheckRhs(1,3) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,3) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_AssertVarType(fname , 1 , sci_matrix, pvApiCtx);
 	// Get token
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);

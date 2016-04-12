@@ -24,13 +24,13 @@ extern "C" {
 // setrandvar_destroy (token) 
 //   destroys the object associated with token
 //
-int sci_setrandvar_destroy (char *fname, void* pvApiCtx)
+int sci_setrandvar_destroy (char *fname, unsigned long fname_len)
 {
 	int token;
 	SetRandomVariable * srv = NULL;
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_token2Setrandvar ( fname , 1 , token , &srv );
 	// Let the memory free.

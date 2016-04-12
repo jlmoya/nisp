@@ -24,7 +24,7 @@ extern "C" {
 // p = polychaos_getdimexp ( token )
 //   returns the dimension of the expansion (p)
 //
-int sci_polychaos_getdimexp (char *fname, void* pvApiCtx)
+int sci_polychaos_getdimexp (char *fname, unsigned long fname_len)
 {
 	int m, n;
 	int token;
@@ -32,8 +32,8 @@ int sci_polychaos_getdimexp (char *fname, void* pvApiCtx)
 	PolynomialChaos * pc = NULL;
 	int p;
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , & token, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	// Get dimension

@@ -23,14 +23,14 @@ extern "C" {
 // sci_polychaos_printgroup ( token )
 //   Print the current group of variables
 //
-int sci_polychaos_printgroup (char *fname,void* pvApiCtx)
+int sci_polychaos_printgroup (char *fname,unsigned long fname_len)
 {
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 	PolynomialChaos * pc = NULL;
 	printf("flag1\n");
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	printf("flag2\n");
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	printf("flag3");

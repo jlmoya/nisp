@@ -25,15 +25,15 @@ extern "C" {
 // 
 // polychaos_setgroupempty ( token )
 //   setup an empty group
-int sci_polychaos_setgroupempty (char *fname,void* pvApiCtx)
+int sci_polychaos_setgroupempty (char *fname,unsigned long fname_len)
 {
 	int nRows, nCols;
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 	PolynomialChaos * pc = NULL;
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc->SetGroupEmpty ( );

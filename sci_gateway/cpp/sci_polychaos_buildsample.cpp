@@ -23,7 +23,7 @@ extern "C" {
 // polychaos_buildsample ( token , type , np )
 //   build an internal sampling of given type, with np simulations
 //
-int sci_polychaos_buildsample (char *fname,void* pvApiCtx)
+int sci_polychaos_buildsample (char *fname,unsigned long fname_len)
 {
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var
@@ -32,8 +32,8 @@ int sci_polychaos_buildsample (char *fname,void* pvApiCtx)
 	char * type = NULL;
 	int order;
 
-	CheckRhs(3,3) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,3,3) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx );
 	nispgw_GetOneChar ( fname , 2 , &type, pvApiCtx);
 	nispgw_GetOneInteger ( fname , 3 , &np, pvApiCtx);

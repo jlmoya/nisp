@@ -24,13 +24,13 @@ extern "C" {
 // polychaos_realisation ( token )
 //   Polynomial chaos is a random variable : a realisation of this random variable (GetOutput()).
 //
-int sci_polychaos_realisation (char *fname, void* pvApiCtx)
+int sci_polychaos_realisation (char *fname, unsigned long fname_len)
 {
 	int token;
 	PolynomialChaos * pc = NULL;
 
-	CheckRhs(1,1) ;
-	CheckLhs(0,1) ;
+	CheckInputArgument(pvApiCtx,1,1) ;
+	CheckOutputArgument(pvApiCtx,0,1) ;
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
 	pc -> Realisation ( );
