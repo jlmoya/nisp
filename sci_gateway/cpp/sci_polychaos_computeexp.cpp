@@ -29,7 +29,7 @@ extern "C" {
 // polychaos_computeexp ( token , pc2 , invalue , varopt )
 //   compute the coefficient based on another polynomial chaos and a reduced set of variables
 //
-int sci_polychaos_computeexp (char *fname,unsigned long fname_len)
+int sci_polychaos_computeexp (char *fname, void *pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;

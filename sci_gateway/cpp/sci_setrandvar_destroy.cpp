@@ -24,7 +24,7 @@ extern "C" {
 // setrandvar_destroy (token) 
 //   destroys the object associated with token
 //
-int sci_setrandvar_destroy (char *fname, unsigned long fname_len)
+int sci_setrandvar_destroy (char *fname, void *pvApiCtx)
 {
 	int token;
 	SetRandomVariable * srv = NULL;

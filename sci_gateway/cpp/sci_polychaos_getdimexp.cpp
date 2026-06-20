@@ -24,7 +24,7 @@ extern "C" {
 // p = polychaos_getdimexp ( token )
 //   returns the dimension of the expansion (p)
 //
-int sci_polychaos_getdimexp (char *fname, unsigned long fname_len)
+int sci_polychaos_getdimexp (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

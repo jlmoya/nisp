@@ -25,7 +25,7 @@ extern "C" {
 // g = polychaos_getgroup ( token )
 //   returns the indices of the variables in the current group.
 //
-int sci_polychaos_getgroup (char *fname,unsigned long fname_len)
+int sci_polychaos_getgroup (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

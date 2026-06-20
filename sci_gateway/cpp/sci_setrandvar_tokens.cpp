@@ -24,7 +24,7 @@ extern "C" {
 // tokens = setrandvar_tokens () 
 //   returns the list of objects currently in use
 //
-int sci_setrandvar_tokens (char *fname,unsigned long fname_len)
+int sci_setrandvar_tokens (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int size;

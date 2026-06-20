@@ -24,7 +24,7 @@ extern "C" {
 // tokens = polychaos_tokens () 
 //   returns the list of objects currently in use
 //
-int sci_polychaos_tokens (char *fname,unsigned long fname_len)
+int sci_polychaos_tokens (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int size;

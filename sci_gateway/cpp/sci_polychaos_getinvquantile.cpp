@@ -28,7 +28,7 @@ extern "C" {
 //   returns the probability of having an output variable 
 //     over a given threshold, as a 1 x (ny) matrix
 //
-int sci_polychaos_getinvquantile (char *fname, unsigned long fname_len)
+int sci_polychaos_getinvquantile (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

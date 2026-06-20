@@ -29,7 +29,7 @@ extern "C" {
 // polychaos_getsample ( token )
 //   returns the sampling as a (np) x ny matrix
 //
-int sci_polychaos_getsample (char *fname,unsigned long fname_len)
+int sci_polychaos_getsample (char *fname, void *pvApiCtx)
 {
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var

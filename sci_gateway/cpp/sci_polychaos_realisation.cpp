@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_realisation ( token )
 //   Polynomial chaos is a random variable : a realisation of this random variable (GetOutput()).
 //
-int sci_polychaos_realisation (char *fname, unsigned long fname_len)
+int sci_polychaos_realisation (char *fname, void *pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;

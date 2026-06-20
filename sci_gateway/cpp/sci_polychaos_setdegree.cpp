@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_setdegree ( token , no )
 //   set the degree of the polynomial
 //
-int sci_polychaos_setdegree (char *fname, unsigned long fname_len)
+int sci_polychaos_setdegree (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

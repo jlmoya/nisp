@@ -31,7 +31,7 @@ extern "C" {
 // polychaos_getindexfirst ( token )
 //   returns all first index order indices, as a (nx) x (ny) matrix
 //
-int sci_polychaos_getindexfirst (char *fname,unsigned long fname_len)
+int sci_polychaos_getindexfirst (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

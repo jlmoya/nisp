@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_readtarget ( token , file )
 //   read the output of the simulations in the file
 //
-int sci_polychaos_readtarget (char *fname, unsigned long fname_len)
+int sci_polychaos_readtarget (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

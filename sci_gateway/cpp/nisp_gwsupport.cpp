@@ -90,8 +90,6 @@ int nispgw_AssertVariableType ( char * fname , int ivar , int expected_type,void
 			Scierror(204,_("%s: Wrong type for input argument #%d: Boolean expected.\n"),fname,ivar);
 		} else if ( expected_type == sci_sparse ) {
 			Scierror(204,_("%s: Wrong type for input argument #%d: Sparse expected.\n"),fname,ivar);
-		} else if ( expected_type == sci_matlab_sparse ) {
-			Scierror(204,_("%s: Wrong type for input argument #%d: Matlab Sparse expected.\n"),fname,ivar);
 		} else if ( expected_type == sci_ints ) {
 			Scierror(204,_("%s: Wrong type for input argument #%d: Integer expected.\n"),fname,ivar);
 		} else if ( expected_type == sci_handles ) {

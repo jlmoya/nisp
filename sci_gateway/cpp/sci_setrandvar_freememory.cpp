@@ -24,7 +24,7 @@ extern "C" {
 // setrandvar_freememory (token)
 //   free the memory of the object associated with token
 //
-int sci_setrandvar_freememory (char *fname,unsigned long fname_len)
+int sci_setrandvar_freememory (char *fname, void *pvApiCtx)
 {
 	int token;
 	SetRandomVariable * srv = NULL;

@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_freememtarget ( token )
 //   free the memory associated with the output of the simulations (i.e. the target)
 //
-int sci_polychaos_freememtarget (char *fname, unsigned long fname_len)
+int sci_polychaos_freememtarget (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

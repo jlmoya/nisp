@@ -28,7 +28,7 @@ extern "C" {
 // polychaos_getanovaord ( token )
 //   prints out the anova
 //
-int sci_polychaos_getanovaord (char *fname, unsigned long fname_len)
+int sci_polychaos_getanovaord (char *fname, void *pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;

@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_destroy (token) 
 //   destroys the object associated with token
 //
-int sci_polychaos_destroy (char *fname,unsigned long fname_len)
+int sci_polychaos_destroy (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

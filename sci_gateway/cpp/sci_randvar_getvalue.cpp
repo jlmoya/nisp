@@ -25,7 +25,7 @@ extern "C" {
 // value = randvar_getvalue ( token , token2 , invalue ) 
 //   returns one value sampled from the current random variable and the random variable token2 with given value.
 //
-int sci_randvar_getvalue (char *fname, unsigned long fname_len)
+int sci_randvar_getvalue (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

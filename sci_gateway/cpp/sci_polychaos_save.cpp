@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_save ( token , file )
 //   Saves the polynomial chaos in file
 //
-int sci_polychaos_save (char *fname, unsigned long fname_len)
+int sci_polychaos_save (char *fname, void *pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;

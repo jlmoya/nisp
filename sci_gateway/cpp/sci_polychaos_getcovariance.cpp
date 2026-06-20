@@ -28,7 +28,7 @@ extern "C" {
 // polychaos_getcovariance ( token )
 //   returns the covariance of the all output variables, as a (ny) x (ny) matrix
 //
-int sci_polychaos_getcovariance (char *fname, unsigned long fname_len)
+int sci_polychaos_getcovariance (char *fname, void *pvApiCtx)
 {
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var

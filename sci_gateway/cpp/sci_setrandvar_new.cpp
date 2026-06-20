@@ -27,7 +27,7 @@ extern "C" {
 // token = setrandvar_new ( file ) 
 //   creates a new set of random variables from a file
 //
-int sci_setrandvar_new (char *fname,unsigned long fname_len)
+int sci_setrandvar_new (char *fname, void *pvApiCtx)
 {
 	int token;
 	int nbvars;

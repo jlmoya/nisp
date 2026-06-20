@@ -18,7 +18,7 @@ extern "C" {
 
 // nisp_shutdown ( )
 //   shutdown the NISP library
-int sci_nisp_shutdown (char *fname,unsigned long fname_len) {
+int sci_nisp_shutdown (char *fname, void *pvApiCtx) {
 
 	CheckInputArgument(pvApiCtx,0,0) ;
 	CheckOutputArgument(pvApiCtx,0,1) ;

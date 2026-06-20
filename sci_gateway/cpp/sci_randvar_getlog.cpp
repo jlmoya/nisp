@@ -23,7 +23,7 @@ extern "C" {
 // randvar_getlog (token) 
 //   prints the object associated with token
 //
-int sci_randvar_getlog (char *fname, unsigned long fname_len)
+int sci_randvar_getlog (char *fname, void *pvApiCtx)
 {
 	int token;
 	double * mydata = NULL;

@@ -29,7 +29,7 @@ extern "C" {
 // polychaos_settarget ( token , output ) 
 //   set the output matrix where output is a matrix with size (np) x (ny)
 //
-int sci_polychaos_settarget (char *fname,unsigned long fname_len)
+int sci_polychaos_settarget (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

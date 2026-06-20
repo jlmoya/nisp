@@ -1,0 +1,13 @@
+*.bin
+*/lib
+*/names
+macros/lib
+macros/names
+src/*/*.dylib
+sci_gateway/**/*.dylib
+loader.sce
+unloader.sce
+cleaner.sce
+jar
+.DS_Store
+*~

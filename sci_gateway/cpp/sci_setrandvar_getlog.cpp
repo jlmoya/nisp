@@ -23,7 +23,7 @@ extern "C" {
 // setrandvar_getlog ( token )
 //   prints out a log of the set of random variables.
 //
-int sci_setrandvar_getlog (char *fname, unsigned long fname_len)
+int sci_setrandvar_getlog (char *fname, void *pvApiCtx)
 {
 	int token;
 	SetRandomVariable * srv = NULL;

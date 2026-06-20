@@ -24,7 +24,7 @@ extern "C" {
 // np = polychaos_getsizetarget ( token )
 //   returns the size of the target (i.e. the number of simulations) 
 //
-int sci_polychaos_getsizetarget (char *fname,unsigned long fname_len)
+int sci_polychaos_getsizetarget (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

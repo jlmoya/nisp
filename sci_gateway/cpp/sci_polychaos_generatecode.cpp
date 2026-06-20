@@ -26,7 +26,7 @@ extern "C" {
 //   generates the source code to compute the polynomial chaos into the file filename.
 //   The generated function name is funname.
 //
-int sci_polychaos_generatecode (char *fname, unsigned long fname_len)
+int sci_polychaos_generatecode (char *fname, void *pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;

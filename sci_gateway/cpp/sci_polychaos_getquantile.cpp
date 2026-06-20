@@ -27,7 +27,7 @@ extern "C" {
 //   returns the quantiles of order alpha for all output variables, 
 //     as a (1) x ny matrix
 //
-int sci_polychaos_getquantile (char *fname, unsigned long fname_len)
+int sci_polychaos_getquantile (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

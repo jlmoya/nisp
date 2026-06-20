@@ -23,7 +23,7 @@ extern "C" {
 // nx = setrandvar_getdimension ( token )
 //   returns the number of input random variables.
 //
-int sci_setrandvar_getdimension (char *fname, unsigned long fname_len)
+int sci_setrandvar_getdimension (char *fname, void *pvApiCtx)
 {
 	int token;
 	SetRandomVariable * srv = NULL;

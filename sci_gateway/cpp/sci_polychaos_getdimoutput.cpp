@@ -24,7 +24,7 @@ extern "C" {
 // no = polychaos_getdimoutput ( token )
 //   returns the dimension of the output (ny)
 //
-int sci_polychaos_getdimoutput (char *fname, unsigned long fname_len)
+int sci_polychaos_getdimoutput (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_setsizetarget ( token , np )
 //   set the size of the target (i.e. the number of simulations) to np
 //
-int sci_polychaos_setsizetarget (char *fname, unsigned long fname_len)
+int sci_polychaos_setsizetarget (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

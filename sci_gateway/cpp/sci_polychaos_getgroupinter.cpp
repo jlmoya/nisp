@@ -27,7 +27,7 @@ extern "C" {
 // polychaos_getgroupinter ( token )
 //   returns all interaction indices, as a 1 x (ny) matrix
 //
-int sci_polychaos_getgroupinter (char *fname,unsigned long fname_len)
+int sci_polychaos_getgroupinter (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

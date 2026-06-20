@@ -23,7 +23,7 @@ extern "C" {
 // polychaos_buildsample ( token , type , np )
 //   build an internal sampling of given type, with np simulations
 //
-int sci_polychaos_buildsample (char *fname,unsigned long fname_len)
+int sci_polychaos_buildsample (char *fname, void *pvApiCtx)
 {
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var

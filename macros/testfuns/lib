@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<scilablib name="nisptestfunslib">
+  <macro name="nisp_ishigami" file="nisp_ishigami.bin" md5="b2398434de96fb9d4ca011999b66240e"/>
+  <macro name="nisp_ishigamisa" file="nisp_ishigamisa.bin" md5="f936df662f1c889d623c0edeb4fec615"/>
+  <macro name="nisp_product" file="nisp_product.bin" md5="aeca109b2d430e4de8187ac1ea842ebb"/>
+  <macro name="nisp_productsa" file="nisp_productsa.bin" md5="12de029287c7528e0b7adefc025e9a53"/>
+  <macro name="nisp_sum" file="nisp_sum.bin" md5="7845be65684701e1842ef2541957c113"/>
+  <macro name="nisp_sumsa" file="nisp_sumsa.bin" md5="be9c425d1402938d1223376e7e9281cb"/>
+</scilablib>

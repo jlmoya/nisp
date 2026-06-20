@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<scilablib name="nispsafunctionslib">
+  <macro name="nisp_bruteforcesa" file="nisp_bruteforcesa.bin" md5="0df2c66d32ce7c0084e972af06765bd2"/>
+  <macro name="nisp_cicorrcoef" file="nisp_cicorrcoef.bin" md5="aff1d6354f86511d704f7011391a2ad3"/>
+  <macro name="nisp_plotsa" file="nisp_plotsa.bin" md5="5ff2d8254330940dfaebfd89545e4377"/>
+  <macro name="nisp_sobolsaAll" file="nisp_sobolsaAll.bin" md5="bd2a3c9f12105ff01f418f808b84d3e0"/>
+  <macro name="nisp_sobolsaFirst" file="nisp_sobolsaFirst.bin" md5="2bd3e5e53082ee24a4d3dafb031ad4ab"/>
+  <macro name="nisp_sobolsaInterval" file="nisp_sobolsaInterval.bin" md5="c5c9f78c7ad2956a7f1056c58dbb4814"/>
+  <macro name="nisp_sobolsaTotal" file="nisp_sobolsaTotal.bin" md5="f9ad54f1b388d3bb9a47743d88476c06"/>
+  <macro name="nisp_srcsa" file="nisp_srcsa.bin" md5="9e8bd3b22cf0b390d7785cc29e14f7d9"/>
+</scilablib>

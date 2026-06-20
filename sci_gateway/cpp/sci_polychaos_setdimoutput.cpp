@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_setdimoutput ( token , ny )
 //   set the dimension of output variables to ny
 //
-int sci_polychaos_setdimoutput (char *fname, unsigned long fname_len)
+int sci_polychaos_setdimoutput (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

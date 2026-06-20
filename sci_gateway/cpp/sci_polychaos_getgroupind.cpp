@@ -27,7 +27,7 @@ extern "C" {
 // polychaos_getgroupind ( token )
 //   returns all sensitivity indices, as a 1 x (ny) matrix
 //
-int sci_polychaos_getgroupind (char *fname, unsigned long fname_len)
+int sci_polychaos_getgroupind (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

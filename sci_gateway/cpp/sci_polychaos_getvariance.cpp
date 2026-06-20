@@ -27,7 +27,7 @@ extern "C" {
 // polychaos_getvariance ( token )
 //   returns the variance of the all output variables, as a 1 x (ny) matrix
 //
-int sci_polychaos_getvariance (char *fname,unsigned long fname_len)
+int sci_polychaos_getvariance (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

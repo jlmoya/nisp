@@ -23,7 +23,7 @@ extern "C" {
 // nb = randvar_size () 
 //   returns the number of objects currently in use
 //
-int sci_randvar_size (char *fname,unsigned long fname_len)
+int sci_randvar_size (char *fname, void *pvApiCtx)
 {
 	int size;
 	double * mydata = NULL;

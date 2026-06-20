@@ -28,7 +28,7 @@ extern "C" {
 // polychaos_getanovaord ( token )
 //   prints out the anovaco ordered coefficients
 //
-int sci_polychaos_getanovaordco (char *fname,unsigned long fname_len)
+int sci_polychaos_getanovaordco (char *fname, void *pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;

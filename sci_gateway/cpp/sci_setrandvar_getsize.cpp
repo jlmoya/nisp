@@ -23,7 +23,7 @@ extern "C" {
 // np = setrandvar_getsize ( token )
 //   returns the number of experiments of the set random variable
 //
-int sci_setrandvar_getsize (char *fname, unsigned long fname_len)
+int sci_setrandvar_getsize (char *fname, void *pvApiCtx)
 {
 	int token;
 	SetRandomVariable * srv = NULL;

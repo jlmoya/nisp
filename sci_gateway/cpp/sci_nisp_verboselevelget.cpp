@@ -18,7 +18,7 @@ extern "C" {
 #include "nisp_conf.h"
 
 // level = nisp_verboselevelget ( ) : returns the current verbose level
-int sci_nisp_verboselevelget (char *fname,unsigned long fname_len) {
+int sci_nisp_verboselevelget (char *fname, void *pvApiCtx) {
 	int m, n;
 	int level;
 	double * mydata = NULL;

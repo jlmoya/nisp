@@ -25,7 +25,7 @@ extern "C" {
 // polychaos_setgroupaddvar ( token , ivar )
 //   adds an input variable ivar to the group, with 1<= ivar<= nx
 //
-int sci_polychaos_setgroupaddvar (char *fname,unsigned long fname_len)
+int sci_polychaos_setgroupaddvar (char *fname, void *pvApiCtx)
 {
 	int token;
 	PolynomialChaos * pc = NULL;

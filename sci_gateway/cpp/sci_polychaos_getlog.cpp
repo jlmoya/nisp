@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_getlog ( token )
 //   prints out a log
 //
-int sci_polychaos_getlog (char *fname, unsigned long fname_len)
+int sci_polychaos_getlog (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

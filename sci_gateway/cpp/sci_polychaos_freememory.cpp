@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_freememory ( token )
 //   free the memory of the polynomial
 //
-int sci_polychaos_freememory (char *fname, unsigned long fname_len)
+int sci_polychaos_freememory (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

@@ -20,7 +20,7 @@ extern "C" {
 
 // nisp_verboselevelset ( level )
 //   set the verbose level to "level"
-int sci_nisp_verboselevelset (char *fname,unsigned long fname_len) {
+int sci_nisp_verboselevelset (char *fname, void *pvApiCtx) {
 	int level;
 
 	CheckInputArgument(pvApiCtx,1,1) ;

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<scilablib name="nispinternalslib">
+  <macro name="nisp_evalfunc" file="nisp_evalfunc.bin" md5="b1985ad9c12a8bda198342e7b7168193"/>
+  <macro name="nisp_getsample" file="nisp_getsample.bin" md5="75eb982ef8745c23c6d8dbb167c09454"/>
+  <macro name="nisp_sensitivityTorange" file="nisp_sensitivityTorange.bin" md5="cc908b18fc96e2013f214b81f63b2518"/>
+  <macro name="nisp_soboldefaultrgdef" file="nisp_soboldefaultrgdef.bin" md5="7af87d4c9a6bf9f30318b2cdde9e8205"/>
+  <macro name="nisp_sobolsaGetArgs" file="nisp_sobolsaGetArgs.bin" md5="ba39f157327b4d828c9d644cef60e8dd"/>
+</scilablib>

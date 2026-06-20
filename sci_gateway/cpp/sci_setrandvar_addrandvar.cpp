@@ -24,7 +24,7 @@ extern "C" {
 // setrandvar_addrandvar ( token , rv )
 //   add the random variable to the set
 //
-int sci_setrandvar_addrandvar (char *fname,unsigned long fname_len)
+int sci_setrandvar_addrandvar (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

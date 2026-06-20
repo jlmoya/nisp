@@ -23,7 +23,7 @@ extern "C" {
 // randvar_destroy (token) 
 //   destroys the object associated with token
 //
-int sci_randvar_destroy (char *fname, unsigned long fname_len)
+int sci_randvar_destroy (char *fname, void *pvApiCtx)
 {
 	int token;
 	double * mydata = NULL;

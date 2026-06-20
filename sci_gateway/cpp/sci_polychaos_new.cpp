@@ -26,7 +26,7 @@ extern "C" {
 // token = polychaos_new ( pc , nopt , varopt )
 //   Create a new polychaos from another polychaos and an array of integers varopt with size nopt
 //
-int sci_polychaos_new (char *fname,unsigned long fname_len)
+int sci_polychaos_new (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	char ** stringdata = NULL;

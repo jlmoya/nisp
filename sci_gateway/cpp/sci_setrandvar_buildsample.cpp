@@ -38,7 +38,7 @@ extern "C" {
 //   name = "SmolyakClenshawCurtis"
 
 //
-int sci_setrandvar_buildsample (char *fname, unsigned long fname_len)
+int sci_setrandvar_buildsample (char *fname, void *pvApiCtx)
 {
 	int token;
 	double * mydata = NULL;

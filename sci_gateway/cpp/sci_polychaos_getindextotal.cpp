@@ -32,7 +32,7 @@ extern int C2F(dcopy) (int *_iSize, double *_pdblSrc, int *_piIncSrc, double *_p
 // polychaos_getindextotal ( token )
 //   returns all total indices, as a (nx) x (ny) matrix
 //
-int sci_polychaos_getindextotal (char *fname, unsigned long fname_len)
+int sci_polychaos_getindextotal (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

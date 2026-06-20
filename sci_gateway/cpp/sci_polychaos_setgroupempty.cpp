@@ -25,7 +25,7 @@ extern "C" {
 // 
 // polychaos_setgroupempty ( token )
 //   setup an empty group
-int sci_polychaos_setgroupempty (char *fname,unsigned long fname_len)
+int sci_polychaos_setgroupempty (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

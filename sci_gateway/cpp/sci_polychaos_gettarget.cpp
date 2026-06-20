@@ -29,7 +29,7 @@ extern "C" {
 // output = polychaos_gettarget ( token )
 //   returns the output matrix as a (np) x (nx) matrix
 //
-int sci_polychaos_gettarget (char *fname, unsigned long fname_len)
+int sci_polychaos_gettarget (char *fname, void *pvApiCtx)
 {
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var

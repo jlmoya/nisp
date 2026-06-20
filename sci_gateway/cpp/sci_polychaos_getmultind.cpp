@@ -24,7 +24,7 @@ extern "C" {
 // polychaos_getmultind ( token )
 //   prints the multiple indices
 //
-int sci_polychaos_getmultind (char *fname, unsigned long fname_len)
+int sci_polychaos_getmultind (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	int token;

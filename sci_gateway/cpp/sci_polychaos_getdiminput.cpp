@@ -24,7 +24,7 @@ extern "C" {
 // nx = polychaos_getdiminput ( token )
 //   returns the dimension of the input (nx)
 //
-int sci_polychaos_getdiminput (char *fname, unsigned long fname_len)
+int sci_polychaos_getdiminput (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

@@ -23,7 +23,7 @@ extern "C" {
 // sci_polychaos_printgroup ( token )
 //   Print the current group of variables
 //
-int sci_polychaos_printgroup (char *fname,unsigned long fname_len)
+int sci_polychaos_printgroup (char *fname, void *pvApiCtx)
 {
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var

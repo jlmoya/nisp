@@ -24,7 +24,7 @@ extern "C" {
 // no = polychaos_getdegree ( token )
 //   returns the degree of the polynomial (no)
 //
-int sci_polychaos_getdegree (char *fname, unsigned long fname_len)
+int sci_polychaos_getdegree (char *fname, void *pvApiCtx)
 {
 	int m, n;
 	int token;

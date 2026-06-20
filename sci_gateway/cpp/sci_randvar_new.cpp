@@ -30,7 +30,7 @@ extern "C" {
 //   creates a new random variable with law Exponentielle 
 //     and default parameter.
 //
-int sci_randvar_new (char *fname, unsigned long fname_len)
+int sci_randvar_new (char *fname, void *pvApiCtx)
 {
 	int nRows, nCols;
 	char ** stringdata = NULL;
