@@ -72,6 +72,8 @@ int sci_polychaos_compute (char *fname, void *pvApiCtx)
 	for(int j = 1; j <= ny; j++) {
 		*(pdblFinalVar + (j-1)) = output[j];
 	}
+	delete[] input;
+	delete[] output;
 	LhsVar(1) = Rhs+1;
 	return 0;
 }

@@ -166,6 +166,10 @@ function nispBuildGatewayCpp()
         """ -I"""+include3+...
         """ -I"""+include4+..
         """ -I"""+include5+"""";
+        if getos() == "Darwin" then
+            // macOS has no libintl.h on the default include path; localization.h needs it.
+            cflags = cflags + " -I/opt/homebrew/opt/gettext/include";
+        end
     end
     // Caution : the order matters !
     libs = [

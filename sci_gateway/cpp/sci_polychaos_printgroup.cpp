@@ -28,18 +28,12 @@ int sci_polychaos_printgroup (char *fname, void *pvApiCtx)
 	int token;
 	double *pdblFinalVar = NULL; //SCILAB return Var
 	PolynomialChaos * pc = NULL;
-	printf("flag1\n");
 	CheckInputArgument(pvApiCtx,1,1) ;
 	CheckOutputArgument(pvApiCtx,0,1) ;
-	printf("flag2\n");
 	nispgw_gettoken ( fname , 1 , &token, pvApiCtx);
-	printf("flag3");
 	nispgw_token2Polychaos ( fname , 1 , token , &pc );
-	printf("flag4\n");
 	pc->PrintGroup();
-	printf("flag5\n");
 	//LhsVar(1) = Rhs+1;
-	printf("flag6\n");
 	return 0;
 }
 /* ==================================================================== */
