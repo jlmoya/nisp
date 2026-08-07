@@ -18,7 +18,7 @@ for i=1:nbshots
 end
 computed = mean (values);
 mprintf("Mean is : %f (expected = 1.0)\n", computed)
-computed = st_deviation (values);
+computed = stdev(values);
 mprintf("Standard deviation is : %f (expected = 0.5)\n", computed)
 randvar_destroy(vu1);
 //

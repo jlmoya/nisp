@@ -20,6 +20,6 @@ for i=1:n
 end
 moyenne = mean (values);
 disp(moyenne)
-ecarttype = st_deviation (values);
+ecarttype = stdev(values);
 disp(ecarttype)
 randvar_destroy(v);
