@@ -65,7 +65,7 @@ if (%f) then
     end
     h=scf();
     surf(m);
-    h.color_map=graycolormap(10);
+    h.color_map=gray(10);
     h.children.children.color_mode=0;
     xtitle("","d","p","$C_d^p$");;
     h.children.rotation_angles= [55,-137];
